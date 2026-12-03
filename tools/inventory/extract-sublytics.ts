@@ -19,6 +19,7 @@ import {
   type ReportDefinition,
   type ReportMetric,
 } from "./parse-reports.ts";
+import { countExportCalls, listExportCalls, readDerivedFieldSets, type ExportCall } from "./parse-exports.ts";
 
 const outputDirectory = path.join("docs", "inventory", "generated");
 
@@ -53,13 +54,22 @@ async function main(): Promise<void> {
   ];
 
   const methods: RoutableMethod[] = [];
+  const exportCalls: ExportCall[] = [];
+  const exportMismatches: string[] = [];
   for (const file of controllerFiles) {
     const controller = path.relative(path.join(applicationDirectory, "controllers"), file).replace(/\.php$/, "");
-    methods.push(...listRoutableMethods(controller, await readFile(file, "utf8")));
+    const source = await readFile(file, "utf8");
+    methods.push(...listRoutableMethods(controller, source));
+    const calls = listExportCalls(controller, source);
+    const expectedCalls = countExportCalls(source);
+    if (calls.length !== expectedCalls) {
+      exportMismatches.push(`controllers/${controller}.php: export calls counted ${String(expectedCalls)}, parsed ${String(calls.length)}`);
+    }
+    exportCalls.push(...calls);
   }
 
   const fields: FieldDefinition[] = [];
-  const mismatches: string[] = [];
+  const mismatches: string[] = [...exportMismatches];
   let expectedFieldCount = 0;
   for (const file of fieldSourceFiles) {
     const source = await readFile(file, "utf8");
@@ -285,8 +295,59 @@ async function main(): Promise<void> {
   );
 
   const live = fields.filter((entry) => !entry.commentedOut);
+  const derivedFieldSets = readDerivedFieldSets(await readFile(path.join(applicationDirectory, "libraries", "config", "Fields.php"), "utf8"));
+  const definitionsOf = (file: string, functionName: string): FieldDefinition[] =>
+    live.filter((entry) => entry.sourceFile.endsWith(file) && entry.enclosingFunction === functionName);
+  const exportRows = exportCalls.map((call) => {
+    const own = definitionsOf(call.fieldSourceFile, call.fieldSourceFunction);
+    const derived = own.length === 0 && call.fieldSourceFile.endsWith("Fields.php") ? derivedFieldSets.get(call.fieldSourceFunction) : undefined;
+    const source =
+      derived === undefined
+        ? own
+        : definitionsOf(derived.baseFile, derived.base).filter((entry) => !derived.removed.includes(entry.field));
+    const exported = source.filter((entry) => entry.adminOnly === "TRUE" || entry.columnOffered === "TRUE");
+    const conditional = source.filter(
+      (entry) => entry.adminOnly !== "TRUE" && !["", "TRUE", "FALSE", "NULL"].includes(entry.columnOffered),
+    );
+    return {
+      call,
+      derivedFrom: derived === undefined ? "" : `${derived.baseFile.split("/").at(-1) ?? ""}::${derived.base} minus ${String(derived.removed.length)}`,
+      definitions: source.length,
+      exported: exported.length,
+      conditional: conditional.length,
+      adminOnly: exported.filter((entry) => entry.adminOnly === "TRUE").length,
+    };
+  });
+  await writeFile(
+    path.join(outputDirectory, "exports.csv"),
+    csv(
+      ["controller", "method", "line", "export_name", "field_source_file", "field_source_function", "derived_from", "field_definitions", "exported_columns", "of_which_admin_only", "conditional_columns"],
+      exportRows.map((row) => [
+        row.call.controller,
+        row.call.method,
+        row.call.line,
+        row.call.exportName,
+        row.call.fieldSourceFile,
+        row.call.fieldSourceFunction,
+        row.derivedFrom,
+        row.definitions,
+        row.exported,
+        row.adminOnly,
+        row.conditional,
+      ]),
+    ),
+  );
   const isConditional = (value: string): boolean => !["", "TRUE", "FALSE", "NULL"].includes(value);
   const summary = {
+    exports: {
+      exportCalls: exportCalls.length,
+      controllersWithExports: new Set(exportCalls.map((call) => call.controller)).size,
+      distinctFieldSources: new Set(exportCalls.map((call) => `${call.fieldSourceFile}::${call.fieldSourceFunction}`)).size,
+      callsWithNoFieldDefinitions: exportRows.filter((row) => row.definitions === 0).length,
+      callsWithNoFieldDefinitionsList: exportRows.filter((row) => row.definitions === 0).map((row) => `${row.call.controller}::${row.call.method} -> ${row.call.fieldSourceFunction}`),
+      exportedColumns: exportRows.reduce((total, row) => total + row.exported, 0),
+      exportedAdminOnlyColumns: exportRows.reduce((total, row) => total + row.adminOnly, 0),
+    },
     reports: {
       reportFiles: reportFiles.length,
       reports: reports.length,

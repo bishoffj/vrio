@@ -1,4 +1,13 @@
 {
+  "exports": {
+    "exportCalls": 78,
+    "controllersWithExports": 74,
+    "distinctFieldSources": 77,
+    "callsWithNoFieldDefinitions": 0,
+    "callsWithNoFieldDefinitionsList": [],
+    "exportedColumns": 1271,
+    "exportedAdminOnlyColumns": 100
+  },
   "reports": {
     "reportFiles": 91,
     "reports": 91,
@@ -53,7 +62,7 @@
       "option1"
     ]
   },
-  "extractedAt": "2026-12-03T21:24:39.904Z",
+  "extractedAt": "2026-12-03T21:44:50.567Z",
   "sublyticsCommit": "0a3a5a6db",
   "controllers": 118,
   "routableMethods": 1408,

@@ -4,7 +4,7 @@ Purpose: show that every capability of the old Vrio CRM, in code and in its scre
 
 ## Sources
 
-1. **Code (the complete list).** `sublytics` at `0a3a5a6db` (2026-11-18), read only. Measured 2026-12-03: 119 controllers, 1,397 public controller methods, 945 view files. Screens that appear only for some roles, tenants (`check_subdomain` branches) or feature flags are found here, not in the UI.
+1. **Code (the complete list).** `sublytics` at `0a3a5a6db` (2026-11-18), read only. Newer code exists (the Vrio team fixed security findings 2 and 3 there) but is held until it passes their QA; when it lands, re-run `npm run inventory:extract -- <new commit>` and record what changed between the two. Measured 2026-12-03: 119 controllers, 1,397 public controller methods, 945 view files. Screens that appear only for some roles, tenants (`check_subdomain` branches) or feature flags are found here, not in the UI.
 2. **Screens (the user experience).** The demo admin at `preview.vrio.app`, signed in by JB, walked in the built-in browser. Read only: nothing is saved or deleted unless a screen can only be seen that way.
 
 ## Outputs to account for (decided 2026-12-03)
@@ -19,7 +19,7 @@ The bar is every output of the old system, not only its features (`docs/decision
 | Search filters | `Search.php` | Measured: 533 live |
 | Screens as users see them | demo admin, read only | 234 pages captured (`screens-capture.md`) |
 | Report dimensions, metrics and saved reports | `libraries/report/Report_*.php`, dimension rows and changes in migrations, `/report/run` screens | Measured: 91 reports, 1,489 live metrics, 455 dimensions, 3,505 report-dimension links after migrations |
-| Exports | `Export` controller, export queries | Partly: 561 fields carry an export query |
+| Exports | `->export->export(...)` in controllers, report CSV and Google Sheets exports, background exports | Measured: 78 export calls in 74 controllers, 1,271 exported columns |
 | API responses | the 252 API methods: request and response shapes | To measure |
 | Outbound events and webhooks | push events, postbacks, connection pushes (doc 08) | To measure per event |
 | Customer notices | responders: triggers, channels, templates | To measure |
@@ -101,6 +101,19 @@ Findings and limits:
 - `Report_init::add_column` has an empty body: calls to it do nothing.
 - Dimension labels can be renamed per tenant (`<track>` titles).
 
+## Export extraction
+
+`npm run inventory:extract` also writes `exports.csv`: one row per live `->export->export(...)` call in a controller: controller, method, line, export name, the field set it exports (a `Fields.php` function, or a `Search_fields.php` function when one is passed), how that set is derived, and how many columns it exports.
+
+How an export chooses its columns (`libraries/config/Export.php`, `export()`): every field in the set whose `display` is true, every `admin_only` field, and any field shown on screen (`show_<field>`). `export_type` is forced to 1, so exports always include every offered column, not only those shown. Some sets are derived: `Fields::charge()` is `transaction()` minus 22 fields, `order_offer_cycle()` is `transaction()` minus 3, and `line_item()` returns the `Search_fields` list. The extractor resolves both forms one level deep. `Transaction::index` exports `charge` on Vrio-branded installs and `transaction` otherwise; the row records "charge or transaction" and counts the wider set.
+
+Output formats, the same for every export: CSV download; Google Sheets (limited to about 10 million cells); large exports written as part files to S3 and listed for download on the Export screen (`Export::download`). Reports export their results as CSV or Google Sheets (`Report::run`), so a report's export is its metrics and chosen dimensions (see report extraction). Import screens also generate CSV templates (`Uploader`, `Importdata`); those are counted with imports.
+
+Checks: per controller, parsed export calls must equal an independent count of `->export->export(` outside comments. Tests and mutants in `test/inventory/parse-exports.test.ts`; four edits to the real parser were run against them on 2026-12-03 and each failed them (one needed a sharper fixture first).
+
+Measured (sublytics `0a3a5a6db`): 78 export calls in 74 controllers, 77 distinct field sets, every call resolved to a set, 1,271 exported columns of which 100 are admin only (exported to every user who can export; see `docs/security-findings.md`, defects).
+
+## Files
 
 - `screens-from-settings.md`: first-level screen map taken from the admin's menu and Settings page.
 - `hidden-screens.md`: the 37 controllers with screens that no menu links, and what JB's user sees at each.
