@@ -2,7 +2,7 @@ import javascript from "@eslint/js";
 import typescript from "typescript-eslint";
 
 export default typescript.config(
-  { ignores: ["node_modules/", "dist/", "coverage/", "reports/", ".stryker-tmp/", ".aws-sam/"] },
+  { ignores: ["node_modules/", "dist/", "coverage/", "reports/", ".stryker-tmp/", ".aws-sam/", "_diag/"] },
   javascript.configs.recommended,
   ...typescript.configs.strictTypeChecked,
   {

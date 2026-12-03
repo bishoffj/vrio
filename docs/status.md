@@ -17,12 +17,12 @@ Updated 2026-12-03. Read this first in a new session, after `CLAUDE.md`.
 - Demo admin: `https://preview.vrio.app` in the built-in browser, signed in by JB as user 4 (administrators group). Read only: list, add, edit and view pages; no form submits or action buttons. Seven operator modules refuse even this user (`docs/inventory/hidden-screens.md`).
 
 **Inventory so far (`docs/inventory/README.md` has the method):**
-- `npm run inventory:extract -- 0a3a5a6db` writes `generated/controller-methods.csv` (1,408 routable methods; 566 render screens) and `generated/fields.csv` (7,058 declared field definitions, 1,987 distinct names), refusing to write if a parsed count differs from an independent count.
+- `npm run inventory:extract -- 0a3a5a6db` writes `generated/controller-methods.csv` (1,408 routable methods; 566 render screens) and `generated/fields.csv` (7,058 declared field definitions, 6,733 live: 5,799 form fields, 401 list columns, 533 search filters; with list-column flags), refusing to write if a parsed count differs from an independent count.
 - `hidden-screens.md`: 37 controllers with screens no menu links.
 - `screens-capture.md` and `generated/screens-captured.json`: 234 admin pages captured read only; 795 fields on screen, about 1,260 declared fields not seen.
 
 **Next, in order:**
-1. **Extractor: list-column flags.** List columns (the Columns picker on every list) are declared in `libraries/config/Search.php` and `libraries/config/fields/Search_fields.php` with `default` (on at load), `display` (offered in the picker), `export` and `query`. Add these to `fields.csv`, plus a `kind` (form field, list column, search filter). Some defaults are tenant-specific (`check_subdomain([...])`): record the expression. The screen capture saw only default-on columns (Sales: 14 of about 55 offered).
+1. ~~**Extractor: list-column flags.**~~ Done 2026-12-03 (`docs/inventory/README.md`, second run). Correction to this handoff: `Search.php` holds search filters, not columns. Columns come from any record handed to a list view with `display` true, which includes 1,820 form fields in `Fields.php` as well as the 370 in `Search_fields.php`. 325 of the 7,058 definitions are commented out; 6,733 are live. Sales offers 48 columns (not about 55) and the code matches the 14 the capture saw.
 2. **Draft the core concepts** (the "many features, few ideas" list) and show JB before filling rows.
 3. **Ledger and coverage checker:** one row per method, field and screen with concept, disposition (keep, merge, move to another product, drop with reason) and rebuild phase; the checker fails if any code or screen item has no row; its mutant deletes a row.
 4. **Code-only capabilities:** API resources, batch jobs (doc 01), emails, webhooks.

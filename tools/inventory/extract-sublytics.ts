@@ -2,6 +2,7 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import {
   countFieldKeys,
+  findCountMismatches,
   listFieldDefinitions,
   listRoutableMethods,
   type FieldDefinition,
@@ -53,11 +54,8 @@ async function main(): Promise<void> {
     const source = await readFile(file, "utf8");
     const relative = path.relative(sublyticsRoot, file);
     const found = listFieldDefinitions(relative, source);
-    const expected = countFieldKeys(source);
-    expectedFieldCount += expected;
-    if (found.length !== expected) {
-      mismatches.push(`${relative}: expected ${String(expected)} field definitions, parsed ${String(found.length)}`);
-    }
+    expectedFieldCount += countFieldKeys(source);
+    mismatches.push(...findCountMismatches(source, found).map((mismatch) => `${relative}: ${mismatch}`));
     fields.push(...found);
   }
 
@@ -88,21 +86,46 @@ async function main(): Promise<void> {
   await writeFile(
     path.join(outputDirectory, "fields.csv"),
     csv(
-      ["source_file", "function", "line", "field", "name", "input_type", "required", "admin_only", "editable", "description"],
+      [
+        "source_file",
+        "function",
+        "line",
+        "kind",
+        "commented_out",
+        "field",
+        "name",
+        "input_type",
+        "required",
+        "admin_only",
+        "editable",
+        "column_offered",
+        "column_default",
+        "export",
+        "query",
+        "description",
+      ],
       fields.map((entry) => [
         entry.sourceFile,
         entry.enclosingFunction,
         entry.line,
+        entry.kind,
+        entry.commentedOut ? "TRUE" : "FALSE",
         entry.field,
         entry.displayName,
         entry.inputType,
         entry.required,
         entry.adminOnly,
         entry.editable,
+        entry.columnOffered,
+        entry.columnDefault,
+        entry.exportQuery,
+        entry.query,
         entry.description,
       ]),
     ),
   );
+  const live = fields.filter((entry) => !entry.commentedOut);
+  const isConditional = (value: string): boolean => !["", "TRUE", "FALSE", "NULL"].includes(value);
   const summary = {
     extractedAt: new Date().toISOString(),
     sublyticsCommit,
@@ -113,8 +136,31 @@ async function main(): Promise<void> {
     methodsAlsoServedAsApi: methods.filter((entry) => entry.applicationProgrammingInterfaceVerbs.length > 0).length,
     fieldDefinitions: fields.length,
     fieldDefinitionsCountedIndependently: expectedFieldCount,
-    distinctFieldNames: new Set(fields.map((entry) => entry.field)).size,
-    adminOnlyFieldDefinitions: fields.filter((entry) => entry.adminOnly.toUpperCase() === "TRUE").length,
+    commentedOutFieldDefinitions: fields.filter((entry) => entry.commentedOut).length,
+    liveFieldDefinitions: live.length,
+    liveByKind: Object.fromEntries(
+      (["form field", "list column", "search filter"] as const).map((kind) => [
+        kind,
+        live.filter((entry) => entry.kind === kind).length,
+      ]),
+    ),
+    distinctLiveFieldNames: new Set(live.map((entry) => entry.field)).size,
+    adminOnlyLiveFieldDefinitions: live.filter((entry) => entry.adminOnly === "TRUE").length,
+    columns: {
+      declaringDisplay: live.filter((entry) => entry.columnOffered !== "").length,
+      offeredInPicker: live.filter((entry) => entry.columnOffered === "TRUE").length,
+      offeredConditionally: live.filter((entry) => isConditional(entry.columnOffered)).length,
+      onAtLoad: live.filter((entry) => entry.columnOffered === "TRUE" && entry.columnDefault === "TRUE").length,
+      defaultConditional: live.filter((entry) => isConditional(entry.columnDefault)).length,
+      defaultTenantSpecific: live.filter((entry) => entry.columnDefault.includes("check_subdomain")).length,
+      withExport: live.filter((entry) => entry.exportQuery !== "").length,
+      offeredByKind: Object.fromEntries(
+        (["form field", "list column", "search filter"] as const).map((kind) => [
+          kind,
+          live.filter((entry) => entry.kind === kind && entry.columnOffered === "TRUE").length,
+        ]),
+      ),
+    },
   };
   await writeFile(path.join(outputDirectory, "summary.json"), JSON.stringify(summary, null, 2) + "\n");
   process.stdout.write(JSON.stringify(summary, null, 2) + "\n");

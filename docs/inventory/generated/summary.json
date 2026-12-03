@@ -1,5 +1,5 @@
 {
-  "extractedAt": "2026-12-03T18:55:24.055Z",
+  "extractedAt": "2026-12-03T20:29:37.004Z",
   "sublyticsCommit": "0a3a5a6db",
   "controllers": 118,
   "routableMethods": 1408,
@@ -8,6 +8,27 @@
   "methodsAlsoServedAsApi": 252,
   "fieldDefinitions": 7058,
   "fieldDefinitionsCountedIndependently": 7058,
-  "distinctFieldNames": 1987,
-  "adminOnlyFieldDefinitions": 464
+  "commentedOutFieldDefinitions": 325,
+  "liveFieldDefinitions": 6733,
+  "liveByKind": {
+    "form field": 5799,
+    "list column": 401,
+    "search filter": 533
+  },
+  "distinctLiveFieldNames": 1895,
+  "adminOnlyLiveFieldDefinitions": 448,
+  "columns": {
+    "declaringDisplay": 6042,
+    "offeredInPicker": 2646,
+    "offeredConditionally": 53,
+    "onAtLoad": 1640,
+    "defaultConditional": 97,
+    "defaultTenantSpecific": 14,
+    "withExport": 561,
+    "offeredByKind": {
+      "form field": 2276,
+      "list column": 370,
+      "search filter": 0
+    }
+  }
 }
