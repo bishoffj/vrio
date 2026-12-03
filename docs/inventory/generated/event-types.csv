@@ -1,0 +1,37 @@
+event,id,producer_sites,consumer_connectors,in_merchant_webhooks,consumers
+EVENT_CUSTOMER_CREATED,1,2,3,TRUE,Gorgias Klaviyo Webhookv2
+EVENT_CUSTOMER_UPDATED,39,1,1,TRUE,Webhookv2
+EVENT_TRANSACTION_COMPLETED,2,11,34,TRUE,Access Affinity Aria Avalara Chargebackdotcom Chargebee Converge Fitterapp Flex Idandcredit Insureship Inteq Klaviyo Kount Kount360 Liftlogic Mbconsulting Nofraud Ocenture Ordergroove Rapidreward Recharge Shopify Slyce360 Sticky Stickyv2 Taxcloud Taxjar Undigital Vicidial Webhookcon Webhookv2 Woo Zuora
+EVENT_TRANSACTION_SKIPPED,6,1,4,TRUE,Shopify Webhookcon Webhookv2 Woo
+EVENT_TRANSACTION_UNSKIPPED,7,1,4,TRUE,Shopify Webhookcon Webhookv2 Woo
+EVENT_ORDER_ABANDONED,12,1,6,TRUE,Klaviyo Liftlogic Mbconsulting Vicidial Webhookcon Webhookv2
+EVENT_ORDER_CREATED,40,1,1,TRUE,Webhookv2
+EVENT_ORDER_ORDERED,41,1,1,TRUE,Webhookv2
+EVENT_ORDER_UPDATED,8,1,8,TRUE,Cbdefense Gorgias Klaviyo Midigator Paayconnection Transactclear Webhookcon Webhookv2
+EVENT_ORDER_OFFER_UPDATED,3,7,20,FALSE,Access Affinity Aria Chargebee Emi Flex Idandcredit Inteq Klaviyo Ocenture Ordergroove Rapidreward Recharge Recurly Shopify Sticky Stickyv2 Webhookcon Woo Zuora
+EVENT_ORDER_OFFER_CANCELLED,4,3,22,TRUE,Access Affinity Aria Chargebee Converge Emi Flex Idandcredit Inteq Klaviyo Ocenture Ordergroove Rapidreward Recharge Recurly Shopify Sticky Stickyv2 Webhookcon Webhookv2 Woo Zuora
+EVENT_ORDER_OFFER_PAUSED,42,1,1,TRUE,Webhookv2
+EVENT_ORDER_OFFER_EXPIRED,45,1,1,TRUE,Webhookv2
+EVENT_ORDER_OFFER_ACTIVATED,38,1,1,TRUE,Webhookv2
+EVENT_ORDER_OFFER_SWAPPED,51,1,1,TRUE,Webhookv2
+EVENT_ORDER_OFFER_QUANTITY_CHANGED,52,1,1,TRUE,Webhookv2
+EVENT_ORDER_OFFER_FREQUENCY_CHANGED,53,1,1,TRUE,Webhookv2
+EVENT_CONNECTION_ERROR,9,1,0,FALSE,
+EVENT_SHIPMENT_SCHEDULED,46,2,1,TRUE,Webhookv2
+EVENT_SHIPMENT_SHIPPED,5,2,9,TRUE,Clickbank Insureship Klaviyo Magento Shipstation Shopify Slyce360 Webhookcon Webhookv2
+EVENT_SHIPMENT_CANCELLED,10,2,2,TRUE,Webhookcon Webhookv2
+EVENT_SHIPMENT_FULFILLED,11,3,4,TRUE,Shopify Webhookcon Webhookv2 Woo
+EVENT_SHIPMENT_UPDATED,13,3,4,FALSE,Curexa Precision Precisionv2 Shipstation
+EVENT_SHIPMENT_RMA,14,2,2,TRUE,Klaviyo Webhookv2
+EVENT_SHIPMENT_ADDRESS_UPDATED,47,1,1,TRUE,Webhookv2
+EVENT_SHIPMENT_ITEM_UPDATED,48,1,1,TRUE,Webhookv2
+EVENT_SHIPMENT_SKIPPED,49,1,1,TRUE,Webhookv2
+EVENT_SHIPMENT_ERROR,50,1,1,TRUE,Webhookv2
+EVENT_ITEM_CREATED,30,1,0,FALSE,
+EVENT_ITEM_UPDATED,31,1,0,FALSE,
+EVENT_OFFER_CREATED,32,1,0,FALSE,
+EVENT_OFFER_UPDATED,33,1,0,FALSE,
+EVENT_MERCHANT_CREATED,34,1,0,FALSE,
+EVENT_MERCHANT_UPDATED,35,1,0,FALSE,
+EVENT_CAMPAIGN_CREATED,36,1,0,FALSE,
+EVENT_CAMPAIGN_UPDATED,37,1,0,FALSE,

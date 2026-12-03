@@ -23,8 +23,8 @@ The bar is every output of the old system, not only its features (`docs/decision
 | Exports | `->export->export(...)` in controllers, report CSV and Google Sheets exports, background exports | Measured: 78 export calls in 74 controllers, 1,271 exported columns |
 | API (legacy, `sublytics`) | 252 API methods in code, the legacy allowlist, `assets/swagger.json` | Measured: 267 endpoints; 123 in code, allowlist and spec; 141 allowed but undocumented |
 | API (`api.vrio.app`) | second codebase: configuration endpoints and the transaction payload contract | Access pending; 22 calls from CommerceCloud measured |
-| Outbound events and webhooks | push events, postbacks, connection pushes (doc 08) | To measure per event |
-| Customer notices | responders: triggers, channels, templates | To measure |
+| Outbound events and webhooks | push events (`Push_event_m`, `Connect::store_push_event`), connectors' handlers, merchant webhooks (`Webhookv2`) | Measured: 36 event types, 63 producer sites, 47 consuming connectors, 25 types in merchant webhooks; postbacks and connection push data still to map |
+| Customer notices | responder slots on campaigns, offers, offer cycles and reward profiles | Measured: 28 notice slots; channels, templates and timed triggers still to map |
 | Staff alerts and tasks | `Alert`, `Task`, `Announcement` | To measure |
 | Generated files | receipts, invoices, export files, labels | To measure |
 | Batch job effects | `Batch.php` (doc 01: 43 jobs) | Listed in doc 01; to map to rows |
@@ -129,6 +129,22 @@ Checks: parsed allowlist entries and documented operations must equal independen
 Measured (sublytics `0a3a5a6db`): 267 endpoints; 252 are API methods in code, 265 allowed, 126 documented; 123 in all three; 141 allowed but undocumented; every code API method is allowed. 13 allowed endpoints have no method in the code (stale entries, for example `order/docancel`, which exists only on `Order_offer`, and `transaction/doprocess3ds`, commented out); `order/doprocesspaypal` is documented and allowed but exists nowhere. The documented sign-in sends `user_id` and `user_password` on every request, in the query string for GET (security finding 4).
 
 Request shapes of undocumented endpoints are not extracted yet: they follow the controller's search and validation field sets (already in `fields.csv`); a later pass can link each endpoint to its sets.
+
+## Events and notices extraction
+
+`npm run inventory:extract` also writes:
+
+- `event-types.csv`: the 36 push event types (`Push_event_m` constants) with producer sites, consuming connectors, and whether merchants' own webhooks (`Webhookv2`) carry the type.
+- `event-references.csv`: every use of an event type in controllers, libraries, models and core, classed **produce** (inside `connect->store_push_event(...)` or `push_event_m->add(...)`, or assigned to a variable that a producer call in the same function passes on, as in `Order_m`'s `switch` on status), **consume** (any reference inside a connector, `libraries/connection/`, whose code only reacts to events, including helpers such as `Webhookv2::allowed_campaign`), or **other**.
+- `notice-slots.csv`: every notice slot a merchant configures (`*_responder_id` fields: which responder to send on which event), the records declaring it, uses in code, and SQL aliases resolved to the real slot (`campaigns.deliver_responder_id as campaign_deliver_responder_id`).
+
+How events flow (from the code): a producer writes a `push_events` row; batch jobs per event type deliver it to every active connection whose connector handles it (doc 08). `Connect::store_push_event` skips all but three types for FlexPay installs (`IS_FLEXPAY`). No database triggers write events (none in migrations; the 2019 schema dump `mysql/vrio_latest.sql` has none).
+
+Checks: per file, parsed producer calls must equal an independent count outside comments (51); every referenced event type must be defined. Tests and mutants in `test/inventory/parse-events.test.ts`; five edits to the real parser were run against them on 2026-12-03 and each failed them (one needed a new fixture case first). Not checked live: the demo session had expired.
+
+Measured (sublytics `0a3a5a6db`): 36 event types, all produced somewhere; 249 references (63 produce, 178 consume, 8 other); 47 connectors consume events; merchants' own webhooks carry 25 types and not these 11: `ORDER_OFFER_UPDATED`, `SHIPMENT_UPDATED`, `CONNECTION_ERROR`, and item, offer, merchant and campaign created and updated. 28 notice slots, all declared and used; the same notice (refund, return, RMA, shipped, void) can be set on the campaign, the offer and the offer cycle, a layered override.
+
+Still to map for these two sources: postbacks (URLs on offers, campaigns and cycles called during billing), connection push data (catalog and order sync), notice channels (email through SendGrid connections, SMS through Twilio), templates, and timed triggers (offer cycle: time of charge, days before, days after; abandoned-order schedules).
 
 ## Files
 

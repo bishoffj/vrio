@@ -1,4 +1,34 @@
 {
+  "events": {
+    "eventTypes": 36,
+    "references": 249,
+    "producerSites": 63,
+    "consumerReferences": 178,
+    "otherReferences": 8,
+    "typesWithNoProducer": [],
+    "consumingConnectors": 47,
+    "typesInMerchantWebhooks": 25,
+    "typesNotInMerchantWebhooks": [
+      "EVENT_ORDER_OFFER_UPDATED",
+      "EVENT_CONNECTION_ERROR",
+      "EVENT_SHIPMENT_UPDATED",
+      "EVENT_ITEM_CREATED",
+      "EVENT_ITEM_UPDATED",
+      "EVENT_OFFER_CREATED",
+      "EVENT_OFFER_UPDATED",
+      "EVENT_MERCHANT_CREATED",
+      "EVENT_MERCHANT_UPDATED",
+      "EVENT_CAMPAIGN_CREATED",
+      "EVENT_CAMPAIGN_UPDATED"
+    ]
+  },
+  "notices": {
+    "slots": 28,
+    "declaredSlots": 28,
+    "aliasesResolved": 5,
+    "usedButNotDeclared": [],
+    "declaredButUnused": []
+  },
   "legacyApi": {
     "endpoints": 267,
     "inCodeApi": 252,
@@ -110,7 +140,7 @@
       "option1"
     ]
   },
-  "extractedAt": "2026-12-03T23:22:39.201Z",
+  "extractedAt": "2026-12-03T23:40:19.938Z",
   "sublyticsCommit": "0a3a5a6db",
   "controllers": 118,
   "routableMethods": 1408,

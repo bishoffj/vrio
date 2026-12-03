@@ -25,6 +25,14 @@ import {
   readLegacyAllowlist,
   readSpecOperations,
 } from "./parse-api.ts";
+import {
+  countProducerCalls,
+  readEventReferences,
+  readEventTypes,
+  readResponderSlotAliases,
+  readResponderSlotUses,
+  type EventReference,
+} from "./parse-events.ts";
 import { countExportCalls, listExportCalls, readDerivedFieldSets, type ExportCall } from "./parse-exports.ts";
 
 const outputDirectory = path.join("docs", "inventory", "generated");
@@ -144,6 +152,40 @@ async function main(): Promise<void> {
   const missingDimensions = findMissingDimensions(finalReports, new Set(catalog.keys()));
   if (reports.length === 0 || catalog.size === 0) {
     mismatches.push(`reports ${String(reports.length)}, dimensions in catalog ${String(catalog.size)}`);
+  }
+
+  const eventTypes = readEventTypes(await readFile(path.join(applicationDirectory, "models", "Push_event_m.php"), "utf8"));
+  const eventReferences: EventReference[] = [];
+  const responderSlotUses = new Map<string, number>();
+  const responderSlotAliases = new Map<string, string>();
+  const eventSourceFiles = [
+    ...fieldSourceFiles,
+    ...(await listPhpFiles(path.join(applicationDirectory, "models"))),
+    ...(await listPhpFiles(path.join(applicationDirectory, "core"))),
+  ];
+  for (const file of [...new Set(eventSourceFiles)]) {
+    const relative = path.relative(sublyticsRoot, file);
+    const source = await readFile(file, "utf8");
+    const parsed = readEventReferences(relative, source, relative.includes("/libraries/connection/"));
+    const expectedProducers = countProducerCalls(source);
+    if (parsed.producerCalls !== expectedProducers) {
+      mismatches.push(`${relative}: event producer calls counted ${String(expectedProducers)}, parsed ${String(parsed.producerCalls)}`);
+    }
+    eventReferences.push(...parsed.references);
+    if (!relative.endsWith("libraries/config/Fields.php") && !relative.includes("libraries/config/fields/") && !relative.endsWith("libraries/config/Search.php")) {
+      for (const [alias, original] of readResponderSlotAliases(source)) {
+        responderSlotAliases.set(alias, original);
+      }
+      for (const [slot, count] of readResponderSlotUses(source)) {
+        responderSlotUses.set(slot, (responderSlotUses.get(slot) ?? 0) + count);
+      }
+    }
+  }
+  const unknownEventNames = [...new Set(eventReferences.map((reference) => reference.eventName))].filter(
+    (name) => !eventTypes.some((type) => type.name === name),
+  );
+  if (eventTypes.length === 0 || unknownEventNames.length > 0) {
+    mismatches.push(`event types ${String(eventTypes.length)}; referenced but not defined: ${unknownEventNames.join(" ")}`);
   }
 
   const apiControllerSource = await readFile(path.join(applicationDirectory, "controllers", "Api.php"), "utf8");
@@ -314,6 +356,56 @@ async function main(): Promise<void> {
   );
 
   const live = fields.filter((entry) => !entry.commentedOut);
+  const webhookConnector = "libraries/connection/Webhookv2.php";
+  await writeFile(
+    path.join(outputDirectory, "event-types.csv"),
+    csv(
+      ["event", "id", "producer_sites", "consumer_connectors", "in_merchant_webhooks", "consumers"],
+      eventTypes.map((type) => {
+        const references = eventReferences.filter((reference) => reference.eventName === type.name);
+        const consumers = [...new Set(references.filter((reference) => reference.role === "consume").map((reference) => reference.sourceFile.split("/").at(-1)?.replace(/\.php$/, "") ?? ""))].sort();
+        return [
+          type.name,
+          type.id,
+          references.filter((reference) => reference.role === "produce").length,
+          consumers.length,
+          references.some((reference) => reference.role === "consume" && reference.sourceFile.endsWith(webhookConnector)) ? "TRUE" : "FALSE",
+          consumers.join(" "),
+        ];
+      }),
+    ),
+  );
+  await writeFile(
+    path.join(outputDirectory, "event-references.csv"),
+    csv(
+      ["source_file", "function", "line", "event", "role"],
+      eventReferences.map((reference) => [reference.sourceFile, reference.enclosingFunction, reference.line, reference.eventName, reference.role]),
+    ),
+  );
+  const slotDeclarations = new Map<string, string[]>();
+  for (const entry of live.filter((definition) => /_responder_id$/.test(definition.field))) {
+    slotDeclarations.set(entry.field, [...(slotDeclarations.get(entry.field) ?? []), `${entry.sourceFile.split("/").at(-1) ?? ""}::${entry.enclosingFunction}`]);
+  }
+  const slotUses = new Map<string, number>();
+  for (const [slot, count] of responderSlotUses) {
+    const real = responderSlotAliases.get(slot) ?? slot;
+    slotUses.set(real, (slotUses.get(real) ?? 0) + count);
+  }
+  const slotNames = [...new Set([...slotDeclarations.keys(), ...slotUses.keys()])].sort();
+  await writeFile(
+    path.join(outputDirectory, "notice-slots.csv"),
+    csv(
+      ["slot", "declared", "declared_in", "uses_in_code", "aliases", "label"],
+      slotNames.map((slot) => [
+        slot,
+        slotDeclarations.has(slot) ? "TRUE" : "FALSE",
+        [...new Set(slotDeclarations.get(slot) ?? [])].join(" "),
+        slotUses.get(slot) ?? 0,
+        [...responderSlotAliases].filter(([, original]) => original === slot).map(([alias]) => alias).join(" "),
+        live.find((definition) => definition.field === slot)?.displayName ?? "",
+      ]),
+    ),
+  );
   const endpointKey = (controller: string, method: string): string => `${controller.toLowerCase()}/${method.toLowerCase()}`;
   const routable = new Map(methods.map((entry) => [endpointKey(entry.controller, entry.method), entry]));
   const specByKey = new Map<string, typeof specOperations>();
@@ -420,6 +512,24 @@ async function main(): Promise<void> {
   );
   const isConditional = (value: string): boolean => !["", "TRUE", "FALSE", "NULL"].includes(value);
   const summary = {
+    events: {
+      eventTypes: eventTypes.length,
+      references: eventReferences.length,
+      producerSites: eventReferences.filter((reference) => reference.role === "produce").length,
+      consumerReferences: eventReferences.filter((reference) => reference.role === "consume").length,
+      otherReferences: eventReferences.filter((reference) => reference.role === "other").length,
+      typesWithNoProducer: eventTypes.filter((type) => !eventReferences.some((reference) => reference.eventName === type.name && reference.role === "produce")).map((type) => type.name),
+      consumingConnectors: new Set(eventReferences.filter((reference) => reference.role === "consume").map((reference) => reference.sourceFile)).size,
+      typesInMerchantWebhooks: new Set(eventReferences.filter((reference) => reference.role === "consume" && reference.sourceFile.endsWith(webhookConnector)).map((reference) => reference.eventName)).size,
+      typesNotInMerchantWebhooks: eventTypes.filter((type) => !eventReferences.some((reference) => reference.eventName === type.name && reference.role === "consume" && reference.sourceFile.endsWith(webhookConnector))).map((type) => type.name),
+    },
+    notices: {
+      slots: slotNames.length,
+      declaredSlots: slotDeclarations.size,
+      aliasesResolved: responderSlotAliases.size,
+      usedButNotDeclared: slotNames.filter((slot) => !slotDeclarations.has(slot) && (slotUses.get(slot) ?? 0) > 0),
+      declaredButUnused: slotNames.filter((slot) => slotDeclarations.has(slot) && (slotUses.get(slot) ?? 0) === 0),
+    },
     legacyApi: {
       endpoints: endpointRows.length,
       inCodeApi: countRows((row) => row.codeVerbs.length > 0),

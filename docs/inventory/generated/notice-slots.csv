@@ -1,0 +1,29 @@
+slot,declared,declared_in,uses_in_code,aliases,label
+campaign_customer_account_responder_id,TRUE,Fields.php::campaign Fields.php::campaign_checkout,7,,Customer accounts responder
+cancel_responder_id,TRUE,Fields.php::offer Fields.php::offer_add_wizard Fields.php::offer_edit,3,,Cancel Responder
+charge_responder_id,TRUE,Fields.php::offer_cycle,4,,IS_VRIO ? 'Charge Responder' : 'Secondary Charge Responder'
+claimed_gift_responder_id,TRUE,Fields.php::offer_edit,7,,Claimed Giftee Responder
+claimed_giftor_responder_id,TRUE,Fields.php::offer_edit,7,,Claimed Giftor Responder
+decline_responder_id,TRUE,Fields.php::offer Fields.php::offer_add_wizard Fields.php::offer_edit,3,,Decline Responder
+deliver_responder_id,TRUE,Fields.php::campaign,6,campaign_deliver_responder_id,Delivered Responder
+delivered_responder_id,TRUE,Fields.php::offer_cycle,3,,Delivered Responder
+expired_reminder_responder_id,TRUE,Fields.php::offer_add_wizard Fields.php::offer_edit,3,,Expired Reminder Responder
+expired_responder_id,TRUE,Fields.php::offer_add_wizard Fields.php::offer_edit,3,,Expired Responder
+fulfillment_responder_id,TRUE,Fields.php::offer_cycle,4,,Fulfillment Responder
+gift_responder_id,TRUE,Fields.php::offer_add_wizard Fields.php::offer_edit,19,,Gift Responder
+initial_charge_responder_id,TRUE,Fields.php::offer Fields.php::offer_edit,4,,Welcome Responder
+order_auth_responder_id,TRUE,Fields.php::campaign,5,,Order Auth Responder
+order_responder_id,TRUE,Fields.php::campaign,6,,Order Responder
+partial_responder_id,TRUE,Fields.php::campaign Fields.php::partial_responder Fields.php::partial_responder_cycle,38,,Partial Responder Schedule
+pause_responder_id,TRUE,Fields.php::offer_add_wizard Fields.php::offer_edit,3,,Pause Responder
+reactivate_responder_id,TRUE,Fields.php::offer Fields.php::offer_add_wizard Fields.php::offer_edit,3,,Reactivate Responder
+refund_responder_id,TRUE,Fields.php::campaign Fields.php::offer Fields.php::offer_add_wizard Fields.php::offer_edit,8,,Refund Responder
+return_responder_id,TRUE,Fields.php::campaign Fields.php::offer Fields.php::offer_add_wizard Fields.php::offer_edit,8,campaign_return_responder_id,Return Responder
+reward_profile_cycle_responder_id,TRUE,Fields.php::reward_profile_cycle,3,,Responder
+reward_profile_progress_responder_id,TRUE,Fields.php::reward_profile,4,,Referral Progress Responder
+reward_profile_responder_id,TRUE,Fields.php::reward_profile,4,,Responder
+rma_responder_id,TRUE,Fields.php::campaign Fields.php::offer Fields.php::offer_add_wizard Fields.php::offer_edit,9,campaign_rma_responder_id,RMA Responder
+shipment_address_updated_responder_id,TRUE,Fields.php::campaign,4,,Shipment Address Updated Responder
+shipped_responder_id,TRUE,Fields.php::campaign Fields.php::offer Fields.php::offer_add_wizard Fields.php::offer_edit Fields.php::offer_cycle,12,campaign_shipped_responder_id cycle_shipped_responder_id,Shipped Responder
+unpause_responder_id,TRUE,Fields.php::offer_add_wizard Fields.php::offer_edit,3,,Unpause Responder
+void_responder_id,TRUE,Fields.php::campaign Fields.php::offer Fields.php::offer_add_wizard Fields.php::offer_edit,8,,Void Responder
