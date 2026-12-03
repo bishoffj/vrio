@@ -2,6 +2,49 @@
 
 Each entry: what was decided, what was rejected and why. Newest first.
 
+## 2026-12-03 — The old system's outputs are the acceptance bar; the API is as powerful as the screens
+
+- **Decided:** the inventory records every output of the old Vrio CRM, not only its features: screens, list columns, search filters, report dimensions and metrics, exports, API responses, outbound events and webhooks, customer notices, staff alerts, generated files, batch job effects, money movements and tenant-specific behaviour. Each output is met, exceeded, or dropped with a reason. The rebuild is engineered differently (nothing copied) but must match or beat the outcome.
+- **Decided:** API parity. Anything a merchant can do in the screens can be done through the public API; the screens are one client of that API and use no private endpoints. Measured gap today: 252 of 1,408 routable methods (18%) are served as API, against 566 that render screens.
+- **Check:** every ledger row kept or merged names the public API operation that delivers it; the coverage checker fails a row without one. A CI check fails if the admin screens call anything outside the public API.
+- **Rejected:** screen-first with a partial API (today's model: most work can only be done by hand); a separate internal API for the screens (two surfaces drift apart).
+
+## 2026-12-03 — Storefront dropped; Campaign splits; the sales channel is the checkout's context
+
+- **Decided:** no storefront capability is carried from the old CRM. Webdra is the storefront and nothing is taken from the old pages, menus, templates, collections, redirects, reviews, themes or custom code. Ledger disposition: drop, reason "Webdra replaces the storefront".
+- **Measured:** the campaign's main form has 107 settings: 57 billing (offers sold, route and merchant account, allowed countries and states, prepaid cards, BIN block, auto-capture, refund window, fraud, 3DS, tax and address-validation providers, tax and shipping profiles, fulfillment router, notices and sender, terms and consent, customer portal, rewards), 36 storefront, 5 attribution, 9 record basics.
+- **Decided:** the billing half becomes a Vrio concept, the **sales channel**: the context every quote names. It holds settings (sender identity, terms, refund window, portal) and names a flow (below) that holds the decisions. Settings resolve organization default, then sales channel, then Offer override. Attribution goes to ScriptGate. CommerceCloud's checkout profile, which passes a Vrio `campaign_id` today (`provider_constraints.py:123`), names a sales channel instead.
+- **Supersedes:** doc 10's "a sales channel reference" on orders: the reference points at a full Vrio concept.
+- **Rejected:** all of it on the Offer (merchants would copy offers per channel, as `original_campaign_id` shows today); Webdra holds it (routing and tax decided outside the money engine, and the quote could differ from the charge, doc 10 §4); organization defaults only (too coarse for merchants with several brands and merchant accounts).
+- **Name:** "sales channel" for now; JB may rename.
+
+## 2026-12-03 — Decisions are flows built from nodes; settings stay settings
+
+- **Decided (direction, JB):** restrictions, risk, tax and address lookups, routing, 3DS, capture, retry, notice triggers, fulfillment release and rewards are nodes in a visual flow builder, as in CommerceCloud's funnel builder, which JB plans to generalise to payment orchestration and subscriptions. Plain settings (sender identity, terms text, refund window, portal on or off) are not nodes.
+- **Proposed, JB to confirm:** a fixed backbone with slots rather than a free canvas: Request, Check, Enrich, Quote, Route, Attempt, Classify, Decide, After. Branching is allowed inside a stage. A free graph can express charging before tax, an attempt with no route or a retry loop with no end; the backbone makes those unpublishable. The same backbone runs first orders and renewals; nodes say which they apply to.
+- **Node palette:** condition (restrict or branch), lookup (provider call with its own timeout and fallback), choose (merchant account or route group), act (attempt, capture, notify, release, reward), wait (timer). Taken from CommerceCloud's locked rules (`docs/FUNNEL-CORE-2026-10-04.md`): entry only through a trigger; a condition node has a required "otherwise" port so no run can stall; an entry points at a target, so an experiment router can be placed later (for example 50/50 between two routing flows).
+- **Engine:** a published flow is compiled once into an in-memory plan; condition and route nodes do no I/O; lookups run in parallel. The quote has a latency budget enforced in CI.
+- **Rejected:** separate configuration screens per rule type (today: `Ruleset`, `Bin_profile`, `Route`, `Merchant_group`, `Dunning`, responder triggers, 110 methods); settings as nodes (clutters the builder).
+
+## 2026-12-03 — Migration is designed per capability, in the ledger
+
+- **Decided:** every ledger row records four migration answers, or "not applicable": **data** (quiet import: no charges, emails or webhooks; cards stay as Vrio Vault tokens, owned by the security team; network transaction IDs carried), **configuration** (translated into the new model, not copied: a campaign becomes a sales channel and a generated flow; offers and cycles become offer versions; routes, rulesets and dunning become nodes; reviewed in the builder before use), **callers** (a thin compatibility edge accepts old API calls in their old shape and emits old-shape webhooks, scoped to endpoints merchants actually use, each with an announced retirement date), and **proof** (how equivalence is shown).
+- **Cutover, per merchant:** shadow (the new engine computes every decision on the same checkouts and renewals without executing, replaying the old system's tax and risk results; differences explained or fixed) → new sign-ups on the new system → each existing agreement moves at a renewal boundary, after its last successful old charge, with exactly one system owning an agreement at a time (idempotency key: agreement plus cycle) → old system read only → retired.
+- **Measured risk:** the old code branches on tenant name 212 times in 63 files, naming 71 subdomains (about 60 look like merchants, the rest environments). Each branch is a ledger row: becomes configuration, or is dropped with that merchant's agreement.
+- **Rejected:** big-bang cutover (double or missed renewals); a permanent old-API shim (maintenance forever); copying old configuration as is (carries the old model into the new one).
+
+## 2026-12-03 — Every concept carries guardrails; pivot analytics is its own module
+
+- **Decided:** each concept states its latency budget, its cost driver and the analytics events it emits; a concept is not accounted for without them. Tracked from day one: cost per thousand transactions (today at least about $0.71; target estimate under $0.10, could be well off) and GB per tenant per month (doc 09).
+- **Decided:** multidimensional pivot analytics (semantic layer, pivot API, pivot UI component) is built as a separate module with its own contract (tables plus metric definitions in, pivot API and component out), shipped inside Vrio first and extracted as its own vendor-agnostic product when the second consumer arrives (CommerceCloud Phase 2 experiment results; ScriptGate approval reporting).
+- **Correction recorded:** the old Analytics module already lets merchants pivot any dimensions in any order with drill-down (JB, `/report/run/117/14`: merchant, BIN, ship country, processor response). Its dimensions and metrics are the minimum the new module must match and are a ledger source. Today it reads recent data from MySQL and older data from Firebolt, refreshed in batches.
+- **Rejected:** a standalone analytics product now (a fourth product to design before the first is proven); a Vrio-only build (rewritten for CommerceCloud later).
+
+## 2026-12-03 — A data design comes before the money spec
+
+- **Decided:** a short data design document precedes step 3 (money spec), because the money tables and the event shapes are one decision. It must close these traps: storing only current state (instead: append-only events with the facts as they were at the time); keeping only normalized decline codes (keep raw provider responses too, so history can be reclassified); fixed columns or opaque JSON (typed, addable attributes); outcomes that cannot be joined to the attempt that caused them (a chargeback 60 days later links to the attempt and what was known then, which is also what AI training needs); two analytics stores with two definitions (one store fed continuously; reports never touch the transactional database); pricing that grows with use (open files on S3, an engine that scales to zero, pre-computed summaries for dashboards, compaction for small files); the AI writing raw SQL (it asks through the semantic layer, with a cost limit per query); an append-only store against deletion requests (personal details in one customer record; events carry only the customer ID; no card numbers, BIN and last 4 allowed).
+- **Needs production numbers (read only):** transactions per tenant per month, history size, peak concurrent report queries.
+
 ## 2026-12-03 — Vrio Billing drives the payment attempt loop
 
 - **Decided:** Vrio Billing calls the payment provider for each attempt ("run this attempt on merchant account X with payment credential Y") and decides what happens next. This holds for customer checkouts, renewals and retries alike.

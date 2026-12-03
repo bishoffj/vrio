@@ -7,11 +7,41 @@ Purpose: show that every capability of the old Vrio CRM, in code and in its scre
 1. **Code (the complete list).** `sublytics` at `0a3a5a6db` (2026-11-18), read only. Measured 2026-12-03: 119 controllers, 1,397 public controller methods, 945 view files. Screens that appear only for some roles, tenants (`check_subdomain` branches) or feature flags are found here, not in the UI.
 2. **Screens (the user experience).** The demo admin at `preview.vrio.app`, signed in by JB, walked in the built-in browser. Read only: nothing is saved or deleted unless a screen can only be seen that way.
 
-## Ledger (to be built)
+## Outputs to account for (decided 2026-12-03)
 
-One row per observed capability: where it was seen (code path or screen address), kind, core concept, disposition (keep, merge, move to another product, drop with reason), rebuild phase.
+The bar is every output of the old system, not only its features (`docs/decisions.md`). Each source below is listed by the coverage checker; an item with no ledger row fails it.
 
-A coverage checker lists both sources again and fails if any item has no ledger row. Its mutant deletes one row; the checker must report it.
+| Output | Source in code or screens | State |
+|---|---|---|
+| Routable actions and screens | controllers (`generated/controller-methods.csv`) | Measured: 1,408 methods, 566 screens, 252 also API |
+| Form fields | `Fields.php`, `fields/`, connection and gateway libraries | Measured: `fields.csv`, kind `form field` |
+| List columns (Columns picker) | `Search_fields.php` and any record with `display` | Measured: 2,646 offered, 1,640 on at load |
+| Search filters | `Search.php` | Measured: 533 live |
+| Screens as users see them | demo admin, read only | 234 pages captured (`screens-capture.md`) |
+| Report dimensions, metrics and saved reports | Analytics module (`Rep.php`, report and column tables) and the `/report/run` screens | To measure |
+| Exports | `Export` controller, export queries | Partly: 561 fields carry an export query |
+| API responses | the 252 API methods: request and response shapes | To measure |
+| Outbound events and webhooks | push events, postbacks, connection pushes (doc 08) | To measure per event |
+| Customer notices | responders: triggers, channels, templates | To measure |
+| Staff alerts and tasks | `Alert`, `Task`, `Announcement` | To measure |
+| Generated files | receipts, invoices, export files, labels | To measure |
+| Batch job effects | `Batch.php` (doc 01: 43 jobs) | Listed in doc 01; to map to rows |
+| Money movements | charges, refunds, voids, chargebacks, credits, balances | To map from the money tables (doc 05) |
+| Tenant-specific behaviour | `check_subdomain([...])` | Measured: 212 calls, 63 files, 71 subdomains |
+
+## Ledger (to be built, step 3)
+
+One row per output above. Columns:
+
+- where it was seen (code path or screen address) and kind;
+- core concept (`core-concepts-draft.md`);
+- disposition: keep, merge, move to another product, drop with reason; and how the rebuild meets or exceeds it;
+- **public API operation** that delivers it (API parity: required for keep and merge);
+- rebuild phase;
+- **migration:** data, configuration, callers, proof (each answered or "not applicable");
+- **guardrails** (per concept): latency budget, cost driver, analytics events.
+
+The coverage checker lists every source again and fails if any item has no row, if a keep or merge row has no API operation, or if a migration answer is blank. Its mutant deletes one row; the checker must report it.
 
 ## Code extraction (step 1)
 

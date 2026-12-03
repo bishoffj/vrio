@@ -23,10 +23,14 @@ Updated 2026-12-03. Read this first in a new session, after `CLAUDE.md`.
 
 **Next, in order:**
 1. ~~**Extractor: list-column flags.**~~ Done 2026-12-03 (`docs/inventory/README.md`, second run). Correction to this handoff: `Search.php` holds search filters, not columns. Columns come from any record handed to a list view with `display` true, which includes 1,820 form fields in `Fields.php` as well as the 370 in `Search_fields.php`. 325 of the 7,058 definitions are commented out; 6,733 are live. Sales offers 48 columns (not about 55) and the code matches the 14 the capture saw.
-2. **Draft the core concepts** (the "many features, few ideas" list) and show JB before filling rows.
-3. **Ledger and coverage checker:** one row per method, field and screen with concept, disposition (keep, merge, move to another product, drop with reason) and rebuild phase; the checker fails if any code or screen item has no row; its mutant deletes a row.
-4. **Code-only capabilities:** API resources, batch jobs (doc 01), emails, webhooks.
-5. Then step 3 (money spec, informed by what the old system does), steps 4 and 5 (interfaces, database tests), then architecture, cost and migration documents.
+2. **Core concepts:** drafted (`docs/inventory/core-concepts-draft.md`) and revised with JB 2026-12-03 (six decisions in `docs/decisions.md`: outputs and API parity; storefront dropped and sales channel; flows of nodes; migration in the ledger; guardrails and pivot module; data design before money). Open for JB: the five decisions in the draft, fixed backbone or free canvas, the name "sales channel".
+3. **Measure the remaining outputs** (`docs/inventory/README.md`, "Outputs to account for"): report dimensions, metrics and saved reports; exports; API request and response shapes; outbound events and webhooks; customer notices; staff alerts; generated files; batch job effects; money movements; tenant-specific branches listed per tenant.
+4. **Ledger and coverage checker:** one row per output, with concept, disposition, public API operation, phase, the four migration answers and the concept's guardrails; the checker fails on a missing row, a kept row with no API operation, or a blank migration answer; its mutant deletes a row.
+5. **Data design document** (events, raw and normalized values, late outcomes linked to attempts, storage tiers, deletion model, semantic layer, AI access), then step 3 (money spec), steps 4 and 5 (interfaces, database tests), then architecture, cost and migration documents.
+
+**Needs production, read only (ask when ready):** API calls per endpoint per merchant; webhook and push-event subscribers per merchant; which tenants are live; transactions per tenant per month; history size; peak concurrent report queries; which reports and dashboards are used.
+
+**CommerceCloud:** `~/Projects/commercecloud-catalog` connected read only on 2026-12-03 to align the flow builder with the funnel builder (`docs/FUNNEL-CORE-2026-10-04.md`). Read, `grep` and `find` only; no git, installs or writes there.
 
 **Ways of working agreed this session:**
 - Answer from the code or the live screens before asking JB; ask only for what neither can show (a login, a business decision).
