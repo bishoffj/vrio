@@ -19,6 +19,12 @@ import {
   type ReportDefinition,
   type ReportMetric,
 } from "./parse-reports.ts";
+import {
+  countAllowlistEntriesIndependently,
+  countSpecOperationsIndependently,
+  readLegacyAllowlist,
+  readSpecOperations,
+} from "./parse-api.ts";
 import { countExportCalls, listExportCalls, readDerivedFieldSets, type ExportCall } from "./parse-exports.ts";
 
 const outputDirectory = path.join("docs", "inventory", "generated");
@@ -138,6 +144,19 @@ async function main(): Promise<void> {
   const missingDimensions = findMissingDimensions(finalReports, new Set(catalog.keys()));
   if (reports.length === 0 || catalog.size === 0) {
     mismatches.push(`reports ${String(reports.length)}, dimensions in catalog ${String(catalog.size)}`);
+  }
+
+  const apiControllerSource = await readFile(path.join(applicationDirectory, "controllers", "Api.php"), "utf8");
+  const allowlist = readLegacyAllowlist(apiControllerSource, await readFile(path.join(applicationDirectory, "config", "constants.php"), "utf8"));
+  const expectedAllowlist = countAllowlistEntriesIndependently(apiControllerSource);
+  if (allowlist.endpoints.size !== expectedAllowlist) {
+    mismatches.push(`controllers/Api.php: legacy allowlist entries counted ${String(expectedAllowlist)}, parsed ${String(allowlist.endpoints.size)}`);
+  }
+  const specText = await readFile(path.join(sublyticsRoot, "assets", "swagger.json"), "utf8");
+  const specOperations = readSpecOperations(specText, allowlist.aliases);
+  const expectedSpecOperations = countSpecOperationsIndependently(specText);
+  if (specOperations.length !== expectedSpecOperations) {
+    mismatches.push(`assets/swagger.json: operations counted ${String(expectedSpecOperations)}, parsed ${String(specOperations.length)}`);
   }
 
   if (controllerFiles.length === 0 || fields.length === 0 || mismatches.length > 0) {
@@ -295,6 +314,68 @@ async function main(): Promise<void> {
   );
 
   const live = fields.filter((entry) => !entry.commentedOut);
+  const endpointKey = (controller: string, method: string): string => `${controller.toLowerCase()}/${method.toLowerCase()}`;
+  const routable = new Map(methods.map((entry) => [endpointKey(entry.controller, entry.method), entry]));
+  const specByKey = new Map<string, typeof specOperations>();
+  for (const operation of specOperations) {
+    const key = endpointKey(operation.controller, operation.method);
+    specByKey.set(key, [...(specByKey.get(key) ?? []), operation]);
+  }
+  const endpointKeys = [
+    ...new Set([
+      ...methods.filter((entry) => entry.applicationProgrammingInterfaceVerbs.length > 0).map((entry) => endpointKey(entry.controller, entry.method)),
+      ...allowlist.endpoints.keys(),
+      ...specByKey.keys(),
+    ]),
+  ].sort();
+  const endpointRows = endpointKeys.map((key) => {
+    const method = routable.get(key);
+    const codeVerbs = method?.applicationProgrammingInterfaceVerbs ?? [];
+    const allowVerbs = allowlist.endpoints.get(key) ?? [];
+    const spec = specByKey.get(key) ?? [];
+    return {
+      key,
+      routable: method !== undefined,
+      codeVerbs,
+      allowVerbs,
+      specVerbs: [...new Set(spec.map((operation) => operation.verb))],
+      specPaths: spec.map((operation) => operation.path),
+    };
+  });
+  await writeFile(
+    path.join(outputDirectory, "api-endpoints.csv"),
+    csv(
+      ["endpoint", "routable_in_code", "code_api_verbs", "legacy_allowlist_verbs", "spec_verbs", "spec_paths", "in_code_api", "in_allowlist", "in_spec"],
+      endpointRows.map((row) => [
+        row.key,
+        row.routable ? "TRUE" : "FALSE",
+        row.codeVerbs.join(" "),
+        row.allowVerbs.join(" "),
+        row.specVerbs.join(" "),
+        row.specPaths.join(" "),
+        row.codeVerbs.length > 0 ? "TRUE" : "FALSE",
+        row.allowVerbs.length > 0 ? "TRUE" : "FALSE",
+        row.specVerbs.length > 0 ? "TRUE" : "FALSE",
+      ]),
+    ),
+  );
+  await writeFile(
+    path.join(outputDirectory, "api-spec-operations.csv"),
+    csv(
+      ["path", "verb", "endpoint", "operation_id", "tags", "parameters", "request_fields", "response_fields"],
+      specOperations.map((operation) => [
+        operation.path,
+        operation.verb,
+        endpointKey(operation.controller, operation.method),
+        operation.operationId,
+        operation.tags.join(" "),
+        operation.parameters.join("; "),
+        operation.requestFields.join(" "),
+        operation.responseFields.join(" "),
+      ]),
+    ),
+  );
+  const countRows = (test: (row: (typeof endpointRows)[number]) => boolean): number => endpointRows.filter(test).length;
   const derivedFieldSets = readDerivedFieldSets(await readFile(path.join(applicationDirectory, "libraries", "config", "Fields.php"), "utf8"));
   const definitionsOf = (file: string, functionName: string): FieldDefinition[] =>
     live.filter((entry) => entry.sourceFile.endsWith(file) && entry.enclosingFunction === functionName);
@@ -339,6 +420,22 @@ async function main(): Promise<void> {
   );
   const isConditional = (value: string): boolean => !["", "TRUE", "FALSE", "NULL"].includes(value);
   const summary = {
+    legacyApi: {
+      endpoints: endpointRows.length,
+      inCodeApi: countRows((row) => row.codeVerbs.length > 0),
+      inAllowlist: countRows((row) => row.allowVerbs.length > 0),
+      inSpec: countRows((row) => row.specVerbs.length > 0),
+      allThree: countRows((row) => row.codeVerbs.length > 0 && row.allowVerbs.length > 0 && row.specVerbs.length > 0),
+      codeApiNotAllowed: countRows((row) => row.codeVerbs.length > 0 && row.allowVerbs.length === 0),
+      allowedNotInCodeApi: countRows((row) => row.allowVerbs.length > 0 && row.codeVerbs.length === 0),
+      allowedNotRoutable: countRows((row) => row.allowVerbs.length > 0 && !row.routable),
+      allowedUndocumented: countRows((row) => row.allowVerbs.length > 0 && row.specVerbs.length === 0),
+      documentedNotAllowed: countRows((row) => row.specVerbs.length > 0 && row.allowVerbs.length === 0),
+      documentedNotRoutable: countRows((row) => row.specVerbs.length > 0 && !row.routable),
+      specOperations: specOperations.length,
+      allowedSubdomains: allowlist.subdomains,
+      aliases: Object.fromEntries(allowlist.aliases),
+    },
     exports: {
       exportCalls: exportCalls.length,
       controllersWithExports: new Set(exportCalls.map((call) => call.controller)).size,

@@ -85,6 +85,24 @@ For contrast, `Bulk_update::doReprocess` and `doChangeMerchant` do call `permiss
 
 **Rebuild rule:** data scope is derived only from the authenticated principal; no request field can name another user. A test posts another user's ID and must get the caller's scope.
 
+## 4. The legacy API's documented sign-in puts the user's password in the URL (found 2026-12-03)
+
+**Severity:** medium. Relay now; the team may already have changed this in newer code. Found in code and documentation only; not exercised against any system.
+
+**Measured** in `sublytics` `0a3a5a6db`:
+
+- `assets/swagger.json` (the published legacy API documentation served at `/api_docs_swagger`) documents authentication only as `user_id` and `user_password` on every request; for 25 of its 27 GET operations they are query-string parameters (for example `GET /campaign/view/{campaign_id}?user_id=...&user_password=...`). No API key scheme is documented.
+- `Api::index` forwards an `X-Api-Key` header when one is sent, so a key-based alternative exists but is not what the documentation tells integrators to use.
+- The legacy API is limited to 26 subdomains (`LEGACY_API_ALLOWED_SUBDOMAINS`, `application/config/constants.php`, line 190) and to an endpoint allowlist (`$legacy_endpoints`, `Api.php`, line 26).
+
+**What it means:** any integrator following the documentation sends a user's password in URLs, which web servers, load balancers, CloudFront and proxies write to their access logs, and which appear in monitoring tools and browser history. Anyone with log access can read those passwords.
+
+**How the team can confirm in minutes:** search the access logs of the 26 allowed subdomains for `user_password=`.
+
+**Recommended:** document and require `X-Api-Key` (or a token in a header) for the legacy API; reject `user_password` in the query string; rotate the passwords of any user whose password appears in logs; purge or restrict those logs.
+
+**Rebuild rule:** credentials only in headers, never in URLs; API keys are scoped and revocable; no user passwords on API calls.
+
 ## Defects found alongside (not security findings)
 
 - **Exports include admin-only columns for every user** (`libraries/config/Export.php`, line 67: `if($f['admin_only'] || ...)`, no administrator check), while the Columns picker hides them from non-administrators. Measured contents: 448 live admin-only definitions with a column flag, almost all internal IDs and connection settings (for example "Custom domain"); no secrets found. Rebuild rule: exports, screens and the API share one permission model.

@@ -2,6 +2,20 @@
 
 Each entry: what was decided, what was rejected and why. Newest first.
 
+## 2026-12-03 — Split: Vrio Payments (security team) and Vrio Config (this repository)
+
+- **Decided (JB):** Vrio splits into two products (names are concepts for now). **Vrio Payments**, owned by the Vrio security team, holds the PCI side: card capture and vaulting, gateways, and the **inbound payment API** that receives a checkout or charge request carrying card data, and executes payment attempts. **Vrio Config** (this repository, called Vrio Billing in the code so far) holds configuration and everything decided without card data.
+- **Measured:** the old system is two codebases: `sublytics` (admin screens, its own `/api` with 252 API methods, batch jobs, database) and the `api.vrio.app` service (the REST API integrations call: CommerceCloud's Vrio adapter makes 22 calls there, for example `GET /items`, `GET /campaigns/{id}/items`, `POST /carts`, `POST /orders/{id}/process`, `POST /discounts/calculate`, with an `X-Api-Key` header; `sublytics` itself calls it through `libraries/VrioApi.php`).
+- **Decided (JB confirmed the three defaults):**
+  1. **Checkout entry:** Vrio Payments receives the checkout; it asks Vrio Config for the decision (eligibility, price, tax, route) through the decision endpoint kept as an option on 2026-12-03 ("Vrio Billing drives the payment attempt loop"). Vrio Config still owns the sales channel, its flow and the binding quote; it does not receive card data.
+  2. **Routing and retry:** Vrio Config decides (the flow: which merchant account, retry, cascade or stop); Vrio Payments executes each attempt and returns the standard outcome.
+  3. **Subscriptions, renewal timing, invoices and the money ledger:** Vrio Config. When a renewal is due, Vrio Config asks Vrio Payments to run the charge.
+- **In scope from `api.vrio.app`:** its configuration endpoints (items, campaigns, offers, discounts and similar), and the **transaction payload contract**: what Vrio Payments sends Vrio Config and what Vrio Config sends back. Its inbound payment endpoints are ledger rows with disposition "move: Vrio Payments", not gaps.
+- **Not built here:** an inbound payment API.
+- **Supersedes in part:** doc 10's "binding quotes and checkout API" under Vrio (the quote stays here; the checkout entry is Vrio Payments'); the 2026-12-03 attempt-loop decision stands, with the entry point now the decision endpoint called by Vrio Payments for checkouts and Vrio Config's own timers for renewals.
+- **Open:** read access to the `api.vrio.app` code or its published documentation.
+- **Rejected:** Vrio Config receiving checkouts directly (card data would pass through a non-PCI system); Vrio Payments deciding routing and retries (the rules builder and its simulation would sit in the PCI system, which the security team would then maintain).
+
 ## 2026-12-03 — The old system's outputs are the acceptance bar; the API is as powerful as the screens
 
 - **Decided:** the inventory records every output of the old Vrio CRM, not only its features: screens, list columns, search filters, report dimensions and metrics, exports, API responses, outbound events and webhooks, customer notices, staff alerts, generated files, batch job effects, money movements and tenant-specific behaviour. Each output is met, exceeded, or dropped with a reason. The rebuild is engineered differently (nothing copied) but must match or beat the outcome.

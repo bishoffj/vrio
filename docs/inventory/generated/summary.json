@@ -1,4 +1,52 @@
 {
+  "legacyApi": {
+    "endpoints": 267,
+    "inCodeApi": 252,
+    "inAllowlist": 265,
+    "inSpec": 126,
+    "allThree": 123,
+    "codeApiNotAllowed": 0,
+    "allowedNotInCodeApi": 13,
+    "allowedNotRoutable": 13,
+    "allowedUndocumented": 141,
+    "documentedNotAllowed": 2,
+    "documentedNotRoutable": 1,
+    "specOperations": 126,
+    "allowedSubdomains": [
+      "aspire",
+      "bendial",
+      "brandbolt",
+      "campaignx1",
+      "campaignx2",
+      "centerview",
+      "codeclouds",
+      "crediquegroup",
+      "crm",
+      "crm2",
+      "dailydeals",
+      "demo",
+      "everlife",
+      "healthyhabits",
+      "holistic",
+      "longeviity",
+      "losamigos",
+      "malemd",
+      "natha",
+      "nefertiti",
+      "nutripup",
+      "preview",
+      "redeo",
+      "serverless",
+      "tungstenrev",
+      "warpspeedmarketing"
+    ],
+    "aliases": {
+      "subscription": "order_offer",
+      "partial_order": "order",
+      "credit": "charge",
+      "item_bundle": "product"
+    }
+  },
   "exports": {
     "exportCalls": 78,
     "controllersWithExports": 74,
@@ -62,7 +110,7 @@
       "option1"
     ]
   },
-  "extractedAt": "2026-12-03T21:44:50.567Z",
+  "extractedAt": "2026-12-03T23:22:39.201Z",
   "sublyticsCommit": "0a3a5a6db",
   "controllers": 118,
   "routableMethods": 1408,

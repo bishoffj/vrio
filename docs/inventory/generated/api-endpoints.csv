@@ -1,0 +1,268 @@
+endpoint,routable_in_code,code_api_verbs,legacy_allowlist_verbs,spec_verbs,spec_paths,in_code_api,in_allowlist,in_spec
+api/authenticate,TRUE,,,post,/authenticate,FALSE,FALSE,TRUE
+api/status,TRUE,,,get,/status,FALSE,FALSE,TRUE
+bin_profile/index,TRUE,post,post,,,TRUE,TRUE,FALSE
+bin_profile/view,TRUE,get,get,,,TRUE,TRUE,FALSE
+campaign/calculate_item_price,TRUE,post,post,post,/campaign/calculate_item_price,TRUE,TRUE,TRUE
+campaign/doadd,TRUE,post,post,,,TRUE,TRUE,FALSE
+campaign/index,TRUE,post,post,post,/campaign/index,TRUE,TRUE,TRUE
+campaign/item_categories,TRUE,post,post,post,/campaign/item_categories/{campaign_id},TRUE,TRUE,TRUE
+campaign/item_filters,TRUE,post,post,post,/campaign/item_filters/{campaign_id},TRUE,TRUE,TRUE
+campaign/items,TRUE,post,post,post,/campaign/items/{campaign_id},TRUE,TRUE,TRUE
+campaign/menus,TRUE,post,post,,,TRUE,TRUE,FALSE
+campaign/pages,TRUE,post,post,post,/campaign/pages/{campaign_id},TRUE,TRUE,TRUE
+campaign/reviews,TRUE,post,post,post,/campaign/reviews/{campaign_id},TRUE,TRUE,TRUE
+campaign/validate_console_session,TRUE,get,get,,,TRUE,TRUE,FALSE
+campaign/view,TRUE,get,get,get,/campaign/view/{campaign_id},TRUE,TRUE,TRUE
+campaign/view_item,TRUE,get,get,get,/campaign/view_item/{campaign_item_id},TRUE,TRUE,TRUE
+campaign/view_menu,TRUE,get,get,,,TRUE,TRUE,FALSE
+campaign/view_menu_identifier,TRUE,get,get,get,/campaign/view_menu_identifier/{campaign_menu_identifier},TRUE,TRUE,TRUE
+campaign/view_page_slug,TRUE,get,get,get,/campaign/view_page_slug/{campaign_page_slug},TRUE,TRUE,TRUE
+campaign_category/doadd,TRUE,post,post,,,TRUE,TRUE,FALSE
+campaign_category/doedit,TRUE,post,post,,,TRUE,TRUE,FALSE
+campaign_category/index,TRUE,post,post,,,TRUE,TRUE,FALSE
+campaign_category/view,TRUE,get,get,,,TRUE,TRUE,FALSE
+cancel_type/index,TRUE,post,post,,,TRUE,TRUE,FALSE
+cart/checkout,TRUE,get,get,,,TRUE,TRUE,FALSE
+cart/checkout_discount,TRUE,post,post,,,TRUE,TRUE,FALSE
+cart/checkout_payment_tokens,TRUE,post,post,,,TRUE,TRUE,FALSE
+cart/checkout_quantity,TRUE,post,post,,,TRUE,TRUE,FALSE
+cart/create,TRUE,post,post,,,TRUE,TRUE,FALSE
+cart/doadd,TRUE,post,api_token post,,,TRUE,TRUE,FALSE
+cart/dodelete,TRUE,post,post,,,TRUE,TRUE,FALSE
+cart/doedit,TRUE,post,post,,,TRUE,TRUE,FALSE
+cart/order,TRUE,get,get,,,TRUE,TRUE,FALSE
+cart/redirect,TRUE,get,get,,,TRUE,TRUE,FALSE
+cart/token,TRUE,get,get,,,TRUE,TRUE,FALSE
+cart/view,TRUE,get,get,,,TRUE,TRUE,FALSE
+charge/index,TRUE,post,api_token post,post,/charge/index,TRUE,TRUE,TRUE
+chargeback/docancel,FALSE,,post,,,FALSE,TRUE,FALSE
+chargeback/doedit,TRUE,post,post,,,TRUE,TRUE,FALSE
+chargeback/doreship,FALSE,,post,,,FALSE,TRUE,FALSE
+chargeback/index,TRUE,post,post,,,TRUE,TRUE,FALSE
+chargeback/view,TRUE,get,get,,,TRUE,TRUE,FALSE
+company/calculate,TRUE,post,post,,,TRUE,TRUE,FALSE
+connection/doadd,TRUE,post,post,,,TRUE,TRUE,FALSE
+connection/test,TRUE,post,post,,,TRUE,TRUE,FALSE
+customer/cards,TRUE,post,post,,,TRUE,TRUE,FALSE
+customer/doadd,TRUE,post,post,post,/customer/doAdd,TRUE,TRUE,TRUE
+customer/doaddaddress,TRUE,post,api_token post,post,/customer/doAddAddress,TRUE,TRUE,TRUE
+customer/doaddcard,TRUE,post,api_token post,post,/customer/doAddCard,TRUE,TRUE,TRUE
+customer/doaddcredit,TRUE,post,post,,,TRUE,TRUE,FALSE
+customer/doaddcustomeraddress,TRUE,post,post,post,/customer/doAddCustomerAddress,TRUE,TRUE,TRUE
+customer/dodelete,TRUE,post,post,,,TRUE,TRUE,FALSE
+customer/dodeleteaddress,TRUE,post,api_token post,post,/customer/doDeleteAddress,TRUE,TRUE,TRUE
+customer/dodeletecard,TRUE,post,api_token post,post,/customer/doDeleteCard,TRUE,TRUE,TRUE
+customer/doedit,TRUE,post,api_token post,post,/customer/doEdit,TRUE,TRUE,TRUE
+customer/doeditaddress,TRUE,post,api_token post,post,/customer/doEditAddress,TRUE,TRUE,TRUE
+customer/doeditcard,TRUE,post,post,,,TRUE,TRUE,FALSE
+customer/index,TRUE,post,post,post,/customer/index,TRUE,TRUE,TRUE
+customer/rewards,TRUE,get,api_token get,get,/customer/rewards/{customer_id},TRUE,TRUE,TRUE
+customer/view,TRUE,get,api_token get,get,/customer/view/{customer_id},TRUE,TRUE,TRUE
+customer/viewbalance,TRUE,get,get,,,TRUE,TRUE,FALSE
+customer_account/countries,TRUE,get,get,,,TRUE,TRUE,FALSE
+customer_account/forgot_password,TRUE,post,post,,,TRUE,TRUE,FALSE
+customer_account/login,TRUE,post,post,,,TRUE,TRUE,FALSE
+customer_account/logout,TRUE,post,api_token post,,,TRUE,TRUE,FALSE
+customer_account/magic_link_login,TRUE,post,post,,,TRUE,TRUE,FALSE
+customer_account/new_password,TRUE,post,post,,,TRUE,TRUE,FALSE
+customer_account/oauth_link,TRUE,get,get,,,TRUE,TRUE,FALSE
+customer_account/oauth_login,TRUE,post,post,,,TRUE,TRUE,FALSE
+customer_account/otp_login,TRUE,post,post,,,TRUE,TRUE,FALSE
+customer_account/register,TRUE,post,post,,,TRUE,TRUE,FALSE
+customer_account/reset_password,TRUE,post,post,,,TRUE,TRUE,FALSE
+customer_account/send_2fa_code,TRUE,post,post,,,TRUE,TRUE,FALSE
+customer_account/send_magic_link,TRUE,post,post,,,TRUE,TRUE,FALSE
+customer_account/update_password,TRUE,post,api_token post,,,TRUE,TRUE,FALSE
+customer_account/verify_2fa_code,TRUE,post,post,,,TRUE,TRUE,FALSE
+discount/calculate_discount,TRUE,post,post,post,/discount/calculate_discount,TRUE,TRUE,TRUE
+discount/cycles,TRUE,post,post,,,TRUE,TRUE,FALSE
+discount/index,TRUE,post,post,post,/discount/index,TRUE,TRUE,TRUE
+discount/related_discount,TRUE,post,post,post,/discount/related_discount,TRUE,TRUE,TRUE
+discount/validate_discount,TRUE,get post,get post,get,/discount/validate_discount/{offer_id}/{discount_code},TRUE,TRUE,TRUE
+discount/view,TRUE,get,get,get,/discount/view/{discount_id},TRUE,TRUE,TRUE
+discount_category/doadd,TRUE,post,post,,,TRUE,TRUE,FALSE
+discount_category/doedit,TRUE,post,post,,,TRUE,TRUE,FALSE
+discount_category/index,TRUE,post,post,,,TRUE,TRUE,FALSE
+discount_category/view,TRUE,get,get,,,TRUE,TRUE,FALSE
+gateway/index,TRUE,post,post,,,TRUE,TRUE,FALSE
+gift_card/doadd,TRUE,post,post,post,/gift_card/doAdd,TRUE,TRUE,TRUE
+gift_card/doclaim,TRUE,post,api_token post,post,/gift_card/doClaim,TRUE,TRUE,TRUE
+gift_card/dodelete,TRUE,post,post,post,/gift_card/doDelete,TRUE,TRUE,TRUE
+gift_card/doedit,TRUE,post,post,post,/gift_card/doEdit,TRUE,TRUE,TRUE
+gift_card/get_balance,TRUE,get,get,get,/gift_card/get_balance/{gift_card_code},TRUE,TRUE,TRUE
+gift_card/index,TRUE,post,post,post,/gift_card/index,TRUE,TRUE,TRUE
+gift_card/validate_balance,TRUE,get,get,get,/gift_card/validate_balance/{gift_card_code}/{gift_card_apply},TRUE,TRUE,TRUE
+gift_card/view,TRUE,get,get,get,/gift_card/view/{gift_card_id},TRUE,TRUE,TRUE
+importdata/campaigns,TRUE,post,post,,,TRUE,TRUE,FALSE
+importdata/items,TRUE,post,post,,,TRUE,TRUE,FALSE
+importdata/merchants,TRUE,post,post,,,TRUE,TRUE,FALSE
+importdata/offers,TRUE,post,post,,,TRUE,TRUE,FALSE
+importdata/responders,TRUE,post,post,,,TRUE,TRUE,FALSE
+item/doadd,TRUE,post,post,post,/item/doAdd,TRUE,TRUE,TRUE
+item/doaddoffer,TRUE,post,post,,,TRUE,TRUE,FALSE
+item/dodelete,TRUE,post,post,,,TRUE,TRUE,FALSE
+item/doedit,TRUE,post,post,post,/item/doEdit,TRUE,TRUE,TRUE
+item/index,TRUE,post,post,post,/item/index,TRUE,TRUE,TRUE
+item/swap_options,TRUE,get,api_token get,get,/item/swap_options/{item_id},TRUE,TRUE,TRUE
+item/view,TRUE,get,get,get,/item/view/{item_id},TRUE,TRUE,TRUE
+item_category/doadd,TRUE,post,post,post,/item_category/doAdd,TRUE,TRUE,TRUE
+item_category/dodelete,TRUE,post,post,,,TRUE,TRUE,FALSE
+item_category/doedit,TRUE,post,post,post,/item_category/doEdit,TRUE,TRUE,TRUE
+item_category/index,TRUE,post,post,post,/item_category/index,TRUE,TRUE,TRUE
+item_category/view,TRUE,get,get,get,/item_category/view/{item_category_id},TRUE,TRUE,TRUE
+line_item/index,TRUE,post,post,,,TRUE,TRUE,FALSE
+merchant/doadd,TRUE,post,post,,,TRUE,TRUE,FALSE
+merchant/index,TRUE,post,post,post,/merchant/index,TRUE,TRUE,TRUE
+merchant/view,TRUE,get,get,get,/merchant/view/{merchant_id},TRUE,TRUE,TRUE
+merchant_category/doadd,TRUE,post,post,,,TRUE,TRUE,FALSE
+merchant_category/doedit,TRUE,post,post,,,TRUE,TRUE,FALSE
+merchant_category/index,TRUE,post,post,,,TRUE,TRUE,FALSE
+merchant_category/view,TRUE,get,get,,,TRUE,TRUE,FALSE
+offer/cycles,TRUE,post,post,post,/offer/cycles/{offer_id},TRUE,TRUE,TRUE
+offer/doadd,TRUE,post,post,,,TRUE,TRUE,FALSE
+offer/doaddcycle,TRUE,post,post,,,TRUE,TRUE,FALSE
+offer/doaddswap,TRUE,post,post,,,TRUE,TRUE,FALSE
+offer/dodeleteswap,TRUE,post,post,,,TRUE,TRUE,FALSE
+offer/index,TRUE,post,post,post,/offer/index,TRUE,TRUE,TRUE
+offer/timeframes,TRUE,post,post,post,/offer/timeframes/{offer_id},TRUE,TRUE,TRUE
+offer/view,TRUE,get,get,,,TRUE,TRUE,FALSE
+offer_category/doadd,TRUE,post,post,,,TRUE,TRUE,FALSE
+offer_category/doedit,TRUE,post,post,,,TRUE,TRUE,FALSE
+offer_category/index,TRUE,post,post,,,TRUE,TRUE,FALSE
+offer_category/view,TRUE,get,get,,,TRUE,TRUE,FALSE
+order/doadd,TRUE,post,post,post,/order/doAdd,TRUE,TRUE,TRUE
+order/doaddauth,TRUE,post,post,post,/order/doAddAuth,TRUE,TRUE,TRUE
+order/doaddoffer,FALSE,,post,,,FALSE,TRUE,FALSE
+order/doaddprocess,TRUE,post,post,post,/order/doAddProcess,TRUE,TRUE,TRUE
+order/doaddprocessorder,TRUE,post,post,post,/order/doAddProcessOrder,TRUE,TRUE,TRUE
+order/doarchive,TRUE,post,post,post,/order/doArchive,TRUE,TRUE,TRUE
+order/doauth,TRUE,post,post,post,/order/doAuth,TRUE,TRUE,TRUE
+order/docancel,FALSE,,post,,,FALSE,TRUE,FALSE
+order/docanceloffer,FALSE,,post,,,FALSE,TRUE,FALSE
+order/docapture,TRUE,post,post,post,/order/doCapture,TRUE,TRUE,TRUE
+order/doedit,TRUE,post,api_token post,post,/order/doEdit,TRUE,TRUE,TRUE
+order/doeditreward,TRUE,post,post,,,TRUE,TRUE,FALSE
+order/donote,TRUE,post,post,post,/order/doNote,TRUE,TRUE,TRUE
+order/doprocess,TRUE,post,post,post,/order/doProcess,TRUE,TRUE,TRUE
+order/doprocess3ds,TRUE,post,post,post,/order/doProcess3ds,TRUE,TRUE,TRUE
+order/doprocessafterpay,FALSE,,post,,,FALSE,TRUE,FALSE
+order/doprocesspaypal,FALSE,,post,post,/order/doProcessPaypal,FALSE,TRUE,TRUE
+order/doprocesssezzle,FALSE,,post,,,FALSE,TRUE,FALSE
+order/doreactivate,FALSE,,post,,,FALSE,TRUE,FALSE
+order/doreactivateoffer,FALSE,,post,,,FALSE,TRUE,FALSE
+order/doreward,TRUE,post,post,,,TRUE,TRUE,FALSE
+order/dounarchive,TRUE,post,post,post,/order/doUnarchive,TRUE,TRUE,TRUE
+order/doupdate,TRUE,post,post,,,TRUE,TRUE,FALSE
+order/index,TRUE,post,api_token post,post,/order/index,TRUE,TRUE,TRUE
+order/upsells,TRUE,post,post,post,/order/upsells,TRUE,TRUE,TRUE
+order/view,TRUE,get,get,get,/order/view/{order_id},TRUE,TRUE,TRUE
+order_offer/doadd,TRUE,post,post,post,/order_offer/doAdd,TRUE,TRUE,TRUE
+order_offer/doaddshipment,TRUE,post,post,,,TRUE,TRUE,FALSE
+order_offer/doarchive,TRUE,post,post,,,TRUE,TRUE,FALSE
+order_offer/docancel,TRUE,post,api_token post,post,/order_offer/doCancel,TRUE,TRUE,TRUE
+order_offer/dochangefrequency,TRUE,post,api_token post,post,/order_offer/doChangeFrequency,TRUE,TRUE,TRUE
+order_offer/dochangequantity,TRUE,post,api_token post,post,/order_offer/doChangeQuantity,TRUE,TRUE,TRUE
+order_offer/doedit,TRUE,post,post,post,/order_offer/doEdit,TRUE,TRUE,TRUE
+order_offer/doeditgift,TRUE,post,api_token post,post,/order_offer/doEditGift,TRUE,TRUE,TRUE
+order_offer/doeditmap,TRUE,post,post,post,/order_offer/doEditMap,TRUE,TRUE,TRUE
+order_offer/doexpire,TRUE,post,post,post,/order_offer/doExpire,TRUE,TRUE,TRUE
+order_offer/donote,TRUE,post,post,post,/order_offer/doNote,TRUE,TRUE,TRUE
+order_offer/dopause,TRUE,post,api_token post,post,/order_offer/doPause,TRUE,TRUE,TRUE
+order_offer/doreactivate,TRUE,post,api_token post,post,/order_offer/doReactivate,TRUE,TRUE,TRUE
+order_offer/doresendgift,TRUE,post,api_token post,post,/order_offer/doResendGift,TRUE,TRUE,TRUE
+order_offer/doswap,TRUE,post,api_token post,post,/order_offer/doSwap,TRUE,TRUE,TRUE
+order_offer/doswapitem,TRUE,post,api_token post,,,TRUE,TRUE,FALSE
+order_offer/dounarchive,TRUE,post,post,,,TRUE,TRUE,FALSE
+order_offer/dounpause,TRUE,post,api_token post,post,/order_offer/doUnpause,TRUE,TRUE,TRUE
+order_offer/frequency_options,TRUE,get,api_token get,get,/order_offer/frequency_options/{order_offer_id},TRUE,TRUE,TRUE
+order_offer/index,TRUE,post,post,post,/order_offer/index,TRUE,TRUE,TRUE
+order_offer/swap_options,TRUE,get,api_token get,get,/order_offer/swap_options/{order_offer_id},TRUE,TRUE,TRUE
+order_offer/view,TRUE,get,get,get,/order_offer/view/{order_offer_id},TRUE,TRUE,TRUE
+order_offer/viewgift,TRUE,get,api_token get,get,/order_offer/viewGift/{order_offer_id},TRUE,TRUE,TRUE
+order_offer_cycle/index,TRUE,post,post,post,/order_offer_cycle/index,TRUE,TRUE,TRUE
+processing/index,TRUE,post,post,,,TRUE,TRUE,FALSE
+product/doadd,TRUE,post,post,post,/product/doAdd,TRUE,TRUE,TRUE
+product/doadditem,TRUE,post,post,post,/product/doAddItem,TRUE,TRUE,TRUE
+product/doedit,TRUE,post,post,post,/product/doEdit,TRUE,TRUE,TRUE
+product/index,TRUE,post,post,post,/product/index,TRUE,TRUE,TRUE
+product/view,TRUE,get,get,get,/product/view/{product_id},TRUE,TRUE,TRUE
+push_event/index,TRUE,post,post,,,TRUE,TRUE,FALSE
+quantity_discount/cycles,TRUE,post,post,,,TRUE,TRUE,FALSE
+quantity_discount/index,TRUE,post,post,,,TRUE,TRUE,FALSE
+quantity_discount/related_discount,FALSE,,post,,,FALSE,TRUE,FALSE
+quantity_discount/validate_discount,FALSE,,get,,,FALSE,TRUE,FALSE
+report/data,TRUE,post,post,post,/report/data,TRUE,TRUE,TRUE
+report/filters,TRUE,post,post,post,/report/filters/{report_id},TRUE,TRUE,TRUE
+report/run,TRUE,post,post,,,TRUE,TRUE,FALSE
+report_category/doadd,TRUE,post,post,,,TRUE,TRUE,FALSE
+report_category/doedit,TRUE,post,post,,,TRUE,TRUE,FALSE
+report_category/index,TRUE,post,post,,,TRUE,TRUE,FALSE
+report_category/view,TRUE,get,get,,,TRUE,TRUE,FALSE
+responder/doadd,TRUE,post,post,,,TRUE,TRUE,FALSE
+responder/dosend,TRUE,post,post,post,/responder/doSend,TRUE,TRUE,TRUE
+reward_profile/doclaimreward,TRUE,post,api_token post,post,/reward_profile/doClaimReward,TRUE,TRUE,TRUE
+reward_profile/dosendreferral,TRUE,post,api_token post,post,/reward_profile/doSendReferral,TRUE,TRUE,TRUE
+route/getmerchant,TRUE,get,get,get,/route/getMerchant,TRUE,TRUE,TRUE
+route/index,TRUE,post,post,post,/route/index,TRUE,TRUE,TRUE
+route/view,TRUE,get,get,get,/route/view/{route_id},TRUE,TRUE,TRUE
+sale/doreprocess,TRUE,post,post,,,TRUE,TRUE,FALSE
+sale/index,TRUE,post,post,,,TRUE,TRUE,FALSE
+sale/view,TRUE,get,get,,,TRUE,TRUE,FALSE
+shipment/doadditem,TRUE,post,post,,,TRUE,TRUE,FALSE
+shipment/docancel,TRUE,post,post,post,/shipment/doCancel,TRUE,TRUE,TRUE
+shipment/dochangescheduled,TRUE,post,api_token post,,,TRUE,TRUE,FALSE
+shipment/dodeleteitem,TRUE,post,post,,,TRUE,TRUE,FALSE
+shipment/dodeliver,TRUE,post,post,post,/shipment/doDeliver,TRUE,TRUE,TRUE
+shipment/doedit,TRUE,post,post,post,/shipment/doEdit,TRUE,TRUE,TRUE
+shipment/doeditaddress,TRUE,post,api_token post,post,/shipment/doEditAddress,TRUE,TRUE,TRUE
+shipment/doerror,TRUE,post,post,,,TRUE,TRUE,FALSE
+shipment/dofetchtracking,TRUE,post,post,,,TRUE,TRUE,FALSE
+shipment/dopost,TRUE,post,post,,,TRUE,TRUE,FALSE
+shipment/doprocess,TRUE,post,api_token post,,,TRUE,TRUE,FALSE
+shipment/dorepost,TRUE,post,post,,,TRUE,TRUE,FALSE
+shipment/doreship,TRUE,post,post,post,/shipment/doReship,TRUE,TRUE,TRUE
+shipment/doreturn,TRUE,post,post,post,/shipment/doReturn,TRUE,TRUE,TRUE
+shipment/dorma,TRUE,post,api_token post,post,/shipment/doRMA,TRUE,TRUE,TRUE
+shipment/doskip,TRUE,post,api_token post,post,/shipment/doSkip,TRUE,TRUE,TRUE
+shipment/doswapitem,TRUE,post,api_token post,post,/shipment/doSwapItem,TRUE,TRUE,TRUE
+shipment/dotracking,TRUE,post,post,post,/shipment/doTracking,TRUE,TRUE,TRUE
+shipment/dounskip,TRUE,post,api_token post,,,TRUE,TRUE,FALSE
+shipment/index,TRUE,post,post,post,/shipment/index,TRUE,TRUE,TRUE
+shipment/view,TRUE,get,get,get,/shipment/view/{shipment_id},TRUE,TRUE,TRUE
+shipment_item/index,TRUE,post,post,,,TRUE,TRUE,FALSE
+shipping_profile/index,TRUE,post,post,,,TRUE,TRUE,FALSE
+shipping_profile/view,TRUE,get,get,,,TRUE,TRUE,FALSE
+shopify_shop/doeditdomain,TRUE,post,post,,,TRUE,TRUE,FALSE
+skip_type/index,TRUE,post,post,,,TRUE,TRUE,FALSE
+tax_profile/index,TRUE,post,post,,,TRUE,TRUE,FALSE
+tax_profile/view,TRUE,get,get,,,TRUE,TRUE,FALSE
+test_cards/doadd,TRUE,post,post,,,TRUE,TRUE,FALSE
+test_cards/doedit,TRUE,post,post,,,TRUE,TRUE,FALSE
+test_cards/index,TRUE,post,post,,,TRUE,TRUE,FALSE
+test_cards/view,TRUE,get,get,,,TRUE,TRUE,FALSE
+timeframe/index,TRUE,post,post,post,/timeframe/index,TRUE,TRUE,TRUE
+transaction/doalert,TRUE,post,post,post,/transaction/doAlert,TRUE,TRUE,TRUE
+transaction/doapplybalance,TRUE,post,post,,,TRUE,TRUE,FALSE
+transaction/docapture,TRUE,post,post,,,TRUE,TRUE,FALSE
+transaction/dochangeprice,TRUE,post,post,,,TRUE,TRUE,FALSE
+transaction/dochangescheduled,TRUE,post,api_token post,post,/transaction/doChangeScheduled,TRUE,TRUE,TRUE
+transaction/dochargeback,TRUE,post,post,post,/transaction/doChargeback,TRUE,TRUE,TRUE
+transaction/doprocess,TRUE,post,api_token post,post,/transaction/doProcess,TRUE,TRUE,TRUE
+transaction/doprocess3ds,FALSE,,post,,,FALSE,TRUE,FALSE
+transaction/dorefund,TRUE,post,post,post,/transaction/doRefund,TRUE,TRUE,TRUE
+transaction/doreorder,TRUE,post,post,,,TRUE,TRUE,FALSE
+transaction/doskip,TRUE,post,api_token post,post,/transaction/doSkip,TRUE,TRUE,TRUE
+transaction/doswapitem,TRUE,post,api_token post,,,TRUE,TRUE,FALSE
+transaction/dounskip,TRUE,post,api_token post,post,/transaction/doUnskip,TRUE,TRUE,TRUE
+transaction/dovoid,TRUE,post,post,post,/transaction/doVoid,TRUE,TRUE,TRUE
+transaction/index,TRUE,post,api_token post,post,/transaction/index,TRUE,TRUE,TRUE
+transaction/view,TRUE,get,api_token get,get,/transaction/view/{transaction_id},TRUE,TRUE,TRUE
+transaction/viewconsent,TRUE,get,get,,,TRUE,TRUE,FALSE
+upsell_profile/cycles,TRUE,post,post,,,TRUE,TRUE,FALSE
+upsell_profile/index,TRUE,post,post,,,TRUE,TRUE,FALSE
+user/doadd,TRUE,post,post,post,/user/doAdd,TRUE,TRUE,TRUE
+user/dodelete,TRUE,post,post,,,TRUE,TRUE,FALSE
+user/view,TRUE,get,get,get,/user/view/{user_id},TRUE,TRUE,TRUE
+vx/orders,TRUE,post,post,,,TRUE,TRUE,FALSE
+vx/status,TRUE,post,post,,,TRUE,TRUE,FALSE

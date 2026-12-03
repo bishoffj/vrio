@@ -5,7 +5,8 @@ Purpose: show that every capability of the old Vrio CRM, in code and in its scre
 ## Sources
 
 1. **Code (the complete list).** `sublytics` at `0a3a5a6db` (2026-11-18), read only. Newer code exists (the Vrio team fixed security findings 2 and 3 there) but is held until it passes their QA; when it lands, re-run `npm run inventory:extract -- <new commit>` and record what changed between the two. Measured 2026-12-03: 119 controllers, 1,397 public controller methods, 945 view files. Screens that appear only for some roles, tenants (`check_subdomain` branches) or feature flags are found here, not in the UI.
-2. **Screens (the user experience).** The demo admin at `preview.vrio.app`, signed in by JB, walked in the built-in browser. Read only: nothing is saved or deleted unless a screen can only be seen that way.
+2. **`api.vrio.app` (second codebase, decided in scope 2026-12-03).** The REST API integrations call. In scope: configuration endpoints and the transaction payload contract; inbound payment endpoints are rows for Vrio Payments. Access (repo or published docs) pending. Measured callers so far: CommerceCloud's Vrio adapter, 22 calls (`commercecloud-catalog/backend/lambdas/vrio_connection`).
+3. **Screens (the user experience).** The demo admin at `preview.vrio.app`, signed in by JB, walked in the built-in browser. Read only: nothing is saved or deleted unless a screen can only be seen that way.
 
 ## Outputs to account for (decided 2026-12-03)
 
@@ -20,7 +21,8 @@ The bar is every output of the old system, not only its features (`docs/decision
 | Screens as users see them | demo admin, read only | 234 pages captured (`screens-capture.md`) |
 | Report dimensions, metrics and saved reports | `libraries/report/Report_*.php`, dimension rows and changes in migrations, `/report/run` screens | Measured: 91 reports, 1,489 live metrics, 455 dimensions, 3,505 report-dimension links after migrations |
 | Exports | `->export->export(...)` in controllers, report CSV and Google Sheets exports, background exports | Measured: 78 export calls in 74 controllers, 1,271 exported columns |
-| API responses | the 252 API methods: request and response shapes | To measure |
+| API (legacy, `sublytics`) | 252 API methods in code, the legacy allowlist, `assets/swagger.json` | Measured: 267 endpoints; 123 in code, allowlist and spec; 141 allowed but undocumented |
+| API (`api.vrio.app`) | second codebase: configuration endpoints and the transaction payload contract | Access pending; 22 calls from CommerceCloud measured |
 | Outbound events and webhooks | push events, postbacks, connection pushes (doc 08) | To measure per event |
 | Customer notices | responders: triggers, channels, templates | To measure |
 | Staff alerts and tasks | `Alert`, `Task`, `Announcement` | To measure |
@@ -112,6 +114,21 @@ Output formats, the same for every export: CSV download; Google Sheets (limited 
 Checks: per controller, parsed export calls must equal an independent count of `->export->export(` outside comments. Tests and mutants in `test/inventory/parse-exports.test.ts`; four edits to the real parser were run against them on 2026-12-03 and each failed them (one needed a sharper fixture first).
 
 Measured (sublytics `0a3a5a6db`): 78 export calls in 74 controllers, 77 distinct field sets, every call resolved to a set, 1,271 exported columns of which 100 are admin only (exported to every user who can export; see `docs/security-findings.md`, defects).
+
+## Legacy API extraction
+
+`sublytics`' own `/api` is now the **legacy API**: `Api::index` refuses a request unless the subdomain is in `LEGACY_API_ALLOWED_SUBDOMAINS` (`config/constants.php`: 26, of which `crm`, `crm2`, `demo`, `preview` and `serverless` look like environments), the host is a Vrio or Sublytics domain, and the controller and method are in `$legacy_endpoints` (`controllers/Api.php`, with four aliases: `subscription` → `order_offer`, `partial_order` → `order`, `credit` → `charge`, `item_bundle` → `product`). It then forwards the request to the controller. The current API integrations use is the separate `api.vrio.app` service (Sources, item 2).
+
+`npm run inventory:extract` also writes:
+
+- `api-endpoints.csv`: every endpoint found in any of three places, the code's API methods (`add_api_method`), the legacy allowlist, and the published documentation (`assets/swagger.json`, Swagger 2.0, hand-maintained), with the verbs each allows.
+- `api-spec-operations.csv`: the 126 documented operations with parameters (shared parameters resolved), request fields and response fields (through `allOf`, down to `data.<record>.<field>`).
+
+Checks: parsed allowlist entries and documented operations must equal independent counts (265 and 126). Tests and mutants in `test/inventory/parse-api.test.ts`; five edits to the real parser were run against them on 2026-12-03 and each failed them.
+
+Measured (sublytics `0a3a5a6db`): 267 endpoints; 252 are API methods in code, 265 allowed, 126 documented; 123 in all three; 141 allowed but undocumented; every code API method is allowed. 13 allowed endpoints have no method in the code (stale entries, for example `order/docancel`, which exists only on `Order_offer`, and `transaction/doprocess3ds`, commented out); `order/doprocesspaypal` is documented and allowed but exists nowhere. The documented sign-in sends `user_id` and `user_password` on every request, in the query string for GET (security finding 4).
+
+Request shapes of undocumented endpoints are not extracted yet: they follow the controller's search and validation field sets (already in `fields.csv`); a later pass can link each endpoint to its sets.
 
 ## Files
 

@@ -11,8 +11,8 @@ Guide for any AI agent working in this repository.
 
 ## Names
 
-- **Vrio Billing**: this repository. Offers, agreements, invoices, payments, routing and retry decisions, and the Configuration API.
-- **Vrio Vault**: card vaulting and the gateway connector, owned by the Vrio security team. In PCI scope. The first payment provider Vrio Billing supports, not the only one.
+- **Vrio Billing**: this repository; called **Vrio Config** in the 2026-12-03 split (`docs/decisions.md`). Builds no inbound payment API. Offers, agreements, invoices, payments, routing and retry decisions, and the Configuration API.
+- **Vrio Vault**: card vaulting and the gateway connector, owned by the Vrio security team; part of **Vrio Payments** in the 2026-12-03 split, which also holds the inbound payment API. In PCI scope. The first payment provider Vrio Billing supports, not the only one.
 - **Payment provider**: anything that runs a payment attempt for Vrio Billing (Vrio Vault, Spreedly, or a merchant's own Basis Theory or Evervault vault through a connector).
 - **ScriptGate**: fraud and approval optimization. **Webdra** (CommerceCloud): the storefront. **Vrio Workspace**: sign-in, organizations and the admin screens' home.
 - **Old Vrio CRM** (`sublytics`): the system being replaced. Reference only.
