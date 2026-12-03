@@ -1,0 +1,11 @@
+{
+  "extractedAt": "2026-12-03T18:51:46.398Z",
+  "sublyticsCommit": "0a3a5a6db",
+  "controllers": 118,
+  "routableMethods": 1408,
+  "methodsAlsoServedAsApi": 252,
+  "fieldDefinitions": 7058,
+  "fieldDefinitionsCountedIndependently": 7058,
+  "distinctFieldNames": 1987,
+  "adminOnlyFieldDefinitions": 464
+}

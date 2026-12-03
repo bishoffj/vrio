@@ -13,6 +13,18 @@ One row per observed capability: where it was seen (code path or screen address)
 
 A coverage checker lists both sources again and fails if any item has no ledger row. Its mutant deletes one row; the checker must report it.
 
+## Code extraction (step 1)
+
+`npm run inventory:extract -- <sublytics commit>` reads `../../sublytics` (read only) and writes `generated/`:
+
+- `controller-methods.csv`: every public, routable controller method with its address and, where the controller also serves it as an API, its verbs.
+- `fields.csv`: every field definition the old CRM declares as data (in `libraries/config/Fields.php`, `Search.php`, the `fields/` folder, connection libraries and controllers): field, label, input type, required, admin only, editable, description.
+- `summary.json`: counts.
+
+The extractor refuses to write if any file's parsed field count differs from an independent count of `'field' =>` in that file. Its test hands it a parser that drops one definition and checks the mismatch is caught.
+
+First run (2026-12-03, sublytics `0a3a5a6db`, measured in a scratch copy before JB's run): 118 controllers, 1,408 routable methods (252 also served as API), 7,058 field definitions (independent count 7,058), 1,987 distinct field names, 464 marked admin only. Limits: 62 definitions have a computed field name, 95 have no literal label, 993 have no literal input type (mostly search filters); methods inside block comments may be listed.
+
 ## Files
 
 - `screens-from-settings.md`: first-level screen map taken from the admin's menu and Settings page.

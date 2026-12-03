@@ -18,7 +18,8 @@
     "stack:start": "docker compose up --detach --wait",
     "stack:stop": "docker compose down",
     "stack:reset": "docker compose down --volumes && docker compose up --detach --wait",
-    "stack:status": "docker compose ps"
+    "stack:status": "docker compose ps",
+    "inventory:extract": "node tools/inventory/extract-sublytics.ts ../../sublytics"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

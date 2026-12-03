@@ -17,6 +17,10 @@ Updated 2026-12-03. Read this first in a new session, after `CLAUDE.md`.
 
 The team judging the rebuild will reject it unless every capability of the old Vrio CRM, in code and in its screens, is shown to be accounted for: kept, merged into a core concept, moved to another product, or dropped with a reason. Plan in progress; see the next steps.
 
+## Security findings to relay now
+
+`docs/security-findings.md`. Finding 1 (2026-12-03): credentials and private keys in `sublytics` history. Relayed; the team confirmed all were already revoked. Closed.
+
 ## Known stale spots
 
 - `docs/plan/11-vrio-rebuild-proposal.md` still says the repo is seeded from Vrio's framework and runs inside Vrio's AWS. Superseded by `docs/decisions.md` (standalone, portable later). Fix in proposal v2.
