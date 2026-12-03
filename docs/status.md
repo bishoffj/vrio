@@ -49,7 +49,8 @@ The team judging the rebuild will reject it unless every capability of the old V
 ## Security findings to relay now
 
 `docs/security-findings.md`. Finding 1 (2026-12-03): credentials and private keys in `sublytics` history. Relayed; the team confirmed all were already revoked. Closed.
-Finding 2 (2026-12-03): money-moving actions (refund, void, chargeback, credit and others) skip the permission level check because unlisted methods fail open. Open; relay now.
+Finding 2 (2026-12-03): money-moving actions (refund, void, chargeback, credit and others) skip the permission level check because unlisted methods fail open. Relayed; the team reports it fixed in newer code. Closed.
+Finding 3 (2026-12-03): the report controller takes the user whose data scope applies from the request body (`user_id` with `counter_id` or `graph_type_id`; `export_user_id` with `export`), so a restricted user can read unrestricted report data. Relayed; the team reports it fixed in newer code. Closed.
 
 ## Known stale spots
 

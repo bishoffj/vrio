@@ -35,6 +35,8 @@ The 2026-10-25 "hardening" commit removed the key files from the current tree, w
 
 **Severity:** high. Open, relay now. Found in code only; not exercised against any system.
 
+**Status (2026-12-03):** relayed; the Vrio team reports it is already fixed in newer code than the snapshot reviewed (`0a3a5a6db`). Not verified here; closed on the team's word.
+
 **Measured** in `sublytics` `0a3a5a6db`, `application/libraries/auth/Permission.php` (last changed 2026-10-29):
 
 - `check()` looks up the level a method needs in `_access_level()`, which lists method names at levels 2 (read), 3 (create and edit) and 4 (delete). A method in none of the lists gets `false`, and `$access_level >= false` is always true. The code says so itself (lines 179 to 184): "OBSERVE-ONLY (fail-open inventory)… always grants", and logs `PERMISSION FALLOPEN`.
@@ -61,3 +63,28 @@ For contrast, `Bulk_update::doReprocess` and `doChangeMerchant` do call `permiss
 **How the team can confirm in minutes:** in the demo, create a user in a group with transaction access set to view only, then post a refund for a test transaction as that user. If it succeeds, this is live.
 
 **Recommended:** assign levels to the money-moving methods first (refund, void, chargeback, reverse, change price, apply balance, cash, add credit, reprocess) and switch the fallback to deny; the `PERMISSION FALLOPEN` log they are already collecting lists the rest. The rebuild denies by default: every endpoint declares the permission it needs, and a test fails the build if one does not.
+
+## 3. Report data scope taken from the request: restricted users can read unrestricted report data (found 2026-12-03)
+
+**Severity:** high for any merchant that gives restricted access to staff, partners or affiliates. Open, relay now. Found in code only; not exercised against any system.
+
+**Status (2026-12-03):** relayed; the Vrio team reports it is already fixed in newer code than the snapshot reviewed (`0a3a5a6db`). Not verified here; closed on the team's word.
+
+**Measured** in `sublytics` `0a3a5a6db`, `application/controllers/Report.php`:
+
+- The constructor (lines 24 to 34) and `run()` (lines 238 to 248) choose the user whose permissions scope the report: `export_user_id` from the request body when `export` is posted, or `user_id` from the request body when `graph_type_id` or `counter_id` is posted; only otherwise the signed-in user.
+- That user ID goes to `Rep::execute_query` (line 571) and on to `Permission::report_permissions($user_id, ...)` (`libraries/auth/Permission.php`, line 966), which builds the row restrictions: campaigns, customer campaigns, offers, connections and tracking values the user may see.
+- The per-report access check in `run()` is commented out (line 288).
+- `run` requires read access to reports (`Permission.php`, line 378) and is also served as an API method (`add_api_method("run", ["post"])`, line 18).
+
+**What it means:** a signed-in user (or API key) with read access to reports but restricted to some campaigns, offers, merchants or tracking values can post `counter_id=1&user_id=<an unrestricted user's ID>` (user IDs are small sequential numbers) and receive the report unrestricted, including dimensions such as customer email and name. The same works with `export=1&export_user_id=...` for exports. The controller sets `company_id = 1` (line 282), which suggests each merchant has its own database, so this is probably confined to one merchant's account; the team should confirm.
+
+**How the team can confirm in minutes:** in the demo, create a user restricted to one campaign; run a report as that user with and without `counter_id=1&user_id=<an administrator's ID>` added to the POST; compare the row counts.
+
+**Recommended:** take the scoping user only from the session. Scheduled exports and notifications that run on behalf of a user should carry a signed, server-issued token naming that user, never a plain ID in the request. Restore the per-report access check.
+
+**Rebuild rule:** data scope is derived only from the authenticated principal; no request field can name another user. A test posts another user's ID and must get the caller's scope.
+
+## Defects found alongside (not security findings)
+
+- **Exports include admin-only columns for every user** (`libraries/config/Export.php`, line 67: `if($f['admin_only'] || ...)`, no administrator check), while the Columns picker hides them from non-administrators. Measured contents: 448 live admin-only definitions with a column flag, almost all internal IDs and connection settings (for example "Custom domain"); no secrets found. Rebuild rule: exports, screens and the API share one permission model.
