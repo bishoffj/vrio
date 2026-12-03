@@ -9,6 +9,14 @@ Guide for any AI agent working in this repository.
 - [docs/decisions.md](docs/decisions.md): decisions made, with rejected options.
 - [docs/status.md](docs/status.md): where things stand and the next step.
 
+## Names
+
+- **Vrio Billing**: this repository. Offers, agreements, invoices, payments, routing and retry decisions, and the Configuration API.
+- **Vrio Vault**: card vaulting and the gateway connector, owned by the Vrio security team. In PCI scope. The first payment provider Vrio Billing supports, not the only one.
+- **Payment provider**: anything that runs a payment attempt for Vrio Billing (Vrio Vault, Spreedly, or a merchant's own Basis Theory or Evervault vault through a connector).
+- **ScriptGate**: fraud and approval optimization. **Webdra** (CommerceCloud): the storefront. **Vrio Workspace**: sign-in, organizations and the admin screens' home.
+- **Old Vrio CRM** (`sublytics`): the system being replaced. Reference only.
+
 ## Hard rules
 
 1. **Nothing is copied from the old Vrio CRM (`sublytics`).** Read it to learn what merchants depend on; write new code from the plan.
@@ -21,6 +29,7 @@ Guide for any AI agent working in this repository.
 8. **Spell names out.** No abbreviations in identifiers, files or comments (`configuration`, not `cfg`). Upstream names keep their spelling.
 9. **No suppression directives** (`eslint-disable`, `@ts-ignore`, `@ts-expect-error`, coverage or mutation exclusions) without JB's explicit permission. Fix the cause.
 10. **Record decisions.** Any foundation choice goes in `docs/decisions.md` with the rejected options and why.
+11. **Write only inside this repository.** Other folders (the old Vrio CRM `sublytics`, ScriptGate, CommerceCloud) are read only, even when connected with write access. Anything that should change there is written up as a note for JB to pass to the window that manages that project.
 
 ## Working with JB
 

@@ -14,6 +14,7 @@ Everything in Phase 1 sits on these two answers. If a test can't pass on a candi
 - **Where:** a new standalone repo in JB's own environment, built portable to Vrio's later (doc 13). Correctness tests run locally (DynamoDB Local, Postgres in Docker, free LocalStack). Latency, burst and cost tests run in one new AWS account in JB's organization, because local emulators can't measure those.
 - **What gets built:** only the minimum engine pieces the tests need: the renewal handler, cap reservation, payment allocation, ledger plus outbox. Each is built **twice**, once per database, behind the same interface, so the tests are identical.
 - **The vault is a stub.** It records every charge request and its idempotency key, and can be told to be slow, time out, fail, or succeed after the caller gave up. Its counts are the evidence for "charged once."
+- **Amended 2026-12-03:** the stub implements the provider-neutral payment provider interface (`docs/decisions.md`, vault-agnostic). A second fake, shaped like Spreedly (purchase names a gateway reference and a payment method reference), runs the same tests, so the interface is shown not to be shaped around Vrio Vault.
 - **Every test carries a mutant.** A deliberately broken copy of the code (guard removed, atomic write replaced by read-then-write, tenant filter dropped). The test suite refuses to report a pass unless the mutant fails. A test that can't catch its mutant isn't testing anything.
 - **Amounts** are integers in minor units plus a currency code. "Not set" is never zero.
 - **Outputs** go to a results folder in the repo: one JSON file per run with counts, timings and the commit hash, so any number in the decision memo can be traced to a run.
@@ -82,7 +83,7 @@ Everything in Phase 1 sits on these two answers. If a test can't pass on a candi
 ### T7 — Checkout latency
 **Why:** the top requirement. Measured in the new AWS account, not locally.
 
-- **Setup:** quote then charge, vault stub fixed at 300 ms (so Vrio's own time is visible), provisioned concurrency on the checkout function.
+- **Setup:** quote then charge, vault stub fixed at 300 ms (so Vrio's own time is visible), provisioned concurrency on the checkout function. **Amended 2026-12-03:** run in us-east-2, the region Vrio Vault's Payment API runs in (PR 233: us-east-2 and us-west-2), and measure the per-attempt decision separately from quote and charge, since it is the step repeated on every retry.
 - **Run:** steady 20 checkouts/second for 30 minutes, then a burst to 200/second for 2 minutes. Separately, a cold run with provisioned concurrency off, to know the cost of being wrong.
 - **Pass (proposed targets, estimated badly; revisit after first numbers):**
   - Vrio's own time, excluding the vault: p95 under 150 ms, p99 under 300 ms;

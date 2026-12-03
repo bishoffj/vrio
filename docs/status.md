@@ -8,10 +8,20 @@ Updated 2026-12-03. Read this first in a new session, after `CLAUDE.md`.
 - Decisions so far: `docs/decisions.md` (standalone build, nothing copied from sublytics, TypeScript core, standalone catalog with built-in stock count).
 - Step 1 (repo skeleton) is done: `npm run check` passes (type check, lint, tests). No business code yet.
 
+## Decided 2026-12-03
+
+- Vrio Billing is vault-agnostic; Vrio Vault is the first payment provider. Vrio Billing drives the attempt loop. Names fixed in `CLAUDE.md`. Three questions for the security team in doc 03 (items 9 to 11).
+- Whiteboard of the attempt loop: https://claude.ai/artifact/AUBzNzJhbysAkC7TMBNWJd
+
+## Raised by JB 2026-12-03: completeness is the acceptance bar
+
+The team judging the rebuild will reject it unless every capability of the old Vrio CRM, in code and in its screens, is shown to be accounted for: kept, merged into a core concept, moved to another product, or dropped with a reason. Plan in progress; see the next steps.
+
 ## Known stale spots
 
 - `docs/plan/11-vrio-rebuild-proposal.md` still says the repo is seeded from Vrio's framework and runs inside Vrio's AWS. Superseded by `docs/decisions.md` (standalone, portable later). Fix in proposal v2.
 - `docs/plan/05` lists inventory and product-record ownership as open. Both decided in `docs/decisions.md`.
+- `docs/plan/02` and `11` treat Vrio Vault as the only vault and leave open who drives the loop. Superseded by the 2026-12-03 decisions.
 
 ## Next steps (Phase 0, from `docs/plan/12-phase-0-test-plan.md`)
 

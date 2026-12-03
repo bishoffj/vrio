@@ -37,6 +37,14 @@ CRM-side context: `02-payment-orchestration.md`, section 0.
 |---|----------------|-----|-----------|--------|
 | 8 | Accept a `risk_context` on each charge (shopper IP, browser language, device-check ID, stable device ID, login ID, ScriptGate verdict and flags) and carry it into the authorization; if Visa IDX needs card data or feeds authorization field 126.9, the vault makes the IDX call | Today none of these reach the order, so VRIO can't send them; the order post comes from a server, so the IP VRIO sees is AWS's. These win disputes (Compelling Evidence 3.0) and feed the network's device check | First checkout | Open |
 
+### Added 2026-12-03 (Vrio Billing is vault-agnostic; see `docs/decisions.md`)
+
+| # | Recommendation | Why | Needed by | Status |
+|---|----------------|-----|-----------|--------|
+| 9 | A mode in the gateway configuration engine that sends the gateway request through a merchant's own vault proxy (Basis Theory, Evervault): the request carries that vault's placeholders where the card goes, and the merchant's proxy key is stored like other merchant gateway secrets | Merchants whose team requires their own vault can use Vrio Billing without the card leaving that vault, and without a second set of gateway adapters | First merchant with its own vault | Open |
+| 10 | Say whether the Payment API will call a Vrio Billing decision endpoint on customer checkouts (PR 233 as reviewed takes the merchant account as input and makes one send; it calls no routing service) | Decides whether the optional checkout fast path is worth building; Vrio Billing drives the loop either way | Before Phase 0 latency test (T7) | Open |
+| 11 | Say whether a single-use payment token (`tok_`, removed when redeemed in PR 233) can be used for a second attempt on another gateway, or whether the card must be stored first | A decline on the first gateway is retried on a second within the same checkout | First checkout | Open |
+
 ## Detail: stored credentials (#2)
 
 **What the current CRM does (measured 2026-12-02):**
@@ -93,3 +101,4 @@ CRM-side context: `02-payment-orchestration.md`, section 0.
 
 - 2026-12-02: created from the PR 233 review and the CRM payment-flow review. Card migration assigned to the Vrio security team (not a vault ask).
 - 2026-12-03: added the infrastructure team section (cost tuning of the current system and data request); retitled to cover all Vrio teams.
+- 2026-12-03: added items 9 to 11 after the decision that Vrio Billing is vault-agnostic and drives the attempt loop.

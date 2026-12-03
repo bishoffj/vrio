@@ -1,0 +1,22 @@
+name: vrio-billing
+
+services:
+  postgres:
+    image: postgres:18.4
+    environment:
+      POSTGRES_USER: vrio
+      POSTGRES_PASSWORD: vrio-local-only
+      POSTGRES_DB: vrio
+    ports:
+      - "127.0.0.1:55432:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "--username=vrio", "--dbname=vrio"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  dynamodb:
+    image: amazon/dynamodb-local@sha256:6ada631ec7aa5fc83446855eb17233e3dad184fec47477e8140c6c569cfe0c86
+    command: ["-jar", "DynamoDBLocal.jar", "-inMemory", "-sharedDb"]
+    ports:
+      - "127.0.0.1:58000:8000"
