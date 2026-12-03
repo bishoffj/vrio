@@ -5,8 +5,33 @@ Updated 2026-12-03. Read this first in a new session, after `CLAUDE.md`.
 ## Where things stand
 
 - Planning is complete: `docs/plan/01`–`13`. Roadmap summary: https://claude.ai/artifact/CyjdP9TfyKW8TnB49iqbpj
-- Decisions so far: `docs/decisions.md` (standalone build, nothing copied from sublytics, TypeScript core, standalone catalog with built-in stock count).
-- Step 1 (repo skeleton) is done: `npm run check` passes (type check, lint, tests). No business code yet.
+- Decisions: `docs/decisions.md` (standalone build, nothing copied from sublytics, TypeScript core, standalone catalog, vault-agnostic, Vrio Billing drives the attempt loop).
+- Step 1 (skeleton) and step 2 (local stack: Postgres 18.4 and DynamoDB Local in Docker, smoke test, integration job in CI) are done.
+- **Current work: the capability inventory** of the old Vrio CRM (`docs/inventory/`). Step 3 (money spec) is paused until the inventory shows what the old system does with money.
+
+## Session handoff (2026-12-03, end of first build session)
+
+**Access in the next session:**
+- `~/Projects/vrio`: this repo, read and write.
+- `~/sublytics`: connected for reading only (hard rule 11). Code at `0a3a5a6db`.
+- Demo admin: `https://preview.vrio.app` in the built-in browser, signed in by JB as user 4 (administrators group). Read only: list, add, edit and view pages; no form submits or action buttons. Seven operator modules refuse even this user (`docs/inventory/hidden-screens.md`).
+
+**Inventory so far (`docs/inventory/README.md` has the method):**
+- `npm run inventory:extract -- 0a3a5a6db` writes `generated/controller-methods.csv` (1,408 routable methods; 566 render screens) and `generated/fields.csv` (7,058 declared field definitions, 1,987 distinct names), refusing to write if a parsed count differs from an independent count.
+- `hidden-screens.md`: 37 controllers with screens no menu links.
+- `screens-capture.md` and `generated/screens-captured.json`: 234 admin pages captured read only; 795 fields on screen, about 1,260 declared fields not seen.
+
+**Next, in order:**
+1. **Extractor: list-column flags.** List columns (the Columns picker on every list) are declared in `libraries/config/Search.php` and `libraries/config/fields/Search_fields.php` with `default` (on at load), `display` (offered in the picker), `export` and `query`. Add these to `fields.csv`, plus a `kind` (form field, list column, search filter). Some defaults are tenant-specific (`check_subdomain([...])`): record the expression. The screen capture saw only default-on columns (Sales: 14 of about 55 offered).
+2. **Draft the core concepts** (the "many features, few ideas" list) and show JB before filling rows.
+3. **Ledger and coverage checker:** one row per method, field and screen with concept, disposition (keep, merge, move to another product, drop with reason) and rebuild phase; the checker fails if any code or screen item has no row; its mutant deletes a row.
+4. **Code-only capabilities:** API resources, batch jobs (doc 01), emails, webhooks.
+5. Then step 3 (money spec, informed by what the old system does), steps 4 and 5 (interfaces, database tests), then architecture, cost and migration documents.
+
+**Ways of working agreed this session:**
+- Answer from the code or the live screens before asking JB; ask only for what neither can show (a login, a business decision).
+- Raise any considerable security risk the moment it is found, with a paste-ready message for the team, and record it in `docs/security-findings.md`.
+- Product defects (not security) go in the inventory docs; six demo pages fail with HTTP 500 on load (`screens-capture.md`), not yet relayed.
 
 ## Decided 2026-12-03
 
@@ -28,13 +53,13 @@ Finding 2 (2026-12-03): money-moving actions (refund, void, chargeback, credit a
 - `docs/plan/05` lists inventory and product-record ownership as open. Both decided in `docs/decisions.md`.
 - `docs/plan/02` and `11` treat Vrio Vault as the only vault and leave open who drives the loop. Superseded by the 2026-12-03 decisions.
 
-## Next steps (Phase 0, from `docs/plan/12-phase-0-test-plan.md`)
+## Phase 0 steps (from `docs/plan/12-phase-0-test-plan.md`)
 
-1. **Step 2 — local stack.** Docker Compose with DynamoDB Local and Postgres; scripts to start, stop and reset; a smoke test that reaches both.
-2. **Step 3 — money basics and test T1.** Money rules spec first (rounding, allocation order, currencies with 0 and 3 minor units), then the money type, allocation across invoices, golden files, and the mutant. Remove `passWithNoTests` from `vitest.config.ts`. Turn on mutation testing in CI.
-3. **Step 4 — interfaces.** Storage, vault stub (counts charges by idempotency key, can be slow, time out, fail), clock (simulated time).
-4. **Step 5 — tests T2, T3, T5** on both databases.
-5. Then a new AWS account in JB's organization for T7, T8, T10; then the decision memo.
+1. ~~Step 2: local stack.~~ Done.
+2. Step 3: money rules spec, money type, allocation, golden files, mutant; remove `passWithNoTests`; mutation testing in CI. **Paused for the inventory.** Proposed rules are in the session notes of 2026-12-03: amounts as `bigint`; fixed currency list from ISO 4217; largest-remainder splits; payer-named invoices first, then oldest due date; partial payment proportional across an invoice's lines (to confirm with JB's bookkeeper); round half away from zero for rates.
+3. Step 4: interfaces (storage, provider-neutral payment provider stub plus a Spreedly-shaped fake, clock).
+4. Step 5: tests T2, T3, T5 on both databases.
+5. Then a new AWS account in JB's organization for T7 (in us-east-2), T8, T10; then the decision memo.
 
 ## Still to write (documents, not blocking Phase 0)
 
