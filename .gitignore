@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+reports/
+.stryker-tmp/
+.aws-sam/
+_diag/
+.env
+.env.*
+.DS_Store
