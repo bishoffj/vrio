@@ -1,0 +1,7560 @@
+[
+ {
+  "path": "/alert/add",
+  "status": 500,
+  "finalPath": "/alert/add",
+  "heading": "",
+  "sections": [],
+  "fields": [],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/alert/edit/1",
+  "status": 200,
+  "finalPath": "/alert/edit/1",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Edit Alert Test Alert with Dimensions",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search",
+   "alert_name",
+   "column_id",
+   "alert_operator",
+   "alert_threshold",
+   "timeframe_id",
+   "timeframe_name",
+   "timeframe_type",
+   "timeframe_value",
+   "timeframe_operator",
+   "timeframe_number",
+   "timeframe_operator_value",
+   "timeframe_weekday_day",
+   "timeframe_weekday_operator",
+   "timeframe_monthday_day",
+   "timeframe_monthday_operator",
+   "timeframe_monthday_operator_value",
+   "timeframe_quarter_day",
+   "timeframe_quarter_operator",
+   "timeframe_year_day",
+   "timeframe_year_operator",
+   "timeframe_value_end",
+   "timeframe_operator_end",
+   "timeframe_number_end",
+   "timeframe_operator_value_end",
+   "timeframe_weekday_day_end",
+   "timeframe_weekday_operator_end",
+   "timeframe_monthday_day_end",
+   "timeframe_monthday_operator_end",
+   "timeframe_monthday_operator_value_end",
+   "timeframe_quarter_day_end",
+   "timeframe_quarter_operator_end",
+   "timeframe_year_day_end",
+   "timeframe_year_operator_end",
+   "alerts_users",
+   "ruleset_id",
+   "alerts_methods",
+   "alert_hour",
+   "alert_minumum",
+   "alert_minimum_column_id",
+   "alert_active",
+   "alert_description",
+   "alert_notes"
+  ],
+  "hiddenFields": 8,
+  "buttons": [
+   "Options",
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/alert",
+  "status": 200,
+  "finalPath": "/alert",
+  "heading": "Alert",
+  "sections": [
+   "Alert Details",
+   "Alert Name"
+  ],
+  "fields": [
+   "quick_search",
+   "alert_name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Alert Name",
+   "Report",
+   "Metric",
+   "Alert Threshold",
+   "Timeframe",
+   "Users",
+   "Type",
+   "Description",
+   "Status"
+  ]
+ },
+ {
+  "path": "/alert_event",
+  "status": 200,
+  "finalPath": "/alert_event",
+  "heading": "Triggered Event",
+  "sections": [
+   "General",
+   "Alert Name Date Triggered From Date Triggered To"
+  ],
+  "fields": [
+   "quick_search",
+   "alert_name",
+   "date_complete_from",
+   "date_complete_to"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Alert Name",
+   "Triggered Row",
+   "Notified Users"
+  ]
+ },
+ {
+  "path": "/analytics/add",
+  "status": 200,
+  "finalPath": "/err",
+  "heading": "403!",
+  "sections": [],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [
+   "Back to Dashboard",
+   "Or Go Back"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/analytics/edit/275",
+  "status": 200,
+  "finalPath": "/err",
+  "heading": "403!",
+  "sections": [],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [
+   "Back to Dashboard",
+   "Or Go Back"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/analytics",
+  "status": 200,
+  "finalPath": "/analytics",
+  "heading": "Analytics",
+  "sections": [
+   "Stock Reports",
+   "Saved Reports",
+   "Guided",
+   "Metrics"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": [
+   "ID",
+   "Name",
+   "Report",
+   "Details"
+  ]
+ },
+ {
+  "path": "/announcement",
+  "status": 200,
+  "finalPath": "/announcement",
+  "heading": "Announcement",
+  "sections": [
+   "Advanced Search",
+   "Announcement ID From Created Date To Created Date"
+  ],
+  "fields": [
+   "quick_search",
+   "task_id",
+   "tasks_date_created_from",
+   "tasks_date_created_to"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Date",
+   "Name",
+   "Description"
+  ]
+ },
+ {
+  "path": "/announcement/view/2023",
+  "status": 200,
+  "finalPath": "/err",
+  "heading": "404!",
+  "sections": [],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [
+   "Back to Dashboard",
+   "Or Go Back"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/apilog/edit/35221",
+  "status": 200,
+  "finalPath": "/apilog/edit/35221",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "35221"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/apilog",
+  "status": 200,
+  "finalPath": "/apilog",
+  "heading": "API Log",
+  "sections": [
+   "Search Fields"
+  ],
+  "fields": [
+   "quick_search",
+   "id",
+   "date_created_from",
+   "date_created_to",
+   "created_by"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Created by",
+   "Date Request",
+   "Date Response",
+   "URL",
+   "Response Code"
+  ]
+ },
+ {
+  "path": "/bin_profile/add",
+  "status": 200,
+  "finalPath": "/bin_profile/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Bin Profile"
+  ],
+  "fields": [
+   "quick_search",
+   "bin_profile_name",
+   "bin_profile_active",
+   "bin_profile_notes"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/bin_profile/edit/5",
+  "status": 200,
+  "finalPath": "/bin_profile/edit/5",
+  "heading": "Bin Profile : JB BIN Test",
+  "sections": [
+   "Bin Profile Details",
+   "Bins",
+   "Notes",
+   "Bins Add Bin",
+   "History"
+  ],
+  "fields": [
+   "quick_search",
+   "bin_profile_name",
+   "bin_profile_active",
+   "bin_profile_notes"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Options",
+   "Save",
+   "Bin Profile Details",
+   "Add Bin"
+  ],
+  "columns": [
+   "ID",
+   "Bin Number",
+   "Issuer",
+   "Card Type"
+  ]
+ },
+ {
+  "path": "/bin_profile",
+  "status": 200,
+  "finalPath": "/bin_profile",
+  "heading": "Bin Profile",
+  "sections": [
+   "Bin Profile Details",
+   "Bin Profile ID Name Active -- Select One --YesNo"
+  ],
+  "fields": [
+   "quick_search",
+   "bin_profile_id",
+   "bin_profile_name",
+   "bin_profile_active"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Bin Profile",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name",
+   "Status"
+  ]
+ },
+ {
+  "path": "/bin_profile/view/5",
+  "status": 200,
+  "finalPath": "/bin_profile/view/5",
+  "heading": "View Bin Profile : JB BIN Test",
+  "sections": [
+   "Bin Profile Details",
+   "Bins",
+   "Notes",
+   "History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": [
+   "ID",
+   "Bin Number",
+   "Issuer",
+   "Card Type"
+  ]
+ },
+ {
+  "path": "/bulk_update",
+  "status": 200,
+  "finalPath": "/bulk_update",
+  "heading": "Bulk Update",
+  "sections": [
+   "Details"
+  ],
+  "fields": [
+   "quick_search",
+   "bulk_update_type_id"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Created by",
+   "Type",
+   "Records",
+   "Result",
+   "Date created",
+   "Start date"
+  ]
+ },
+ {
+  "path": "/bulk_update/view/(no record found)",
+  "status": "skipped"
+ },
+ {
+  "path": "/campaign/add",
+  "status": 200,
+  "finalPath": "/campaign/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Campaign"
+  ],
+  "fields": [
+   "quick_search",
+   "campaign_name",
+   "payment_type_id",
+   "route_id",
+   "merchant_id",
+   "primary_campaign_category_id",
+   "secondary_campaign_category_id",
+   "campaign_active",
+   "fulfillment_router_id",
+   "fulfillment_connection_id",
+   "campaigns_shipping_profiles",
+   "campaign_shipping_profile_recurring",
+   "campaign_shipping_profile_restrict",
+   "campaigns_countries",
+   "campaigns_states",
+   "campaign_prepaid",
+   "campaign_payment_method_required",
+   "campaign_billing_fields_optional",
+   "campaign_group_transactions",
+   "campaign_refund_limit",
+   "bin_profile_id",
+   "fraud_connection_id",
+   "threeds_connection_id",
+   "address_validation_connection_id",
+   "tax_connection_id",
+   "tax_profile_id",
+   "order_responder_id",
+   "order_responder_delay",
+   "order_responder_group",
+   "order_auth_responder_id",
+   "shipped_responder_id",
+   "deliver_responder_id",
+   "shipment_address_updated_responder_id",
+   "void_responder_id",
+   "refund_responder_id",
+   "rma_responder_id",
+   "return_responder_id",
+   "partial_responder_id",
+   "campaign_cpa",
+   "campaign_pixel_type_id",
+   "campaign_pixel_block",
+   "order_abandoned_delay",
+   "campaign_checkout_confirm_url",
+   "campaigns_reward_profiles",
+   "campaign_notes",
+   "campaign_company_name",
+   "campaign_phone_number",
+   "campaign_responder_from_email",
+   "campaign_responder_from",
+   "campaign_responder_connection_id",
+   "campaign_sms_responder_connection_id",
+   "campaign_primary_font",
+   "campaign_secondary_font",
+   "campaign_logo_primary_file",
+   "campaign_logo_secondary_file",
+   "campaign_logo_icon_file",
+   "campaign_checkout_opt_in_text",
+   "campaign_checkout_title",
+   "campaign_checkout_google_tag_manager",
+   "campaign_checkout_terms",
+   "campaign_checkout_terms_url",
+   "campaign_checkout_privacy_policy_url",
+   "campaign_checkout_contact_url",
+   "campaign_phone_required",
+   "campaign_checkout_mobile_cart_display",
+   "campaign_phone_validate",
+   "campaign_checkout_editable",
+   "campaign_checkout_editable_override",
+   "campaign_auto_check_terms",
+   "campaign_customer_account",
+   "campaign_portal_restrict_orders",
+   "campaign_customer_account_responder_id"
+  ],
+  "hiddenFields": 20,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/campaign/edit/17",
+  "status": 200,
+  "finalPath": "/campaign/edit/17",
+  "heading": "Edit Campaign : Fuelarun.com",
+  "sections": [
+   "General",
+   "Processing",
+   "Items",
+   "Fulfillment",
+   "Branding",
+   "Responders",
+   "Checkout",
+   "Customer Portal",
+   "Loyalty",
+   "Marketing",
+   "Notes",
+   "Processing Method",
+   "Tax Settings",
+   "Fraud Prevention",
+   "3D Secure",
+   "Other Settings",
+   "Items Add Item",
+   "Domain",
+   "Colors",
+   "Fonts",
+   "Images",
+   "Responder Settings",
+   "Order Responders",
+   "Shipment Responders",
+   "Transaction Responders",
+   "Other Configuration",
+   "Terms",
+   "Reward Profile",
+   "Global Tracking",
+   "Override Tracking Add Tracking Configuration",
+   "Override Tracking",
+   "History"
+  ],
+  "fields": [
+   "quick_search",
+   "campaign_name",
+   "primary_campaign_category_id",
+   "secondary_campaign_category_id",
+   "campaign_active",
+   "payment_type_id",
+   "route_id",
+   "merchant_id",
+   "tax_connection_id",
+   "tax_profile_id",
+   "fraud_connection_id",
+   "threeds_connection_id",
+   "campaign_refund_limit",
+   "bin_profile_id",
+   "campaign_prepaid",
+   "campaign_payment_method_required",
+   "campaign_billing_fields_optional",
+   "campaign_group_transactions",
+   "fulfillment_router_id",
+   "fulfillment_connection_id",
+   "campaigns_shipping_profiles",
+   "campaign_shipping_profile_recurring",
+   "campaign_shipping_profile_restrict",
+   "campaigns_countries",
+   "campaigns_states",
+   "address_validation_connection_id",
+   "campaign_primary_color",
+   "campaign_secondary_color",
+   "campaign_checkout_header_color",
+   "campaign_checkout_footer_color",
+   "campaign_primary_font_color",
+   "campaign_secondary_font_color",
+   "campaign_portal_nav_font_color",
+   "campaign_portal_footer_font_color",
+   "campaign_primary_font",
+   "campaign_secondary_font",
+   "campaign_logo_primary_file",
+   "campaign_logo_secondary_file",
+   "campaign_logo_icon_file",
+   "campaign_responder_from_email",
+   "campaign_responder_from",
+   "campaign_responder_connection_id",
+   "campaign_sms_responder_connection_id",
+   "campaign_phone_number",
+   "order_responder_id",
+   "order_responder_group",
+   "order_responder_delay",
+   "order_auth_responder_id",
+   "partial_responder_id",
+   "rma_responder_id",
+   "return_responder_id",
+   "shipped_responder_id",
+   "deliver_responder_id",
+   "shipment_address_updated_responder_id",
+   "void_responder_id",
+   "refund_responder_id",
+   "campaign_company_name",
+   "campaign_checkout_title",
+   "campaign_checkout_confirm_url",
+   "campaign_checkout_type_id",
+   "campaign_checkout_style",
+   "campaign_checkout_upsell_offer_id",
+   "campaign_checkout_google_tag_manager",
+   "campaign_phone_required",
+   "campaign_checkout_mobile_cart_display",
+   "campaign_checkout_terms",
+   "campaign_auto_check_terms",
+   "campaign_checkout_terms_application",
+   "campaigns_terms_offers",
+   "campaign_checkout_terms_optional",
+   "campaign_checkout_terms_optional_application",
+   "campaigns_terms_optional_offers",
+   "campaign_checkout_opt_in_text",
+   "campaign_checkout_terms_url",
+   "campaign_checkout_privacy_policy_url",
+   "campaign_checkout_contact_url",
+   "campaigns_reward_profiles",
+   "order_abandoned_delay",
+   "campaign_cpa",
+   "campaign_pixel_type_id",
+   "campaign_pixel_block",
+   "campaign_notes"
+  ],
+  "hiddenFields": 14,
+  "buttons": [
+   "Options",
+   "Save",
+   "General",
+   "Add Item",
+   "Get Started Now!",
+   "Enable Now!",
+   "Add Tracking Configuration"
+  ],
+  "columns": [
+   "CID",
+   "Item",
+   "Campaign",
+   "Offers",
+   "Price",
+   "Actions",
+   "Checkout",
+   "Customer Portal",
+   "Responders",
+   "Current",
+   "ID",
+   "Tracking Key",
+   "Tracking Value",
+   "Weight",
+   "CPA",
+   "Pixel Type"
+  ]
+ },
+ {
+  "path": "/campaign",
+  "status": 200,
+  "finalPath": "/campaign",
+  "heading": "Campaign",
+  "sections": [
+   "Campaign Details"
+  ],
+  "fields": [
+   "quick_search",
+   "campaign_id",
+   "campaign_name",
+   "route_id",
+   "merchant_id",
+   "primary_campaign_category_id",
+   "secondary_campaign_category_id",
+   "campaign_active",
+   "fulfillment_router_id",
+   "campaigns_shipping_profiles",
+   "offer_id"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Bulk Update",
+   "Add Campaign",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name",
+   "Payment Type",
+   "Status"
+  ]
+ },
+ {
+  "path": "/campaign/view/17",
+  "status": 200,
+  "finalPath": "/campaign/view/17",
+  "heading": "View Campaign : Fuelarun.com",
+  "sections": [
+   "General",
+   "Processing",
+   "Tax Settings",
+   "Fraud Prevention",
+   "3D Secure",
+   "Other Settings",
+   "Items",
+   "Item Bundles",
+   "Fulfillment",
+   "Branding",
+   "Colors",
+   "Fonts",
+   "Images",
+   "Responders",
+   "Order Responders",
+   "Shipment Responders",
+   "Transaction Responders",
+   "Checkout",
+   "Other Configuration",
+   "Terms",
+   "Customer Portal",
+   "Loyalty",
+   "Marketing",
+   "Override Tracking",
+   "Notes",
+   "History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [
+   "Add Offers",
+   "Get Started Now!",
+   "Enable Now!"
+  ],
+  "columns": [
+   "CID",
+   "Item",
+   "Campaign",
+   "Offers",
+   "Price",
+   "Actions",
+   "ID",
+   "Offer ID",
+   "Name",
+   "Offer Type",
+   "Remove",
+   "Checkout",
+   "Customer Portal",
+   "Responders",
+   "Current",
+   "Tracking Key",
+   "Tracking Value",
+   "Weight",
+   "CPA",
+   "Pixel Type"
+  ]
+ },
+ {
+  "path": "/campaign_category/add",
+  "status": 200,
+  "finalPath": "/campaign_category/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Campaign category"
+  ],
+  "fields": [
+   "quick_search",
+   "campaign_category_name",
+   "campaign_category_notes"
+  ],
+  "hiddenFields": 3,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/campaign_category/edit/1",
+  "status": 200,
+  "finalPath": "/campaign_category/edit/1",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Edit Campaign category Ryan Example",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search",
+   "campaign_category_name",
+   "campaign_category_notes"
+  ],
+  "hiddenFields": 3,
+  "buttons": [
+   "Options",
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/campaign_category",
+  "status": 200,
+  "finalPath": "/campaign_category",
+  "heading": "Campaign Category",
+  "sections": [
+   "Campaign Category Details",
+   "Campaign Category ID Category Name"
+  ],
+  "fields": [
+   "quick_search",
+   "campaign_category_id",
+   "campaign_category_name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Campaign Category",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Category Name"
+  ]
+ },
+ {
+  "path": "/campaign_category/view/1",
+  "status": 200,
+  "finalPath": "/campaign_category/view/1",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Ryan Example",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/cancel_type/add",
+  "status": 200,
+  "finalPath": "/cancel_type/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New cancel type"
+  ],
+  "fields": [
+   "quick_search",
+   "cancel_type_name"
+  ],
+  "hiddenFields": 2,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/cancel_type/edit/12",
+  "status": 200,
+  "finalPath": "/cancel_type/edit/12",
+  "heading": "Processing...",
+  "sections": [
+   "Edit cancel type medicine made me sick"
+  ],
+  "fields": [
+   "quick_search",
+   "cancel_type_name"
+  ],
+  "hiddenFields": 2,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/cancel_type",
+  "status": 200,
+  "finalPath": "/cancel_type",
+  "heading": "Cancel Reason",
+  "sections": [
+   "View 25 25 50 75 100 200 Columns Name Apply Filters",
+   "Cancel type Details",
+   "Cancel type ID Name"
+  ],
+  "fields": [
+   "quick_search",
+   "cancel_type_id",
+   "cancel_type_name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Cancel Reason",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name"
+  ]
+ },
+ {
+  "path": "/cancel_type/view/12",
+  "status": 200,
+  "finalPath": "/cancel_type/view/12",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "Cancel Type medicine made me sick"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/cart/edit/(no record found)",
+  "status": "skipped"
+ },
+ {
+  "path": "/cart",
+  "status": 200,
+  "finalPath": "/cart",
+  "heading": "Cart",
+  "sections": [
+   "Search Fields",
+   "ID From To Token"
+  ],
+  "fields": [
+   "quick_search",
+   "connection_cart_id",
+   "date_created_from",
+   "date_created_to",
+   "connection_cart_token"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Cart ID",
+   "Created Date",
+   "Cart Token",
+   "Customer ID",
+   "Order ID",
+   "Ordered On"
+  ]
+ },
+ {
+  "path": "/charge",
+  "status": 200,
+  "finalPath": "/charge",
+  "heading": "Transaction",
+  "sections": [
+   "General",
+   "Billing Information",
+   "Tracking Information"
+  ],
+  "fields": [
+   "quick_search",
+   "date_complete_from",
+   "date_complete_to",
+   "date_scheduled_from",
+   "date_scheduled_to",
+   "date_ordered_from",
+   "date_ordered_to",
+   "customer_created_from",
+   "customer_created_to",
+   "order_id",
+   "customer_id",
+   "transaction_id",
+   "connection_transaction_id",
+   "transaction_status",
+   "transaction_success",
+   "payment_method",
+   "shipment_status",
+   "merchants",
+   "transaction_type",
+   "gateway_response_id",
+   "transaction_total",
+   "currency_id",
+   "transaction_cycle",
+   "transaction_attempt",
+   "card_bin",
+   "card_last_4",
+   "campaign",
+   "bill_address1",
+   "bill_city",
+   "bill_state",
+   "bill_zipcode",
+   "bill_country",
+   "tracking1",
+   "tracking2",
+   "tracking3",
+   "tracking4",
+   "tracking5",
+   "tracking6",
+   "tracking7",
+   "tracking8",
+   "tracking9",
+   "tracking10",
+   "tracking11",
+   "tracking12",
+   "tracking13",
+   "tracking14",
+   "tracking15",
+   "tracking16",
+   "tracking17",
+   "tracking18",
+   "tracking19",
+   "tracking20"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Bulk Update",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Customer",
+   "Type",
+   "Cycle",
+   "Attempt",
+   "Result",
+   "Merchant ID",
+   "Gateway Response Description",
+   "Total",
+   "Date Scheduled",
+   "Date Complete"
+  ]
+ },
+ {
+  "path": "/chargeback/edit/(no record found)",
+  "status": "skipped"
+ },
+ {
+  "path": "/chargeback",
+  "status": 200,
+  "finalPath": "/chargeback",
+  "heading": "Processing...",
+  "sections": [
+   "General",
+   "Add / Edit Columns"
+  ],
+  "fields": [
+   "quick_search",
+   "date_posted_from",
+   "date_posted_to",
+   "chargeback_status",
+   "show_connection_id",
+   "show_chargeback_mid",
+   "show_connection_chargeback_id",
+   "show_chargeback_order_id",
+   "show_transaction_id",
+   "show_chargeback_total",
+   "show_date_post",
+   "show_date_transaction"
+  ],
+  "hiddenFields": 5,
+  "buttons": [
+   "Apply",
+   "\u00d7"
+  ],
+  "columns": [
+   "ID",
+   "Connection",
+   "Merchant",
+   "Connection Chargeback ID",
+   "Chargeback Order ID",
+   "CRM Transaction ID",
+   "Chargeback Total",
+   "Date Posted",
+   "Date Transaction",
+   "Export"
+  ]
+ },
+ {
+  "path": "/chargeback/view/(no record found)",
+  "status": "skipped"
+ },
+ {
+  "path": "/cohort/add",
+  "status": 200,
+  "finalPath": "/cohort/add",
+  "heading": "Processing...",
+  "sections": [
+   "Save cohort"
+  ],
+  "fields": [
+   "quick_search",
+   "cohort_name",
+   "add_to_dashboard",
+   "cohort_limit",
+   "cohort_order_by",
+   "cohort_sort",
+   "dashboards_cohorts",
+   "add_to_marketing_list",
+   "marketing_connection_id",
+   "connections_marketing_list_id",
+   "list_name",
+   "automate",
+   "frequency",
+   "frequency_weekday",
+   "frequency_monthday",
+   "frequency_hour",
+   "delete_customers",
+   "cohort_notes"
+  ],
+  "hiddenFields": 4,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/cohort/edit/2",
+  "status": 200,
+  "finalPath": "/cohort/edit/2",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Edit Cohort All Active - 27598 Options View Delete",
+   "Edit Cohort All Active - 27598",
+   "Revision History Deleted User Jun 21 2024 12:34 pm",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search",
+   "cohort_name",
+   "add_to_dashboard",
+   "cohort_limit",
+   "cohort_order_by",
+   "cohort_sort",
+   "dashboards_cohorts",
+   "cohort_notes"
+  ],
+  "hiddenFields": 3,
+  "buttons": [
+   "Options",
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/cohort",
+  "status": 200,
+  "finalPath": "/cohort",
+  "heading": "Cohort",
+  "sections": [
+   "Cohort Details",
+   "Type -- Select Type --customer Name"
+  ],
+  "fields": [
+   "quick_search",
+   "cohort_type",
+   "cohort_name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Cohort type",
+   "Cohort Name",
+   "Dashboards"
+  ]
+ },
+ {
+  "path": "/connection/add",
+  "status": 200,
+  "finalPath": "/connection/add",
+  "heading": "Connection Categories",
+  "sections": [
+   "Fulfillment",
+   "Chargeback Representment",
+   "Fraud Prevention",
+   "Dunning",
+   "Communication",
+   "Billing",
+   "Marketing",
+   "Tax",
+   "Address Validation",
+   "Other",
+   "3DS",
+   "Connect Now Connect Now Connect Now Connect Now Connect Now",
+   "Connect Now Connect Now Connect Now",
+   "Connect Now Connect Now",
+   "Connect Now"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [
+   "Connect Now"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/connection/edit/18",
+  "status": 200,
+  "finalPath": "/connection/edit/18",
+  "heading": "Edit : My Woo",
+  "sections": [
+   "Details",
+   "Sync",
+   "History",
+   "History laura@vrio.com Oct 07 2024 2:46 pm"
+  ],
+  "fields": [
+   "quick_search",
+   "connection_name",
+   "connection_api_key_1",
+   "connection_api_key_2",
+   "connection_api_key_3",
+   "connection_api_key_5",
+   "connection_api_key_6",
+   "connection_active",
+   "id"
+  ],
+  "hiddenFields": 2,
+  "buttons": [
+   "Options",
+   "Save",
+   "Details"
+  ],
+  "columns": [
+   "ID",
+   "Item",
+   "Product Id",
+   "Offers",
+   "Status",
+   "Last Modified On",
+   "Sync Select All"
+  ]
+ },
+ {
+  "path": "/connection",
+  "status": 200,
+  "finalPath": "/connection",
+  "heading": "Connection",
+  "sections": [
+   "Connection Details"
+  ],
+  "fields": [
+   "quick_search",
+   "connection_id",
+   "connection_type_id",
+   "connection_name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Connection",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Connection Type",
+   "Connection Category",
+   "Connection Name",
+   "Status"
+  ]
+ },
+ {
+  "path": "/connection/view/18",
+  "status": 200,
+  "finalPath": "/connection/view/18",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "laura@vrio.com Oct 07 2024 2:46 pm"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/counter/add",
+  "status": 500,
+  "finalPath": "/counter/add",
+  "heading": "",
+  "sections": [],
+  "fields": [],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/counter/edit/51",
+  "status": 200,
+  "finalPath": "/counter/edit/51",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Edit Counter Todays Initial Sales Options Delete",
+   "Edit Counter Todays Initial Sales",
+   "Revision History csm@sublytics.com Dec 13 2024 11:02 am",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search",
+   "counter_name",
+   "counter_description",
+   "timeframe_id",
+   "timeframe_name",
+   "timeframe_type",
+   "timeframe_value",
+   "timeframe_operator",
+   "timeframe_number",
+   "timeframe_operator_value",
+   "timeframe_weekday_day",
+   "timeframe_weekday_operator",
+   "timeframe_monthday_day",
+   "timeframe_monthday_operator",
+   "timeframe_monthday_operator_value",
+   "timeframe_quarter_day",
+   "timeframe_quarter_operator",
+   "timeframe_year_day",
+   "timeframe_year_operator",
+   "timeframe_value_end",
+   "timeframe_operator_end",
+   "timeframe_number_end",
+   "timeframe_operator_value_end",
+   "timeframe_weekday_day_end",
+   "timeframe_weekday_operator_end",
+   "timeframe_monthday_day_end",
+   "timeframe_monthday_operator_end",
+   "timeframe_monthday_operator_value_end",
+   "timeframe_quarter_day_end",
+   "timeframe_quarter_operator_end",
+   "timeframe_year_day_end",
+   "timeframe_year_operator_end",
+   "counter_date_filter",
+   "column_id",
+   "ruleset_id",
+   "dashboards_counters",
+   "counter_notes"
+  ],
+  "hiddenFields": 10,
+  "buttons": [
+   "Options",
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/counter",
+  "status": 200,
+  "finalPath": "/counter",
+  "heading": "Counter",
+  "sections": [
+   "Counter Details",
+   "Counter Name"
+  ],
+  "fields": [
+   "quick_search",
+   "counter_name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Counter Name",
+   "Description",
+   "Date Operator",
+   "Timeframe",
+   "Metric",
+   "Dashboards",
+   "Type"
+  ]
+ },
+ {
+  "path": "/customer/add",
+  "status": 200,
+  "finalPath": "/customer/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Customer"
+  ],
+  "fields": [
+   "quick_search",
+   "connection_id",
+   "first_name",
+   "last_name",
+   "email",
+   "phone",
+   "birthday",
+   "gender",
+   "pronoun_id",
+   "is_blacklist",
+   "is_fraud",
+   "customer_notes"
+  ],
+  "hiddenFields": 25,
+  "buttons": [
+   "Generate Customer Email / Phone",
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/customer/edit/(no record found)",
+  "status": "skipped"
+ },
+ {
+  "path": "/customer",
+  "status": 200,
+  "finalPath": "/customer",
+  "heading": "Customer",
+  "sections": [
+   "Order Information",
+   "Shipping Information",
+   "Billing Information",
+   "Order Tracking Information",
+   "Date Options"
+  ],
+  "fields": [
+   "quick_search",
+   "date_created",
+   "date_created_from",
+   "date_created_to",
+   "date_modified_from",
+   "date_modified_to",
+   "customer_id",
+   "connection_customer_id",
+   "order_id",
+   "order_offer_id",
+   "transaction_id",
+   "first_name",
+   "last_name",
+   "email",
+   "phone",
+   "ip_address",
+   "offer_id",
+   "campaign_id",
+   "status_type_id",
+   "transaction_type_id",
+   "discount_code",
+   "ship_address",
+   "ship_city",
+   "ship_state",
+   "ship_zipcode",
+   "ship_country",
+   "shipment_id",
+   "shipment_rma",
+   "shipment_status",
+   "rma_status",
+   "shipment_tracking_id",
+   "bill_address1",
+   "bill_city",
+   "bill_state",
+   "bill_zipcode",
+   "bill_country",
+   "merchant_id",
+   "recent_transaction_cycle",
+   "card_bin",
+   "card_last_4",
+   "is_blacklist",
+   "is_recurring",
+   "is_test",
+   "has_transaction",
+   "transaction_declined",
+   "transaction_cycle",
+   "otracking1",
+   "otracking2",
+   "otracking3",
+   "otracking4",
+   "otracking5",
+   "otracking6",
+   "otracking7",
+   "otracking8",
+   "otracking9",
+   "otracking10",
+   "otracking11",
+   "otracking12",
+   "otracking13",
+   "otracking14",
+   "otracking15",
+   "otracking16",
+   "otracking17",
+   "otracking18",
+   "otracking19",
+   "otracking20",
+   "order_date_created",
+   "order_date_created_from",
+   "order_date_created_to",
+   "order_date_ordered",
+   "order_date_ordered_from",
+   "order_date_ordered_to",
+   "transaction_date_complete",
+   "transaction_date_complete_from",
+   "transaction_date_complete_to",
+   "shipment_date_created",
+   "shipment_date_created_from",
+   "shipment_date_created_to",
+   "id"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Bulk Add",
+   "Add Customer",
+   "Edit Selected",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Created Date",
+   "Customer ID",
+   "Customer",
+   "Email",
+   "Active Subscriptions",
+   "Successful Sales",
+   "Total Revenue (USD)"
+  ]
+ },
+ {
+  "path": "/customer/view/(no record found)",
+  "status": "skipped"
+ },
+ {
+  "path": "/customer_balance",
+  "status": 202,
+  "finalPath": "/auth/login",
+  "heading": "",
+  "sections": [],
+  "fields": [],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/dashboard/add",
+  "status": 200,
+  "finalPath": "/dashboard/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Dashboard"
+  ],
+  "fields": [
+   "quick_search",
+   "dashboard_name",
+   "dashboard_description",
+   "dashboards_counters",
+   "dashboards_widgets",
+   "dashboards_cohorts",
+   "dashboard_active",
+   "dashboard_notes"
+  ],
+  "hiddenFields": 3,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/dashboard/edit/(no record found)",
+  "status": "skipped"
+ },
+ {
+  "path": "/dashboard",
+  "status": 200,
+  "finalPath": "/dashboard",
+  "heading": "Dashboard",
+  "sections": [
+   "Dashboard Details",
+   "Dashboard Name"
+  ],
+  "fields": [
+   "quick_search",
+   "dashboard_name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Dashboard",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Dashboard Name",
+   "Description",
+   "Type"
+  ]
+ },
+ {
+  "path": "/discount/add",
+  "status": 200,
+  "finalPath": "/discount/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Discount"
+  ],
+  "fields": [
+   "quick_search",
+   "discount_name",
+   "discount_type_id",
+   "discount_application_type_id",
+   "shipping_only",
+   "discount_category_id",
+   "discount_category_name",
+   "discount_code",
+   "discount_description",
+   "discount_active",
+   "discounts_offers",
+   "discounts_items",
+   "discount_expiration_date",
+   "discount_one_per_customer",
+   "discount_usage_limit",
+   "discount_notes"
+  ],
+  "hiddenFields": 5,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/discount/edit/14",
+  "status": 200,
+  "finalPath": "/discount/edit/14",
+  "heading": "Edit discount : OPC Test",
+  "sections": [
+   "Discount Details",
+   "Configuration",
+   "Restrictions",
+   "Notes",
+   "History"
+  ],
+  "fields": [
+   "quick_search",
+   "discount_category_name",
+   "discount_name",
+   "discount_type_id",
+   "discount_application_type_id",
+   "shipping_only",
+   "discount_category_id",
+   "discount_code",
+   "discount_description",
+   "discount_active",
+   "discount_cycle_type_id",
+   "discount_cycle_percentage",
+   "discount_cycle_flat_rate",
+   "discounts_offers",
+   "discounts_items",
+   "discount_expiration_date",
+   "discount_one_per_customer",
+   "discount_usage_limit",
+   "discount_notes"
+  ],
+  "hiddenFields": 9,
+  "buttons": [
+   "Options",
+   "Save",
+   "Discount Details"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/discount",
+  "status": 200,
+  "finalPath": "/discount",
+  "heading": "Discount",
+  "sections": [
+   "Discount Details"
+  ],
+  "fields": [
+   "quick_search",
+   "discount_id",
+   "discount_name",
+   "discount_type_id",
+   "discount_category_id",
+   "discount_code",
+   "discount_active",
+   "discounts_offers",
+   "discounts_items"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Discount",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name",
+   "Discount Cycle Type",
+   "Discount Application Type",
+   "Shipping Only",
+   "Category",
+   "Discount Code",
+   "Discount Description",
+   "Offers",
+   "Items",
+   "Status"
+  ]
+ },
+ {
+  "path": "/discount/view/14",
+  "status": 200,
+  "finalPath": "/discount/view/14",
+  "heading": "View discount : OPC Test",
+  "sections": [
+   "Discount Details",
+   "Configuration",
+   "Restrictions",
+   "Notes",
+   "History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": [
+   "ID",
+   "Cycle Number",
+   "Discount Value Type",
+   "Discount",
+   "Discount Flat Rate",
+   "Final",
+   "Status"
+  ]
+ },
+ {
+  "path": "/discount_category/add",
+  "status": 200,
+  "finalPath": "/discount_category/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Discount category"
+  ],
+  "fields": [
+   "quick_search",
+   "discount_category_name",
+   "discount_category_notes"
+  ],
+  "hiddenFields": 3,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/discount_category/edit/2",
+  "status": 200,
+  "finalPath": "/discount_category/edit/2",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Edit Discount category Seasonal Promotion",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search",
+   "discount_category_name",
+   "discount_category_notes"
+  ],
+  "hiddenFields": 3,
+  "buttons": [
+   "Options",
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/discount_category",
+  "status": 200,
+  "finalPath": "/discount_category",
+  "heading": "Discount Category",
+  "sections": [
+   "Discount Category Details",
+   "Discount category ID Category Name"
+  ],
+  "fields": [
+   "quick_search",
+   "discount_category_id",
+   "discount_category_name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Discount Category",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Category Name"
+  ]
+ },
+ {
+  "path": "/discount_category/view/2",
+  "status": 200,
+  "finalPath": "/discount_category/view/2",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Seasonal Promotion",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/dunning/add",
+  "status": 200,
+  "finalPath": "/dunning/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New dunning"
+  ],
+  "fields": [
+   "quick_search",
+   "dunning_name",
+   "dunning_discount_sticky",
+   "dunning_original_attempt_date",
+   "dunnings_codes",
+   "dunning_active",
+   "dunning_notes"
+  ],
+  "hiddenFields": 2,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/dunning/edit/4",
+  "status": 200,
+  "finalPath": "/dunning/edit/4",
+  "heading": "Edit Dunning Schedule : Failed Payment Recapture - Strategy C",
+  "sections": [
+   "Dunning Details",
+   "Configuration",
+   "Notes",
+   "Configuration Add Attempt",
+   "History"
+  ],
+  "fields": [
+   "quick_search",
+   "dunning_name",
+   "dunning_discount_sticky",
+   "dunning_original_attempt_date",
+   "dunnings_codes",
+   "dunning_active",
+   "dunning_notes"
+  ],
+  "hiddenFields": 2,
+  "buttons": [
+   "Options",
+   "Save",
+   "Dunning Details",
+   "Add Attempt"
+  ],
+  "columns": [
+   "ID",
+   "Attempt Number",
+   "Choose Trigger",
+   "Discount Percentage",
+   "Merchant",
+   "Responder"
+  ]
+ },
+ {
+  "path": "/dunning",
+  "status": 200,
+  "finalPath": "/dunning",
+  "heading": "Dunning Schedule",
+  "sections": [
+   "Dunning Details",
+   "Dunning ID Name"
+  ],
+  "fields": [
+   "quick_search",
+   "dunning_id",
+   "dunning_name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Dunning Schedule",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name",
+   "Cycles",
+   "Enforce Discount",
+   "Status"
+  ]
+ },
+ {
+  "path": "/dunning/view/4",
+  "status": 200,
+  "finalPath": "/dunning/view/4",
+  "heading": "View dunning : Failed Payment Recapture - Strategy C",
+  "sections": [
+   "Dunning Details",
+   "Configuration",
+   "Notes",
+   "History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": [
+   "ID",
+   "Attempt Number",
+   "Choose Trigger",
+   "Discount Percentage",
+   "Merchant",
+   "Responder"
+  ]
+ },
+ {
+  "path": "/export",
+  "status": 200,
+  "finalPath": "/export",
+  "heading": "Export",
+  "sections": [
+   "Export Details",
+   "Export Name"
+  ],
+  "fields": [
+   "quick_search",
+   "export_name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Export Name",
+   "Date created",
+   "Start date",
+   "Created by",
+   "Export Download"
+  ]
+ },
+ {
+  "path": "/fulfillment_router/add",
+  "status": 200,
+  "finalPath": "/fulfillment_router/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Fulfillment Router"
+  ],
+  "fields": [
+   "quick_search",
+   "fulfillment_router_name",
+   "fulfillment_router_active",
+   "fulfillment_router_notes"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/fulfillment_router/edit/1",
+  "status": 200,
+  "finalPath": "/fulfillment_router/edit/1",
+  "heading": "Fulfillment Router : Router Example 1",
+  "sections": [
+   "Details",
+   "Configuration",
+   "Notes",
+   "Configuration Add Record",
+   "History"
+  ],
+  "fields": [
+   "quick_search",
+   "fulfillment_router_name",
+   "fulfillment_router_active",
+   "fulfillment_router_notes"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Options",
+   "Save",
+   "Details",
+   "Add Record"
+  ],
+  "columns": [
+   "ID",
+   "Country",
+   "State",
+   "Fulfillment Connection"
+  ]
+ },
+ {
+  "path": "/fulfillment_router",
+  "status": 200,
+  "finalPath": "/fulfillment_router",
+  "heading": "Fulfillment Router",
+  "sections": [
+   "Fulfillment Router Details",
+   "Fulfillment Router ID Name Active -- Select One --YesNo"
+  ],
+  "fields": [
+   "quick_search",
+   "fulfillment_router_id",
+   "fulfillment_router_name",
+   "fulfillment_router_active"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Fulfillment Router",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name",
+   "Status"
+  ]
+ },
+ {
+  "path": "/fulfillment_router/view/1",
+  "status": 200,
+  "finalPath": "/fulfillment_router/view/1",
+  "heading": "Router Example 1",
+  "sections": [
+   "Details",
+   "Configuration",
+   "Notes",
+   "History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": [
+   "ID",
+   "Country",
+   "State",
+   "Fulfillment Connection"
+  ]
+ },
+ {
+  "path": "/gateway/edit/68",
+  "status": 200,
+  "finalPath": "/gateway/edit/68",
+  "heading": "Gateway : Paymend",
+  "sections": [
+   "Gateway Codes",
+   "History",
+   "History History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 3,
+  "buttons": [
+   "Save",
+   "Gateway Codes",
+   "no"
+  ],
+  "columns": [
+   "ID",
+   "Code",
+   "Description",
+   "Hard Decline"
+  ]
+ },
+ {
+  "path": "/gateway",
+  "status": 200,
+  "finalPath": "/gateway",
+  "heading": "Gateway",
+  "sections": [],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Gateway Name",
+   "Hard Decline Configurable"
+  ]
+ },
+ {
+  "path": "/gift_card/add",
+  "status": 200,
+  "finalPath": "/gift_card/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Gift Card"
+  ],
+  "fields": [
+   "quick_search",
+   "gift_card_total",
+   "date_expire",
+   "gift_card_notes",
+   "gift_card_active"
+  ],
+  "hiddenFields": 3,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/gift_card/edit/3",
+  "status": 200,
+  "finalPath": "/gift_card/edit/3",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "Usage",
+   "History",
+   "Edit gift card 3 : Balance : 0",
+   "Gift Card Usage",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search",
+   "gift_card_total",
+   "date_expire",
+   "gift_card_notes",
+   "gift_card_active"
+  ],
+  "hiddenFields": 2,
+  "buttons": [
+   "Cancel",
+   "Submit",
+   "\u00d7"
+  ],
+  "columns": [
+   "ID",
+   "Customer",
+   "Created On"
+  ]
+ },
+ {
+  "path": "/gift_card",
+  "status": 200,
+  "finalPath": "/gift_card",
+  "heading": "Gift Card",
+  "sections": [
+   "Gift Card Details",
+   "Gift Card ID Gift Card Code Active -- Select One --YesNo"
+  ],
+  "fields": [
+   "quick_search",
+   "gift_card_id",
+   "gift_card_code",
+   "gift_card_active"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Gift Card",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Customer",
+   "Gift Card Code",
+   "Gift Card Limit",
+   "Gift Card Balance",
+   "Gift Card Expiration",
+   "Status"
+  ]
+ },
+ {
+  "path": "/gift_card/view/3",
+  "status": 200,
+  "finalPath": "/gift_card/view/3",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "Usage",
+   "History",
+   "Gift Card Usage",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [
+   "\u00d7"
+  ],
+  "columns": [
+   "ID",
+   "Customer",
+   "Created On"
+  ]
+ },
+ {
+  "path": "/group/add",
+  "status": 200,
+  "finalPath": "/group/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Group"
+  ],
+  "fields": [
+   "quick_search",
+   "name",
+   "description",
+   "company_permission_level_id",
+   "payment_permission_level_id",
+   "customer_permission_level_id",
+   "order_permission_level_id",
+   "campaign_permission_level_id",
+   "merchant_permission_level_id",
+   "merchant_group_permission_level_id",
+   "order_offer_permission_level_id",
+   "transaction_permission_level_id",
+   "refund_permission_level_id",
+   "bin_profile_permission_level_id",
+   "tax_profile_permission_level_id",
+   "shipping_profile_permission_level_id",
+   "fulfillment_router_permission_level_id",
+   "chargeback_permission_level_id",
+   "item_permission_level_id",
+   "tag_permission_level_id",
+   "offer_permission_level_id",
+   "discount_permission_level_id",
+   "upsell_profile_permission_level_id",
+   "quantity_discount_permission_level_id",
+   "gift_card_permission_level_id",
+   "store_credit_permission_level_id",
+   "promotional_profile_permission_level_id",
+   "reward_profile_permission_level_id",
+   "dunning_permission_level_id",
+   "product_permission_level_id",
+   "shipment_permission_level_id",
+   "return_profile_permission_level_id",
+   "responder_permission_level_id",
+   "route_permission_level_id",
+   "api_permission_level_id",
+   "timeframe_permission_level_id",
+   "tracker_permission_level_id",
+   "user_group_permission_level_id",
+   "group_id",
+   "user_permission_level_id",
+   "user_password_permission_level_id",
+   "user_id",
+   "dashboard_permission_level_id",
+   "dashboard_id",
+   "report_permission_level_id",
+   "report_id",
+   "widget_permission_level_id",
+   "widget_id",
+   "counter_permission_level_id",
+   "counter_id",
+   "alert_permission_level_id",
+   "alert_id",
+   "schedule_permission_level_id",
+   "schedule_id",
+   "ruleset_permission_level_id",
+   "ruleset_id",
+   "cohort_permission_level_id",
+   "cohort_id",
+   "connection_permission_level_id",
+   "connection_type_id",
+   "view_user_permission_level_id",
+   "view_group_permission_level_id",
+   "view_as_group_id"
+  ],
+  "hiddenFields": 2,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/group/edit/6",
+  "status": 200,
+  "finalPath": "/group/edit/6",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Edit Group API Order Process Options Delete",
+   "Edit Group API Order Process",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search",
+   "name",
+   "description",
+   "company_permission_level_id",
+   "payment_permission_level_id",
+   "customer_permission_level_id",
+   "order_permission_level_id",
+   "campaign_permission_level_id",
+   "merchant_permission_level_id",
+   "merchant_group_permission_level_id",
+   "order_offer_permission_level_id",
+   "transaction_permission_level_id",
+   "refund_permission_level_id",
+   "bin_profile_permission_level_id",
+   "tax_profile_permission_level_id",
+   "shipping_profile_permission_level_id",
+   "fulfillment_router_permission_level_id",
+   "chargeback_permission_level_id",
+   "item_permission_level_id",
+   "tag_permission_level_id",
+   "offer_permission_level_id",
+   "discount_permission_level_id",
+   "upsell_profile_permission_level_id",
+   "quantity_discount_permission_level_id",
+   "gift_card_permission_level_id",
+   "store_credit_permission_level_id",
+   "promotional_profile_permission_level_id",
+   "reward_profile_permission_level_id",
+   "dunning_permission_level_id",
+   "product_permission_level_id",
+   "shipment_permission_level_id",
+   "return_profile_permission_level_id",
+   "responder_permission_level_id",
+   "route_permission_level_id",
+   "api_permission_level_id",
+   "timeframe_permission_level_id",
+   "tracker_permission_level_id",
+   "user_group_permission_level_id",
+   "group_id",
+   "user_permission_level_id",
+   "user_password_permission_level_id",
+   "user_id",
+   "dashboard_permission_level_id",
+   "dashboard_id",
+   "report_permission_level_id",
+   "report_id",
+   "widget_permission_level_id",
+   "widget_id",
+   "counter_permission_level_id",
+   "counter_id",
+   "alert_permission_level_id",
+   "alert_id",
+   "schedule_permission_level_id",
+   "schedule_id",
+   "ruleset_permission_level_id",
+   "ruleset_id",
+   "cohort_permission_level_id",
+   "cohort_id",
+   "connection_permission_level_id",
+   "connection_type_id",
+   "view_user_permission_level_id",
+   "view_group_permission_level_id",
+   "view_as_group_id"
+  ],
+  "hiddenFields": 2,
+  "buttons": [
+   "Options",
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/group",
+  "status": 200,
+  "finalPath": "/group",
+  "heading": "Group",
+  "sections": [
+   "Group Details",
+   "Group ID Name of Group"
+  ],
+  "fields": [
+   "quick_search",
+   "id",
+   "name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Group",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name of Group",
+   "Description",
+   "Locked"
+  ]
+ },
+ {
+  "path": "/group/view/6",
+  "status": 200,
+  "finalPath": "/group/view/6",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/image/add",
+  "status": 200,
+  "finalPath": "/offer/edit/45",
+  "heading": "Edit Offer : Commerce Cloud Offer Cycle",
+  "sections": [
+   "Offer Details",
+   "Configuration",
+   "Settings",
+   "Responders",
+   "Reporting Labels",
+   "Gift Details",
+   "Upsell Details",
+   "Swap Options",
+   "Other",
+   "Notes",
+   "Configuration - Custom Offer Add Cycle",
+   "Configuration - Custom Offer",
+   "Swap Options Add Swap Option",
+   "History"
+  ],
+  "fields": [
+   "quick_search",
+   "offer_name",
+   "offer_title",
+   "offer_description",
+   "offer_type_id",
+   "dunning_id",
+   "offer_image_file",
+   "offer_active",
+   "offer_one_per_customer",
+   "offer_one_per_customer_period",
+   "offer_one_per_card",
+   "offer_global",
+   "offer_discount_exclude",
+   "offer_pause",
+   "offer_add_shipment",
+   "offer_frequency_editable",
+   "offers_timeframes",
+   "expired_timeframe_id",
+   "offer_loop_cycles",
+   "initial_charge_responder_id",
+   "cancel_responder_id",
+   "reactivate_responder_id",
+   "pause_responder_id",
+   "unpause_responder_id",
+   "expired_responder_id",
+   "expired_reminder_responder_id",
+   "shipped_responder_id",
+   "rma_responder_id",
+   "return_responder_id",
+   "decline_responder_id",
+   "offer_code",
+   "primary_offer_category_id",
+   "secondary_offer_category_id",
+   "offer_giftable",
+   "gift_responder_id",
+   "claimed_gift_responder_id",
+   "claimed_giftor_responder_id",
+   "offer_upsell",
+   "offer_upsell_global",
+   "offer_upsell_quantity_discount_id",
+   "offer_upsell_title",
+   "offer_upsell_description",
+   "offer_upsell_image_file",
+   "offer_upsell_parent_price",
+   "upsell_profile_id",
+   "offers_upsells",
+   "post_upsell_profile_id",
+   "offers_post_upsells",
+   "recurring_upsell_profile_id",
+   "offers_recurring_upsells",
+   "offer_url",
+   "offer_terms",
+   "offer_cancel_postback_url",
+   "offer_reactivate_postback_url",
+   "offer_expire_postback_url",
+   "offer_notes"
+  ],
+  "hiddenFields": 8,
+  "buttons": [
+   "Options",
+   "Save",
+   "Offer Details",
+   "Add Cycle",
+   "Add Swap Option"
+  ],
+  "columns": [
+   "ID",
+   "Cycle Number",
+   "Item",
+   "Price",
+   "Charge Frequency",
+   "Final Cycle",
+   "Shipping Price",
+   "Charge Reminder Responder",
+   "Is Trial",
+   "Status",
+   "Swap Offer",
+   "Swap Offer Type",
+   "Description"
+  ]
+ },
+ {
+  "path": "/item/add",
+  "status": 200,
+  "finalPath": "/item/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Item",
+   "General",
+   "Pricing",
+   "Warehouse Information",
+   "Stock Information"
+  ],
+  "fields": [
+   "quick_search",
+   "item_name",
+   "item_category_id",
+   "item_category_name",
+   "item_category_description",
+   "item_category_tags",
+   "item_description",
+   "item_image_file",
+   "item_tags",
+   "item_tax_code",
+   "item_active",
+   "item_price",
+   "item_msrp",
+   "item_cost",
+   "connection_id",
+   "item_shippable",
+   "item_sku",
+   "item_weight",
+   "item_upc",
+   "item_quantity",
+   "out_of_stock_block",
+   "item_turnaround_time",
+   "item_additional_description",
+   "item_ingredients",
+   "item_video",
+   "item_sales_page",
+   "item_perishable",
+   "item_additional_details_1",
+   "item_additional_details_2",
+   "item_additional_details_3",
+   "item_additional_details_4",
+   "item_additional_details_5",
+   "item_notes"
+  ],
+  "hiddenFields": 12,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/item/edit/62",
+  "status": 200,
+  "finalPath": "/item/edit/62",
+  "heading": "Edit Item : Test Item - $10.01",
+  "sections": [
+   "General",
+   "Pricing",
+   "Campaigns",
+   "Fulfillment",
+   "Variants",
+   "Images",
+   "Category & Tags",
+   "Swap Options",
+   "Data Sync",
+   "Other",
+   "Notes",
+   "Campaigns Add to Campaign",
+   "Options",
+   "Options Add Option",
+   "Current Variations",
+   "Other Images Add More Images",
+   "Other Images",
+   "Swap Options Add Swap Option",
+   "Default Offer",
+   "History"
+  ],
+  "fields": [
+   "quick_search",
+   "item_name",
+   "item_description",
+   "item_active",
+   "item_price",
+   "item_msrp",
+   "item_cost",
+   "item_shippable",
+   "connection_id",
+   "item_sku",
+   "item_weight",
+   "item_upc",
+   "item_quantity",
+   "out_of_stock_block",
+   "item_turnaround_time",
+   "item_image_file",
+   "item_category_id",
+   "item_category_name",
+   "item_category_description",
+   "item_category_tags",
+   "item_tags",
+   "default_offer_id",
+   "item_tax_code",
+   "item_additional_description",
+   "item_ingredients",
+   "item_video",
+   "item_sales_page",
+   "item_perishable",
+   "item_additional_details_1",
+   "item_additional_details_2",
+   "item_additional_details_3",
+   "item_additional_details_4",
+   "item_additional_details_5",
+   "item_notes"
+  ],
+  "hiddenFields": 13,
+  "buttons": [
+   "Options",
+   "Save",
+   "General",
+   "Add to Campaign",
+   "Add Option",
+   "Add More Images",
+   "Add Swap Option"
+  ],
+  "columns": [
+   "CID",
+   "Item",
+   "Campaign",
+   "Offers",
+   "Price",
+   "Actions",
+   "ID",
+   "Name",
+   "Values",
+   "Current Stock",
+   "SKU",
+   "Sale Price",
+   "MSRP",
+   "Cost of Goods",
+   "Weight (ounces)",
+   "UPC",
+   "Swap Item",
+   "Swap Item Type",
+   "Description",
+   "Store Connection",
+   "Product Id",
+   "Status",
+   "Last Modified On"
+  ]
+ },
+ {
+  "path": "/item",
+  "status": 200,
+  "finalPath": "/item",
+  "heading": "Item",
+  "sections": [
+   "Item Details"
+  ],
+  "fields": [
+   "quick_search",
+   "item_id",
+   "item_name",
+   "item_sku",
+   "item_upc",
+   "connection_id",
+   "item_category_id",
+   "item_tags",
+   "item_active"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Bulk Update",
+   "Add Item",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name",
+   "Category",
+   "Fulfillment Connection",
+   "Is Shippable",
+   "SKU",
+   "Current Stock",
+   "Status"
+  ]
+ },
+ {
+  "path": "/item/view/62",
+  "status": 200,
+  "finalPath": "/item/view/62",
+  "heading": "View Item : Test Item - $10.01",
+  "sections": [
+   "General",
+   "Pricing",
+   "Campaigns",
+   "Fulfillment",
+   "Variants",
+   "Options",
+   "Current Variations",
+   "Images",
+   "Other Images",
+   "Category & Tags",
+   "Swap Options",
+   "Data Sync",
+   "Default Offer",
+   "Other",
+   "Notes History jb@vrio.com Nov 04 2026 12:53 pm Item Added.",
+   "Notes",
+   "History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 2,
+  "buttons": [],
+  "columns": [
+   "CID",
+   "Item",
+   "Campaign",
+   "Offers",
+   "Price",
+   "Actions",
+   "ID",
+   "Name",
+   "Values",
+   "Current Stock",
+   "SKU",
+   "Sale Price",
+   "MSRP",
+   "Cost of Goods",
+   "Weight (ounces)",
+   "UPC",
+   "Swap Item",
+   "Swap Item Type",
+   "Description"
+  ]
+ },
+ {
+  "path": "/item_category/add",
+  "status": 200,
+  "finalPath": "/item_category/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Item category"
+  ],
+  "fields": [
+   "quick_search",
+   "item_category_name",
+   "item_category_description",
+   "item_category_image_file",
+   "item_category_thumbnail_file",
+   "item_category_tags",
+   "item_category_notes"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/item_category/edit/10",
+  "status": 200,
+  "finalPath": "/item_category/edit/10",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Edit Item category Gummy",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search",
+   "item_category_name",
+   "item_category_slug",
+   "item_category_description",
+   "item_category_image_file",
+   "item_category_thumbnail_file",
+   "item_category_tags",
+   "item_category_notes"
+  ],
+  "hiddenFields": 5,
+  "buttons": [
+   "Options",
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/item_category",
+  "status": 200,
+  "finalPath": "/item_category",
+  "heading": "Item Category",
+  "sections": [
+   "Item Category Details",
+   "Item ID Name Tags -- Select Tags --SoapBeauty"
+  ],
+  "fields": [
+   "quick_search",
+   "item_category_id",
+   "item_category_name",
+   "item_category_tags"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Item Category",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Category Name",
+   "Associated Item Tags"
+  ]
+ },
+ {
+  "path": "/item_category/view/10",
+  "status": 200,
+  "finalPath": "/item_category/view/10",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Gummy",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/line_item",
+  "status": 200,
+  "finalPath": "/line_item",
+  "heading": "Line Item",
+  "sections": [
+   "General"
+  ],
+  "fields": [
+   "quick_search",
+   "date_complete_from",
+   "date_complete_to",
+   "date_scheduled_from",
+   "date_scheduled_to",
+   "order_id",
+   "customer_id",
+   "transaction_id",
+   "campaign",
+   "offer_cycle_id",
+   "offer",
+   "item_id",
+   "discount_code",
+   "is_test",
+   "transaction_success"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Line Item ID",
+   "Customer",
+   "Transaction Status",
+   "Transaction Date",
+   "Item Name",
+   "Offer Name",
+   "Offer Quantity",
+   "Offer Status",
+   "Is Upsell",
+   "Discount Code",
+   "Cycle",
+   "Total",
+   "Shipment Status",
+   "Shipment Sku"
+  ]
+ },
+ {
+  "path": "/marketing_action",
+  "status": 200,
+  "finalPath": "/marketing_action",
+  "heading": "Marketing Action",
+  "sections": [
+   "Search Fields"
+  ],
+  "fields": [
+   "quick_search",
+   "action_type",
+   "connection_marketing_automation_id",
+   "connection_marketing_list_id"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Action Type",
+   "Marketing list",
+   "Successful",
+   "Automation ID",
+   "Customers",
+   "Created by",
+   "Created On"
+  ]
+ },
+ {
+  "path": "/marketing_action/view/12261",
+  "status": 200,
+  "finalPath": "/marketing_action/view/12261",
+  "heading": "Processing...",
+  "sections": [
+   "Details"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/marketing_automation/add",
+  "status": 200,
+  "finalPath": "/marketing_automation/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Automation"
+  ],
+  "fields": [
+   "quick_search",
+   "cohort_id",
+   "connection_marketing_list_id",
+   "frequency",
+   "frequency_weekday",
+   "frequency_monthday",
+   "frequency_hour",
+   "delete_customers",
+   "active"
+  ],
+  "hiddenFields": 2,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/marketing_automation/edit/(no record found)",
+  "status": "skipped"
+ },
+ {
+  "path": "/marketing_list/add",
+  "status": 200,
+  "finalPath": "/marketing_list/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New List"
+  ],
+  "fields": [
+   "quick_search",
+   "list_name"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/merchant/add",
+  "status": 200,
+  "finalPath": "/merchant/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Merchant"
+  ],
+  "fields": [
+   "quick_search",
+   "merchant_name",
+   "gateway_id",
+   "payment_method",
+   "merchant_card_type",
+   "currency_id",
+   "merchants_currency",
+   "merchant_mid_id",
+   "merchant_descriptor",
+   "merchant_phone",
+   "merchant_url",
+   "merchant_active",
+   "merchant_processor",
+   "merchant_mcc_code",
+   "merchant_tax",
+   "merchant_address",
+   "merchant_city",
+   "merchant_country",
+   "merchant_state",
+   "merchant_postal_code",
+   "primary_merchant_category_id",
+   "secondary_merchant_category_id",
+   "merchant_processing_limit",
+   "merchant_processing_inforce",
+   "merchant_daily_rebills_limit",
+   "bin_profile_id",
+   "rebill_bin_profile_id",
+   "priority_bin_profile_id",
+   "fallback_merchant_id",
+   "merchants_reponses_codes",
+   "merchants_reponses_codes_users",
+   "dunning_connection_id",
+   "merchant_processing_perc",
+   "merchant_cb_fee",
+   "merchant_alert_fee",
+   "gateway_sale_fee",
+   "gateway_refund_fee",
+   "gateway_void_fee",
+   "gateway_decline_fee",
+   "gateway_batch_time",
+   "reserve_type_id",
+   "merchant_reserve_cap",
+   "merchant_reserve_perc",
+   "merchant_reserve_release_days",
+   "merchant_deposit_delay",
+   "merchant_deposit_delay_bis_day",
+   "fee_type_id",
+   "merchant_deposit_cb",
+   "merchant_deposit_cb_fee",
+   "portal_type_id",
+   "portal_username",
+   "portal_password",
+   "merchant_notes"
+  ],
+  "hiddenFields": 3,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/merchant/edit/18",
+  "status": 200,
+  "finalPath": "/merchant/edit/18",
+  "heading": "Edit Merchant Quantum ePAY",
+  "sections": [
+   "Merchant Details",
+   "Gateway Details",
+   "Rules and Alerts",
+   "Third Party Connections",
+   "Reporting - Labels",
+   "Reporting - Fees",
+   "Attributes",
+   "Notes",
+   "History"
+  ],
+  "fields": [
+   "quick_search",
+   "merchant_name",
+   "merchant_mid_id",
+   "merchant_descriptor",
+   "merchant_phone",
+   "merchant_url",
+   "merchant_processor",
+   "merchant_mcc_code",
+   "merchant_tax",
+   "merchant_address",
+   "merchant_city",
+   "merchant_country",
+   "merchant_state",
+   "merchant_postal_code",
+   "merchant_active",
+   "gateway_id",
+   "payment_method",
+   "merchant_card_type",
+   "currency_id",
+   "merchants_currency",
+   "merchant_processing_limit",
+   "merchant_processing_inforce",
+   "merchant_daily_rebills_limit",
+   "bin_profile_id",
+   "rebill_bin_profile_id",
+   "priority_bin_profile_id",
+   "fallback_merchant_id",
+   "merchants_reponses_codes",
+   "merchants_reponses_codes_users",
+   "dunning_connection_id",
+   "primary_merchant_category_id",
+   "secondary_merchant_category_id",
+   "merchant_processing_perc",
+   "merchant_cb_fee",
+   "merchant_alert_fee",
+   "gateway_sale_fee",
+   "gateway_refund_fee",
+   "gateway_void_fee",
+   "gateway_decline_fee",
+   "gateway_batch_time",
+   "reserve_type_id",
+   "merchant_reserve_cap",
+   "merchant_reserve_perc",
+   "merchant_reserve_release_days",
+   "merchant_deposit_delay",
+   "merchant_deposit_delay_bis_day",
+   "fee_type_id",
+   "merchant_deposit_cb",
+   "merchant_deposit_cb_fee",
+   "portal_type_id",
+   "portal_username",
+   "portal_password",
+   "merchant_notes"
+  ],
+  "hiddenFields": 3,
+  "buttons": [
+   "Options",
+   "Save",
+   "Merchant Details"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/merchant",
+  "status": 200,
+  "finalPath": "/merchant",
+  "heading": "Merchant Account",
+  "sections": [
+   "Merchant Details"
+  ],
+  "fields": [
+   "quick_search",
+   "merchant_id",
+   "merchant_name",
+   "gateway_id",
+   "merchant_card_type",
+   "merchants_currency",
+   "merchant_mid_id",
+   "merchant_descriptor",
+   "merchant_phone",
+   "merchant_active",
+   "primary_merchant_category_id",
+   "secondary_merchant_category_id"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Bulk Update",
+   "Add Merchant Account",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name of Merchant",
+   "Gateway",
+   "Merchant Card Types",
+   "MTD Revenue (USD)",
+   "Processing Limit (USD)",
+   "Status"
+  ]
+ },
+ {
+  "path": "/merchant/view/18",
+  "status": 200,
+  "finalPath": "/merchant/view/18",
+  "heading": "View Merchant : Quantum ePAY",
+  "sections": [
+   "Merchant Details",
+   "Gateway Details",
+   "Rules and Alerts",
+   "Third Party Connections",
+   "Reporting - Labels",
+   "Reporting - Fees",
+   "Attributes",
+   "Notes",
+   "History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/merchant_category/add",
+  "status": 200,
+  "finalPath": "/merchant_category/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Merchant category"
+  ],
+  "fields": [
+   "quick_search",
+   "merchant_category_name",
+   "merchant_category_notes"
+  ],
+  "hiddenFields": 3,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/merchant_category/edit/1",
+  "status": 200,
+  "finalPath": "/merchant_category/edit/1",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Edit Merchant category yes",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search",
+   "merchant_category_name",
+   "merchant_category_notes"
+  ],
+  "hiddenFields": 3,
+  "buttons": [
+   "Options",
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/merchant_category",
+  "status": 200,
+  "finalPath": "/merchant_category",
+  "heading": "Merchant Category",
+  "sections": [
+   "Merchant Category Details",
+   "Merchant Category ID Category Name"
+  ],
+  "fields": [
+   "quick_search",
+   "merchant_category_id",
+   "merchant_category_name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Merchant Category",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Category Name"
+  ]
+ },
+ {
+  "path": "/merchant_category/view/1",
+  "status": 200,
+  "finalPath": "/merchant_category/view/1",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "yes",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/merchant_group/add",
+  "status": 200,
+  "finalPath": "/merchant_group/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Merchant Group"
+  ],
+  "fields": [
+   "quick_search",
+   "merchant_group_name",
+   "merchant_id",
+   "merchant_group_enabled",
+   "merchant_group_fallback_type_id",
+   "merchant_group_notes"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/merchant_group/edit/2",
+  "status": 200,
+  "finalPath": "/merchant_group/edit/2",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Edit Merchant Group Group B Options Delete",
+   "Edit Merchant Group Group B",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search",
+   "merchant_group_name",
+   "merchant_id",
+   "merchant_group_enabled",
+   "merchant_group_fallback_type_id",
+   "merchant_group_notes"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Options",
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/merchant_group",
+  "status": 200,
+  "finalPath": "/merchant_group",
+  "heading": "Merchant Group",
+  "sections": [
+   "Merchant Group Details",
+   "Merchant Group ID Name"
+  ],
+  "fields": [
+   "quick_search",
+   "merchant_group_id",
+   "merchant_group_name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Merchant Group",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name",
+   "Merchants",
+   "Enable Gateway Pairing",
+   "Fallback Type"
+  ]
+ },
+ {
+  "path": "/merchant_group/view/2",
+  "status": 200,
+  "finalPath": "/merchant_group/view/2",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/metric",
+  "status": 200,
+  "finalPath": "/metric",
+  "heading": "Metric",
+  "sections": [],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name",
+   "Report",
+   "Details"
+  ]
+ },
+ {
+  "path": "/offer/add",
+  "status": 200,
+  "finalPath": "/offer/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Offer"
+  ],
+  "fields": [
+   "quick_search",
+   "offer_name",
+   "offer_title",
+   "offer_description",
+   "offer_type_id",
+   "campaign_id",
+   "offer_image_file",
+   "offer_active",
+   "initial_charge_responder_id",
+   "cancel_responder_id",
+   "reactivate_responder_id",
+   "pause_responder_id",
+   "unpause_responder_id",
+   "expired_responder_id",
+   "expired_reminder_responder_id",
+   "shipped_responder_id",
+   "rma_responder_id",
+   "return_responder_id",
+   "decline_responder_id",
+   "offer_one_per_customer",
+   "offer_one_per_customer_period",
+   "offer_one_per_card",
+   "offer_global",
+   "offer_discount_exclude",
+   "offer_pause",
+   "offer_add_shipment",
+   "offer_frequency_editable",
+   "offers_timeframes",
+   "expired_timeframe_id",
+   "offer_loop_cycles",
+   "offer_giftable",
+   "gift_responder_id",
+   "claimed_gift_responder_id",
+   "claimed_giftor_responder_id",
+   "offer_code",
+   "primary_offer_category_id",
+   "secondary_offer_category_id",
+   "dunning_id",
+   "offer_cancel_postback_url",
+   "offer_reactivate_postback_url",
+   "offer_expire_postback_url",
+   "offer_notes"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/offer/edit/45",
+  "status": 200,
+  "finalPath": "/offer/edit/45",
+  "heading": "Edit Offer : Commerce Cloud Offer Cycle",
+  "sections": [
+   "Offer Details",
+   "Configuration",
+   "Settings",
+   "Responders",
+   "Reporting Labels",
+   "Gift Details",
+   "Upsell Details",
+   "Swap Options",
+   "Other",
+   "Notes",
+   "Configuration - Custom Offer Add Cycle",
+   "Configuration - Custom Offer",
+   "Swap Options Add Swap Option",
+   "History"
+  ],
+  "fields": [
+   "quick_search",
+   "offer_name",
+   "offer_title",
+   "offer_description",
+   "offer_type_id",
+   "dunning_id",
+   "offer_image_file",
+   "offer_active",
+   "offer_one_per_customer",
+   "offer_one_per_customer_period",
+   "offer_one_per_card",
+   "offer_global",
+   "offer_discount_exclude",
+   "offer_pause",
+   "offer_add_shipment",
+   "offer_frequency_editable",
+   "offers_timeframes",
+   "expired_timeframe_id",
+   "offer_loop_cycles",
+   "initial_charge_responder_id",
+   "cancel_responder_id",
+   "reactivate_responder_id",
+   "pause_responder_id",
+   "unpause_responder_id",
+   "expired_responder_id",
+   "expired_reminder_responder_id",
+   "shipped_responder_id",
+   "rma_responder_id",
+   "return_responder_id",
+   "decline_responder_id",
+   "offer_code",
+   "primary_offer_category_id",
+   "secondary_offer_category_id",
+   "offer_giftable",
+   "gift_responder_id",
+   "claimed_gift_responder_id",
+   "claimed_giftor_responder_id",
+   "offer_upsell",
+   "offer_upsell_global",
+   "offer_upsell_quantity_discount_id",
+   "offer_upsell_title",
+   "offer_upsell_description",
+   "offer_upsell_image_file",
+   "offer_upsell_parent_price",
+   "upsell_profile_id",
+   "offers_upsells",
+   "post_upsell_profile_id",
+   "offers_post_upsells",
+   "recurring_upsell_profile_id",
+   "offers_recurring_upsells",
+   "offer_url",
+   "offer_terms",
+   "offer_cancel_postback_url",
+   "offer_reactivate_postback_url",
+   "offer_expire_postback_url",
+   "offer_notes"
+  ],
+  "hiddenFields": 8,
+  "buttons": [
+   "Options",
+   "Save",
+   "Offer Details",
+   "Add Cycle",
+   "Add Swap Option"
+  ],
+  "columns": [
+   "ID",
+   "Cycle Number",
+   "Item",
+   "Price",
+   "Charge Frequency",
+   "Final Cycle",
+   "Shipping Price",
+   "Charge Reminder Responder",
+   "Is Trial",
+   "Status",
+   "Swap Offer",
+   "Swap Offer Type",
+   "Description"
+  ]
+ },
+ {
+  "path": "/offer",
+  "status": 200,
+  "finalPath": "/offer",
+  "heading": "Offer",
+  "sections": [
+   "Offer Details"
+  ],
+  "fields": [
+   "quick_search",
+   "offer_id",
+   "offer_name",
+   "connection_offer_id",
+   "primary_offer_category_id",
+   "secondary_offer_category_id",
+   "offer_type_id",
+   "dunning_id",
+   "upsell_profile_id",
+   "post_upsell_profile_id",
+   "recurring_upsell_profile_id",
+   "offer_active",
+   "connection_id",
+   "campaign_id"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Bulk Update",
+   "Add Offer",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name",
+   "Offer Type",
+   "Offer Configuration",
+   "Offer Price",
+   "Offer Cycles",
+   "Dunning Schedule",
+   "Status"
+  ]
+ },
+ {
+  "path": "/offer/view/45",
+  "status": 200,
+  "finalPath": "/offer/view/45",
+  "heading": "View Offer : Commerce Cloud Offer Cycle",
+  "sections": [
+   "Offer Details",
+   "Configuration",
+   "Settings",
+   "Responders",
+   "Reporting Labels",
+   "Gift Details",
+   "Upsell Details",
+   "Swap Options ID Swap Offer Swap Offer Type Description",
+   "Swap Options",
+   "Other",
+   "Notes",
+   "History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": [
+   "ID",
+   "Cycle Number",
+   "Item",
+   "Price",
+   "Charge Frequency",
+   "Final Cycle",
+   "Shipping Price",
+   "Charge Reminder Responder",
+   "Is Trial",
+   "Status",
+   "Swap Offer",
+   "Swap Offer Type",
+   "Description"
+  ]
+ },
+ {
+  "path": "/offer_category/add",
+  "status": 200,
+  "finalPath": "/offer_category/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Offer category"
+  ],
+  "fields": [
+   "quick_search",
+   "offer_category_name",
+   "offer_category_notes"
+  ],
+  "hiddenFields": 3,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/offer_category/edit/1",
+  "status": 200,
+  "finalPath": "/offer_category/edit/1",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Edit Offer category Trial Program",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search",
+   "offer_category_name",
+   "offer_category_notes"
+  ],
+  "hiddenFields": 3,
+  "buttons": [
+   "Options",
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/offer_category",
+  "status": 200,
+  "finalPath": "/offer_category",
+  "heading": "Offer Category",
+  "sections": [
+   "Offer Category Details",
+   "Offer Category ID Category Name"
+  ],
+  "fields": [
+   "quick_search",
+   "offer_category_id",
+   "offer_category_name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Offer Category",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Category Name"
+  ]
+ },
+ {
+  "path": "/offer_category/view/1",
+  "status": 200,
+  "finalPath": "/offer_category/view/1",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Trial Program",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/order/add",
+  "status": 200,
+  "finalPath": "/customer",
+  "heading": "Customer",
+  "sections": [
+   "Order Information",
+   "Shipping Information",
+   "Billing Information",
+   "Order Tracking Information",
+   "Date Options"
+  ],
+  "fields": [
+   "quick_search",
+   "date_created",
+   "date_created_from",
+   "date_created_to",
+   "date_modified_from",
+   "date_modified_to",
+   "customer_id",
+   "connection_customer_id",
+   "order_id",
+   "order_offer_id",
+   "transaction_id",
+   "first_name",
+   "last_name",
+   "email",
+   "phone",
+   "ip_address",
+   "offer_id",
+   "campaign_id",
+   "status_type_id",
+   "transaction_type_id",
+   "discount_code",
+   "ship_address",
+   "ship_city",
+   "ship_state",
+   "ship_zipcode",
+   "ship_country",
+   "shipment_id",
+   "shipment_rma",
+   "shipment_status",
+   "rma_status",
+   "shipment_tracking_id",
+   "bill_address1",
+   "bill_city",
+   "bill_state",
+   "bill_zipcode",
+   "bill_country",
+   "merchant_id",
+   "recent_transaction_cycle",
+   "card_bin",
+   "card_last_4",
+   "is_blacklist",
+   "is_recurring",
+   "is_test",
+   "has_transaction",
+   "transaction_declined",
+   "transaction_cycle",
+   "otracking1",
+   "otracking2",
+   "otracking3",
+   "otracking4",
+   "otracking5",
+   "otracking6",
+   "otracking7",
+   "otracking8",
+   "otracking9",
+   "otracking10",
+   "otracking11",
+   "otracking12",
+   "otracking13",
+   "otracking14",
+   "otracking15",
+   "otracking16",
+   "otracking17",
+   "otracking18",
+   "otracking19",
+   "otracking20",
+   "order_date_created",
+   "order_date_created_from",
+   "order_date_created_to",
+   "order_date_ordered",
+   "order_date_ordered_from",
+   "order_date_ordered_to",
+   "transaction_date_complete",
+   "transaction_date_complete_from",
+   "transaction_date_complete_to",
+   "shipment_date_created",
+   "shipment_date_created_from",
+   "shipment_date_created_to",
+   "id"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Bulk Add",
+   "Add Customer",
+   "Edit Selected",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Created Date",
+   "Customer ID",
+   "Customer",
+   "Email",
+   "Active Subscriptions",
+   "Successful Sales",
+   "Total Revenue (USD)"
+  ]
+ },
+ {
+  "path": "/order/edit/497302",
+  "status": 200,
+  "finalPath": "/order/edit/497302",
+  "heading": "Processing...",
+  "sections": [
+   "Edit Order #497302"
+  ],
+  "fields": [
+   "quick_search",
+   "order_discount",
+   "shipping_profile_id",
+   "customers_address_billing_id",
+   "customers_address_shipping_id",
+   "customer_card_id",
+   "is_test",
+   "order_notes",
+   "tracking1",
+   "tracking2",
+   "tracking3",
+   "tracking4",
+   "tracking5",
+   "tracking6",
+   "tracking7",
+   "tracking8",
+   "tracking9",
+   "tracking10",
+   "tracking11",
+   "tracking12",
+   "tracking13",
+   "tracking14",
+   "tracking15",
+   "tracking16",
+   "tracking17",
+   "tracking18",
+   "tracking19",
+   "tracking20"
+  ],
+  "hiddenFields": 3,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/order",
+  "status": 200,
+  "finalPath": "/order",
+  "heading": "Order",
+  "sections": [
+   "Order Information",
+   "Tracking Information"
+  ],
+  "fields": [
+   "quick_search",
+   "date_ordered_from",
+   "date_ordered_to",
+   "date_created_from",
+   "date_created_to",
+   "date_modified_from",
+   "date_modified_to",
+   "order_id",
+   "connection_order_id",
+   "status_type_id",
+   "customer_id",
+   "customer_email",
+   "customer_phone",
+   "is_test",
+   "offer_id",
+   "campaign_id",
+   "partial_order",
+   "tracking1",
+   "tracking2",
+   "tracking3",
+   "tracking4",
+   "tracking5",
+   "tracking6",
+   "tracking7",
+   "tracking8",
+   "tracking9",
+   "tracking10",
+   "tracking11",
+   "tracking12",
+   "tracking13",
+   "tracking14",
+   "tracking15",
+   "tracking16",
+   "tracking17",
+   "tracking18",
+   "tracking19",
+   "tracking20",
+   "id"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Edit Selected",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "Order ID",
+   "Customer",
+   "Campaign",
+   "Offers",
+   "Initial Order Value",
+   "Ordered On"
+  ]
+ },
+ {
+  "path": "/order/view/497302",
+  "status": 200,
+  "finalPath": "/order/view/497302",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "API Logs",
+   "Webhooks",
+   "History",
+   "Order #497302",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": [
+   "Date",
+   "Url",
+   "Response Code",
+   "Created By",
+   "Connection",
+   "Event",
+   "Transaction ID"
+  ]
+ },
+ {
+  "path": "/order_offer",
+  "status": 200,
+  "finalPath": "/order_offer",
+  "heading": "Order Offer",
+  "sections": [
+   "Order Offer Information"
+  ],
+  "fields": [
+   "quick_search",
+   "date_ordered_from",
+   "date_ordered_to",
+   "date_created_from",
+   "date_created_to",
+   "date_cancel_from",
+   "date_cancel_to",
+   "order_id",
+   "customer_id",
+   "email",
+   "order_offer_id",
+   "connection_order_offer_id",
+   "offer_id",
+   "status_type_id",
+   "is_recurring",
+   "last_merchant",
+   "next_merchant",
+   "discount_code",
+   "is_gift",
+   "gift_email",
+   "gift_status",
+   "gift_date_from",
+   "gift_date_to",
+   "is_test",
+   "id"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Edit Selected",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "Order Offer ID",
+   "Customer",
+   "Offer Name",
+   "Recurring",
+   "Status Type",
+   "Last Charge Date",
+   "Last Charge Amount",
+   "Next Charge Date",
+   "Next Charge Amount"
+  ]
+ },
+ {
+  "path": "/order_offer/view/729898",
+  "status": 200,
+  "finalPath": "/order_offer/view/729898",
+  "heading": "Order Offer #729898",
+  "sections": [
+   "Order Offer Details",
+   "Sales",
+   "Details",
+   "Account Information",
+   "Activity All All API User",
+   "Activity"
+  ],
+  "fields": [
+   "quick_search",
+   "vrio_customer_table_toggle_transactions"
+  ],
+  "hiddenFields": 0,
+  "buttons": [
+   "Add New Payment Method",
+   "Update Address",
+   "Note",
+   "Edit Order Offer",
+   "4383249",
+   "497302",
+   "4061554",
+   "Refund",
+   "Chargeback",
+   "Alert",
+   "Actions",
+   "All"
+  ],
+  "columns": [
+   "Sale ID",
+   "Date",
+   "Order ID",
+   "Cycle",
+   "Merchant",
+   "Campaign",
+   "Card",
+   "Items",
+   "Payment Status",
+   "Price",
+   "Discount",
+   "Shipping",
+   "Subtotal",
+   "Tax",
+   "Balance Applied",
+   "Gift Card Applied",
+   "Total",
+   "Shipment",
+   "More Details",
+   "Transaction ID",
+   "Type",
+   "Status",
+   "Response Code",
+   "Shipment ID",
+   "Connection",
+   "Fulfillment ID",
+   "Date Scheduled",
+   "Date Shipped",
+   "Tracking Number"
+  ]
+ },
+ {
+  "path": "/order_offer_cycle",
+  "status": 200,
+  "finalPath": "/order_offer_cycle",
+  "heading": "Order Offer Cycle",
+  "sections": [
+   "General",
+   "Billing Information",
+   "Tracking Information"
+  ],
+  "fields": [
+   "quick_search",
+   "date_complete_from",
+   "date_complete_to",
+   "date_scheduled_from",
+   "date_scheduled_to",
+   "date_ordered_from",
+   "date_ordered_to",
+   "customer_created_from",
+   "customer_created_to",
+   "order_id",
+   "customer_id",
+   "transaction_id",
+   "connection_transaction_id",
+   "transaction_status",
+   "transaction_success",
+   "payment_method",
+   "shipment_status",
+   "merchants",
+   "transaction_type",
+   "gateway_response_id",
+   "transaction_total",
+   "currency_id",
+   "transaction_cycle",
+   "transaction_attempt",
+   "card_bin",
+   "card_last_4",
+   "campaign",
+   "bill_address1",
+   "bill_city",
+   "bill_state",
+   "bill_zipcode",
+   "bill_country",
+   "tracking1",
+   "tracking2",
+   "tracking3",
+   "tracking4",
+   "tracking5",
+   "tracking6",
+   "tracking7",
+   "tracking8",
+   "tracking9",
+   "tracking10",
+   "tracking11",
+   "tracking12",
+   "tracking13",
+   "tracking14",
+   "tracking15",
+   "tracking16",
+   "tracking17",
+   "tracking18",
+   "tracking19",
+   "tracking20",
+   "id"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Bulk Update",
+   "Edit Selected",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Customer",
+   "Offer",
+   "Offer Status",
+   "Type",
+   "Cycle",
+   "Attempt",
+   "Result",
+   "Merchant ID",
+   "Total",
+   "Date Scheduled",
+   "Date Complete"
+  ]
+ },
+ {
+  "path": "/order_revision",
+  "status": 200,
+  "finalPath": "/order_revision",
+  "heading": "Order Revision",
+  "sections": [
+   "Search"
+  ],
+  "fields": [
+   "quick_search",
+   "date_modified_from",
+   "date_modified_to",
+   "modified_by",
+   "order_revision_type_id"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Email",
+   "Customer Name",
+   "Order ID",
+   "Type",
+   "Value",
+   "Order Notes",
+   "Modified by",
+   "Date Modified"
+  ]
+ },
+ {
+  "path": "/order_reward",
+  "status": 200,
+  "finalPath": "/order_reward",
+  "heading": "Reward",
+  "sections": [
+   "Search"
+  ],
+  "fields": [
+   "quick_search",
+   "order_reward_type",
+   "date_created_from",
+   "date_created_to",
+   "orders_reward_complete"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Customer ID",
+   "Email",
+   "Order ID",
+   "Offer",
+   "Offer Name",
+   "Type",
+   "Source",
+   "Total",
+   "Used",
+   "Remaining",
+   "Auto Apply",
+   "Created On",
+   "Completed On",
+   "Expires On",
+   "Created by"
+  ]
+ },
+ {
+  "path": "/partial_responder/add",
+  "status": 200,
+  "finalPath": "/partial_responder/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New partial responder"
+  ],
+  "fields": [
+   "quick_search",
+   "partial_responder_name",
+   "partial_responder_active",
+   "partial_responder_notes"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/partial_responder/edit/1",
+  "status": 200,
+  "finalPath": "/partial_responder/edit/1",
+  "heading": "Edit Partial Responder Schedule : Cart Abandon + 15%",
+  "sections": [
+   "Details",
+   "Configuration",
+   "Notes",
+   "Configuration Add Cycle",
+   "History"
+  ],
+  "fields": [
+   "quick_search",
+   "partial_responder_name",
+   "partial_responder_active",
+   "partial_responder_notes"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Options",
+   "Save",
+   "Details",
+   "Add Cycle"
+  ],
+  "columns": [
+   "ID",
+   "Attempt Number",
+   "Minutes Since Order Creation",
+   "Responder",
+   "Status"
+  ]
+ },
+ {
+  "path": "/partial_responder",
+  "status": 202,
+  "finalPath": "/partial_responder",
+  "heading": "",
+  "sections": [],
+  "fields": [],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/partial_responder/view/1",
+  "status": 200,
+  "finalPath": "/partial_responder/view/1",
+  "heading": "Partial Responder Schedule : Cart Abandon + 15%",
+  "sections": [
+   "Details",
+   "Configuration",
+   "Notes",
+   "History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": [
+   "ID",
+   "Attempt Number",
+   "Minutes Since Order Creation",
+   "Responder",
+   "Status"
+  ]
+ },
+ {
+  "path": "/payment/add",
+  "status": 200,
+  "finalPath": "/payment/add",
+  "heading": "Processing...",
+  "sections": [],
+  "fields": [
+   "quick_search",
+   "payment_name",
+   "payment_type",
+   "country",
+   "currency",
+   "routing_number",
+   "account_number",
+   "account_holder_name",
+   "account_holder_type",
+   "payment_optin"
+  ],
+  "hiddenFields": 4,
+  "buttons": [
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/processing",
+  "status": 200,
+  "finalPath": "/processing",
+  "heading": "Activity",
+  "sections": [
+   "General"
+  ],
+  "fields": [
+   "quick_search",
+   "date_complete_from",
+   "date_complete_to",
+   "connection_customer_id",
+   "connection_order_id",
+   "connection_transaction_id",
+   "campaign",
+   "is_test"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Transaction Date",
+   "Customer",
+   "Order ID",
+   "Status",
+   "Total",
+   "Item",
+   "Shipment Date",
+   "Shipment Status",
+   "Next Scheduled Date"
+  ]
+ },
+ {
+  "path": "/product/add",
+  "status": 200,
+  "finalPath": "/product/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Item Bundle"
+  ],
+  "fields": [
+   "quick_search",
+   "product_name",
+   "product_tax_code",
+   "product_active",
+   "product_notes"
+  ],
+  "hiddenFields": 2,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/product/edit/2",
+  "status": 200,
+  "finalPath": "/product/edit/2",
+  "heading": "Edit Item Bundle : World Cup Package for 2",
+  "sections": [
+   "Details",
+   "Items",
+   "Notes",
+   "Items Add Item",
+   "History"
+  ],
+  "fields": [
+   "quick_search",
+   "product_name",
+   "product_tax_code",
+   "product_active",
+   "product_notes"
+  ],
+  "hiddenFields": 2,
+  "buttons": [
+   "Options",
+   "Save",
+   "Details",
+   "Add Item"
+  ],
+  "columns": [
+   "ID",
+   "Item",
+   "Quantity",
+   "Status"
+  ]
+ },
+ {
+  "path": "/product",
+  "status": 200,
+  "finalPath": "/product",
+  "heading": "Item Bundle",
+  "sections": [
+   "Details",
+   "Item Bundle ID Name Active -- Select One --YesNo"
+  ],
+  "fields": [
+   "quick_search",
+   "product_id",
+   "product_name",
+   "product_active"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Item Bundle",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name",
+   "Items",
+   "Status"
+  ]
+ },
+ {
+  "path": "/product/view/2",
+  "status": 200,
+  "finalPath": "/product/view/2",
+  "heading": "Item Bundle : World Cup Package for 2",
+  "sections": [
+   "Details",
+   "Items",
+   "Notes",
+   "History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": [
+   "ID",
+   "Item",
+   "Quantity",
+   "Status"
+  ]
+ },
+ {
+  "path": "/promotional_profile/add",
+  "status": 200,
+  "finalPath": "/promotional_profile/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Promotional Profile"
+  ],
+  "fields": [
+   "quick_search",
+   "promotional_profile_name",
+   "promotional_profile_description",
+   "promotional_profile_value_type_id",
+   "promotional_profile_value",
+   "promotional_profile_start",
+   "promotional_profile_end",
+   "promotional_profiles_offers",
+   "promotional_profile_active",
+   "promotional_profile_notes"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/promotional_profile/edit/2",
+  "status": 200,
+  "finalPath": "/promotional_profile/edit/2",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Edit promotional Profile CC promotion",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search",
+   "promotional_profile_name",
+   "promotional_profile_description",
+   "promotional_profile_value_type_id",
+   "promotional_profile_value",
+   "promotional_profile_start",
+   "promotional_profile_end",
+   "promotional_profiles_offers",
+   "promotional_profile_active",
+   "promotional_profile_notes"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Options",
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/promotional_profile",
+  "status": 200,
+  "finalPath": "/promotional_profile",
+  "heading": "Promotional Profile",
+  "sections": [
+   "Promotional Profile Details"
+  ],
+  "fields": [
+   "quick_search",
+   "promotional_profile_id",
+   "promotional_profile_name",
+   "promotional_profiles_offers",
+   "promotional_profile_active"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Promotional Profile",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name",
+   "Value",
+   "Offers",
+   "Status"
+  ]
+ },
+ {
+  "path": "/promotional_profile/view/2",
+  "status": 200,
+  "finalPath": "/promotional_profile/view/2",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/push_event",
+  "status": 200,
+  "finalPath": "/push_event",
+  "heading": "Event",
+  "sections": [
+   "Search Fields"
+  ],
+  "fields": [
+   "quick_search",
+   "customer_id",
+   "email",
+   "transaction_id",
+   "customers_connection_id",
+   "transaction_declined",
+   "pushed",
+   "push_event_type_id",
+   "date_modified_from",
+   "date_created_to"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Reports",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Event Type",
+   "Customer ID",
+   "Email",
+   "Pushed",
+   "Created Date"
+  ]
+ },
+ {
+  "path": "/push_event/view/20525707",
+  "status": 200,
+  "finalPath": "/push_event/view/20525707",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "Event 20525707 Options View Logs",
+   "Event 20525707"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [
+   "Options"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/push_event_log",
+  "status": 200,
+  "finalPath": "/push_event_log",
+  "heading": "Event Log",
+  "sections": [
+   "Search Fields"
+  ],
+  "fields": [
+   "quick_search",
+   "push_event_id",
+   "connection_id",
+   "push_event_log_response_code",
+   "date_created_from",
+   "date_created_to"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Push Event ID",
+   "Connection Name",
+   "Event",
+   "Response Code",
+   "Request Date",
+   "Response Date"
+  ]
+ },
+ {
+  "path": "/push_event_log/view/612",
+  "status": 200,
+  "finalPath": "/push_event_log/view/612",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "Log 612 Options Resend",
+   "Log 612"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [
+   "Options"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/quantity_discount/add",
+  "status": 200,
+  "finalPath": "/quantity_discount/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Quantity Discount Profile"
+  ],
+  "fields": [
+   "quick_search",
+   "quantity_discount_name",
+   "quantity_discount_description",
+   "quantity_discount_restrict",
+   "quantity_discount_active",
+   "quantity_discount_notes"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/quantity_discount/edit/4",
+  "status": 200,
+  "finalPath": "/quantity_discount/edit/4",
+  "heading": "Edit Quantity Discount Profile : 10% off at 2 or more",
+  "sections": [
+   "Details",
+   "Configuration",
+   "Notes",
+   "Configuration Add Cycle",
+   "History"
+  ],
+  "fields": [
+   "quick_search",
+   "quantity_discount_name",
+   "quantity_discount_description",
+   "quantity_discount_restrict",
+   "quantity_discount_active",
+   "quantity_discount_notes"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Options",
+   "Save",
+   "Details",
+   "Add Cycle"
+  ],
+  "columns": [
+   "ID",
+   "Quantity",
+   "Type",
+   "Discount Percentage",
+   "Name",
+   "Status"
+  ]
+ },
+ {
+  "path": "/quantity_discount",
+  "status": 200,
+  "finalPath": "/quantity_discount",
+  "heading": "Quantity Discount",
+  "sections": [
+   "Discount Details",
+   "Discount ID Name Active -- Select One --YesNo"
+  ],
+  "fields": [
+   "quick_search",
+   "quantity_discount_id",
+   "quantity_discount_name",
+   "quantity_discount_active"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Quantity Discount",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name",
+   "Discount Description",
+   "Restrict",
+   "Status"
+  ]
+ },
+ {
+  "path": "/quantity_discount/view/4",
+  "status": 200,
+  "finalPath": "/quantity_discount/view/4",
+  "heading": "Quantity Discount : 10% off at 2 or more",
+  "sections": [
+   "Details",
+   "Configuration",
+   "Notes",
+   "History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": [
+   "ID",
+   "Quantity",
+   "Type",
+   "Discount Percentage",
+   "Name",
+   "Status"
+  ]
+ },
+ {
+  "path": "/report/add",
+  "status": 500,
+  "finalPath": "/report/add",
+  "heading": "",
+  "sections": [],
+  "fields": [],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/report/edit/129",
+  "status": 200,
+  "finalPath": "/report/edit/129",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Edit Report Dunning Split Test Options View Report Delete",
+   "Edit Report Dunning Split Test",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search",
+   "report_title",
+   "category_id",
+   "reports_category_name",
+   "reports_category_description",
+   "timeframe_id",
+   "timeframe_name",
+   "timeframe_type",
+   "timeframe_value",
+   "timeframe_operator",
+   "timeframe_number",
+   "timeframe_operator_value",
+   "timeframe_weekday_day",
+   "timeframe_weekday_operator",
+   "timeframe_monthday_day",
+   "timeframe_monthday_operator",
+   "timeframe_monthday_operator_value",
+   "timeframe_quarter_day",
+   "timeframe_quarter_operator",
+   "timeframe_year_day",
+   "timeframe_year_operator",
+   "timeframe_value_end",
+   "timeframe_operator_end",
+   "timeframe_number_end",
+   "timeframe_operator_value_end",
+   "timeframe_weekday_day_end",
+   "timeframe_weekday_operator_end",
+   "timeframe_monthday_day_end",
+   "timeframe_monthday_operator_end",
+   "timeframe_monthday_operator_value_end",
+   "timeframe_quarter_day_end",
+   "timeframe_quarter_operator_end",
+   "timeframe_year_day_end",
+   "timeframe_year_operator_end",
+   "report_description",
+   "ruleset_id",
+   "ruleset_lock",
+   "reports_show_columns",
+   "reports_columns",
+   "column_id",
+   "column_order",
+   "filter_id",
+   "reports_filters",
+   "reports_timeframes",
+   "report_quick_filters",
+   "report_active"
+  ],
+  "hiddenFields": 28,
+  "buttons": [
+   "Options",
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/report",
+  "status": 200,
+  "finalPath": "/report",
+  "heading": "Report",
+  "sections": [
+   "Report Details",
+   "Report Name"
+  ],
+  "fields": [
+   "quick_search",
+   "report_name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Report Title",
+   "Category",
+   "Description"
+  ]
+ },
+ {
+  "path": "/report_category/add",
+  "status": 200,
+  "finalPath": "/report_category/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Report category"
+  ],
+  "fields": [
+   "quick_search",
+   "reports_category_name",
+   "reports_category_description",
+   "reports_category_notes"
+  ],
+  "hiddenFields": 4,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/report_category/edit/24",
+  "status": 200,
+  "finalPath": "/report_category/edit/24",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Edit Report category Active Testing",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search",
+   "reports_category_name",
+   "reports_category_description",
+   "reports_category_notes"
+  ],
+  "hiddenFields": 4,
+  "buttons": [
+   "Options",
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/report_category",
+  "status": 200,
+  "finalPath": "/report_category",
+  "heading": "Report Category",
+  "sections": [
+   "Report Category Details",
+   "Report Category ID Category Name"
+  ],
+  "fields": [
+   "quick_search",
+   "reports_category_id",
+   "reports_category_name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Report Category",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Category Name",
+   "Type"
+  ]
+ },
+ {
+  "path": "/report_category/view/24",
+  "status": 200,
+  "finalPath": "/report_category/view/24",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Active Testing",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/responder/add",
+  "status": 200,
+  "finalPath": "/responder/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Responder"
+  ],
+  "fields": [
+   "quick_search",
+   "responder_name",
+   "responder_subject",
+   "responder_trigger_id",
+   "responder_notes"
+  ],
+  "hiddenFields": 8,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/responder/edit/29",
+  "status": 200,
+  "finalPath": "/responder/edit/29",
+  "heading": "Preview Responder : Shipment Address Updated",
+  "sections": [
+   "Responder Details",
+   "Current Configuration",
+   "Preview",
+   "HTML",
+   "Campaign",
+   "Test",
+   "Available Merge Tags"
+  ],
+  "fields": [
+   "quick_search",
+   "responder_body",
+   "responder_body_original",
+   "campaign_id",
+   "test_email"
+  ],
+  "hiddenFields": 7,
+  "buttons": [
+   "Update Preview",
+   "Customize",
+   "Send Test"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/responder",
+  "status": 200,
+  "finalPath": "/responder",
+  "heading": "Responder",
+  "sections": [
+   "Responder Details",
+   "Responder ID Name Active -- Select One --YesNo"
+  ],
+  "fields": [
+   "quick_search",
+   "responder_id",
+   "responder_name",
+   "responder_active"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Responder",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name",
+   "Responder Type",
+   "Trigger",
+   "Type",
+   "Status"
+  ]
+ },
+ {
+  "path": "/responder/view/29",
+  "status": 200,
+  "finalPath": "/responder/view/29",
+  "heading": "Preview Responder : Shipment Address Updated",
+  "sections": [
+   "Responder Details",
+   "Current Configuration",
+   "Preview",
+   "HTML",
+   "Campaign",
+   "Test",
+   "Available Merge Tags"
+  ],
+  "fields": [
+   "quick_search",
+   "responder_body",
+   "responder_body_original",
+   "campaign_id",
+   "test_email"
+  ],
+  "hiddenFields": 7,
+  "buttons": [
+   "Update Preview",
+   "Customize",
+   "Send Test"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/return_profile/add",
+  "status": 200,
+  "finalPath": "/return_profile/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Return Profile"
+  ],
+  "fields": [
+   "quick_search",
+   "return_profile_name",
+   "return_profile_active",
+   "return_profile_rma_expire",
+   "return_profile_rma_expire_days",
+   "return_profile_rma_action",
+   "return_profile_rma_refund_percent",
+   "return_profile_rma_action_expire",
+   "return_profile_rma_refund_percent_expire",
+   "return_profile_no_rma_action",
+   "return_profile_no_rma_refund_percent",
+   "return_profile_trial_cancel",
+   "return_profile_trial_eot",
+   "return_profile_notes"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/return_profile/edit/1",
+  "status": 200,
+  "finalPath": "/return_profile/edit/1",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Edit Return Profile Standard Return Policy",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search",
+   "return_profile_name",
+   "return_profile_active",
+   "return_profile_rma_expire",
+   "return_profile_rma_expire_days",
+   "return_profile_rma_action",
+   "return_profile_rma_refund_percent",
+   "return_profile_rma_action_expire",
+   "return_profile_rma_refund_percent_expire",
+   "return_profile_no_rma_action",
+   "return_profile_no_rma_refund_percent",
+   "return_profile_trial_cancel",
+   "return_profile_trial_eot",
+   "return_profile_notes"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Options",
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/return_profile",
+  "status": 200,
+  "finalPath": "/return_profile",
+  "heading": "Return Profile",
+  "sections": [
+   "Return Profile Details",
+   "Return Profile ID Name Active -- Select One --YesNo"
+  ],
+  "fields": [
+   "quick_search",
+   "return_profile_id",
+   "return_profile_name",
+   "return_profile_active"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Return Profile",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name",
+   "Expiration Days",
+   "RMA Action Within Expiration",
+   "RMA Action After Expiration",
+   "No RMA Action",
+   "Trial Cancel Only",
+   "EOT Rules",
+   "Status"
+  ]
+ },
+ {
+  "path": "/return_profile/view/1",
+  "status": 200,
+  "finalPath": "/return_profile/view/1",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/route/add",
+  "status": 200,
+  "finalPath": "/route/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Route"
+  ],
+  "fields": [
+   "quick_search",
+   "route_name",
+   "route_type_id",
+   "timeframe_id",
+   "route_include_decline",
+   "route_exclude_reattempt",
+   "currency_id",
+   "route_force_items",
+   "route_3ds_priority",
+   "route_3ds_deprioritize",
+   "route_3ds_fallback_type_id",
+   "merchant_auto_active",
+   "merchant_auto_active_count",
+   "route_alert_users",
+   "route_alert_methods",
+   "route_reattempt",
+   "route_reattempt_single_merchant",
+   "route_reattempt_merchant_id",
+   "route_reattempt_max",
+   "route_reattempt_restriction",
+   "route_reattempt_restriction_type_id",
+   "route_reattempt_restriction_route_only",
+   "route_reattempt_restriction_used",
+   "route_max_attempts",
+   "routing_connection_id",
+   "route_active",
+   "route_notes"
+  ],
+  "hiddenFields": 2,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/route/edit/3",
+  "status": 200,
+  "finalPath": "/route/edit/3",
+  "heading": "Payment Route : Standard Router : Round Robin",
+  "sections": [
+   "Router Details",
+   "Advanced Routing",
+   "Auto Deactivation",
+   "Merchants",
+   "Notes",
+   "Merchants Options Add Multiple Merchants Add Single Merchant",
+   "History"
+  ],
+  "fields": [
+   "quick_search",
+   "route_name",
+   "route_type_id",
+   "route_include_decline",
+   "route_exclude_reattempt",
+   "timeframe_id",
+   "currency_id",
+   "route_active",
+   "route_force_items",
+   "route_3ds_priority",
+   "route_3ds_deprioritize",
+   "route_3ds_fallback_type_id",
+   "route_reattempt",
+   "route_reattempt_single_merchant",
+   "route_reattempt_merchant_id",
+   "route_reattempt_max",
+   "route_reattempt_restriction",
+   "route_reattempt_restriction_type_id",
+   "route_reattempt_restriction_route_only",
+   "route_reattempt_restriction_used",
+   "route_max_attempts",
+   "routing_connection_id",
+   "merchant_auto_active",
+   "merchant_auto_active_count",
+   "route_alert_users",
+   "route_alert_methods",
+   "route_notes"
+  ],
+  "hiddenFields": 2,
+  "buttons": [
+   "Options",
+   "Save",
+   "Router Details",
+   "yes"
+  ],
+  "columns": [
+   "ID",
+   "Merchant",
+   "Card Accepted",
+   "Priority",
+   "Order Cap",
+   "Initials (MTD)",
+   "Total (MTD)",
+   "Volume (MTD)",
+   "Monthly Cap",
+   "Remaining Cap",
+   "Status",
+   "0",
+   "$0.00",
+   "$500,000.00"
+  ]
+ },
+ {
+  "path": "/route",
+  "status": 200,
+  "finalPath": "/route",
+  "heading": "Payment Route",
+  "sections": [
+   "Payment Route Details"
+  ],
+  "fields": [
+   "quick_search",
+   "route_id",
+   "route_name",
+   "route_type_id",
+   "routing_connection_id",
+   "route_active"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Payment Route",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name",
+   "ITR Type",
+   "Route Currency",
+   "Merchants",
+   "Status"
+  ]
+ },
+ {
+  "path": "/route/view/3",
+  "status": 500,
+  "finalPath": "/route/view/3",
+  "heading": "",
+  "sections": [],
+  "fields": [],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/route_log",
+  "status": 200,
+  "finalPath": "/route_log",
+  "heading": "Route Log",
+  "sections": [
+   "Search Fields"
+  ],
+  "fields": [
+   "quick_search",
+   "date_created_from",
+   "date_created_to",
+   "route_id",
+   "order_id",
+   "merchant_id"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Reports",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Route",
+   "Order ID",
+   "Merchant",
+   "Card",
+   "Reason",
+   "Created by",
+   "Date Created",
+   "Date Complete"
+  ]
+ },
+ {
+  "path": "/route_log/view/438336",
+  "status": 200,
+  "finalPath": "/route_log/view/438336",
+  "heading": "Processing...",
+  "sections": [],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/ruleset/edit/8",
+  "status": 200,
+  "finalPath": "/ruleset/edit/8",
+  "heading": "Processing...",
+  "sections": [
+   "Edit Ruleset Active Dunning Test Options Delete Ruleset",
+   "Edit Ruleset Active Dunning Test"
+  ],
+  "fields": [
+   "quick_search",
+   "name"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Options",
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/ruleset",
+  "status": 200,
+  "finalPath": "/ruleset",
+  "heading": "Ruleset",
+  "sections": [],
+  "fields": [
+   "quick_search",
+   "name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Ruleset Name"
+  ]
+ },
+ {
+  "path": "/sale",
+  "status": 200,
+  "finalPath": "/sale",
+  "heading": "Sale",
+  "sections": [
+   "General"
+  ],
+  "fields": [
+   "quick_search",
+   "date_scheduled_from",
+   "date_scheduled_to",
+   "customer_id",
+   "order_id",
+   "transaction_id",
+   "status",
+   "merchant",
+   "transaction_cycle",
+   "transaction_attempt",
+   "payment_method",
+   "gateway_response_code",
+   "campaign",
+   "offer",
+   "is_blacklist",
+   "is_test",
+   "id"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Edit Selected",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Sale ID",
+   "Customer",
+   "Order ID",
+   "Status",
+   "Merchant Name",
+   "Cycle",
+   "Attempt",
+   "Total",
+   "Line Items",
+   "Next Scheduled Date",
+   "Shipment Date",
+   "Shipment Status",
+   "Sale Date"
+  ]
+ },
+ {
+  "path": "/sale/view/4383249",
+  "status": 200,
+  "finalPath": "/sale/view/4383249",
+  "heading": "Sale ID 4383249",
+  "sections": [
+   "Summary",
+   "Transactions",
+   "Shipments",
+   "Details",
+   "Account Information",
+   "Activity"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [
+   "4383249",
+   "Refund",
+   "Chargeback",
+   "Alert",
+   "Actions",
+   "4061554",
+   "Cancel",
+   "Change Address",
+   "Scheduled Date",
+   "RMA",
+   "Add Tracking",
+   "Mark as Error",
+   "Post to Fulfillment",
+   "Edit Items"
+  ],
+  "columns": [
+   "Item",
+   "Offer",
+   "Quantity",
+   "Price",
+   "ID",
+   "Type",
+   "Card",
+   "Attempt",
+   "Line Items",
+   "Result",
+   "Merchant",
+   "Gateway Response",
+   "Total",
+   "Date",
+   "Shipment ID",
+   "Items",
+   "Status",
+   "Fulfillment Connection",
+   "Date Scheduled",
+   "Date Shipped"
+  ]
+ },
+ {
+  "path": "/schedule/add",
+  "status": 500,
+  "finalPath": "/schedule/add",
+  "heading": "",
+  "sections": [],
+  "fields": [],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/schedule/edit/1",
+  "status": 200,
+  "finalPath": "/schedule/edit/1",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Edit Schedule Deleted report schedule test Options Delete",
+   "Edit Schedule Deleted report schedule test",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search",
+   "schedule_name",
+   "timeframe_id",
+   "timeframe_name",
+   "timeframe_type",
+   "timeframe_value",
+   "timeframe_operator",
+   "timeframe_number",
+   "timeframe_operator_value",
+   "timeframe_weekday_day",
+   "timeframe_weekday_operator",
+   "timeframe_monthday_day",
+   "timeframe_monthday_operator",
+   "timeframe_monthday_operator_value",
+   "timeframe_quarter_day",
+   "timeframe_quarter_operator",
+   "timeframe_year_day",
+   "timeframe_year_operator",
+   "timeframe_value_end",
+   "timeframe_operator_end",
+   "timeframe_number_end",
+   "timeframe_operator_value_end",
+   "timeframe_weekday_day_end",
+   "timeframe_weekday_operator_end",
+   "timeframe_monthday_day_end",
+   "timeframe_monthday_operator_end",
+   "timeframe_monthday_operator_value_end",
+   "timeframe_quarter_day_end",
+   "timeframe_quarter_operator_end",
+   "timeframe_year_day_end",
+   "timeframe_year_operator_end",
+   "filter_id",
+   "schedules_columns",
+   "schedule_sort_column_id",
+   "schedule_sort_column_order",
+   "schedules_users",
+   "schedules_methods",
+   "ruleset_id",
+   "graph_type_id",
+   "trend_type",
+   "schedule_frequency",
+   "schedule_frequency_weekday",
+   "schedule_frequency_monthday",
+   "schedule_frequency_hour",
+   "include_csv",
+   "schedule_description",
+   "schedule_notes"
+  ],
+  "hiddenFields": 8,
+  "buttons": [
+   "Options",
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/schedule",
+  "status": 200,
+  "finalPath": "/schedule",
+  "heading": "Schedule",
+  "sections": [
+   "Schedule Details",
+   "Schedule Name"
+  ],
+  "fields": [
+   "quick_search",
+   "schedule_name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Schedule Name",
+   "Report",
+   "Users",
+   "Graph Type",
+   "Attach CSV",
+   "Type",
+   "Description",
+   "Status"
+  ]
+ },
+ {
+  "path": "/shipment/edit/4061554",
+  "status": 200,
+  "finalPath": "/shipment/edit/4061554",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "Items",
+   "Tracking",
+   "History",
+   "Api Request",
+   "Tracking history not available yet. Check back later."
+  ],
+  "fields": [
+   "quick_search",
+   "date_scheduled",
+   "shipment_notes"
+  ],
+  "hiddenFields": 19,
+  "buttons": [
+   "Shipment Options",
+   "Submit",
+   "Add Item",
+   "\u00d7"
+  ],
+  "columns": [
+   "ID",
+   "Item",
+   "Quantity",
+   "SKU",
+   "Remove"
+  ]
+ },
+ {
+  "path": "/shipment",
+  "status": 200,
+  "finalPath": "/shipment",
+  "heading": "Shipment",
+  "sections": [
+   "Search Fields",
+   "Shipping Information"
+  ],
+  "fields": [
+   "quick_search",
+   "date_created_from",
+   "date_created_to",
+   "date_cancel_from",
+   "date_cancel_to",
+   "date_scheduled_from",
+   "date_scheduled_to",
+   "date_post_from",
+   "date_post_to",
+   "date_complete_from",
+   "date_complete_to",
+   "date_scan_from",
+   "date_scan_to",
+   "date_deliver_from",
+   "date_deliver_to",
+   "customer_id",
+   "customers_connection_id",
+   "order_id",
+   "campaign_id",
+   "shipment_id",
+   "connection_shipment_id",
+   "posted_id",
+   "item_sku",
+   "connection_id",
+   "shipment_status",
+   "rma_status",
+   "discount_code",
+   "is_test",
+   "shipment_parent_type_id",
+   "first_name",
+   "last_name",
+   "ship_address",
+   "ship_city",
+   "ship_state",
+   "ship_zipcode",
+   "ship_country",
+   "shipment_rma",
+   "shipment_tracking_id"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Bulk Update",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "Shipment ID",
+   "Customer",
+   "Item (SKU)",
+   "Status",
+   "Fulfillment Connection",
+   "Date Scheduled",
+   "Date Shipped"
+  ]
+ },
+ {
+  "path": "/shipment/view/4061554",
+  "status": 200,
+  "finalPath": "/shipment/view/4061554",
+  "heading": "Shipment ID 4061554",
+  "sections": [
+   "Shipment Details",
+   "Shipment Items",
+   "Account Information",
+   "Activity"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [
+   "Cancel",
+   "Change Address",
+   "Scheduled Date",
+   "RMA",
+   "Add Tracking",
+   "Mark as Error",
+   "Post to Fulfillment",
+   "Edit Items",
+   "Shipment Actions"
+  ],
+  "columns": [
+   "ID",
+   "Item",
+   "Sku",
+   "Quantity"
+  ]
+ },
+ {
+  "path": "/shipment_item",
+  "status": 200,
+  "finalPath": "/shipment_item",
+  "heading": "Shipment Item",
+  "sections": [
+   "Search Fields",
+   "Shipping Information"
+  ],
+  "fields": [
+   "quick_search",
+   "date_created_from",
+   "date_created_to",
+   "date_scheduled_from",
+   "date_scheduled_to",
+   "date_complete_from",
+   "date_complete_to",
+   "customer_id",
+   "order_id",
+   "shipment_id",
+   "item_id",
+   "item_sku",
+   "connection_id",
+   "shipment_status",
+   "is_test",
+   "ship_address",
+   "ship_city",
+   "ship_state",
+   "ship_zipcode",
+   "ship_country",
+   "shipment_tracking_id"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Shipment ID",
+   "Email",
+   "Quantity",
+   "Name",
+   "SKU",
+   "Shipment Status",
+   "Offer Status",
+   "Tracking Status",
+   "Date Scheduled"
+  ]
+ },
+ {
+  "path": "/shipping_profile/add",
+  "status": 200,
+  "finalPath": "/shipping_profile/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Shipping Profile"
+  ],
+  "fields": [
+   "quick_search",
+   "shipping_profile_name",
+   "shipping_profile_code",
+   "carrier_id",
+   "shipping_profile_countries",
+   "shipping_profile_active",
+   "shipping_profile_notes"
+  ],
+  "hiddenFields": 2,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/shipping_profile/edit/6",
+  "status": 200,
+  "finalPath": "/shipping_profile/edit/6",
+  "heading": "Shipping Profile : 2024 Shipping Price",
+  "sections": [
+   "Details",
+   "Configuration",
+   "Notes",
+   "Configuration Add Configuration",
+   "History"
+  ],
+  "fields": [
+   "quick_search",
+   "shipping_profile_name",
+   "shipping_profile_code",
+   "carrier_id",
+   "shipping_profile_countries",
+   "shipping_profile_active",
+   "shipping_profile_notes"
+  ],
+  "hiddenFields": 2,
+  "buttons": [
+   "Options",
+   "Save",
+   "Details",
+   "Add Configuration"
+  ],
+  "columns": [
+   "ID",
+   "Configuration Type",
+   "Range",
+   "Shipping Price"
+  ]
+ },
+ {
+  "path": "/shipping_profile",
+  "status": 200,
+  "finalPath": "/shipping_profile",
+  "heading": "Shipping Profile",
+  "sections": [
+   "Shipping Profile Details"
+  ],
+  "fields": [
+   "quick_search",
+   "shipping_profile_id",
+   "shipping_profile_name",
+   "shipping_profile_code",
+   "carrier_id",
+   "shipping_profile_countries",
+   "shipping_profile_active"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Shipping Profile",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name",
+   "Code",
+   "Shipping Carrier",
+   "Available Countries",
+   "Status"
+  ]
+ },
+ {
+  "path": "/shipping_profile/view/6",
+  "status": 200,
+  "finalPath": "/shipping_profile/view/6",
+  "heading": "2024 Shipping Price",
+  "sections": [
+   "Details",
+   "Configuration",
+   "Notes",
+   "History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": [
+   "ID",
+   "Configuration Type",
+   "Range",
+   "Shipping Price"
+  ]
+ },
+ {
+  "path": "/shipping_reship_type/add",
+  "status": 200,
+  "finalPath": "/shipping_reship_type/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Reship type"
+  ],
+  "fields": [
+   "quick_search",
+   "shipping_reship_type_name"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/shipping_reship_type/edit/4",
+  "status": 200,
+  "finalPath": "/shipping_reship_type/edit/4",
+  "heading": "Processing...",
+  "sections": [
+   "Edit Reship type Quantity Incorrect"
+  ],
+  "fields": [
+   "quick_search",
+   "shipping_reship_type_name"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/shipping_reship_type",
+  "status": 200,
+  "finalPath": "/shipping_reship_type",
+  "heading": "Shipping Reship Reason",
+  "sections": [
+   "View 25 25 50 75 100 200 Columns Name Apply Filters",
+   "Reship type Details",
+   "reship type ID Name"
+  ],
+  "fields": [
+   "quick_search",
+   "shipping_reship_type_id",
+   "shipping_reship_type_name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Shipping Reship Reason",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name"
+  ]
+ },
+ {
+  "path": "/shipping_reship_type/view/4",
+  "status": 200,
+  "finalPath": "/shipping_reship_type/view/4",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "Reship type Quantity Incorrect"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/shopify_shop/add",
+  "status": 200,
+  "finalPath": "/shopify_shop/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Shopify shop"
+  ],
+  "fields": [
+   "quick_search",
+   "shopify_domain",
+   "api_key",
+   "api_secret"
+  ],
+  "hiddenFields": 7,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/shopify_shop/edit/(no record found)",
+  "status": "skipped"
+ },
+ {
+  "path": "/shopify_shop",
+  "status": 200,
+  "finalPath": "/shopify_shop",
+  "heading": "Shopify Shop",
+  "sections": [],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Shopify Shop",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Shopify Store url"
+  ]
+ },
+ {
+  "path": "/shopify_shop/view/(no record found)",
+  "status": "skipped"
+ },
+ {
+  "path": "/skip_type/add",
+  "status": 200,
+  "finalPath": "/skip_type/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New skip type"
+  ],
+  "fields": [
+   "quick_search",
+   "skip_type_name"
+  ],
+  "hiddenFields": 2,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/skip_type/edit/(no record found)",
+  "status": "skipped"
+ },
+ {
+  "path": "/skip_type",
+  "status": 200,
+  "finalPath": "/skip_type",
+  "heading": "Shipment Skip Reason",
+  "sections": [
+   "View 25 25 50 75 100 200 Columns Name Apply Filters",
+   "Skip type Details",
+   "Skip type ID Name"
+  ],
+  "fields": [
+   "quick_search",
+   "skip_type_id",
+   "skip_type_name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Shipment Skip Reason",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name"
+  ]
+ },
+ {
+  "path": "/skip_type/view/(no record found)",
+  "status": "skipped"
+ },
+ {
+  "path": "/tag/add",
+  "status": 200,
+  "finalPath": "/tag/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Tag"
+  ],
+  "fields": [
+   "quick_search",
+   "tag_name",
+   "tag_hide",
+   "tag_image_file",
+   "tag_notes"
+  ],
+  "hiddenFields": 4,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/tag/edit/2",
+  "status": 200,
+  "finalPath": "/tag/edit/2",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Edit Tag Beauty Options Delete Tag",
+   "Edit Tag Beauty",
+   "Revision History Deleted User Jul 21 2023 11:30 pm",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search",
+   "tag_name",
+   "tag_hide",
+   "tag_image_file",
+   "tag_notes"
+  ],
+  "hiddenFields": 4,
+  "buttons": [
+   "Options",
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/tag",
+  "status": 200,
+  "finalPath": "/tag",
+  "heading": "Tag",
+  "sections": [
+   "Tag Details",
+   "Tag Name"
+  ],
+  "fields": [
+   "quick_search",
+   "tag_name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Tag",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name",
+   "Slug",
+   "Hide Tag"
+  ]
+ },
+ {
+  "path": "/tag/view/2",
+  "status": 200,
+  "finalPath": "/tag/view/2",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Revision History Deleted User Jul 21 2023 11:30 pm",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/task/edit/6",
+  "status": 200,
+  "finalPath": "/task/edit/6",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "Assignments"
+  ],
+  "fields": [
+   "quick_search",
+   "task_identifier",
+   "task_name",
+   "task_description",
+   "task_template",
+   "task_priority",
+   "task_pinned",
+   "task_level"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Options",
+   "Submit"
+  ],
+  "columns": [
+   "ID",
+   "Assigned to",
+   "Status",
+   "Dismissed",
+   "Due on",
+   "Expires on"
+  ]
+ },
+ {
+  "path": "/task",
+  "status": 200,
+  "finalPath": "/task",
+  "heading": "Processing...",
+  "sections": [
+   "Search Fields",
+   "Add / Edit Columns"
+  ],
+  "fields": [
+   "quick_search",
+   "id",
+   "date_created_from",
+   "date_created_to",
+   "created_by",
+   "show_task_identifier",
+   "show_task_name",
+   "show_task_description",
+   "show_task_template",
+   "show_task_priority",
+   "show_task_pinned",
+   "show_task_level",
+   "show_created_by",
+   "show_modified_by",
+   "show_date_created",
+   "show_date_modified"
+  ],
+  "hiddenFields": 5,
+  "buttons": [
+   "Apply",
+   "Add New",
+   "\u00d7"
+  ],
+  "columns": [
+   "ID",
+   "Identifier",
+   "Name",
+   "Description",
+   "Template file",
+   "Priority",
+   "Pinned",
+   "Level of importance",
+   "Export"
+  ]
+ },
+ {
+  "path": "/tax_profile/add",
+  "status": 200,
+  "finalPath": "/tax_profile/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Tax Profile"
+  ],
+  "fields": [
+   "quick_search",
+   "tax_profile_name",
+   "tax_profile_active",
+   "tax_profile_notes"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/tax_profile/edit/2",
+  "status": 200,
+  "finalPath": "/tax_profile/edit/2",
+  "heading": "Tax Profile : CA",
+  "sections": [
+   "Details",
+   "Configuration",
+   "Notes",
+   "Configuration Add Record",
+   "History"
+  ],
+  "fields": [
+   "quick_search",
+   "tax_profile_name",
+   "tax_profile_active",
+   "tax_profile_notes"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Options",
+   "Save",
+   "Details",
+   "Add Record"
+  ],
+  "columns": [
+   "ID",
+   "Country",
+   "State",
+   "Tax Rate"
+  ]
+ },
+ {
+  "path": "/tax_profile",
+  "status": 200,
+  "finalPath": "/tax_profile",
+  "heading": "Tax Profile",
+  "sections": [
+   "Tax Profile Details",
+   "Tax Profile ID Name Active -- Select One --YesNo"
+  ],
+  "fields": [
+   "quick_search",
+   "tax_profile_id",
+   "tax_profile_name",
+   "tax_profile_active"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Tax Profile",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name",
+   "Status"
+  ]
+ },
+ {
+  "path": "/tax_profile/view/2",
+  "status": 200,
+  "finalPath": "/tax_profile/view/2",
+  "heading": "CA",
+  "sections": [
+   "Details",
+   "Configuration ID Country State Tax Rate 2 CA BC 5.00",
+   "Configuration",
+   "Notes",
+   "History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": [
+   "ID",
+   "Country",
+   "State",
+   "Tax Rate"
+  ]
+ },
+ {
+  "path": "/test_cards/add",
+  "status": 200,
+  "finalPath": "/test_cards/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Test card"
+  ],
+  "fields": [
+   "quick_search",
+   "test_card_number",
+   "test_card_bypass_rules",
+   "test_card_active",
+   "test_card_notes"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/test_cards/edit/6",
+  "status": 200,
+  "finalPath": "/test_cards/edit/6",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Edit Test card [card number redacted] Options Delete Test card",
+   "Edit Test card [card number redacted]",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search",
+   "test_card_number",
+   "test_card_bypass_rules",
+   "test_card_active",
+   "test_card_notes"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Options",
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/test_cards",
+  "status": 200,
+  "finalPath": "/test_cards",
+  "heading": "Test Card",
+  "sections": [],
+  "fields": [
+   "quick_search",
+   "test_card_number"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Test Card",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Test Card Number",
+   "Bypass Rules",
+   "Status"
+  ]
+ },
+ {
+  "path": "/test_cards/view/6",
+  "status": 200,
+  "finalPath": "/test_cards/view/6",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/timeframe/add",
+  "status": 200,
+  "finalPath": "/timeframe/add",
+  "heading": "Processing...",
+  "sections": [],
+  "fields": [
+   "quick_search",
+   "timeframe_name",
+   "timeframe_type",
+   "timeframe_value",
+   "timeframe_operator",
+   "timeframe_number",
+   "timeframe_operator_value",
+   "timeframe_weekday_day",
+   "timeframe_weekday_operator",
+   "timeframe_monthday_day",
+   "timeframe_monthday_operator",
+   "timeframe_monthday_operator_value",
+   "timeframe_quarter_day",
+   "timeframe_quarter_operator",
+   "timeframe_year_day",
+   "timeframe_year_operator",
+   "timeframe_value_end",
+   "timeframe_operator_end",
+   "timeframe_number_end",
+   "timeframe_operator_value_end",
+   "timeframe_weekday_day_end",
+   "timeframe_weekday_operator_end",
+   "timeframe_monthday_day_end",
+   "timeframe_monthday_operator_end",
+   "timeframe_monthday_operator_value_end",
+   "timeframe_quarter_day_end",
+   "timeframe_quarter_operator_end",
+   "timeframe_year_day_end",
+   "timeframe_year_operator_end"
+  ],
+  "hiddenFields": 4,
+  "buttons": [
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/timeframe/edit/40",
+  "status": 200,
+  "finalPath": "/timeframe/edit/40",
+  "heading": "Processing...",
+  "sections": [
+   "Details"
+  ],
+  "fields": [
+   "quick_search",
+   "timeframe_name",
+   "timeframe_type",
+   "timeframe_value",
+   "timeframe_operator",
+   "timeframe_number",
+   "timeframe_operator_value",
+   "timeframe_weekday_day",
+   "timeframe_weekday_operator",
+   "timeframe_monthday_day",
+   "timeframe_monthday_operator",
+   "timeframe_monthday_operator_value",
+   "timeframe_quarter_day",
+   "timeframe_quarter_operator",
+   "timeframe_year_day",
+   "timeframe_year_operator",
+   "timeframe_value_end",
+   "timeframe_operator_end",
+   "timeframe_number_end",
+   "timeframe_operator_value_end",
+   "timeframe_weekday_day_end",
+   "timeframe_weekday_operator_end",
+   "timeframe_monthday_day_end",
+   "timeframe_monthday_operator_end",
+   "timeframe_monthday_operator_value_end",
+   "timeframe_quarter_day_end",
+   "timeframe_quarter_operator_end",
+   "timeframe_year_day_end",
+   "timeframe_year_operator_end"
+  ],
+  "hiddenFields": 4,
+  "buttons": [
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/timeframe",
+  "status": 200,
+  "finalPath": "/timeframe",
+  "heading": "Timeframe",
+  "sections": [
+   "Timeframe Details",
+   "Id Frequency -- Select One --YesNo Name"
+  ],
+  "fields": [
+   "quick_search",
+   "timeframe_id",
+   "timeframe_frequency",
+   "timeframe_name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Timeframe Name",
+   "Single day or a date range",
+   "Type"
+  ]
+ },
+ {
+  "path": "/tracker/add",
+  "status": 200,
+  "finalPath": "/tracker/add",
+  "heading": "Processing...",
+  "sections": [],
+  "fields": [
+   "quick_search",
+   "connection_id",
+   "tracker_name",
+   "tracker_destination_url",
+   "tracker_notes",
+   "tracker_active"
+  ],
+  "hiddenFields": 2,
+  "buttons": [
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/tracker/edit/(no record found)",
+  "status": "skipped"
+ },
+ {
+  "path": "/tracker",
+  "status": 200,
+  "finalPath": "/tracker",
+  "heading": "Processing...",
+  "sections": [
+   "Tracker Details",
+   "Add / Edit Columns",
+   "Tracker ID: Tracker Name:"
+  ],
+  "fields": [
+   "quick_search",
+   "tracker_id",
+   "tracker_name",
+   "show_tracker_name",
+   "show_tracker_destination_url",
+   "show_created_by",
+   "show_modified_by",
+   "show_date_created",
+   "show_date_modified",
+   "show_tracker_active"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Apply",
+   "Add New",
+   "\u00d7"
+  ],
+  "columns": [
+   "ID",
+   "Tracker Name",
+   "Status",
+   "Export"
+  ]
+ },
+ {
+  "path": "/transaction/edit/4383249",
+  "status": 200,
+  "finalPath": "/transaction/edit/4383249",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Events"
+  ],
+  "fields": [
+   "quick_search",
+   "transaction_notes"
+  ],
+  "hiddenFields": 109,
+  "buttons": [
+   "Transaction Options",
+   "Submit"
+  ],
+  "columns": [
+   "Connection",
+   "Event",
+   "Transaction ID",
+   "Date",
+   "Url",
+   "Response Code"
+  ]
+ },
+ {
+  "path": "/transaction",
+  "status": 200,
+  "finalPath": "/transaction",
+  "heading": "Transaction",
+  "sections": [
+   "General",
+   "Billing Information",
+   "Tracking Information"
+  ],
+  "fields": [
+   "quick_search",
+   "date_complete_from",
+   "date_complete_to",
+   "date_scheduled_from",
+   "date_scheduled_to",
+   "date_ordered_from",
+   "date_ordered_to",
+   "customer_created_from",
+   "customer_created_to",
+   "order_id",
+   "customer_id",
+   "transaction_id",
+   "connection_transaction_id",
+   "transaction_status",
+   "transaction_success",
+   "payment_method",
+   "shipment_status",
+   "merchants",
+   "transaction_type",
+   "gateway_response_id",
+   "transaction_total",
+   "currency_id",
+   "transaction_cycle",
+   "transaction_attempt",
+   "card_bin",
+   "card_last_4",
+   "campaign",
+   "bill_address1",
+   "bill_city",
+   "bill_state",
+   "bill_zipcode",
+   "bill_country",
+   "tracking1",
+   "tracking2",
+   "tracking3",
+   "tracking4",
+   "tracking5",
+   "tracking6",
+   "tracking7",
+   "tracking8",
+   "tracking9",
+   "tracking10",
+   "tracking11",
+   "tracking12",
+   "tracking13",
+   "tracking14",
+   "tracking15",
+   "tracking16",
+   "tracking17",
+   "tracking18",
+   "tracking19",
+   "tracking20",
+   "id"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Bulk Update",
+   "Edit Selected",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "Transaction ID",
+   "Customer",
+   "Type",
+   "Cycle",
+   "Attempt",
+   "Result",
+   "Merchant ID",
+   "Gateway Response Description",
+   "Total",
+   "Date Scheduled",
+   "Date Complete"
+  ]
+ },
+ {
+  "path": "/transaction/view/4383249",
+  "status": 200,
+  "finalPath": "/transaction/view/4383249",
+  "heading": "Transaction ID 4383249",
+  "sections": [
+   "Transaction Details",
+   "Shipments",
+   "Gateway Response Details",
+   "Gateway API Details",
+   "Account Information",
+   "Sale Details",
+   "Activity"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [
+   "Refund",
+   "Chargeback",
+   "Alert",
+   "Transaction Actions",
+   "4061554",
+   "Cancel",
+   "Change Address",
+   "Scheduled Date",
+   "RMA",
+   "Add Tracking",
+   "Mark as Error",
+   "Post to Fulfillment",
+   "Edit Items",
+   "Actions"
+  ],
+  "columns": [
+   "Shipment ID",
+   "Items",
+   "Status",
+   "Fulfillment Connection",
+   "Date Scheduled",
+   "Date Shipped"
+  ]
+ },
+ {
+  "path": "/upsell_profile/add",
+  "status": 200,
+  "finalPath": "/upsell_profile/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Upsell Profile"
+  ],
+  "fields": [
+   "quick_search",
+   "upsell_profile_name",
+   "upsell_profile_description",
+   "upsell_profile_active",
+   "upsell_profile_notes"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/upsell_profile/edit/1",
+  "status": 200,
+  "finalPath": "/upsell_profile/edit/1",
+  "heading": "Edit Upsell Profile : Upsell Funnel",
+  "sections": [
+   "Details",
+   "Configuration",
+   "Notes",
+   "Configuration Add Cycle",
+   "History"
+  ],
+  "fields": [
+   "quick_search",
+   "upsell_profile_name",
+   "upsell_profile_description",
+   "upsell_profile_active",
+   "upsell_profile_notes"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Options",
+   "Save",
+   "Details",
+   "Add Cycle"
+  ],
+  "columns": [
+   "ID",
+   "Cycle Number",
+   "Offer",
+   "Status"
+  ]
+ },
+ {
+  "path": "/upsell_profile",
+  "status": 200,
+  "finalPath": "/upsell_profile",
+  "heading": "Upsell Profile",
+  "sections": [
+   "Upsell Profile Details",
+   "Upsell Profile ID Name Active -- Select One --YesNo"
+  ],
+  "fields": [
+   "quick_search",
+   "upsell_profile_id",
+   "upsell_profile_name",
+   "upsell_profile_active"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Upsell Profile",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name",
+   "Upsell Profile Description",
+   "Status"
+  ]
+ },
+ {
+  "path": "/upsell_profile/view/1",
+  "status": 200,
+  "finalPath": "/upsell_profile/view/1",
+  "heading": "Upsell Funnel",
+  "sections": [
+   "Details",
+   "Configuration",
+   "Notes",
+   "History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": [
+   "ID",
+   "Cycle Number",
+   "Offer",
+   "Status"
+  ]
+ },
+ {
+  "path": "/user/add",
+  "status": 200,
+  "finalPath": "/user/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New User"
+  ],
+  "fields": [
+   "quick_search",
+   "first_name",
+   "last_name",
+   "phone",
+   "email",
+   "group_id",
+   "image_file",
+   "user_type",
+   "connection_id",
+   "campaign_id",
+   "merchant_id",
+   "tracking1_id",
+   "offer_id",
+   "user_no_offer",
+   "ip_whitelist",
+   "active",
+   "mfa_email",
+   "notes"
+  ],
+  "hiddenFields": 59,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/user/edit/91366",
+  "status": 200,
+  "finalPath": "/user/edit/91366",
+  "heading": "Edit User : fake@fake.com",
+  "sections": [
+   "Details",
+   "Restrictions",
+   "Notes",
+   "History"
+  ],
+  "fields": [
+   "quick_search",
+   "first_name",
+   "last_name",
+   "phone",
+   "group_id",
+   "image_file",
+   "active",
+   "ip_whitelist",
+   "connection_id",
+   "campaign_id",
+   "merchant_id",
+   "tracking1_id",
+   "offer_id",
+   "user_no_offer",
+   "notes"
+  ],
+  "hiddenFields": 60,
+  "buttons": [
+   "Options",
+   "Save",
+   "Details"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/user",
+  "status": 200,
+  "finalPath": "/user",
+  "heading": "User",
+  "sections": [
+   "User Details"
+  ],
+  "fields": [
+   "quick_search",
+   "id",
+   "first_name",
+   "last_name",
+   "phone",
+   "email",
+   "group_id",
+   "connection_id",
+   "active",
+   "user_type"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Bulk Add",
+   "Add User",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "First Name",
+   "Last Name",
+   "Email Address",
+   "Group",
+   "User Type",
+   "Last Login",
+   "Status"
+  ]
+ },
+ {
+  "path": "/user/view/91366",
+  "status": 200,
+  "finalPath": "/user/view/91366",
+  "heading": "",
+  "sections": [
+   "Details",
+   "Restrictions",
+   "Notes History jb@vrio.com Oct 01 2026 4:23 pm",
+   "Notes",
+   "History"
+  ],
+  "fields": [
+   "quick_search"
+  ],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/visit",
+  "status": 200,
+  "finalPath": "/visit",
+  "heading": "Visit",
+  "sections": [
+   "View 25 25 50 75 100 200 Columns Apply Filters",
+   "Search Fields"
+  ],
+  "fields": [
+   "quick_search",
+   "visits.visit_id",
+   "date_visit_from",
+   "date_visit_to",
+   "connection_id",
+   "connection_customer_id",
+   "connection_order_id"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID"
+  ]
+ },
+ {
+  "path": "/widget/add",
+  "status": 500,
+  "finalPath": "/widget/add",
+  "heading": "",
+  "sections": [],
+  "fields": [],
+  "hiddenFields": 0,
+  "buttons": [],
+  "columns": []
+ },
+ {
+  "path": "/widget/edit/85",
+  "status": 200,
+  "finalPath": "/widget/edit/85",
+  "heading": "Processing...",
+  "sections": [
+   "Details",
+   "History",
+   "Edit Widget Todays Sales Options Delete",
+   "Edit Widget Todays Sales",
+   "Revision History csm@sublytics.com Dec 13 2024 11:03 am",
+   "Revision History"
+  ],
+  "fields": [
+   "quick_search",
+   "widget_name",
+   "widget_description",
+   "timeframe_id",
+   "timeframe_name",
+   "timeframe_type",
+   "timeframe_value",
+   "timeframe_operator",
+   "timeframe_number",
+   "timeframe_operator_value",
+   "timeframe_weekday_day",
+   "timeframe_weekday_operator",
+   "timeframe_monthday_day",
+   "timeframe_monthday_operator",
+   "timeframe_monthday_operator_value",
+   "timeframe_quarter_day",
+   "timeframe_quarter_operator",
+   "timeframe_year_day",
+   "timeframe_year_operator",
+   "timeframe_value_end",
+   "timeframe_operator_end",
+   "timeframe_number_end",
+   "timeframe_operator_value_end",
+   "timeframe_weekday_day_end",
+   "timeframe_weekday_operator_end",
+   "timeframe_monthday_day_end",
+   "timeframe_monthday_operator_end",
+   "timeframe_monthday_operator_value_end",
+   "timeframe_quarter_day_end",
+   "timeframe_quarter_operator_end",
+   "timeframe_year_day_end",
+   "timeframe_year_operator_end",
+   "widget_date_filter",
+   "filter_id",
+   "ruleset_id",
+   "graph_type_id",
+   "trend_type",
+   "widgets_columns",
+   "column_id",
+   "column_order",
+   "widget_limit",
+   "dashboards_widgets",
+   "widget_notes"
+  ],
+  "hiddenFields": 9,
+  "buttons": [
+   "Options",
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/widget",
+  "status": 200,
+  "finalPath": "/widget",
+  "heading": "Widget",
+  "sections": [
+   "Widget Details",
+   "Widget Name"
+  ],
+  "fields": [
+   "quick_search",
+   "widget_name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Widget Name",
+   "Description",
+   "Date Operator",
+   "Timeframe",
+   "Graph Type",
+   "Metrics",
+   "Type",
+   "Dashboards"
+  ]
+ },
+ {
+  "path": "/team",
+  "status": 200,
+  "finalPath": "/team",
+  "heading": "Team",
+  "sections": [
+   "Team Details",
+   "Team ID Name"
+  ],
+  "fields": [
+   "quick_search",
+   "team_id",
+   "team_name"
+  ],
+  "hiddenFields": 6,
+  "buttons": [
+   "Add Team",
+   "View 25",
+   "Columns",
+   "Filters",
+   "Apply",
+   "#"
+  ],
+  "columns": [
+   "ID",
+   "Name"
+  ]
+ },
+ {
+  "path": "/team/add",
+  "status": 200,
+  "finalPath": "/team/add",
+  "heading": "Processing...",
+  "sections": [
+   "Add New Team"
+  ],
+  "fields": [
+   "quick_search",
+   "team_name",
+   "team_notes"
+  ],
+  "hiddenFields": 1,
+  "buttons": [
+   "Cancel",
+   "Submit"
+  ],
+  "columns": []
+ },
+ {
+  "path": "/team/edit/(no record found)",
+  "status": "skipped"
+ },
+ {
+  "path": "/team/view/(no record found)",
+  "status": "skipped"
+ }
+]

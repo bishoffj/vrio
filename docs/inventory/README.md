@@ -29,3 +29,4 @@ First run (2026-12-03, sublytics `0a3a5a6db`, measured in a scratch copy before 
 
 - `screens-from-settings.md`: first-level screen map taken from the admin's menu and Settings page.
 - `hidden-screens.md`: the 37 controllers with screens that no menu links, and what JB's user sees at each.
+- `screens-capture.md`: what 234 list, add, edit and view pages show, compared with the code's field declarations (`generated/screens-captured.json`).
