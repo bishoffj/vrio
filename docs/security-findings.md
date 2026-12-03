@@ -30,3 +30,34 @@ The 2026-10-25 "hardening" commit removed the key files from the current tree, w
 **Also noted, lower severity:** the Elasticsearch and API Gateway libraries load AWS credentials from the `settings` database table (`application/libraries/aws/Elasticsearch.php`, `Api_gateway.php`) instead of the runtime's IAM role. Long-lived keys in a database table are a standing exposure. The rebuild uses IAM roles only.
 
 **Not found:** customer or card data in the committed database dumps (`mysql/vrio-latest.sql`, `mysql/vrio_latest.sql`, before removal): no rows inserted into `customers`, `customers_card`, `orders`, `transactions`, `users` or `merchants`.
+
+## 2. Money-moving actions skip the permission level check (found 2026-12-03)
+
+**Severity:** high. Open, relay now. Found in code only; not exercised against any system.
+
+**Measured** in `sublytics` `0a3a5a6db`, `application/libraries/auth/Permission.php` (last changed 2026-10-29):
+
+- `check()` looks up the level a method needs in `_access_level()`, which lists method names at levels 2 (read), 3 (create and edit) and 4 (delete). A method in none of the lists gets `false`, and `$access_level >= false` is always true. The code says so itself (lines 179 to 184): "OBSERVE-ONLY (fail-open inventory)… always grants", and logs `PERMISSION FALLOPEN`.
+- This is the only level check `MY_Controller` applies to a request (around line 220), so any signed-in user, whatever their group's level for that module, passes it for those methods. A module with no permission column also defaults to full access (`'5'`, line 177).
+
+**Scale:** 681 of 1,408 routable methods are in none of the lists (excluding batch, authentication, API dispatcher and webhook controllers; `docs/inventory/generated/controller-methods.csv`). Among them, these move money or change what a customer is charged, and contain no permission call of their own:
+
+| Method | Line | Also an API method |
+|---|---|---|
+| `Transaction::doRefund` | 1605 | yes (POST) |
+| `Transaction::doVoid` | 1858 | yes (POST) |
+| `Transaction::doChargeback` | 1703 | yes (POST) |
+| `Transaction::doReverse` | 1758 | |
+| `Transaction::doChangePrice` | 2186 | |
+| `Transaction::doApplyBalance` | 2195 | |
+| `Transaction::doProcessCash` | 1370 | |
+| `Customer::doAddCredit` | 3471 | yes (POST) |
+| `Sale::doReprocess` | 309 | |
+
+For contrast, `Bulk_update::doReprocess` and `doChangeMerchant` do call `permission->check(..., 4)` themselves.
+
+**What it means:** a user whose group is set to read-only for transactions (or an API key tied to such a user) can still refund, void, record a chargeback, change a price, apply a balance or add customer credit by sending the request directly. The screens may hide the buttons; the server does not refuse.
+
+**How the team can confirm in minutes:** in the demo, create a user in a group with transaction access set to view only, then post a refund for a test transaction as that user. If it succeeds, this is live.
+
+**Recommended:** assign levels to the money-moving methods first (refund, void, chargeback, reverse, change price, apply balance, cash, add credit, reprocess) and switch the fallback to deny; the `PERMISSION FALLOPEN` log they are already collecting lists the rest. The rebuild denies by default: every endpoint declares the permission it needs, and a test fails the build if one does not.

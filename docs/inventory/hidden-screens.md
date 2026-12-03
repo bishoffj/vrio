@@ -31,7 +31,7 @@ Measured 2026-12-03. Code: `generated/controller-methods.csv` (sublytics `0a3a5a
 
 `/analytics_category`, `/connection_push_data`, `/cron_activity`, `/customization/theme`, `/importdata/updates`, `/legacy`, `/reward_profile`, `/uploader`. `/shopify_app` answers HTTP 403 from the server itself.
 
-These exist in code and are refused by the permission check, so either a higher role (for example Vrio staff) or a per-tenant switch turns them on. They stay in the inventory from the code side; the screens need a user with that access.
+Why, from the code (`libraries/auth/Permission.php`, `check()`): an index page needs level 2 for its module, read from the user's group column `<module>_permission_level_id`. These modules have such a column and JB's group is set below 2 for them. So they are per-group settings (Settings, Permissions, Groups), not a separate staff role or a tenant switch. They stay in the inventory from the code side; seeing them on screen needs a group with that level.
 
 ## Not found for this tenant ("404!" or "400!")
 

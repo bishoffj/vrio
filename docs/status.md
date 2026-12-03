@@ -20,6 +20,7 @@ The team judging the rebuild will reject it unless every capability of the old V
 ## Security findings to relay now
 
 `docs/security-findings.md`. Finding 1 (2026-12-03): credentials and private keys in `sublytics` history. Relayed; the team confirmed all were already revoked. Closed.
+Finding 2 (2026-12-03): money-moving actions (refund, void, chargeback, credit and others) skip the permission level check because unlisted methods fail open. Open; relay now.
 
 ## Known stale spots
 
