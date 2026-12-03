@@ -112,6 +112,12 @@ Each entry: what was decided, what was rejected and why. Newest first.
 - **Decided:** the old Vrio CRM (`sublytics`) is reference only.
 - **Rejected:** porting or seeding from its code. The point is to rebuild around outcomes, not to carry its design forward.
 
+## Open — who owns importing data (raised 2026-12-03)
+
+- **Context:** the old system's import by API has special handling for at least one prospect (`fp`, 35 branches); doc 08 §3.5 plans a platform migration toolkit; doc 11 plans quiet import (history written without charges, emails or webhooks).
+- **Proposed (not decided; JB unsure):** Vrio Config owns importing billing history and state (customers, agreements and where they are in their cycle, balances, payment tokens through the vault, network transaction IDs), because only its model can write them without side effects and it is the same path used to move merchants off the old system. rETL owns ongoing sync with third-party systems (storefronts, 3PLs, marketing tools).
+- **Alternative:** rETL owns all import, writing through Vrio Config's API in a quiet-import mode. Simpler product boundary; but the API must then expose every internal state a migration needs, and rETL takes on billing-specific mapping.
+
 ## Open — owned by the Vrio security team (doc 03, items 9 to 11)
 
 - Will Vrio Vault's connector send through a merchant's own Basis Theory or Evervault proxy?
