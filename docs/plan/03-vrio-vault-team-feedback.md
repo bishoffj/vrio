@@ -1,6 +1,6 @@
-# Vrio Vault Team — Feedback Log
+# Vrio Teams — Feedback Log
 
-Running log of recommendations for the Vrio vault and gateway connector project, collected while designing the CRM rebuild. **Status: not yet shared.** It will be worked through with that team. Their plans are input, not fixed: we design for best practice, and the vault team owns card risk.
+Running log of recommendations for Vrio's teams. Most of it is for the vault and gateway connector project; the infrastructure team's section is at the end. Vault-team items were collected while designing the CRM rebuild. **Status: not yet shared.** It will be worked through with that team. Their plans are input, not fixed: we design for best practice, and the vault team owns card risk.
 
 Baseline reviewed: PR 233 "shared gateway integration framework" (review dated 2026-10-19, `https://claude.ai/artifact/Do3njBVsBPXwRShZPrsdkn`).
 CRM-side context: `02-payment-orchestration.md`, section 0.
@@ -54,6 +54,42 @@ CRM-side context: `02-payment-orchestration.md`, section 0.
 
 ---
 
+## Vrio infrastructure team: cut the current bill while the rebuild runs
+
+**Added 2026-12-03. Status: not yet shared.** The current CRM keeps running until merchants move over (rebuild Phase 4), so its bill is worth tuning now. None of this changes application code. JB has no access to Vrio AWS, so this team would do it.
+
+**Baseline:** November 2026, ~$21.3K a month: AWS $16.8K, of which the database (RDS) is $10.9K (65%), plus ~$4.5K Firebolt (doc 09).
+
+### Data request (needed first; read-only)
+
+| # | What | Why |
+|---|------|-----|
+| A | RDS per cluster and instance: instance class, count, Aurora storage type (Standard or I/O-Optimized), CPU and memory use over 30 days, read and write I/O counts, storage size, backup and snapshot storage | Shows whether the $10.9K is oversized instances, I/O charges or storage |
+| B | Cost Explorer November 2026 grouped by usage type for RDS, EC2-Other, CloudWatch and "Others" | Splits the bill into fixable lines |
+| C | Existing Reserved Instances or Savings Plans, and their coverage | Whether steady capacity is paying on-demand prices |
+| D | CloudWatch log groups with size and retention setting | Log storage that never expires is a common silent cost |
+| E | Firebolt engine size, run schedule and monthly cost breakdown | The full-snapshot load may run more often than reports need |
+| F | Monthly volumes: charges, renewals, declines and API calls | Defines "transaction" for the cost model (doc 09 open question) |
+
+### Tuning to review once the data is in
+
+| # | Lever | Likely effect (estimated badly) | Risk |
+|---|-------|---------------------------------|------|
+| 1 | Right-size database instances to measured use; remove idle replicas | Large if instances run mostly idle | Low; reversible |
+| 2 | Reserved pricing for the steady base (1 year, since the rebuild retires it) | Roughly a third off that portion | Commitment outlives the system if migration is fast; keep it to the steady minimum |
+| 3 | Aurora I/O-Optimized if I/O is more than about a quarter of the database bill | Removes per-request I/O charges | Low; switchable |
+| 4 | Expire old snapshots and manual backups beyond policy | Small to medium | Confirm retention rules first |
+| 5 | Log retention (30 days hot, then archive) and lower log levels | Most of the $649 CloudWatch line | Low |
+| 6 | Run the Firebolt full-snapshot load less often, or only for tables reports use | Part of the ~$4.5K | Reports become less fresh |
+| 7 | Remove unused ElastiCache, NAT traffic and marketplace image fees where possible | Small | Low |
+
+**Combined guess:** 20–40% off the database line and a few hundred dollars elsewhere, estimated badly. The data request replaces the guess with a number.
+
+**Not proposed:** changing the application, moving it into Workspace, or splitting it up. Those cost engineering time without touching the database bill, and the rebuild replaces it anyway.
+
+---
+
 ## Change log
 
 - 2026-12-02: created from the PR 233 review and the CRM payment-flow review. Card migration assigned to the Vrio security team (not a vault ask).
+- 2026-12-03: added the infrastructure team section (cost tuning of the current system and data request); retitled to cover all Vrio teams.
