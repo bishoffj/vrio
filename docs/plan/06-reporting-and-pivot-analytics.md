@@ -41,7 +41,7 @@ Exceptions: `_admin_transaction` always uses Firebolt, and one tenant is hard-co
 | Measure     | A row in `columns`: `column_query` is a **raw SQL fragment** with table aliases and tenant settings baked in, e.g. `SUM((t1.transaction_price - t1.transaction_discount_total - t1.customer_balance_applied - IFNULL(t1.gift_card_applied,0)) + CASE WHEN company_setting_3 THEN t1.transaction_shipping ELSE 0 END …)`. Also `column_formula` and `column_formula_total` for derived values |
 | Dimension   | A row in `filters`: `filter_group` is a SQL expression used for GROUP BY, with `filter_table` naming the join      |
 | Report      | `reports` (+ `reports_columns`, `reports_filters`, date filters, quick filters): a model method name, a table, the default grouping, where-clauses |
-| Grouping    | One `group` per request (the grouping parameter in `Rep`/`Fb_rep_m` signatures), plus date trends; as far as the signatures show, no multi-dimension pivot on the server |
+| Grouping    | One `group` per request (the grouping parameter in `Rep`/`Fb_rep_m` signatures), plus date trends. **Corrected 2026-12-03:** the report builder lets merchants stack several dimensions in any order and drill down (JB, `/report/run/117/14`: merchant, BIN, ship country, processor response), apparently one grouping per drill level. The earlier reading "no multi-dimension pivot on the server" was wrong as a description of what merchants can do. Inventory: `docs/inventory/README.md`, report extraction |
 | UI metadata | `libraries/config/Fields.php` (75k lines) and `Search.php`                                                         |
 | Seeding     | Migrations: `columns` written by 289 migration functions, `filters` 209, `reports` 164 (doc 01)                    |
 

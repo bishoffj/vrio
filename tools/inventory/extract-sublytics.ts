@@ -8,6 +8,17 @@ import {
   type FieldDefinition,
   type RoutableMethod,
 } from "./parse-sublytics.ts";
+import {
+  applyDimensionChanges,
+  findMissingDimensions,
+  readDimensionChanges,
+  readDimensionDefinitions,
+  readReportFile,
+  type DimensionChange,
+  type DimensionDefinition,
+  type ReportDefinition,
+  type ReportMetric,
+} from "./parse-reports.ts";
 
 const outputDirectory = path.join("docs", "inventory", "generated");
 
@@ -57,6 +68,66 @@ async function main(): Promise<void> {
     expectedFieldCount += countFieldKeys(source);
     mismatches.push(...findCountMismatches(source, found).map((mismatch) => `${relative}: ${mismatch}`));
     fields.push(...found);
+  }
+
+  const reportDirectory = path.join(applicationDirectory, "libraries", "report");
+  const reportFiles = (await listPhpFiles(reportDirectory)).filter((file) => /\/Report_(?!init\.php$|filters\.php$)[^/]+\.php$/.test(file));
+  const reports: ReportDefinition[] = [];
+  const metrics: ReportMetric[] = [];
+  for (const file of reportFiles) {
+    const relative = path.relative(sublyticsRoot, file);
+    const parsed = readReportFile(relative, await readFile(file, "utf8"));
+    mismatches.push(...parsed.mismatches.map((mismatch) => `${relative}: ${mismatch}`));
+    if (parsed.report !== undefined) {
+      reports.push(parsed.report);
+    }
+    metrics.push(...parsed.metrics);
+  }
+  const migrationFiles = await listPhpFiles(path.join(applicationDirectory, "migrations"));
+  const migrationSources = new Map<string, string>();
+  const dimensionDefinitions: DimensionDefinition[] = [];
+  const dimensionChanges: DimensionChange[] = [];
+  let dimensionChangeCalls = 0;
+  let unresolvedDimensionChangeCalls = 0;
+  for (const file of migrationFiles) {
+    const relative = path.relative(sublyticsRoot, file);
+    const source = await readFile(file, "utf8");
+    migrationSources.set(relative, source);
+    const parsed = readDimensionDefinitions(relative, source);
+    mismatches.push(...parsed.mismatches.map((mismatch) => `${relative}: ${mismatch}`));
+    dimensionDefinitions.push(...parsed.definitions);
+    const changed = readDimensionChanges(relative, source);
+    dimensionChanges.push(...changed.changes);
+    dimensionChangeCalls += changed.calls;
+    unresolvedDimensionChangeCalls += changed.unresolvedCalls;
+  }
+  const finalDimensions = new Map(
+    reports.map((report) => [report.identifier, applyDimensionChanges(report.dimensions, report.identifier, dimensionChanges)]),
+  );
+  const finalReports = reports.map((report) => ({ ...report, dimensions: finalDimensions.get(report.identifier) ?? report.dimensions }));
+  const catalog = new Map<string, { first: DimensionDefinition; last: DimensionDefinition; definitions: number }>();
+  for (const definition of dimensionDefinitions.filter((entry) => !entry.commentedOut)) {
+    const known = catalog.get(definition.url);
+    catalog.set(definition.url, {
+      first: known?.first ?? definition,
+      last: definition,
+      definitions: (known?.definitions ?? 0) + 1,
+    });
+  }
+  const changingMigrations = (identifier: string, table: string): number => {
+    const quoted = [`'${identifier}'`, `"${identifier}"`];
+    const changesTable = new RegExp(`(update|delete)\\(\\s*['"]${table}['"]`);
+    let count = 0;
+    for (const source of migrationSources.values()) {
+      if (quoted.some((literal) => source.includes(literal)) && changesTable.test(source)) {
+        count += 1;
+      }
+    }
+    return count;
+  };
+  const missingDimensions = findMissingDimensions(finalReports, new Set(catalog.keys()));
+  if (reports.length === 0 || catalog.size === 0) {
+    mismatches.push(`reports ${String(reports.length)}, dimensions in catalog ${String(catalog.size)}`);
   }
 
   if (controllerFiles.length === 0 || fields.length === 0 || mismatches.length > 0) {
@@ -124,9 +195,117 @@ async function main(): Promise<void> {
       ]),
     ),
   );
+  const liveMetrics = metrics.filter((entry) => !entry.commentedOut);
+  const usedBy = new Map<string, string[]>();
+  for (const report of finalReports) {
+    for (const dimension of report.dimensions) {
+      usedBy.set(dimension, [...(usedBy.get(dimension) ?? []), report.identifier]);
+    }
+  }
+  await writeFile(
+    path.join(outputDirectory, "reports.csv"),
+    csv(
+      ["source_file", "line", "identifier", "title", "category_id", "model", "tables", "date_field", "stock", "active", "dimensions_declared", "dimensions_after_migrations", "live_metrics", "migrations_changing_it"],
+      reports.map((report) => [
+        report.sourceFile,
+        report.line,
+        report.identifier,
+        report.title,
+        report.categoryId,
+        report.model,
+        report.tables,
+        report.dateField,
+        report.stock,
+        report.active,
+        report.dimensions.length,
+        (finalDimensions.get(report.identifier) ?? []).length,
+        liveMetrics.filter((metric) => metric.reportIdentifier === report.identifier).length,
+        changingMigrations(report.identifier, "reports"),
+      ]),
+    ),
+  );
+  await writeFile(
+    path.join(outputDirectory, "report-dimensions.csv"),
+    csv(
+      ["report_identifier", "position", "dimension", "title", "in_catalog", "origin"],
+      finalReports.flatMap((report) =>
+        report.dimensions.map((dimension, index) => [
+          report.identifier,
+          index + 1,
+          dimension,
+          catalog.get(dimension)?.last.title ?? "",
+          catalog.has(dimension) ? "TRUE" : "FALSE",
+          reports.find((declared) => declared.identifier === report.identifier)?.dimensions.includes(dimension) === true
+            ? "declared"
+            : "added by migration",
+        ]),
+      ),
+    ),
+  );
+  await writeFile(
+    path.join(outputDirectory, "report-metrics.csv"),
+    csv(
+      ["source_file", "line", "report_identifier", "column_select", "commented_out", "title", "type", "default", "dynamic", "group", "query", "formula", "formula_total", "tip", "migrations_changing_it"],
+      metrics.map((metric) => [
+        metric.sourceFile,
+        metric.line,
+        metric.reportIdentifier,
+        metric.select,
+        metric.commentedOut ? "TRUE" : "FALSE",
+        metric.title,
+        metric.type,
+        metric.isDefault,
+        metric.dynamic,
+        metric.group,
+        metric.query,
+        metric.formula,
+        metric.formulaTotal,
+        metric.tip,
+        changingMigrations(metric.select, "columns"),
+      ]),
+    ),
+  );
+  await writeFile(
+    path.join(outputDirectory, "dimension-catalog.csv"),
+    csv(
+      ["dimension", "title", "group_expression", "table", "global", "first_defined_in", "last_defined_in", "definitions", "used_by_reports", "migrations_changing_it"],
+      [...catalog.entries()].map(([url, entry]) => [
+        url,
+        entry.last.title,
+        entry.last.groupExpression,
+        entry.last.table,
+        entry.last.global,
+        entry.first.sourceFile,
+        entry.last.sourceFile,
+        entry.definitions,
+        (usedBy.get(url) ?? []).length,
+        changingMigrations(url, "filters"),
+      ]),
+    ),
+  );
+
   const live = fields.filter((entry) => !entry.commentedOut);
   const isConditional = (value: string): boolean => !["", "TRUE", "FALSE", "NULL"].includes(value);
   const summary = {
+    reports: {
+      reportFiles: reportFiles.length,
+      reports: reports.length,
+      activeReports: reports.filter((report) => report.active === "1" || report.active === "TRUE").length,
+      metricDefinitions: metrics.length,
+      liveMetricDefinitions: liveMetrics.length,
+      distinctLiveMetrics: new Set(liveMetrics.map((metric) => metric.select)).size,
+      dimensionDefinitionsInMigrations: dimensionDefinitions.length,
+      dimensionsInCatalog: catalog.size,
+      dimensionsUsedByReports: usedBy.size,
+      reportDimensionReferencesDeclared: reports.reduce((total, report) => total + report.dimensions.length, 0),
+      reportDimensionReferencesAfterMigrations: finalReports.reduce((total, report) => total + report.dimensions.length, 0),
+      dimensionChangeCalls,
+      unresolvedDimensionChangeCalls,
+      dimensionAddsInMigrations: dimensionChanges.filter((change) => change.action === "add").length,
+      dimensionDeletesInMigrations: dimensionChanges.filter((change) => change.action === "delete").length,
+      referencesMissingFromCatalog: missingDimensions.length,
+      missingFromCatalog: [...new Set(missingDimensions.map((entry) => entry.dimension))].sort(),
+    },
     extractedAt: new Date().toISOString(),
     sublyticsCommit,
     controllers: controllerFiles.length,

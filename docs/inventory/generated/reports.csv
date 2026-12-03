@@ -1,0 +1,92 @@
+source_file,line,identifier,title,category_id,model,tables,date_field,stock,active,dimensions_declared,dimensions_after_migrations,live_metrics,migrations_changing_it
+application/libraries/report/Report_active_subscriptions.php,29,_act_sub,Active Subscriptions,3,get_order_offers,"json_encode(['order_offer_next_pending_transaction','order_next_pending_shipment'])",oo1.date_ordered,1,1,10,11,2,5
+application/libraries/report/Report_ad_spend.php,29,_ad_spend,Ad Spend,5,get_ad_spend,,as1.date_spend,1,1,9,10,14,7
+application/libraries/report/Report_ad_spend_type.php,29,_ad_spend_type,Ad Spend by Connection Type,5,get_ad_spend,,as1.date_spend,1,1,6,6,14,8
+application/libraries/report/Report_api.php,29,_api,API Requests,4,get_api,,api.date_request,1,has_sublytics_billing() ? 1 : 0,10,11,2,4
+application/libraries/report/Report_cancellation.php,29,_cancellation,Cancellations,9,get_order_offers,"json_encode( [ 'order_offer_last_transaction_t1', 'order_offer_next_pending_transaction', 'company' ] )",oo1.date_cancel,1,1,42,60,6,7
+application/libraries/report/Report_cancellations.php,29,_cancel,Cancellations,3,get_order_offers,json_encode( ['order_offer_last_transaction'] ),oo1.date_cancel,1,1,11,13,6,4
+application/libraries/report/Report_cash_flow.php,29,_cf,Cash Flow,2,get_transactions,json_encode( ['cf_children'] ),t1.date_complete,1,1,28,28,15,4
+application/libraries/report/Report_chargebacks.php,34,_cb,Chargebacks,2,get_transactions,,t1.date_complete,1,$client_cb ? 1 : 0,9,9,6,2
+application/libraries/report/Report_churn.php,29,_churn,Churn,3,get_order_offers,json_encode( ['order_offer_last_transaction'] ),oo1.date_ordered,1,1,11,12,9,3
+application/libraries/report/Report_clv.php,29,_clv,Customer Lifetime Value,3,get_transactions,,c1.date_created,1,1,11,11,13,5
+application/libraries/report/Report_clv_new.php,29,_clv_new,Customer Lifetime Value,7,get_transactions,json_encode( ['clv_children'] ),c1.date_created,1,1,38,38,28,3
+application/libraries/report/Report_declines.php,29,_decline,Declines,2,get_transactions,,t1.date_complete,1,1,30,30,3,2
+application/libraries/report/Report_dispute.php,29,_dispute,Disputes,8,get_transactions,,t1.date_complete,1,1,42,42,14,2
+application/libraries/report/Report_dunning.php,29,_dun,Dunning,2,get_transactions,"json_encode( ['transaction_chargeback','transaction_alert','transaction_refund','transaction_void','original_attempt'] )",t1.date_complete,1,1,9,9,7,2
+application/libraries/report/Report_dunning_new.php,29,_dunning_new,Dunning,8,get_transactions,"json_encode( [ 'last_transaction_chargeback', 'last_transaction_alert', 'last_transaction_refund', 'last_transaction_void', 'last_attempt', 'next_attempt' ] )",t1.date_complete,1,1,43,43,17,2
+application/libraries/report/Report_event_log.php,29,_event_log,Events,12,get_push_event,,pe1.date_created,1,1,12,12,4,2
+application/libraries/report/Report_first_renewal.php,29,_first_renewal,First Renewal,3,get_order_offers,json_encode( ['order_offer_first_renewal'] ),oo1.date_ordered,1,1,12,12,18,7
+application/libraries/report/Report_fulfillment.php,29,_fulfillment,Fulfillment,1,get_shipments,,s1.date_created,1,has_sublytics_billing() ? 1 : 0,17,17,13,2
+application/libraries/report/Report_marketing_email.php,29,_m_email,Marketing Email,10,get_responders,,re1.date_created,1,1,26,26,9,0
+application/libraries/report/Report_net_subscription.php,29,_net_sub,Net Subscriptions,3,get_order_offers,,oo1.subscription_activity,1,1,11,12,3,3
+application/libraries/report/Report_new_acquisition.php,29,_new_acq,New Acquisition,2,get_orders,,o1.date_ordered,1,1,13,13,5,3
+application/libraries/report/Report_pl.php,29,_pl,Profit & Loss,8,get_transactions,json_encode( ['cf_children'] ),t1.date_complete,1,1,46,46,20,3
+application/libraries/report/Report_qb_carry_over.php,29,_qb_carry_over,Carry Over - New,7,get_carry_over,NULL,cso1.date_carry_over,1,1,8,8,4,1
+application/libraries/report/Report_refund.php,29,_refund,Refunds,8,get_transactions,json_encode(['parent_transaction']),t1.date_complete,1,1,34,34,10,2
+application/libraries/report/Report_refunds.php,29,_ref,Refunds,2,get_transactions,,t1.date_complete,1,1,9,9,6,2
+application/libraries/report/Report_responders.php,29,_resp,Responders,4,get_responders,,re1.date_created,1,has_sublytics_billing() ? 1 : 0,9,9,7,2
+application/libraries/report/Report_retention.php,29,_retention,Retention,3,get_transactions,json_encode( ['child_transaction'] ),oo1.date_ordered,1,1,11,11,13,4
+application/libraries/report/Report_retention_new.php,29,_retention_new,Retention,9,get_transactions,"json_encode( [ 'child_transaction', 'order_offer_last_completed_transaction', 'order_offer_last_successful_transaction' ] )",oo1.date_ordered,1,1,43,44,20,2
+application/libraries/report/Report_route_log.php,29,_rl,Route Log,4,get_route_log,,rl1.date_created,1,has_sublytics_billing() ? 1 : 0,8,8,2,3
+application/libraries/report/Report_rt_api.php,29,_rt_api,API Requests,NULL,get_api,,api.date_created,1,0,12,12,4,3
+application/libraries/report/Report_rt_as.php,29,_rt_as,Ad Spend,NULL,get_ad_spend_rt,,as1.date_spend,1,0,10,10,17,1
+application/libraries/report/Report_rt_cart.php,29,_rt_cart,Cart,NULL,get_orders_t1,"json_encode([""company""])",o1.date_created,1,0,33,36,25,5
+application/libraries/report/Report_rt_co.php,29,_rt_co,Checkout,NULL,get_transactions,"json_encode([""parent_order_offer_new"",""company""])",o2.date_created,1,0,67,71,35,6
+application/libraries/report/Report_rt_conv.php,29,_rt_conv,Website Conversions,NULL,get_visits,json_encode( ['visit_opage'] ),v1.date_visit,1,0,23,23,5,1
+application/libraries/report/Report_rt_ff.php,29,_rt_ff,Fulfillment,NULL,get_shipments_2,NULL,s1.date_scheduled,1,0,73,73,11,2
+application/libraries/report/Report_rt_gw.php,29,_rt_gw,Gateway,NULL,get_transactions,,t1.date_complete,1,0,18,19,4,3
+application/libraries/report/Report_rt_m_cap.php,29,_rt_m_cap,Merchant Capacity,NULL,get_transactions,json_encode(['merchant']),t1.date_complete,1,0,1,1,4,3
+application/libraries/report/Report_rt_oa.php,29,_rt_oa,Order Activity,NULL,get_order_revision,,or1.date_modified,1,0,42,42,34,1
+application/libraries/report/Report_rt_of.php,21,_rt_of,Order Fraud Requests,NULL,get_order_fraud,,of1.fraud_request_start,1,0,37,39,5,2
+application/libraries/report/Report_rt_r_cap.php,29,_rt_r_cap,Router Capacity,NULL,get_route_merchants,,t1.date_complete,1,0,2,2,3,3
+application/libraries/report/Report_rt_resp.php,29,_rt_resp,Responders,NULL,get_responders,,re1.date_scheduled,1,0,36,38,11,4
+application/libraries/report/Report_rt_tr.php,29,_rt_tr,Transactions,NULL,get_transactions,json_encode(['company']),t1.date_complete,1,0,100,110,17,7
+application/libraries/report/Report_sales.php,29,_sales,Sales,2,get_transactions,"json_encode(['customer_first_order','shipment_item'])",t1.date_complete,1,1,14,16,17,5
+application/libraries/report/Report_scheduled_sales.php,29,_scheduled_sales,Scheduled Sales,2,get_transactions,,t1.date_scheduled,1,1,30,30,2,5
+application/libraries/report/Report_scheduled_shipments.php,29,_scheduled_shipments,Scheduled Shipments,1,get_shipment_items,,s1.date_scheduled,1,1,15,15,3,6
+application/libraries/report/Report_shipments.php,29,_shipments,Shipments,1,get_shipments,,s1.date_scheduled,1,1,15,18,9,4
+application/libraries/report/Report_stock_active_sub.php,29,_stock_active_sub,Active Subscriptions,9,get_order_offers,"json_encode(['order_offer_next_pending_transaction','order_next_pending_shipment'])",oo1.date_ordered,1,1,29,48,5,7
+application/libraries/report/Report_stock_clv.php,29,_stock_clv,Customer Lifetime Value,7,get_transactions,"json_encode( [ 'clv_children', 'company', 'transaction_pi', 'merchant' ] )",c1.date_created,1,1,38,39,35,5
+application/libraries/report/Report_stock_clv2.php,29,_stock_clv2,Customer Lifetime Value,1,get_transactions,"json_encode( [ 'clv_calc', 'company', 'merchant' ] )",c1.date_created,1,1,47,69,37,7
+application/libraries/report/Report_stock_cron.php,29,_stock_cron,Cron Activity,12,get_cron,,ca1.date_start,1,1,10,10,4,2
+application/libraries/report/Report_stock_dispute.php,29,_stock_dispute,Disputes,8,get_transactions,"json_encode(['company','cb_transaction_refund','cb_transaction_alert'])",t1.date_complete,1,1,37,58,18,7
+application/libraries/report/Report_stock_dispute_sd.php,29,_stock_dispute_sd,By Charge Date,"$this->_ci->db->select('reports_category_id')->where('reports_category_stock', 1)->where('reports_category_name','Disputes')->get('reports_category')->row('reports_category_id')",get_transactions,"json_encode(['company','merchant','cb_transaction_refund_parent','cb_transaction_alert_parent',""parent_transaction_chargeback"",""parent_transaction_alert""])",t1.date_complete,1,1,76,95,21,3
+application/libraries/report/Report_stock_dunning.php,29,_stock_dunning,Dunning,8,get_transactions,"json_encode( [ 'last_transaction_chargeback', 'last_transaction_alert', 'last_transaction_refund', 'last_transaction_void', 'last_attempt', 'next_attempt', 'company' ] )",t1.date_complete,1,1,43,70,17,14
+application/libraries/report/Report_stock_email_tran.php,29,_stock_et,Transactional Responder,10,get_responders,,re1.date_created,1,1,26,44,9,5
+application/libraries/report/Report_stock_fr.php,29,_stock_fr,First Renewal,1,get_order_offers,"json_encode( ['order_offer_first_renewal','first_renewal_transactions_offer_refund','company'] )",oo1.date_ordered,1,1,12,81,46,7
+application/libraries/report/Report_stock_gateway.php,29,_stock_gateway,Gateway,12,get_transactions,,t1.date_complete,1,has_sublytics_billing() ? 1 : 0,18,21,4,1
+application/libraries/report/Report_stock_merchant_capacity.php,29,_stock_mercap,Merchant Capacity,8,get_transactions,json_encode(['merchant']),t1.date_complete,1,1,1,1,4,1
+application/libraries/report/Report_stock_net_sub.php,29,_stock_net_sub,Net Subscriptions,9,get_order_offers,,oo1.subscription_activity,1,1,35,54,3,8
+application/libraries/report/Report_stock_newacq.php,29,_stock_newacq,New Sales,8,get_transactions,json_encode( [ 'transaction_capture']),oo1.date_created,1,0,64,86,32,5
+application/libraries/report/Report_stock_order_activity.php,29,_stock_order_act,Order Activity,12,get_order_revision,,or1.date_modified,1,1,27,45,27,9
+application/libraries/report/Report_stock_order_fraud.php,21,_stock_order_fraud,Order Fraud Activity,12,get_order_fraud,,of1.fraud_request_start,1,0,37,37,5,1
+application/libraries/report/Report_stock_orders.php,29,_stock_orders,Orders,NULL,get_orders_no_tran,"json_encode([""company"",""initial_order_line_items"",""parent_transaction_chargeback"",""parent_transaction_alert"",""parent_transaction_void"",""parent_transaction_refund"",""transaction_pi"",""merchant""])",o1.date_created,1,0,37,37,63,1
+application/libraries/report/Report_stock_pl.php,29,_stock_pl,Profit & Loss,8,get_transactions,"json_encode( [ 'cf_children', 'company' ] )",t1.date_complete,1,1,46,46,28,4
+application/libraries/report/Report_stock_pl2.php,29,_stock_pl2,Profit & Loss,1,get_transactions,"json_encode( [ 'customer_first_order', 'shipment_item', 'parent_transaction_chargeback', 'parent_transaction_alert', 'parent_transaction_void', 'transactions_offer_refund', 'transaction_pi', 'merchant', 'company' ])",t1.date_complete,1,1,59,87,44,10
+application/libraries/report/Report_stock_pla.php,29,_stock_pla,Profit and Loss by Initial Scheduled Date,8,get_transactions,"json_encode( [ 'last_transaction_chargeback', 'last_transaction_alert', 'last_transaction_refund', 'last_transaction_void', 'last_attempt_2', 'company', 'transaction_pi' ] )",t1.date_scheduled,1,0,89,89,57,2
+application/libraries/report/Report_stock_plc.php,29,_stock_plc,Profit and Loss by Sale/Capture Date,8,get_transactions,"json_encode(['parent_transaction','company','clv_calc','merchant'])",t1.date_complete,1,0,78,85,43,3
+application/libraries/report/Report_stock_prepaid.php,29,_stock_prepaid,Prepaid,9,get_order_offers,"json_encode( [ 'initial_order_offer_cycle', 'last_prepaid_shipment', ])",oo1.date_ordered,1,0,32,59,4,5
+application/libraries/report/Report_stock_processing.php,29,_stock_processing,Processing,1,get_transactions,json_encode(['parent_transaction']),t1.date_complete,1,1,48,80,31,9
+application/libraries/report/Report_stock_refund.php,29,_stock_refund,Refunds,8,get_transactions,"json_encode(['parent_transaction','company'])",t1.date_complete,1,1,34,45,12,3
+application/libraries/report/Report_stock_ret2.php,29,_stock_ret2,Retention (beta),9,get_transactions,"json_encode( [ 'child_transaction', 'last_cycle_transaction', 'order_offer_last_successful_transaction' ] )",oo1.date_ordered,1,0,46,51,34,1
+application/libraries/report/Report_stock_ret_ov.php,29,_stock_ret_ov,by Subscription,13,get_transactions,"json_encode( [ 'child_transaction', 'last_cycle_transaction', 'order_offer_last_successful_transaction' ] )",oo1.date_ordered,1,0,49,63,15,2
+application/libraries/report/Report_stock_ret_rc.php,29,_stock_ret_rc,by Renewal Cycle,13,get_transactions,"json_encode( [ 'child_transaction', 'last_cycle_transaction', 'order_offer_last_successful_transaction' ] )",oo1.date_ordered,1,0,49,63,12,2
+application/libraries/report/Report_stock_ret_ss.php,29,_stock_ret_ss,Snapshot,13,get_transactions,"json_encode( [ 'child_transaction', 'last_cycle_transaction', 'order_offer_last_successful_transaction' ] )",oo1.date_ordered,1,0,45,62,10,4
+application/libraries/report/Report_stock_retention.php,29,_stock_retention,Retention,9,get_transactions,"json_encode( [ 'child_transaction', 'order_offer_last_completed_transaction', 'order_offer_last_successful_transaction' ] )",oo1.date_ordered,1,1,43,66,21,6
+application/libraries/report/Report_stock_retx.php,33,(computed),$count.' Cycle',"$this->_ci->db->select('reports_category_id')->where('reports_category_stock', 1)->where('reports_category_name','Retention')->get('reports_category')->row('reports_category_id')",get_order_offers,json_encode($tables),oo1.date_ordered,1,0,48,48,16,0
+application/libraries/report/Report_stock_rev_forecast.php,29,_stock_rev_forecast,Revenue Forecasting,8,get_transactions,json_encode(['company']),t1.date_scheduled,1,1,53,82,15,9
+application/libraries/report/Report_stock_revf2.php,29,_stock_revf2,Revenue Forecasting (beta),8,get_transactions,"json_encode(['company','last_first_attempt'])",t1.date_scheduled,1,0,69,73,27,2
+application/libraries/report/Report_stock_route_merchant.php,29,_stock_rm,Router Order Capacity,8,get_route_merchants,,t1.date_complete,1,0,2,2,3,1
+application/libraries/report/Report_stock_saleltv.php,29,_stock_saleltv,Sales LTV - Beta,8,get_transactions,"json_encode([""parent_order_offer"",""order_offer_last_successful_transaction"",""parent_transaction_chargeback"",""parent_transaction_alert"",""parent_transaction_void"",""parent_transaction_refund"",""transaction_pi"",""merchant"",""company""])",oo2.date_ordered,1,0,67,81,77,6
+application/libraries/report/Report_stock_sales.php,29,_stock_sales,Sales,8,get_transactions,"json_encode( [ 'customer_first_order', 'shipment_item', 'parent_transaction_chargeback', 'parent_transaction_alert', 'parent_transaction_void', 'parent_transaction_refund', 'transaction_pi', 'merchant', 'company' ])",t1.date_complete,1,1,52,59,40,6
+application/libraries/report/Report_stock_sales_funnel.php,29,_stock_sales_funnel,Sales Funnel,7,get_orders,"json_encode( [ 'order_offers', 'order_offer_cycle1_transaction', 'company' ] )",o1.date_created,1,has_sublytics_billing() ? 1 : 0,28,48,34,6
+application/libraries/report/Report_stock_ship_forecast.php,29,_stock_ship_forecast,Inventory Forecasting,11,get_shipment_items,,s1.date_scheduled,1,1,17,32,19,5
+application/libraries/report/Report_stock_shipment_act.php,29,_stock_shipment_act,Shipment Activity,4,get_shipment_activity,NULL,sha1.date_activity,1,0,24,24,5,1
+application/libraries/report/Report_stock_shipments.php,29,_stock_shipments,Shipments,11,get_shipments,,s1.date_scheduled,1,1,37,62,30,10
+application/libraries/report/Report_stock_subscriptions.php,29,_stock_sub,Subscriptions,9,get_transactions,"json_encode( [ 'customer_first_sub', 'parent_transaction_chargeback', 'parent_transaction_alert', 'parent_transaction_void', 'parent_transaction_refund', 'transaction_pi', 'merchant', 'company' ])",oo1.date_ordered,1,1,45,71,30,12
+application/libraries/report/Report_stock_tracking.php,29,_stock_tracking,Tracking,11,get_shipments,,s1.date_complete,1,1,37,52,13,9
+application/libraries/report/Report_stock_web_act.php,29,_stock_web_act,Website Activity,10,get_visits,json_encode( ['visit_opage'] ),v1.date_visit,1,1,23,23,5,3
+application/libraries/report/Report_subscriptions.php,29,_sub,Subscriptions,3,get_order_offers,,oo1.date_ordered,1,1,9,12,4,5
+application/libraries/report/Report_test_growth.php,29,_test_growth,Test Growth,1,get_order_offer_status,NULL,oos1.date_status,1,1,32,33,4,2
+application/libraries/report/Report_test_ret.php,29,_test_ret,Test Retention,1,get_transactions,"json_encode( [ 'child_transaction', 'last_cycle_transaction' ] )",oo1.date_ordered,1,1,43,44,27,3
+application/libraries/report/Report_website_activity.php,29,_web_act,Website Activity,5,get_pages,,p1.date_view,1,1,18,19,3,7

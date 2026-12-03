@@ -1,0 +1,456 @@
+dimension,title,group_expression,table,global,first_defined_in,last_defined_in,definitions,used_by_reports,migrations_changing_it
+_overall,Overall,company.company_id,company,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,83,3
+_thour,Transaction Hour,HOUR(t1.date_complete),NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,25,1
+_tdate,Transaction Date,"""DATE_FORMAT(t1.date_complete,\'%Y-%m-%d\')""",NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,25,2
+_tweek,Transaction Week,"YEARWEEK(t1.date_complete,1)",NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,25,3
+_tdayweek,Transaction Day Of Week,DAYOFWEEK(t1.date_complete),NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,25,1
+_tmonth,Transaction Month,"""DATE_FORMAT(t1.date_complete,\'%Y%m\')""",NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,25,1
+_tyear,Transaction Year,YEAR(t1.date_complete),NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,25,1
+_tid,Transaction ID,t1.transaction_id,NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,25,2
+_campaign,Campaign,campaigns.campaign_id,campaign,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,58,4
+_cid,Customer ID,c1.customer_id,NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,70,3
+_cemail,Customer Email,c1.email,NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,59,2
+_oid,Order ID,o1.order_id,NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,55,3
+_offer,Offer,oo1.offer_id,offer,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,37,4
+_merchant,Merchant,t1.merchant_id,merchant,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,40,8
+_bin,Card Bin Number,tc.card_bin,customer_card,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,38,2
+_binlast4,Card Bin Number + Card Last 4,"CONCAT(tc.card_bin,tc.card_last_4)",customer_card,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,13,1
+_last4,Card Last 4,tc.card_last_4,customer_card,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,11,1
+_isprepaid,Is Prepaid,"ifnull(tc.card_prepaid,0)",customer_card,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,33,4
+_card_type,Card Type,tc.card_type_id,card_type,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,38,3
+_card_issuer,Card Issuer,cc_bin_issuer,issuer,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,38,2
+_card_category,Card Category,cc_bin_category,issuer,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,38,2
+_gateway,Gateway,merchants.gateway_id,gateway,0,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,20,2
+_gateway_code,Gateway Response Code,t1.gateway_response_code,gatewaycode,0,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,20,3
+_transaction_attempt,Transaction Attempt,t1.transaction_attempt,NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,20,1
+_gateway_avscode,Gateway AVS Code,t1.gateway_response_avs,avscode,0,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,19,4
+_gateway_cvvcode,Gateway CVV Code,t1.gateway_response_cvv,cvvcode,0,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,19,4
+_gateway_tran_id,Gateway Transaction ID,t1.gateway_response_id,NULL,0,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,19,1
+_merchant_group,Merchant Group,mgm.merchant_group_id,merchant_group,0,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,37,4
+_processor_response,Processor Response,t1.processor_response_text,NULL,0,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,18,2
+_discount_code,Discount Code,oo1.discount_id,discount,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,27,5
+_initial_offer,Initial Offer,order_offer_initial.offer_id,offer_initial,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,7,4
+_initial_discount_code,Initial Discount Code,order_offer_initial.discount_id,discount_initial,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,4,3
+_ahour,Acquired Hour,HOUR(c1.date_created),NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,4,1
+_adate,Acquired Date,"""DATE_FORMAT(c1.date_created,\'%Y-%m-%d\')""",NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,4,1
+_aweek,Acquired Week,"YEARWEEK(c1.date_created,1)",NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,4,2
+_adayweek,Acquired Day Of Week,DAYOFWEEK(c1.date_created),NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,4,1
+_amonth,Acquired Month,"""DATE_FORMAT(c1.date_created,\'%Y%m\')""",NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,4,1
+_ayear,Acquired Year,YEAR(t1.date_created),NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,4,2
+_shour,Subscribed Hour,HOUR(oo1.date_ordered),NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,14,1
+_sdate,Subscribed Date,"""DATE_FORMAT(oo1.date_ordered,\'%Y-%m-%d\')""",NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,18,3
+_sweek,Subscribed Week,"YEARWEEK(oo1.date_ordered,1)",NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,18,3
+_sdayweek,Subscribed Day Of Week,DAYOFWEEK(oo1.date_ordered),NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,15,1
+_smonth,Subscribed Month,"""DATE_FORMAT(oo1.date_ordered,\'%Y%m\')""",NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,18,3
+_syear,Subscribed Year,YEAR(oo1.date_ordered),NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,18,3
+_canhour,Cancel Hour,HOUR(oo1.date_cancel),NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,2,1
+_candate,Cancel Date,"""DATE_FORMAT(oo1.date_cancel,\'%Y-%m-%d\')""",NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,2,1
+_canweek,Cancel Week,"YEARWEEK(oo1.date_cancel,1)",NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,2,1
+_candayweek,Cancel Day Of Week,DAYOFWEEK(oo1.date_cancel),NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,2,1
+_canmonth,Cancel Month,"""DATE_FORMAT(oo1.date_cancel,\'%Y%m\')""",NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,2,1
+_canyear,Cancel Year,YEAR(oo1.date_cancel),NULL,1,application/migrations/20191108120000_reporting.php,application/migrations/20191108120000_reporting.php,1,2,1
+_offer_cycle,Offer Plan,offer_cycle,offers_cycle,1,application/migrations/20191118000000_offer_cycle_filter.php,application/migrations/20191118000000_offer_cycle_filter.php,1,0,1
+_responder,Responder,re1.responder_id,responder,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,4,2
+_connection,Connection,c1.connection_id,customer_connection,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,65,4
+_transaction_cycle,Transaction Cycle,t1.transaction_cycle,NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,24,4
+_route,Payment Router,routes.route_id,route,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,6,3
+_apircode,API Reponse Code,api.api_response_code,NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,2,2
+_apiurl,API Method,api.api_url,NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,2,2
+_apiid,API ID,api.id,NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,2,1
+_apiuser,API User,api.created_by,api_user,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,2,1
+_subahour,Subscription Activity Hour,HOUR(oo1.date_ordered),NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,2,1
+_subadate,Subscription Activity Date,"""DATE_FORMAT(oo1.date_ordered,\'%Y-%m-%d\')""",NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,2,1
+_subaweek,Subscription Activity Week,"YEARWEEK(oo1.date_ordered,1)",NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,2,1
+_subadayweek,Subscription Activity Day Of Week,DAYOFWEEK(oo1.date_ordered),NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,2,1
+_subamonth,Subscription Activity Month,"""DATE_FORMAT(oo1.date_ordered,\'%Y%m\')""",NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,2,1
+_subayear,Subscription Activity Year,YEAR(oo1.date_ordered),NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,2,1
+_tschhour,Transaction Scheduled Hour,HOUR(t1.date_scheduled),NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,4,1
+_tschdate,Transaction Scheduled Date,"""DATE_FORMAT(t1.date_scheduled,\'%Y-%m-%d\')""",NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,4,1
+_tschweek,Transaction Scheduled Week,"YEARWEEK(t1.date_scheduled,1)",NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,4,1
+_tschdayweek,Transaction Scheduled Day Of Week,DAYOFWEEK(t1.date_scheduled),NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,4,1
+_tschmonth,Transaction Scheduled Month,"""DATE_FORMAT(t1.date_scheduled,\'%Y%m\')""",NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,4,1
+_tschyear,Transaction Scheduled Year,YEAR(t1.date_scheduled),NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,4,1
+_reshour,Responder Created Hour,HOUR(re1.date_created),NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,3,1
+_resdate,Responder Created Date,"""DATE_FORMAT(re1.date_created,\'%Y-%m-%d\')""",NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,3,1
+_resweek,Responder Created Week,"YEARWEEK(re1.date_created,1)",NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,3,1
+_resdayweek,Responder Created Day Of Week,DAYOFWEEK(re1.date_created),NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,3,1
+_resmonth,Responder Created Month,"""DATE_FORMAT(re1.date_created,\'%Y%m\')""",NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,3,1
+_resyear,Responder Created Year,YEAR(re1.date_created),NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,3,1
+_apihour,API Request Hour,HOUR(api.date_request),NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,2,2
+_apidate,API Request Date,"""DATE_FORMAT(api.date_request,\'%Y-%m-%d\')""",NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,2,2
+_apiweek,API Request Week,"YEARWEEK(api.date_request,1)",NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,2,2
+_apidayweek,API Request Day Of Week,DAYOFWEEK(api.date_request),NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,2,2
+_apimonth,API Request Month,"""DATE_FORMAT(api.date_request,\'%Y%m\')""",NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,2,2
+_apiyear,API Request Year,YEAR(api.date_request),NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,2,2
+_rlhour,Route Log Request Hour,HOUR(rl1.date_created),NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,1,1
+_rldate,Route Log Request Date,"""DATE_FORMAT(rl1.date_created,\'%Y-%m-%d\')""",NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,1,1
+_rlweek,Route Log Request Week,"YEARWEEK(rl1.date_created,1)",NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,1,1
+_rldayweek,Route Log Request Day Of Week,DAYOFWEEK(rl1.date_created),NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,1,1
+_rlmonth,Route Log Request Month,"""DATE_FORMAT(rl1.date_created,\'%Y%m\')""",NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,1,1
+_rlyear,Route Log Request Year,YEAR(rl1.date_created),NULL,1,application/migrations/20191214000000_vrio_147.php,application/migrations/20191214000000_vrio_147.php,1,1,1
+_ohour,Order Hour,HOUR(o1.date_ordered),NULL,1,application/migrations/20191230130000_vrio_172_2.php,application/migrations/20191230130000_vrio_172_2.php,1,1,1
+_odate,Order Date,"""DATE_FORMAT(o1.date_ordered,\'%Y-%m-%d\')""",NULL,1,application/migrations/20191230130000_vrio_172_2.php,application/migrations/20191230130000_vrio_172_2.php,1,3,2
+_oweek,Order Week,"YEARWEEK(o1.date_ordered,1)",NULL,1,application/migrations/20191230130000_vrio_172_2.php,application/migrations/20191230130000_vrio_172_2.php,1,3,2
+_odayweek,Order Day Of Week,DAYOFWEEK(o1.date_ordered),NULL,1,application/migrations/20191230130000_vrio_172_2.php,application/migrations/20191230130000_vrio_172_2.php,1,1,1
+_omonth,Order Month,"""DATE_FORMAT(o1.date_ordered,\'%Y%m\')""",NULL,1,application/migrations/20191230130000_vrio_172_2.php,application/migrations/20191230130000_vrio_172_2.php,1,3,2
+_oyear,Order Year,YEAR(o1.date_ordered),NULL,1,application/migrations/20191230130000_vrio_172_2.php,application/migrations/20191230130000_vrio_172_2.php,1,3,2
+_shhour,Shipment Scheduled Hour,HOUR(s1.date_scheduled),NULL,1,application/migrations/20191230130000_vrio_172_2.php,application/migrations/20191230130000_vrio_172_2.php,1,3,2
+_shdate,Shipment Scheduled Date,"""DATE_FORMAT(s1.date_scheduled,\'%Y-%m-%d\')""",NULL,1,application/migrations/20191230130000_vrio_172_2.php,application/migrations/20191230130000_vrio_172_2.php,1,3,2
+_shweek,Shipment Scheduled Week,"YEARWEEK(s1.date_scheduled,1)",NULL,1,application/migrations/20191230130000_vrio_172_2.php,application/migrations/20191230130000_vrio_172_2.php,1,3,2
+_shdayweek,Shipment Scheduled Day Of Week,DAYOFWEEK(s1.date_scheduled),NULL,1,application/migrations/20191230130000_vrio_172_2.php,application/migrations/20191230130000_vrio_172_2.php,1,3,2
+_shmonth,Shipment Scheduled Month,"""DATE_FORMAT(s1.date_scheduled,\'%Y%m\')""",NULL,1,application/migrations/20191230130000_vrio_172_2.php,application/migrations/20191230130000_vrio_172_2.php,1,3,2
+_shyear,Shipment Scheduled Year,YEAR(s1.date_scheduled),NULL,1,application/migrations/20191230130000_vrio_172_2.php,application/migrations/20191230130000_vrio_172_2.php,1,3,2
+_pixel,Has Pixel,"ifnull(o1.order_pixel,0)",NULL,1,application/migrations/20191230130000_vrio_172_2.php,application/migrations/20191230130000_vrio_172_2.php,1,6,1
+_sitem,Shipment Item,items.item_id,shipment_item,1,application/migrations/20191230130000_vrio_172_2.php,application/migrations/20191230130000_vrio_172_2.php,1,1,3
+_domain,Domain,v1.request_domain,NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,3,1
+_device,Device,v1.device,NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,3,1
+_vid,Visit ID,v1.visit_id,NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,3,1
+_referrer,Referrer Domain,v1.referrer_domain,NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,3,2
+_page,Page,p1.page_url,NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,1,1
+_path,Path,p1.page_path,NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,1,1
+_devtype,Device Type,v1.device_type,NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,3,1
+_visitip,IP,v1.ip_address,NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,3,1
+_pageokey,Page Order Number,p1.order_key,NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,1,1
+_breferrer,Referrer Base Domain,v1.referrer_base_domain,NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,3,3
+_mconnectiontype,Marketing Connection Type,connection_type.connection_type_id,connection_type_spend,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,2,1
+_mconnection,Marketing Connection,as1.connection_id,NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,2,2
+_adid,Ad,ads.ad_id,NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,2,3
+_adgid,Ad Group,ads_groups.ad_group_id,NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,2,3
+_adcid,Ad Campaign,ads_campaigns.ad_campaign_id,NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,2,3
+_wahour,Web Activity Hour,HOUR(p1.date_view),NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,1,1
+_wadate,Web Activity Date,"""DATE_FORMAT(p1.date_view,\'%Y-%m-%d\')""",NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,1,1
+_waweek,Web Activity Week,"YEARWEEK(p1.date_view,1)",NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,1,1
+_wadayweek,Web Activity Day Of Week,DAYOFWEEK(p1.date_view),NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,1,1
+_wamonth,Web Activity Month,"""DATE_FORMAT(p1.date_view,\'%Y%m\')""",NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,1,1
+_wayear,Web Activity Year,YEAR(p1.date_view),NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,1,1
+_asdate,Ad Spend Date,"""DATE_FORMAT(as1.date_spend,\'%Y-%m-%d\')""",NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,3,1
+_asweek,Ad Spend Week,"YEARWEEK(as1.date_spend,1)",NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,3,1
+_asdayweek,Ad Spend Day Of Week,DAYOFWEEK(as1.date_spend),NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,3,1
+_asmonth,Ad Spend Month,"""DATE_FORMAT(as1.date_spend,\'%Y%m\')""",NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,3,1
+_asyear,Ad Spend Year,YEAR(as1.date_spend),NULL,1,application/migrations/20200191100000_vrio_151_2.php,application/migrations/20200191100000_vrio_151_2.php,1,3,1
+_shiphour,Shipment Shipped Hour,HOUR(s1.date_complete),NULL,1,application/migrations/20200215000000_vrio_249_2.php,application/migrations/20200215000000_vrio_249_2.php,1,2,1
+_shipdate,Shipment Shipped Date,"""DATE_FORMAT(s1.date_complete,\'%Y-%m-%d\')""",NULL,1,application/migrations/20200215000000_vrio_249_2.php,application/migrations/20200215000000_vrio_249_2.php,1,2,1
+_shipweek,Shipment Shipped Week,"YEARWEEK(s1.date_complete,1)",NULL,1,application/migrations/20200215000000_vrio_249_2.php,application/migrations/20200215000000_vrio_249_2.php,1,2,1
+_shipdayweek,Shipment Shipped Day Of Week,DAYOFWEEK(s1.date_complete),NULL,1,application/migrations/20200215000000_vrio_249_2.php,application/migrations/20200215000000_vrio_249_2.php,1,2,1
+_shipmonth,Shipment Shipped Month,"""DATE_FORMAT(s1.date_complete,\'%Y%m\')""",NULL,1,application/migrations/20200215000000_vrio_249_2.php,application/migrations/20200215000000_vrio_249_2.php,1,2,1
+_shipyear,Shipment Shipped Year,YEAR(s1.date_complete),NULL,1,application/migrations/20200215000000_vrio_249_2.php,application/migrations/20200215000000_vrio_249_2.php,1,2,1
+_tracking_number,Tracking Number,s1.shipment_tracking_id,NULL,1,application/migrations/20200215000000_vrio_249_2.php,application/migrations/20200215000000_vrio_249_2.php,1,5,1
+_carrier,Carrier,carriers.carrier_id,carrier,1,application/migrations/20200215000000_vrio_249_2.php,application/migrations/20200215000000_vrio_249_2.php,1,6,2
+_ship_status,Shipment Status,s1.shipment_status_id,shipments_status,1,application/migrations/20200215000000_vrio_249_2.php,application/migrations/20200215000000_vrio_249_2.php,1,5,2
+_shcrhour,Shipment Created Hour,HOUR(s1.date_created),NULL,1,application/migrations/20200215100000_vrio_249_3.php,application/migrations/20200215100000_vrio_249_3.php,1,1,1
+_shcrdate,Shipment Created Date,"""DATE_FORMAT(s1.date_created,\'%Y-%m-%d\')""",NULL,1,application/migrations/20200215100000_vrio_249_3.php,application/migrations/20200215100000_vrio_249_3.php,1,1,1
+_shcrweek,Shipment Created Week,"YEARWEEK(s1.date_created,1)",NULL,1,application/migrations/20200215100000_vrio_249_3.php,application/migrations/20200215100000_vrio_249_3.php,1,1,1
+_shcrdayweek,Shipment Created Day Of Week,DAYOFWEEK(s1.date_created),NULL,1,application/migrations/20200215100000_vrio_249_3.php,application/migrations/20200215100000_vrio_249_3.php,1,1,1
+_shcrmonth,Shipment Created Month,"""DATE_FORMAT(s1.date_created,\'%Y%m\')""",NULL,1,application/migrations/20200215100000_vrio_249_3.php,application/migrations/20200215100000_vrio_249_3.php,1,1,1
+_shcryear,Shipment Created Year,YEAR(s1.date_created),NULL,1,application/migrations/20200215100000_vrio_249_3.php,application/migrations/20200215100000_vrio_249_3.php,1,1,1
+_fulfill_connection,Fulfillment Connection,s1.connection_id,fulfillment_connection,1,application/migrations/20200215100000_vrio_249_3.php,application/migrations/20200215100000_vrio_249_3.php,1,5,6
+_ship_country,Ship Country,cas.country,customer_ship,1,application/migrations/20200215100000_vrio_249_3.php,application/migrations/20200215100000_vrio_249_3.php,1,49,3
+_ship_state,Ship State,cas.state,customer_ship,1,application/migrations/20200215100000_vrio_249_3.php,application/migrations/20200215100000_vrio_249_3.php,1,50,3
+_cancel_type,Cancel Reason,oo1.cancel_type_id,cancel_type,1,application/migrations/20200218100000_vrio_249_4.php,application/migrations/20200218100000_vrio_249_4.php,1,5,3
+_cur_cycle,Current Renewal Cycle,order_offer_last_successful_transaction.transaction_cycle,order_offer_last_successful_transaction,1,application/migrations/20200218100000_vrio_249_4.php,application/migrations/20200218100000_vrio_249_4.php,1,7,3
+_cusinfo,Customer Information,c1.customer_id,NULL,1,application/migrations/20200218100000_vrio_249_4.php,application/migrations/20200218100000_vrio_249_4.php,1,46,5
+_dtcancel,Days To Cancel,"""IFNULL(DATEDIFF(oo1.date_cancel,oo1.date_ordered),\'N/A\')""",NULL,1,application/migrations/20200218100000_vrio_249_4.php,application/migrations/20200218100000_vrio_249_4.php,1,16,2
+_dtdeliver,Days To Deliver,"""IFNULL(DATEDIFF(s1.date_deliver,s1.date_complete),\'N/A\')""",NULL,1,application/migrations/20200218100000_vrio_249_4.php,application/migrations/20200218100000_vrio_249_4.php,1,0,2
+_dtscan,Days To Scan,"""IFNULL(DATEDIFF(s1.date_scan,s1.date_complete),\'N/A\')""",NULL,1,application/migrations/20200218100000_vrio_249_4.php,application/migrations/20200218100000_vrio_249_4.php,1,0,2
+_discount_name,Discount Name,oo1.discount_id,discount,1,application/migrations/20200218100000_vrio_249_4.php,application/migrations/20200218100000_vrio_249_4.php,1,23,3
+_has_carrier,Has Carrier,"if(s1.carrier_id,1,0)",NULL,1,application/migrations/20200218100000_vrio_249_4.php,application/migrations/20200218100000_vrio_249_4.php,1,3,1
+_has_tnumber,Has Tracking Number,"""if(IFNULL(s1.shipment_tracking_id,\'\') !=\'\',1,0)""",NULL,1,application/migrations/20200218100000_vrio_249_4.php,application/migrations/20200218100000_vrio_249_4.php,1,3,2
+_is_delivered,Is Delivered,"if(s1.date_deliver,1,0)",NULL,1,application/migrations/20200218100000_vrio_249_4.php,application/migrations/20200218100000_vrio_249_4.php,1,3,1
+_is_scanned,Is Scanned,"if(s1.date_scan,1,0)",NULL,1,application/migrations/20200218100000_vrio_249_4.php,application/migrations/20200218100000_vrio_249_4.php,1,3,1
+_is_recurring,Is Recurring,"if(oo1.is_recurring,1,0)",NULL,1,application/migrations/20200218100000_vrio_249_4.php,application/migrations/20200218100000_vrio_249_4.php,1,7,3
+_transaction_total,Transaction Total,t1.transaction_total,NULL,1,application/migrations/20200218100000_vrio_249_4.php,application/migrations/20200218100000_vrio_249_4.php,1,15,1
+_si_sku,Item SKU,si1.shipment_item_sku,NULL,1,application/migrations/20200218100000_vrio_249_4.php,application/migrations/20200218100000_vrio_249_4.php,1,1,2
+_si_item_category,Item Category,sitem.item_category_id,_si_item_category,1,application/migrations/20200218100000_vrio_249_4.php,application/migrations/20200218100000_vrio_249_4.php,1,1,3
+_si_item,Item Name,si1.item_id,item,1,application/migrations/20200218100000_vrio_249_4.php,application/migrations/20200218100000_vrio_249_4.php,1,1,2
+_ooid,Order Offer ID,oo1.connection_order_offer_id,NULL,1,application/migrations/20200218100000_vrio_249_4.php,application/migrations/20200218100000_vrio_249_4.php,1,23,2
+_shipid,Shipment ID,s1.shipment_id,NULL,1,application/migrations/20200218100000_vrio_249_4.php,application/migrations/20200218100000_vrio_249_4.php,1,4,2
+_oo_status,Offer Status,oo1.status_type_id,status_type,1,application/migrations/20200218100000_vrio_249_4.php,application/migrations/20200218100000_vrio_249_4.php,1,13,5
+_init_cust_transaction,Initial Customer Transaction Price,customer_first_transaction.transaction_total,customer_first_transaction,1,application/migrations/20200222000000_vrio_296.php,application/migrations/20200222000000_vrio_296.php,1,0,2
+_is_gift,Is Gift,"if(oo1.is_gift,1,0)",NULL,1,application/migrations/20200222000000_vrio_296.php,application/migrations/20200222000000_vrio_296.php,1,22,2
+_offers_cycle_plan,Offer Cycle Plan,offer_cycle,offers_cycle,1,application/migrations/20200222000000_vrio_296.php,application/migrations/20200222000000_vrio_296.php,1,24,4
+tracking1,<track>Tracking 1</track>,o1.tracking1,NULL,0,application/migrations/20200227200000_vrio_216.php,application/migrations/20200227200000_vrio_216.php,1,49,2
+tracking2,<track>Tracking 2</track>,o1.tracking2,NULL,0,application/migrations/20200227200000_vrio_216.php,application/migrations/20200227200000_vrio_216.php,1,49,2
+tracking3,<track>Tracking 3</track>,o1.tracking3,NULL,0,application/migrations/20200227200000_vrio_216.php,application/migrations/20200227200000_vrio_216.php,1,49,2
+tracking4,<track>Tracking 4</track>,o1.tracking4,NULL,0,application/migrations/20200227200000_vrio_216.php,application/migrations/20200227200000_vrio_216.php,1,49,2
+tracking5,<track>Tracking 5</track>,o1.tracking5,NULL,0,application/migrations/20200227200000_vrio_216.php,application/migrations/20200227200000_vrio_216.php,1,49,2
+_oreferrer,Referrer Domain,referrer_domain,pixel,1,application/migrations/20200302000000_vrio_313.php,application/migrations/20200302000000_vrio_313.php,1,13,8
+_obreferrer,Referrer Base Domain,referrer_base_domain,pixel,1,application/migrations/20200302000000_vrio_313.php,application/migrations/20200302000000_vrio_313.php,1,13,8
+_is_prepaid,Is Prepaid,"if(oc1.offer_cycle_multiple_shipments,1,0)",initial_offer_cycle,1,application/migrations/20200302000000_vrio_313.php,application/migrations/20200302000000_vrio_313.php,1,19,3
+_offer_name,Offer Name,offers.offer_name,offer,1,application/migrations/20200404000000_vrio_464.php,application/migrations/20200404000000_vrio_464.php,1,26,5
+_is_add_on,Is Add On,"""if(transaction_charge.transaction_cycle != t1.transaction_cycle,1,0)""",transaction_charge,1,application/migrations/20200409000002_vrio_314.php,application/migrations/20200409000002_vrio_314.php,1,10,1
+_offer_swap,Swapped Offer,"""if(order_offer_last_transaction.item_id != order_offer_first_transaction.item_id,1,0)""",order_offer_last_transaction,1,application/migrations/20200409000002_vrio_314.php,application/migrations/20200409000002_vrio_314.php,1,2,1
+_sub_billing_status,Subscription Billing Status,"""if(order_offer_last_transaction.transaction_declined,1,0)""",order_offer_last_transaction,1,application/migrations/20200409000002_vrio_314.php,application/migrations/20200409000002_vrio_314.php,1,14,1
+_sh_tracking_status,Tracking Status,sh1.shipment_history_status_id,shipments_history,1,application/migrations/20200412000000_vrio_538.php,application/migrations/20200412000000_vrio_538.php,1,4,1
+_sh_tracking_status_category,Tracking Status Category,shs1.shipment_history_category_id,shipments_history,1,application/migrations/20200412000000_vrio_538.php,application/migrations/20200412000000_vrio_538.php,1,4,2
+_init_cust_transaction_price,,,,,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,3,1
+tracking6,<track>Tracking 6</track>,o1.tracking6,NULL,1,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,49,2
+tracking7,<track>Tracking 7</track>,o1.tracking7,NULL,1,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,49,2
+tracking8,<track>Tracking 8</track>,o1.tracking8,NULL,1,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,49,2
+tracking9,<track>Tracking 9</track>,o1.tracking9,NULL,1,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,49,2
+tracking10,<track>Tracking 10</track>,o1.tracking10,NULL,1,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,49,2
+iotracking1,Initial <track>Tracking 1</track>,customer_first_order.tracking1,customer_first_order,1,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,3,1
+iotracking2,Initial <track>Tracking 2</track>,customer_first_order.tracking2,customer_first_order,1,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,3,1
+iotracking3,Initial <track>Tracking 3</track>,customer_first_order.tracking3,customer_first_order,1,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,3,1
+iotracking4,Initial <track>Tracking 4</track>,customer_first_order.tracking4,customer_first_order,1,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,3,1
+iotracking5,Initial <track>Tracking 5</track>,customer_first_order.tracking5,customer_first_order,1,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,3,1
+iotracking6,Initial <track>Tracking 6</track>,customer_first_order.tracking6,customer_first_order,1,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,3,1
+iotracking7,Initial <track>Tracking 7</track>,customer_first_order.tracking7,customer_first_order,1,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,3,1
+iotracking8,Initial <track>Tracking 8</track>,customer_first_order.tracking8,customer_first_order,1,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,3,1
+iotracking9,Initial <track>Tracking 9</track>,customer_first_order.tracking9,customer_first_order,1,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,3,1
+iotracking10,Initial <track>Tracking 10</track>,customer_first_order.tracking10,customer_first_order,1,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,3,1
+_init_merchant,Initial Merchant,customer_first_transaction.merchant_id,customer_first_merchant,1,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,3,4
+_init_campaign,Initial Campaign,customer_first_order.campaign_id,customer_first_campaign,1,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,3,4
+_init_ship_country,Ship Country,icas.country,customer_first_ship,1,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,3,1
+_init_ship_state,Ship State,icas.state,customer_first_ship,1,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,3,1
+_init_offers_cycle_plan,Initial Offer Cycle Plan,init_offer_cycle,customer_first_offer_cycle,1,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,3,3
+_odevice,Device,v1.device,pixel,1,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,15,9
+_odevtype,Device Type,v1.device_type,pixel,1,application/migrations/20200508100000_vrio_612.php,application/migrations/20200508100000_vrio_612.php,1,15,9
+_orcode,Original Response Code,oattempt.gateway_response_code,original_attempt,1,application/migrations/20200509500000_vrio_648.php,application/migrations/20200509500000_vrio_648.php,1,0,1
+_sis_sku,Item SKUs,sis1.shipment_item_sku,shipments_items,1,application/migrations/20200509800000_vrio_659.php,application/migrations/20200509800000_vrio_659.php,1,3,2
+_sis_item,Item Names,sis1.item_id,shipments_items,1,application/migrations/20200509800000_vrio_659.php,application/migrations/20200509800000_vrio_659.php,1,3,2
+_is_prepaid_oo,Is Prepaid,"if(oc1.offer_cycle_multiple_shipments,1,0)",initial_order_offer_cycle,1,application/migrations/20200513300000_vrio_649.php,application/migrations/20200513300000_vrio_649.php,1,4,2
+_ca_type,Type,ca1.cron_activity_type,NULL,1,application/migrations/20200515100000_vrio_688.php,application/migrations/20200515100000_vrio_688.php,1,1,1
+_ca_ec2,EC2 Instance,ca1.instance_id,NULL,1,application/migrations/20200515100000_vrio_688.php,application/migrations/20200515100000_vrio_688.php,1,1,1
+_ca_pid,Process ID,ca1.pid,NULL,1,application/migrations/20200515100000_vrio_688.php,application/migrations/20200515100000_vrio_688.php,1,1,1
+_cronhour,Cron Activity Hour,HOUR(ca1.date_start),NULL,1,application/migrations/20200515100000_vrio_688.php,application/migrations/20200515100000_vrio_688.php,1,1,1
+_crondate,Cron Activity Date,"""DATE_FORMAT(ca1.date_start,\'%Y-%m-%d\')""",NULL,1,application/migrations/20200515100000_vrio_688.php,application/migrations/20200515100000_vrio_688.php,1,1,1
+_cronweek,Cron Activity Week,"YEARWEEK(ca1.date_start,1)",NULL,1,application/migrations/20200515100000_vrio_688.php,application/migrations/20200515100000_vrio_688.php,1,1,1
+_crondayweek,Cron Activity Day Of Week,DAYOFWEEK(ca1.date_start),NULL,1,application/migrations/20200515100000_vrio_688.php,application/migrations/20200515100000_vrio_688.php,1,1,1
+_cronmonth,Cron Activity Month,"""DATE_FORMAT(ca1.date_start,\'%Y%m\')""",NULL,1,application/migrations/20200515100000_vrio_688.php,application/migrations/20200515100000_vrio_688.php,1,1,1
+_cronyear,Cron Activity Year,YEAR(ca1.date_start),NULL,1,application/migrations/20200515100000_vrio_688.php,application/migrations/20200515100000_vrio_688.php,1,1,1
+_or_type,Activity Type,or1.order_revision_type_id,ortype,1,application/migrations/20200515300000_vrio_693.php,application/migrations/20200515300000_vrio_693.php,1,2,3
+_ru_user,Modification User,or1.modified_by,ruser,1,application/migrations/20200515300000_vrio_693.php,application/migrations/20200515300000_vrio_693.php,1,2,2
+_orrevhour,Order Activity Hour,HOUR(or1.date_modified),NULL,1,application/migrations/20200515300000_vrio_693.php,application/migrations/20200515300000_vrio_693.php,1,2,1
+_orrevdate,Order Activity Date,"""DATE_FORMAT(or1.date_modified,\'%Y-%m-%d\')""",NULL,1,application/migrations/20200515300000_vrio_693.php,application/migrations/20200515300000_vrio_693.php,1,2,1
+_orrevweek,Order Activity Week,"YEARWEEK(or1.date_modified,1)",NULL,1,application/migrations/20200515300000_vrio_693.php,application/migrations/20200515300000_vrio_693.php,1,2,1
+_orrevdayweek,Order Activity Day Of Week,DAYOFWEEK(or1.date_modified),NULL,1,application/migrations/20200515300000_vrio_693.php,application/migrations/20200515300000_vrio_693.php,1,2,1
+_orrevmonth,Order Activity Month,"""DATE_FORMAT(or1.date_modified,\'%Y%m\')""",NULL,1,application/migrations/20200515300000_vrio_693.php,application/migrations/20200515300000_vrio_693.php,1,2,1
+_orrevyear,Order Activity Year,YEAR(or1.date_modified),NULL,1,application/migrations/20200515300000_vrio_693.php,application/migrations/20200515300000_vrio_693.php,1,2,1
+_dun_con,Dunning Connection,"""IF(t1.dunning_connection_id,dc.connection_name,\'Internal\')""",dunning_connection,1,application/migrations/20200520000000_vrio_711.php,application/migrations/20200520000000_vrio_711.php,1,2,3
+_dun_con_type,Dunning Connection Type,"""IF(t1.dunning_connection_id,dct.connection_type_name,\'Internal\')""",dunning_connection,1,application/migrations/20200520000000_vrio_711.php,application/migrations/20200520000000_vrio_711.php,1,2,3
+_dunning,Dunning Schedule,dunnings.dunning_id,dunning,1,application/migrations/20200520000000_vrio_711.php,application/migrations/20200520000000_vrio_711.php,1,2,4
+_is_dunning,Is Dunning,"if(t1.transaction_attempt > 1,1,0)",NULL,1,application/migrations/20200521100000_vrio_658.php,application/migrations/20200521100000_vrio_658.php,1,2,3
+_init_offer,Initial Offer,order_offers_initial.offer_id,order_offers_initial,1,application/migrations/20200523000000_vrio_683.php,application/migrations/20200523000000_vrio_683.php,1,1,3
+_order_path,Order Path,order_path,order_offers_path,1,application/migrations/20200523000000_vrio_683.php,application/migrations/20200523000000_vrio_683.php,1,1,1
+_customer_path,Customer Path,customer_path,customer_order_offers_path,1,application/migrations/20200523000000_vrio_683.php,application/migrations/20200523000000_vrio_683.php,1,1,1
+_ocrehour,Order Created Hour,HOUR(o1.date_created),NULL,1,application/migrations/20200523000000_vrio_683.php,application/migrations/20200523000000_vrio_683.php,1,4,1
+_ocredate,Order Created Date,"""DATE_FORMAT(o1.date_created,\'%Y-%m-%d\')""",NULL,1,application/migrations/20200523000000_vrio_683.php,application/migrations/20200523000000_vrio_683.php,1,4,2
+_ocreweek,Order Created Week,"YEARWEEK(o1.date_created,1)",NULL,1,application/migrations/20200523000000_vrio_683.php,application/migrations/20200523000000_vrio_683.php,1,4,1
+_ocredayweek,Order Created Day Of Week,DAYOFWEEK(o1.date_created),NULL,1,application/migrations/20200523000000_vrio_683.php,application/migrations/20200523000000_vrio_683.php,1,4,1
+_ocremonth,Order Created Month,"""DATE_FORMAT(o1.date_created,\'%Y%m\')""",NULL,1,application/migrations/20200523000000_vrio_683.php,application/migrations/20200523000000_vrio_683.php,1,4,1
+_ocreyear,Order Created Year,YEAR(o1.date_created),NULL,1,application/migrations/20200523000000_vrio_683.php,application/migrations/20200523000000_vrio_683.php,1,4,1
+_soff_offer,Offers,shoffer.offer_id,shipments_offers,1,application/migrations/20200606000000_vrio_821.php,application/migrations/20200606000000_vrio_821.php,1,2,3
+_soff_offer_name,Offer Names,shoffer.offer_name,shipments_offers,1,application/migrations/20200606000000_vrio_821.php,application/migrations/20200606000000_vrio_821.php,1,2,1
+_soff_offer_status,Offer Status,shooffer.status_type_id,shipments_offers,1,application/migrations/20200606000000_vrio_821.php,application/migrations/20200606000000_vrio_821.php,1,2,2
+_soff_discount_code,Discount Codes,shooffer.discount_id,shipments_offers,1,application/migrations/20200606000000_vrio_821.php,application/migrations/20200606000000_vrio_821.php,1,2,1
+_soff_discount_name,Discount Name,shooffer.discount_id,shipments_offers,1,application/migrations/20200606000000_vrio_821.php,application/migrations/20200606000000_vrio_821.php,1,2,1
+_soff_has_discount,Has Discount Code,"if(shooffer.discount_id,1,0)",shipments_offers,1,application/migrations/20200606000000_vrio_821.php,application/migrations/20200606000000_vrio_821.php,1,2,1
+_can_user,Cancel User,oo1.cancel_by,cancel_user,1,application/migrations/20200606100000_vrio_815.php,application/migrations/20200606100000_vrio_815.php,1,0,3
+_oo_sku,Item SKU,ooitem.item_sku,order_offer_last_item,1,application/migrations/20200606100000_vrio_815.php,application/migrations/20200606100000_vrio_815.php,1,2,3
+_oo_item,Item,ooitem.item_id,order_offer_last_item,1,application/migrations/20200606100000_vrio_815.php,application/migrations/20200606100000_vrio_815.php,1,2,4
+_used_discount,Used Discount Code,"if(oo1.discount_id,1,0)",NULL,1,application/migrations/20200606100000_vrio_815.php,application/migrations/20200606100000_vrio_815.php,1,4,3
+_refund_offer,Offers,refoffer.offer_id,refund_offers,1,application/migrations/20200606300000_vrio_811.php,application/migrations/20200606300000_vrio_811.php,1,1,2
+_refund_offer_name,Offer Names,refoffer.offer_name,refund_offers,1,application/migrations/20200606300000_vrio_811.php,application/migrations/20200606300000_vrio_811.php,1,1,1
+_ref_offer_status,Offer Status,refooffer.status_type_id,refund_offers,1,application/migrations/20200606300000_vrio_811.php,application/migrations/20200606300000_vrio_811.php,1,0,2
+_refoff_discount_code,Discount Codes,refooffer.discount_id,refund_offers,1,application/migrations/20200606300000_vrio_811.php,application/migrations/20200606300000_vrio_811.php,1,1,1
+_refoff_discount_name,Discount Name,refooffer.discount_id,refund_offers,1,application/migrations/20200606300000_vrio_811.php,application/migrations/20200606300000_vrio_811.php,1,1,1
+_refoff_has_discount,Has Discount Code,"if(refooffer.discount_id,1,0)",refund_offers,1,application/migrations/20200606300000_vrio_811.php,application/migrations/20200606300000_vrio_811.php,1,0,1
+_has_prepaid_ref,Has Prepaid,"if(refoc1.offer_cycle_multiple_shipments,1,0)",refund_offers,1,application/migrations/20200606300000_vrio_811.php,application/migrations/20200606300000_vrio_811.php,1,1,1
+_refoff_has_gift,Has Gift,"if(refooffer.is_gift,1,0)",refund_offers,1,application/migrations/20200606300000_vrio_811.php,application/migrations/20200606300000_vrio_811.php,1,1,1
+_refund_item,Items,refitems.item_id,refund_offers,1,application/migrations/20200606300000_vrio_811.php,application/migrations/20200606300000_vrio_811.php,1,1,3
+_refund_item_sku,Item SKUs,refitems.item_sku,refund_offers,1,application/migrations/20200606300000_vrio_811.php,application/migrations/20200606300000_vrio_811.php,1,1,1
+_tr_item_sku,Item SKU,titem.item_sku,transaction_item,1,application/migrations/20200606500000_vrio_802.php,application/migrations/20200606500000_vrio_802.php,1,3,2
+_tr_item,Item,t1.item_id,transaction_item,1,application/migrations/20200606500000_vrio_802.php,application/migrations/20200606500000_vrio_802.php,1,7,3
+_charge_offer,Offers,choffer.offer_id,charge_offers,1,application/migrations/20200608200000_vrio_805.php,application/migrations/20200608200000_vrio_805.php,1,3,5
+_charge_offer_name,Offer Names,choffer.offer_name,charge_offers,1,application/migrations/20200608200000_vrio_805.php,application/migrations/20200608200000_vrio_805.php,1,3,5
+_charge_offer_status,Offer Status,chooffer.status_type_id,charge_offers,1,application/migrations/20200608200000_vrio_805.php,application/migrations/20200608200000_vrio_805.php,1,1,3
+_choff_discount_code,Discount Codes,chooffer.discount_id,charge_offers,1,application/migrations/20200608200000_vrio_805.php,application/migrations/20200608200000_vrio_805.php,1,1,3
+_choff_discount_name,Discount Name,chooffer.discount_id,charge_offers,1,application/migrations/20200608200000_vrio_805.php,application/migrations/20200608200000_vrio_805.php,1,1,3
+_choff_has_discount,Has Discount Code,"if(chooffer.discount_id,1,0)",charge_offers,1,application/migrations/20200608200000_vrio_805.php,application/migrations/20200608200000_vrio_805.php,1,1,2
+_has_prepaid_ch,Has Prepaid,"if(choc1.offer_cycle_multiple_shipments,1,0)",charge_offers,1,application/migrations/20200608200000_vrio_805.php,application/migrations/20200608200000_vrio_805.php,1,1,3
+_choff_has_gift,Has Gift,"if(chooffer.is_gift,1,0)",charge_offers,1,application/migrations/20200608200000_vrio_805.php,application/migrations/20200608200000_vrio_805.php,1,1,3
+_charge_item,Items,chitems.item_id,charge_offers,1,application/migrations/20200608200000_vrio_805.php,application/migrations/20200608200000_vrio_805.php,1,1,4
+_charge_item_sku,Item SKUs,chitems.item_sku,charge_offers,1,application/migrations/20200608200000_vrio_805.php,application/migrations/20200608200000_vrio_805.php,1,1,3
+_cust_has_active,Has Active Subscription,"if(customer_active_sub.order_offer_id,1,0)",customer_active_sub,1,application/migrations/20200609600000_vrio_800.php,application/migrations/20200609600000_vrio_800.php,1,1,1
+_cust_has_sub,Has Subscription,"if(customer_sub.order_offer_id,1,0)",customer_sub,1,application/migrations/20200609600000_vrio_800.php,application/migrations/20200609600000_vrio_800.php,1,1,1
+_cus_init_has_discount,Used Discount Code,"if(customer_initial_order_offer.discount_id,1,0)",customer_initial_offer,1,application/migrations/20200609600000_vrio_800.php,application/migrations/20200609600000_vrio_800.php,1,1,1
+_cus_init_sku,Initial Item SKU,customer_initial_item.item_sku,customer_initial_item,1,application/migrations/20200609600000_vrio_800.php,application/migrations/20200609600000_vrio_800.php,1,1,2
+_cus_init_item,Initial Item,customer_initial_transaction.item_id,customer_initial_item,1,application/migrations/20200609600000_vrio_800.php,application/migrations/20200609600000_vrio_800.php,1,1,3
+_cus_init_oid,Initial Order ID,customer_initial_order.connection_order_id,customer_initial_order,1,application/migrations/20200609600000_vrio_800.php,application/migrations/20200609600000_vrio_800.php,1,1,1
+_cus_init_offname,Initial Offer Name,customer_initial_order_offer.offer_id,customer_initial_offer,1,application/migrations/20200609600000_vrio_800.php,application/migrations/20200609600000_vrio_800.php,1,1,3
+_cus_init_disname,Initial Discount Name,customer_initial_order_offer.discount_id,customer_initial_offer,1,application/migrations/20200609600000_vrio_800.php,application/migrations/20200609600000_vrio_800.php,1,1,2
+_cus_init_discode,Initial Discount Code,customer_initial_order_offer.discount_id,customer_initial_offer,1,application/migrations/20200609600000_vrio_800.php,application/migrations/20200609600000_vrio_800.php,1,1,2
+_init_offer_name,Initial Offer Name,order_offers_initial.offer_id,order_offers_initial,1,application/migrations/20200609700000_vrio_832.php,application/migrations/20200609700000_vrio_832.php,1,0,3
+_init_offer_discountname,Initial Discount Name,initial_offer_discount.discount_id,order_offers_initial,1,application/migrations/20200609700000_vrio_832.php,application/migrations/20200609700000_vrio_832.php,1,0,2
+_init_offer_discountcode,Initial Discount Code,initial_offer_discount.discount_code,order_offers_initial,1,application/migrations/20200609700000_vrio_832.php,application/migrations/20200609700000_vrio_832.php,1,0,1
+_transaction_renewal_cycle,Renewal Cycle,t1.transaction_cycle,NULL,1,application/migrations/20200713100000_vrio_973.php,application/migrations/20200713100000_vrio_973.php,1,4,1
+_can_cycle,Cancelled Renewal Cycle,order_offer_last_successful_transaction.transaction_cycle,order_offer_last_successful_transaction,1,application/migrations/20200717100000_vrio_950.php,application/migrations/20200717100000_vrio_950.php,1,1,2
+_internal_cid,Internal Customer ID,c1.customer_id,NULL,1,application/migrations/20200717300000_vrio_936.php,application/migrations/20200717300000_vrio_936.php,1,3,1
+_discount_category,Discount Category,discounts.discount_category_id,discount,1,application/migrations/20200718100000_vrio_1022.php,application/migrations/20200718100000_vrio_1022.php,1,24,3
+_cus_init_discat,Initial Discount Category,customer_initial_discount.discount_category_id,customer_initial_offer,1,application/migrations/20200718100000_vrio_1022.php,application/migrations/20200718100000_vrio_1022.php,1,2,2
+_init_offer_discountcat,Initial Discount Category,initial_offer_discount.discount_category_id,order_offers_initial,1,application/migrations/20200718100000_vrio_1022.php,application/migrations/20200718100000_vrio_1022.php,1,1,2
+_dtcb,Days To Chargeback,"""IFNULL(DATEDIFF(ptcb.date_complete,t1.date_complete),\'N/A\')""",NULL,1,application/migrations/20200718200000_vrio_924.php,application/migrations/20200718200000_vrio_924.php,1,2,3
+_dtref,Days To Refund,"""IFNULL(DATEDIFF(ptref.date_complete,t1.date_complete),\'N/A\')""",NULL,1,application/migrations/20200718200000_vrio_924.php,application/migrations/20200718200000_vrio_924.php,1,1,3
+_ssdate,Subscription Activity Date,"""DATE_FORMAT(oos1.date_status,\'%Y-%m-%d\')""",NULL,1,application/migrations/20200725000000_vrio_943.php,application/migrations/20200725000000_vrio_943.php,1,1,2
+_ssweek,Subscription Activity Week,"YEARWEEK(oos1.date_status,1)",NULL,1,application/migrations/20200725000000_vrio_943.php,application/migrations/20200725000000_vrio_943.php,1,1,2
+_ssmonth,Subscription Activity Month,"""DATE_FORMAT(oos1.date_status,\'%Y%m\')""",NULL,1,application/migrations/20200725000000_vrio_943.php,application/migrations/20200725000000_vrio_943.php,1,1,2
+_ssyear,Subscription Activity Year,YEAR(oos1.date_status),NULL,1,application/migrations/20200725000000_vrio_943.php,application/migrations/20200725000000_vrio_943.php,1,1,2
+_recdayweek,Recovery Day Of Week,DAYOFWEEK(last_attempt.date_complete),NULL,1,application/migrations/20200728100000_vrio_951.php,application/migrations/20200728100000_vrio_951.php,1,1,1
+_isnewsub,Is New Subscription,"""if(customer_first_sub.order_offer_id != t1.order_offer_id,1,0)""",customer_first_sub,1,application/migrations/20200805100000_vrio_930.php,application/migrations/20200805100000_vrio_930.php,1,4,2
+_con_oo_status,Connection Offer Status,"""if(oo1.connection_status_type_name,oo1.connection_status_type_name,oo1.status_type_id)""",status_type,1,application/migrations/20200811000000_vrio_1114.php,application/migrations/20200811000000_vrio_1114.php,1,15,6
+_cr_user,Created User,o1.created_by,order_created_user,1,application/migrations/20200929000000_vrio_1279.php,application/migrations/20200929000000_vrio_1279.php,1,2,3
+_pmethod,Payment Method,t1.payment_method_id,payment_method,1,application/migrations/20200929000000_vrio_1279.php,application/migrations/20200929000000_vrio_1279.php,1,8,2
+_tr_item_cat,Item Category,titem.item_category_id,transaction_item,1,application/migrations/20201001000000_vrio_1332.php,application/migrations/20201001000000_vrio_1332.php,1,2,2
+_is_mkpl,Is Marketplace,"ifnull(c1.tracking1,0)",NULL,0,application/migrations/20201001000000_vrio_1332.php,application/migrations/20201001000000_vrio_1332.php,1,0,1
+_plan_type,Plan Type,"""if(oo1.is_recurring,'Recurring',if(oc1.offer_cycle_multiple_shipments,'Non-Recurring Pre-paid','Non-Recurring One Time'))""",initial_order_offer_cycle,1,application/migrations/20201001000000_vrio_1332.php,application/migrations/20201001000000_vrio_1332.php,1,1,1
+_shahour,Shipment Activity Hour,HOUR(sha1.date_activity),NULL,1,application/migrations/20201009000001_vrio_1312.php,application/migrations/20201009000001_vrio_1312.php,1,1,1
+_shadate,Shipment Activity Date,"""DATE_FORMAT(sha1.date_activity,\'%Y-%m-%d\')""",NULL,1,application/migrations/20201009000001_vrio_1312.php,application/migrations/20201009000001_vrio_1312.php,1,1,1
+_shaweek,Shipment Activity Week,"YEARWEEK(sha1.date_activity,1)",NULL,1,application/migrations/20201009000001_vrio_1312.php,application/migrations/20201009000001_vrio_1312.php,1,1,1
+_shamonth,Shipment Activity Month,"""DATE_FORMAT(sha1.date_activity,\'%Y%m\')""",NULL,1,application/migrations/20201009000001_vrio_1312.php,application/migrations/20201009000001_vrio_1312.php,1,1,1
+_shayear,Shipment Activity Year,YEAR(sha1.date_activity),NULL,1,application/migrations/20201009000001_vrio_1312.php,application/migrations/20201009000001_vrio_1312.php,1,1,1
+_isnewcust,Is New Customer,"""if(customer_first_order.order_id=o1.order_id,1,0)""",customer_first_order,1,application/migrations/20201009000002_vrio_1435.php,application/migrations/20201009000002_vrio_1435.php,1,1,1
+_ship_profile,Shipping Profile,s1.shipping_profile_id,shipping_profile,1,application/migrations/20201103000001_vrio_1505_1.php,application/migrations/20201103000001_vrio_1505_1.php,1,3,1
+_lpage,Landing Page,pv1.page_path,lpage,1,application/migrations/20201112000000_vrio_1551.php,application/migrations/20201112000000_vrio_1551.php,1,2,1
+_vis_oid,Order ID,po1.order_id,vis_order,1,application/migrations/20201112000000_vrio_1551.php,application/migrations/20201112000000_vrio_1551.php,1,2,1
+_vis_okey,Order Key,po1.order_key,vis_order,1,application/migrations/20201112000000_vrio_1551.php,application/migrations/20201112000000_vrio_1551.php,1,2,1
+_podate,Order Date,"""DATE_FORMAT(po1.date_view,\'%Y-%m-%d\')""",NULL,1,application/migrations/20201112000000_vrio_1551.php,application/migrations/20201112000000_vrio_1551.php,1,2,1
+_vmconnection,Marketing Connection,as1.connection_id,visit_adspend,1,application/migrations/20201112000000_vrio_1551.php,application/migrations/20201112000000_vrio_1551.php,1,2,1
+_visit_adid,Ad,ads.ad_id,visit_adspend,1,application/migrations/20201112000000_vrio_1551.php,application/migrations/20201112000000_vrio_1551.php,1,2,1
+_visit_adgid,Ad Group,ads_groups.ad_group_id,visit_adspend,1,application/migrations/20201112000000_vrio_1551.php,application/migrations/20201112000000_vrio_1551.php,1,2,1
+_visit_adcid,Ad Campaign,ads_campaigns.ad_campaign_id,visit_adspend,1,application/migrations/20201112000000_vrio_1551.php,application/migrations/20201112000000_vrio_1551.php,1,2,1
+_visit_page,Page,p1.page_url,visit_page,1,application/migrations/20201112000000_vrio_1551.php,application/migrations/20201112000000_vrio_1551.php,1,2,1
+_clihour,Click Hour,HOUR(v1.date_visit),NULL,1,application/migrations/20201112000000_vrio_1551.php,application/migrations/20201112000000_vrio_1551.php,1,2,1
+_clidate,Click Date,"""DATE_FORMAT(v1.date_visit,\'%Y-%m-%d\')""",NULL,1,application/migrations/20201112000000_vrio_1551.php,application/migrations/20201112000000_vrio_1551.php,1,2,1
+_cliweek,Click Week,"YEARWEEK(v1.date_visit,1)",NULL,1,application/migrations/20201112000000_vrio_1551.php,application/migrations/20201112000000_vrio_1551.php,1,2,1
+_clidayweek,Click Day Of Week,DAYOFWEEK(v1.date_visit),NULL,1,application/migrations/20201112000000_vrio_1551.php,application/migrations/20201112000000_vrio_1551.php,1,2,1
+_oclimonth,Click Month,"""DATE_FORMAT(v1.date_visit,\'%Y%m\')""",NULL,1,application/migrations/20201112000000_vrio_1551.php,application/migrations/20201112000000_vrio_1551.php,1,0,2
+_cliyear,Click Year,YEAR(v1.date_visit),NULL,1,application/migrations/20201112000000_vrio_1551.php,application/migrations/20201112000000_vrio_1551.php,1,2,1
+_offer_type,Offer Type,offers.offer_type_id,offer_type,1,application/migrations/20201113000001_vrio_1330.php,application/migrations/20201113000001_vrio_1330.php,1,1,2
+_pp_frequency,Shipping Frequency,oc1.offer_cycle_multiple_shipments_interval,NULL,1,application/migrations/20201113000001_vrio_1330.php,application/migrations/20201113000001_vrio_1330.php,1,0,2
+_cus_cur_sku,Current Item SKU,customer_current_item.item_sku,customer_current_item,1,application/migrations/20201115000003_vrio_1332_3.php,application/migrations/20201115000003_vrio_1332_3.php,1,1,1
+_cus_cur_item,Current Item,customer_current_transaction.item_id,customer_current_item,1,application/migrations/20201115000003_vrio_1332_3.php,application/migrations/20201115000003_vrio_1332_3.php,1,1,3
+_cus_cur_offname,Current Offer Name,customer_current_offer.offer_name,customer_current_offer,1,application/migrations/20201115000003_vrio_1332_3.php,application/migrations/20201115000003_vrio_1332_3.php,1,1,1
+_cus_cur_offer,Current Offer,customer_current_order_offer.offer_id,customer_current_offer,1,application/migrations/20201115000003_vrio_1332_3.php,application/migrations/20201115000003_vrio_1332_3.php,1,1,4
+_cusaddress,Customer Address,o1.customers_address_billing_id,order_bill,1,application/migrations/20201202000003_vrio_1543.php,application/migrations/20201202000003_vrio_1543.php,1,0,1
+_climonth,,,,,application/migrations/20201222000000_vrio_1690.php,application/migrations/20201222000000_vrio_1690.php,1,2,1
+_npp_date,Next Shipment Date,"""DATE_FORMAT(next_prepaid_shipment.date_scheduled,\'%Y-%m-%d\')""",next_prepaid_shipment,1,application/migrations/20201222000002_vrio_1690_2.php,application/migrations/20201222000002_vrio_1690_2.php,1,1,1
+_offers_cycle_ship_plan,Shipping Frequency,offer_cycle_ship,offers_cycle_ship,1,application/migrations/20201230000000_vrio_1568.php,application/migrations/20201230000000_vrio_1568.php,1,15,1
+_currency,Currency,t1.currency_id,currency,1,application/migrations/20210108000001_vrio_1736.php,application/migrations/20210108000001_vrio_1736.php,1,17,2
+_cusname,Customer Name,customer_name,NULL,1,application/migrations/20210113000000_vrio_1727.php,application/migrations/20210113000000_vrio_1727.php,1,23,1
+_qbcodate,Carry Over Date,"""DATE_FORMAT(cso1.date_carry_over,\'%Y-%m-%d\')""",NULL,1,application/migrations/20210115000000_vrio_1784.php,application/migrations/20210115000000_vrio_1784.php,1,1,1
+_qbcoweek,Carry Over Week,"YEARWEEK(cso1.date_carry_over,1)",NULL,1,application/migrations/20210115000000_vrio_1784.php,application/migrations/20210115000000_vrio_1784.php,1,1,1
+_qbcomonth,Carry Over Month,"""DATE_FORMAT(cso1.date_carry_over,\'%Y%m\')""",NULL,1,application/migrations/20210115000000_vrio_1784.php,application/migrations/20210115000000_vrio_1784.php,1,1,1
+_qbcoyear,Carry Over Year,YEAR(cso1.date_carry_over),NULL,1,application/migrations/20210115000000_vrio_1784.php,application/migrations/20210115000000_vrio_1784.php,1,1,1
+_growth_other,Is Other,"if(ifnull(oos1.order_offer_other,0),1,0)",,1,application/migrations/20210121000000_vrio_1840.php,application/migrations/20210121000000_vrio_1840.php,1,1,1
+_fr_attempt,First Renewal Attempt,order_offer_first_renewal.transaction_attempt,,1,application/migrations/20210209000001_vrio_1718.php,application/migrations/20210209000001_vrio_1718.php,1,1,1
+_3dsverified,3DS Verified Status,o1.order_cardholder_auth,,1,application/migrations/20210214000000_vrio_ryan.php,application/migrations/20210214000000_vrio_ryan.php,1,8,3
+_pelogid,Push Event Log ID,pel1.push_event_log_id,NULL,1,application/migrations/20210225000000_vrio_2007.php,application/migrations/20210225000000_vrio_2007.php,1,1,1
+_peconnection,Connection,pel1.connection_id,NULL,1,application/migrations/20210225000000_vrio_2007.php,application/migrations/20210225000000_vrio_2007.php,1,1,1
+_peid,Push Event ID,pel1.push_event_id,NULL,1,application/migrations/20210225000000_vrio_2007.php,application/migrations/20210225000000_vrio_2007.php,1,1,1
+_pecustomer,Customer ID,c1.connection_customer_id,NULL,1,application/migrations/20210225000000_vrio_2007.php,application/migrations/20210225000000_vrio_2007.php,1,1,1
+_push_type,Push Event Type,pe1.push_event_type_id,api_user,1,application/migrations/20210225000000_vrio_2007.php,application/migrations/20210225000000_vrio_2007.php,1,1,1
+_pelhour,Event Created Hour,HOUR(pe1.date_created),NULL,1,application/migrations/20210225000000_vrio_2007.php,application/migrations/20210225000000_vrio_2007.php,1,1,1
+_peldate,Event Created Date,"""DATE_FORMAT(pe1.date_created,\'%Y-%m-%d\')""",NULL,1,application/migrations/20210225000000_vrio_2007.php,application/migrations/20210225000000_vrio_2007.php,1,1,1
+_pelweek,Event Created Week,"YEARWEEK(pe1.date_created,1)",NULL,1,application/migrations/20210225000000_vrio_2007.php,application/migrations/20210225000000_vrio_2007.php,1,1,1
+_peldayweek,Event Created Day Of Week,DAYOFWEEK(pe1.date_created),NULL,1,application/migrations/20210225000000_vrio_2007.php,application/migrations/20210225000000_vrio_2007.php,1,1,1
+_pelmonth,Event Created Month,"""DATE_FORMAT(pe1.date_created,\'%Y%m\')""",NULL,1,application/migrations/20210225000000_vrio_2007.php,application/migrations/20210225000000_vrio_2007.php,1,1,1
+_pelyear,Event Created Year,YEAR(pe1.date_created),NULL,1,application/migrations/20210225000000_vrio_2007.php,application/migrations/20210225000000_vrio_2007.php,1,1,1
+_poffer_category,Primary Offer Category,offers.primary_offer_category_id,primary_oc,1,application/migrations/20210312000000_vrio_2065.php,application/migrations/20210312000000_vrio_2065.php,1,22,3
+_soffer_category,Secondary Offer Category,offers.secondary_offer_category_id,second_oc,1,application/migrations/20210312000000_vrio_2065.php,application/migrations/20210312000000_vrio_2065.php,1,22,3
+_offer_code,Offer Code,offers.offer_code,offer_code,1,application/migrations/20210312000000_vrio_2065.php,application/migrations/20210312000000_vrio_2065.php,1,20,1
+_init_charge_offer,Initial Charge Offer,init_charge_order_offer.offer_id,initial_charge_offer,1,application/migrations/20210313000000_vrio_1956.php,application/migrations/20210313000000_vrio_1956.php,1,3,5
+_icpoffer_category,Initial Charge Primary Offer Category,init_charge_offer.primary_offer_category_id,initial_charge_primary_oc,1,application/migrations/20210322000000_vrio_2188.php,application/migrations/20210322000000_vrio_2188.php,1,3,3
+_icsoffer_category,Initial Charge Secondary Offer Category,init_charge_offer.secondary_offer_category_id,initial_charge_second_oc,1,application/migrations/20210322000000_vrio_2188.php,application/migrations/20210322000000_vrio_2188.php,1,3,3
+_init_offer_code,Initial Offer Code,initial_offer.offer_code,order_offers_initial,1,application/migrations/20210326000000_vrio_2212.php,application/migrations/20210326000000_vrio_2212.php,1,1,1
+_init_offer_pcategory,Initial Offer Primary Category,initial_offer.primary_offer_category_id,order_offers_initial_primary_oc,1,application/migrations/20210326000000_vrio_2212.php,application/migrations/20210326000000_vrio_2212.php,1,1,2
+_init_offer_scategory,Initial Offer Secondary Category,initial_offer.secondary_offer_category_id,order_offers_initial_sec_oc,1,application/migrations/20210326000000_vrio_2212.php,application/migrations/20210326000000_vrio_2212.php,1,1,2
+_init_charge_offer_code,Initial Charge Offer Code,init_charge_offer.offer_code,initial_charge_offer,1,application/migrations/20210326000000_vrio_2212.php,application/migrations/20210326000000_vrio_2212.php,1,3,1
+_tran_type,Transaction Type,t1.transaction_type_id,transaction_type,1,application/migrations/20210411000000_vrio_2246.php,application/migrations/20210411000000_vrio_2246.php,1,6,2
+_prdtcb,Days To Chargeback,"""IFNULL(DATEDIFF(t1.date_complete,chparentcb.date_complete),\'N/A\')""",charge_parent_cb,1,application/migrations/20210411000000_vrio_2246.php,application/migrations/20210411000000_vrio_2246.php,1,3,2
+_prdtref,Days To Refund,"""IFNULL(DATEDIFF(t1.date_complete,chparentref.date_complete),\'N/A\')""",charge_parent_ref,1,application/migrations/20210411000000_vrio_2246.php,application/migrations/20210411000000_vrio_2246.php,1,3,2
+_recattempt,Recovery Attempt,last_attempt.linked_transaction_attempt,,1,application/migrations/20210423000000_vrio_2287.php,application/migrations/20210423000000_vrio_2287.php,1,1,2
+_fr_gateway_code,First Renewal Gateway Response Code,order_offer_first_renewal.gateway_response_code,order_offer_first_renewal_gc,1,application/migrations/20210423000001_vrio_2297.php,application/migrations/20210423000001_vrio_2297.php,1,1,1
+_fr_processor_response,First Renewal Processor Response,order_offer_first_renewal.processor_response_text,,1,application/migrations/20210423000001_vrio_2297.php,application/migrations/20210423000001_vrio_2297.php,1,1,1
+_init_charge_offer_cycle,Initial Charge Offer Cycle,init_child_transaction.linked_transaction_cycle,initial_charge_offer,1,application/migrations/20210423000001_vrio_2297.php,application/migrations/20210423000001_vrio_2297.php,1,3,1
+_pmerchant_category,Primary Merchant Category,merchants.primary_merchant_category_id,primary_mc,1,application/migrations/20210423000002_vrio_2169.php,application/migrations/20210423000002_vrio_2169.php,1,23,4
+_smerchant_category,Secondary Merchant Category,merchants.secondary_merchant_category_id,second_mc,1,application/migrations/20210423000002_vrio_2169.php,application/migrations/20210423000002_vrio_2169.php,1,23,4
+_merch_proc,Processor,merchants.merchant_processor,merchant,1,application/migrations/20210518000000_vrio_2373.php,application/migrations/20210518000000_vrio_2373.php,1,15,2
+_api_valid_code,API Validation Code,api_validation_codes.api_validation_code_id,,1,application/migrations/20210521000000_vrio_2175.php,application/migrations/20210521000000_vrio_2175.php,1,3,1
+_route_merchant,Route Merchant,rm1.merchant_id,,1,application/migrations/20210701000000_vrio_163.php,application/migrations/20210701000000_vrio_163.php,1,2,2
+_payment_route,Payment Router,rm1.route_id,,1,application/migrations/20210701000000_vrio_163.php,application/migrations/20210701000000_vrio_163.php,1,2,2
+_fr_3dsverified,First Renewal 3DS Verified Status,first_renewal_3ds.order_cardholder_auth,first_renewal_order_3ds,1,application/migrations/20210701000000_vrio_163.php,application/migrations/20210701000000_vrio_163.php,1,0,1
+_initial_offer_pc,Initial Offer Primary Category,offer_initial.primary_offer_category_id,offer_initial_primary_oc,1,application/migrations/20210702000001_vrio_2486.php,application/migrations/20210702000001_vrio_2486.php,1,1,1
+_initial_offer_sc,Initial Offer Secondary Category,offer_initial.secondary_offer_category_id,offer_initial_second_oc,1,application/migrations/20210702000001_vrio_2486.php,application/migrations/20210702000001_vrio_2486.php,1,1,1
+_init_charge_offer_attempt,Initial Charge Offer Attempt,init_child_transaction.linked_transaction_attempt,initial_charge_offer,1,application/migrations/20210710000000_vrio_2478.php,application/migrations/20210710000000_vrio_2478.php,1,4,1
+_fr_tran_type,First Renewal Transaction Type,order_offer_first_renewal.transaction_type_id,first_renewal_transaction_type,1,application/migrations/20210906000000_vrio_2668.php,application/migrations/20210906000000_vrio_2668.php,1,1,1
+_fr_is_success,Is First Renewal Successful,"""if(order_offer_first_renewal.response_code=100,1,0)""",order_offer_first_renewal,1,application/migrations/20210906000000_vrio_2668.php,application/migrations/20210906000000_vrio_2668.php,1,1,1
+_fr_is_declined_auth,First Renewal Authorization Status,"""if(order_offer_first_renewal_auth.transaction_id,if(order_offer_first_renewal_auth.response_code=100,1,0),'NA')""",order_offer_first_renewal,1,application/migrations/20210906000000_vrio_2668.php,application/migrations/20210906000000_vrio_2668.php,1,1,1
+_oo2_order_id,Order ID,oo2.order_id,NULL,1,application/migrations/20210923000000_vrio_2579.php,application/migrations/20210923000000_vrio_2579.php,1,2,1
+_s2hour,Sale Hour,HOUR(oo2.date_ordered),NULL,1,application/migrations/20210923000000_vrio_2579.php,application/migrations/20210923000000_vrio_2579.php,1,1,1
+_s2date,Sale Date,"""DATE_FORMAT(oo2.date_ordered,\'%Y-%m-%d\')""",NULL,1,application/migrations/20210923000000_vrio_2579.php,application/migrations/20210923000000_vrio_2579.php,1,1,1
+_s2week,Sale Week,"YEARWEEK(oo2.date_ordered,1)",NULL,1,application/migrations/20210923000000_vrio_2579.php,application/migrations/20210923000000_vrio_2579.php,1,1,1
+_s2dayweek,Sale Day Of Week,DAYOFWEEK(oo2.date_ordered),NULL,1,application/migrations/20210923000000_vrio_2579.php,application/migrations/20210923000000_vrio_2579.php,1,1,1
+_s2month,Sale Month,"""DATE_FORMAT(oo2.date_ordered,\'%Y%m\')""",NULL,1,application/migrations/20210923000000_vrio_2579.php,application/migrations/20210923000000_vrio_2579.php,1,1,1
+_s2year,Sale Year,YEAR(oo2.date_ordered),NULL,1,application/migrations/20210923000000_vrio_2579.php,application/migrations/20210923000000_vrio_2579.php,1,1,1
+_parent_offer,Parent Offer,parent_offer.offer_id,parent_offer,1,application/migrations/20210923000000_vrio_2579.php,application/migrations/20210923000000_vrio_2579.php,1,2,1
+_parent_offer_name,Parent Offer Name,parent_offer.offer_name,parent_offer,1,application/migrations/20210923000000_vrio_2579.php,application/migrations/20210923000000_vrio_2579.php,1,2,1
+_parent_offer_code,Parent Offer Code,parent_offer.offer_code,parent_offer,1,application/migrations/20210923000000_vrio_2579.php,application/migrations/20210923000000_vrio_2579.php,1,2,1
+_parent_offer_pcategory,Parent Offer Primary Category,parent_offer.primary_offer_category_id,parent_offer_primary_oc,1,application/migrations/20210923000000_vrio_2579.php,application/migrations/20210923000000_vrio_2579.php,1,2,1
+_parent_offer_scategory,Parent Offer Secondary Category,parent_offer.secondary_offer_category_id,parent_offer_sec_oc,1,application/migrations/20210923000000_vrio_2579.php,application/migrations/20210923000000_vrio_2579.php,1,2,1
+_is_upsell,Is Upsell,"if(oo1.order_offer_upsell,1,0)",,1,application/migrations/20210923000000_vrio_2579.php,application/migrations/20210923000000_vrio_2579.php,1,2,1
+_has_upsell,Has Upsell,"if(child_order_offer.order_offer_id,1,0)",child_order_offer,1,application/migrations/20210923000000_vrio_2579.php,application/migrations/20210923000000_vrio_2579.php,1,2,1
+_upsell_path,Upsell Path,upsell_path,upsell_path,1,application/migrations/20210923000000_vrio_2579.php,application/migrations/20210923000000_vrio_2579.php,1,2,1
+_oofr_merchant,First Renewal Merchant,order_offer_first_renewal_merchant.merchant_id,order_offer_first_renewal_gc,1,application/migrations/20210930000002_vrio_2817.php,application/migrations/20210930000002_vrio_2817.php,1,1,1
+_oofrsub_merchant,First Renewal Merchant,first_renewal_merchant.merchant_id,first_renewal_merchant,1,application/migrations/20210930000002_vrio_2817.php,application/migrations/20210930000002_vrio_2817.php,1,4,1
+_resshour,Responder Scheduled Hour,HOUR(re1.date_scheduled),NULL,1,application/migrations/20211204000000_vrio_3038.php,application/migrations/20211204000000_vrio_3038.php,1,2,1
+_ressdate,Responder Scheduled Date,"""DATE_FORMAT(re1.date_scheduled,\'%Y-%m-%d\')""",NULL,1,application/migrations/20211204000000_vrio_3038.php,application/migrations/20211204000000_vrio_3038.php,1,2,1
+_ressweek,Responder Scheduled Week,"YEARWEEK(re1.date_scheduled,1)",NULL,1,application/migrations/20211204000000_vrio_3038.php,application/migrations/20211204000000_vrio_3038.php,1,2,1
+_ressdayweek,Responder Scheduled Day Of Week,DAYOFWEEK(re1.date_scheduled),NULL,1,application/migrations/20211204000000_vrio_3038.php,application/migrations/20211204000000_vrio_3038.php,1,2,1
+_ressmonth,Responder Scheduled Month,"""DATE_FORMAT(re1.date_scheduled,\'%Y%m\')""",NULL,1,application/migrations/20211204000000_vrio_3038.php,application/migrations/20211204000000_vrio_3038.php,1,2,1
+_ressyear,Responder Scheduled Year,YEAR(re1.date_scheduled),NULL,1,application/migrations/20211204000000_vrio_3038.php,application/migrations/20211204000000_vrio_3038.php,1,2,1
+_merchant_mcc,Merchant MCC Code,merchants.merchant_mcc_code,merchant,1,application/migrations/20220228000001_vrio_3333_2.php,application/migrations/20220228000001_vrio_3333_2.php,1,8,2
+_tran_descriptor,Transaction Descriptor,t1.transaction_merchant_descriptor,,1,application/migrations/20220321000000_vrio_3398.php,application/migrations/20220321000000_vrio_3398.php,1,6,1
+_merchant_descriptor,Merchant Descriptor,merchants.merchant_descriptor,merchant,1,application/migrations/20220321000000_vrio_3398.php,application/migrations/20220321000000_vrio_3398.php,1,6,1
+tracking11,<track>Tracking 11</track>,o1.tracking11,NULL,1,application/migrations/20220524000000_vrio_3405.php,application/migrations/20220524000000_vrio_3405.php,1,31,1
+tracking12,<track>Tracking 12</track>,o1.tracking12,NULL,1,application/migrations/20220524000000_vrio_3405.php,application/migrations/20220524000000_vrio_3405.php,1,31,1
+tracking13,<track>Tracking 13</track>,o1.tracking13,NULL,1,application/migrations/20220524000000_vrio_3405.php,application/migrations/20220524000000_vrio_3405.php,1,31,1
+tracking14,<track>Tracking 14</track>,o1.tracking14,NULL,1,application/migrations/20220524000000_vrio_3405.php,application/migrations/20220524000000_vrio_3405.php,1,31,1
+tracking15,<track>Tracking 15</track>,o1.tracking15,NULL,1,application/migrations/20220524000000_vrio_3405.php,application/migrations/20220524000000_vrio_3405.php,1,31,1
+tracking16,<track>Tracking 16</track>,o1.tracking16,NULL,1,application/migrations/20220524000000_vrio_3405.php,application/migrations/20220524000000_vrio_3405.php,1,31,1
+tracking17,<track>Tracking 17</track>,o1.tracking17,NULL,1,application/migrations/20220524000000_vrio_3405.php,application/migrations/20220524000000_vrio_3405.php,1,31,1
+tracking18,<track>Tracking 18</track>,o1.tracking18,NULL,1,application/migrations/20220524000000_vrio_3405.php,application/migrations/20220524000000_vrio_3405.php,1,31,1
+tracking19,<track>Tracking 19</track>,o1.tracking19,NULL,1,application/migrations/20220524000000_vrio_3405.php,application/migrations/20220524000000_vrio_3405.php,1,31,1
+tracking20,<track>Tracking 20</track>,o1.tracking20,NULL,1,application/migrations/20220524000000_vrio_3405.php,application/migrations/20220524000000_vrio_3405.php,1,31,1
+iotracking11,Initial <track>Tracking 11</track>,customer_first_order.tracking11,customer_first_order,1,application/migrations/20220524000000_vrio_3405.php,application/migrations/20220524000000_vrio_3405.php,1,1,1
+iotracking12,Initial <track>Tracking 12</track>,customer_first_order.tracking12,customer_first_order,1,application/migrations/20220524000000_vrio_3405.php,application/migrations/20220524000000_vrio_3405.php,1,1,1
+iotracking13,Initial <track>Tracking 13</track>,customer_first_order.tracking13,customer_first_order,1,application/migrations/20220524000000_vrio_3405.php,application/migrations/20220524000000_vrio_3405.php,1,1,1
+iotracking14,Initial <track>Tracking 14</track>,customer_first_order.tracking14,customer_first_order,1,application/migrations/20220524000000_vrio_3405.php,application/migrations/20220524000000_vrio_3405.php,1,1,1
+iotracking15,Initial <track>Tracking 15</track>,customer_first_order.tracking15,customer_first_order,1,application/migrations/20220524000000_vrio_3405.php,application/migrations/20220524000000_vrio_3405.php,1,1,1
+iotracking16,Initial <track>Tracking 16</track>,customer_first_order.tracking16,customer_first_order,1,application/migrations/20220524000000_vrio_3405.php,application/migrations/20220524000000_vrio_3405.php,1,1,1
+iotracking17,Initial <track>Tracking 17</track>,customer_first_order.tracking17,customer_first_order,1,application/migrations/20220524000000_vrio_3405.php,application/migrations/20220524000000_vrio_3405.php,1,1,1
+iotracking18,Initial <track>Tracking 18</track>,customer_first_order.tracking18,customer_first_order,1,application/migrations/20220524000000_vrio_3405.php,application/migrations/20220524000000_vrio_3405.php,1,1,1
+iotracking19,Initial <track>Tracking 19</track>,customer_first_order.tracking19,customer_first_order,1,application/migrations/20220524000000_vrio_3405.php,application/migrations/20220524000000_vrio_3405.php,1,1,1
+iotracking20,Initial <track>Tracking 20</track>,customer_first_order.tracking20,customer_first_order,1,application/migrations/20220524000000_vrio_3405.php,application/migrations/20220524000000_vrio_3405.php,1,1,1
+_fr_merchant_mcc,First Renewal Merchant MCC Code,order_offer_first_renewal_merchant.merchant_mcc_code,order_offer_first_renewal_gc,1,application/migrations/20220607000001_vrio_3510.php,application/migrations/20220607000001_vrio_3510.php,1,1,1
+_fr_merch_proc,First Renewal Processor,order_offer_first_renewal_merchant.merchant_processor,order_offer_first_renewal_gc,1,application/migrations/20220607000001_vrio_3510.php,application/migrations/20220607000001_vrio_3510.php,1,1,1
+_isblacklist,Is Blacklist,"if(c1.is_blacklist,1,0)",,1,application/migrations/20220607000001_vrio_3510.php,application/migrations/20220607000001_vrio_3510.php,1,28,1
+_fraud_status,Fraud Status,of1.fraud_status,NULL,1,application/migrations/20220902000000_subcrm_44.php,application/migrations/20220902000000_subcrm_44.php,1,2,1
+_fraud_request_type,Fraud Request Type,of1.fraud_request_type,NULL,1,application/migrations/20220902000000_subcrm_44.php,application/migrations/20220902000000_subcrm_44.php,1,2,1
+_fraud_transaction_id,Fraud Transaction ID,of1.fraud_transaction_id,NULL,1,application/migrations/20220902000000_subcrm_44.php,application/migrations/20220902000000_subcrm_44.php,1,2,1
+_ofhour,Fraud Request Hour,HOUR(of1.fraud_request_start),NULL,1,application/migrations/20220902000000_subcrm_44.php,application/migrations/20220902000000_subcrm_44.php,1,2,1
+_ofdate,Fraud Request Date,"""DATE_FORMAT(of1.fraud_request_start,\'%Y-%m-%d\')""",NULL,1,application/migrations/20220902000000_subcrm_44.php,application/migrations/20220902000000_subcrm_44.php,1,2,1
+_ofweek,Fraud Request Week,"YEARWEEK(of1.fraud_request_start,1)",NULL,1,application/migrations/20220902000000_subcrm_44.php,application/migrations/20220902000000_subcrm_44.php,1,2,1
+_ofdayweek,Fraud Request Day Of Week,DAYOFWEEK(of1.fraud_request_start),NULL,1,application/migrations/20220902000000_subcrm_44.php,application/migrations/20220902000000_subcrm_44.php,1,2,1
+_ofmonth,Fraud Request Month,"""DATE_FORMAT(of1.fraud_request_start,\'%Y%m\')""",NULL,1,application/migrations/20220902000000_subcrm_44.php,application/migrations/20220902000000_subcrm_44.php,1,2,1
+_ofyear,Fraud Request Year,YEAR(of1.fraud_request_start),NULL,1,application/migrations/20220902000000_subcrm_44.php,application/migrations/20220902000000_subcrm_44.php,1,2,1
+_oc2hour,Order Created Hour,HOUR(o2.date_created),NULL,1,application/migrations/20221103000000_vrio_3757.php,application/migrations/20221103000000_vrio_3757.php,1,1,1
+_oc2date,Order Created Date,"""DATE_FORMAT(o2.date_created,\'%Y-%m-%d\')""",NULL,1,application/migrations/20221103000000_vrio_3757.php,application/migrations/20221103000000_vrio_3757.php,1,1,1
+_oc2week,Order Created Week,"YEARWEEK(o2.date_created,1)",NULL,1,application/migrations/20221103000000_vrio_3757.php,application/migrations/20221103000000_vrio_3757.php,1,1,1
+_oc2dayweek,Order Created Day Of Week,DAYOFWEEK(o2.date_created),NULL,1,application/migrations/20221103000000_vrio_3757.php,application/migrations/20221103000000_vrio_3757.php,1,1,1
+_oc2month,Order Created Month,"""DATE_FORMAT(oo2.date_created,\'%Y%m\')""",NULL,1,application/migrations/20221103000000_vrio_3757.php,application/migrations/20221103000000_vrio_3757.php,1,1,1
+_oc2year,Order Created Year,YEAR(oo2.date_created),NULL,1,application/migrations/20221103000000_vrio_3757.php,application/migrations/20221103000000_vrio_3757.php,1,1,1
+_card_country,Card Country,cc_bin_country,issuer,1,application/migrations/20230505000001_subcrm_223.php,application/migrations/20230505000001_subcrm_223.php,1,15,1
+_chargeback_code,Alert|Chargeback Code,t1.chargeback_code,,1,application/migrations/20230505000001_subcrm_223.php,application/migrations/20230505000001_subcrm_223.php,1,7,1
+_t1_user,Transaction Created User,t1.created_by,t1_user,1,application/migrations/20230505000001_subcrm_223.php,application/migrations/20230505000001_subcrm_223.php,1,7,1
+_pcampaign_category,Primary Campaign Category,campaigns.primary_campaign_category_id,primary_cc,1,application/migrations/20241008000000_vegie_62.php,application/migrations/20241008000000_vegie_62.php,1,23,1
+_scampaign_category,Secondary Campaign Category,campaigns.secondary_campaign_category_id,second_cc,1,application/migrations/20241008000000_vegie_62.php,application/migrations/20241008000000_vegie_62.php,1,23,1

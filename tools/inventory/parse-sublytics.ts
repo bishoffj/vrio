@@ -189,7 +189,7 @@ function findRecordSpan(source: string, classified: ClassifiedSource, position: 
   return { start: source.lastIndexOf("\n", position) + 1, end: lineEnd === -1 ? source.length : lineEnd, depth: 0 };
 }
 
-interface DeclaredValue {
+export interface DeclaredValue {
   readonly text: string;
   readonly literal: boolean;
 }
@@ -294,30 +294,38 @@ function stripCommentMarkers(comment: string): string {
   return comment;
 }
 
-function readDefinitions(
-  sourceFile: string,
+export interface RawRecord {
+  readonly enclosingFunction: string;
+  readonly line: number;
+  readonly commentedOut: boolean;
+  readonly values: ReadonlyMap<string, DeclaredValue>;
+  readonly unreadable: string;
+}
+
+function anchorPattern(key: string): RegExp {
+  return new RegExp(`'${key}'\\s*=>\\s*`, "g");
+}
+
+function readRecords(
   source: string,
+  anchorKey: string,
   firstLine: number,
   outerFunction: string,
   commentedOut: boolean,
-): FieldDefinition[] {
+): RawRecord[] {
   const classified = classifySource(source);
   const starts = lineStarts(source);
   const functions = enclosingFunctionsByLine(source, outerFunction);
-  const definitions: FieldDefinition[] = [];
+  const records: RawRecord[] = [];
   let handledUntil = -1;
-  for (const match of source.matchAll(fieldKeyPattern)) {
+  for (const match of source.matchAll(anchorPattern(anchorKey))) {
     const position = match.index;
     if (position < handledUntil) {
       continue;
     }
     const lineIndex = lineIndexOf(starts, position);
-    const place: DefinitionPlace = {
-      sourceFile,
-      enclosingFunction: functions[lineIndex] ?? outerFunction,
-      line: firstLine + lineIndex,
-      commentedOut,
-    };
+    const enclosingFunction = functions[lineIndex] ?? outerFunction;
+    const place = { enclosingFunction, line: firstLine + lineIndex, commentedOut };
     if (classified.classes[position] === commentClass) {
       let start = position;
       while (start > 0 && classified.classes[start - 1] === commentClass) {
@@ -331,28 +339,56 @@ function readDefinitions(
       const inner = stripCommentMarkers(comment);
       const commentLine = firstLine + lineIndexOf(starts, start);
       if (inner === comment) {
-        for (const unreadableMatch of comment.matchAll(fieldKeyPattern)) {
+        for (const unreadableMatch of comment.matchAll(anchorPattern(anchorKey))) {
           const unreadableLine = commentLine + comment.slice(0, unreadableMatch.index).split("\n").length - 1;
-          definitions.push(buildDefinition({ ...place, line: unreadableLine, commentedOut: true }, new Map(), "(unreadable comment)"));
+          records.push({ ...place, line: unreadableLine, commentedOut: true, values: new Map(), unreadable: "(unreadable comment)" });
         }
       } else {
-        definitions.push(...readDefinitions(sourceFile, inner, commentLine, place.enclosingFunction, true));
+        records.push(...readRecords(inner, anchorKey, commentLine, enclosingFunction, true));
       }
       handledUntil = end;
       continue;
     }
     if (classified.stringStarts[position] !== 1) {
-      definitions.push(buildDefinition(place, new Map(), "(inside a string)"));
+      records.push({ ...place, values: new Map(), unreadable: "(inside a string)" });
       continue;
     }
     const span = findRecordSpan(source, classified, position);
-    definitions.push(buildDefinition(place, readRecordKeys(source, classified, span), "(computed)"));
+    records.push({ ...place, values: readRecordKeys(source, classified, span), unreadable: "" });
   }
-  return definitions;
+  return records;
+}
+
+export function listRecords(source: string, anchorKey: string): RawRecord[] {
+  return readRecords(source, anchorKey, 1, "(file level)", false);
 }
 
 export function listFieldDefinitions(sourceFile: string, source: string): FieldDefinition[] {
-  return readDefinitions(sourceFile, source, 1, "(file level)", false);
+  return listRecords(source, "field").map((record) =>
+    buildDefinition(
+      { sourceFile, enclosingFunction: record.enclosingFunction, line: record.line, commentedOut: record.commentedOut },
+      record.values,
+      record.unreadable === "" ? "(computed)" : record.unreadable,
+    ),
+  );
+}
+
+export function countKeys(source: string, key: string): number {
+  return [...source.matchAll(anchorPattern(key))].length;
+}
+
+export function findRecordCountMismatches(source: string, records: readonly { readonly commentedOut: boolean }[], anchorKey: string): string[] {
+  const mismatches: string[] = [];
+  const expectedAll = countKeys(source, anchorKey);
+  if (records.length !== expectedAll) {
+    mismatches.push(`'${anchorKey}' records: counted ${String(expectedAll)}, parsed ${String(records.length)}`);
+  }
+  const expectedLive = countKeys(removeCommentsIndependently(source), anchorKey);
+  const live = records.filter((record) => !record.commentedOut).length;
+  if (live !== expectedLive) {
+    mismatches.push(`live '${anchorKey}' records: counted ${String(expectedLive)}, parsed ${String(live)}`);
+  }
+  return mismatches;
 }
 
 export function countFieldKeys(source: string): number {

@@ -18,7 +18,7 @@ The bar is every output of the old system, not only its features (`docs/decision
 | List columns (Columns picker) | `Search_fields.php` and any record with `display` | Measured: 2,646 offered, 1,640 on at load |
 | Search filters | `Search.php` | Measured: 533 live |
 | Screens as users see them | demo admin, read only | 234 pages captured (`screens-capture.md`) |
-| Report dimensions, metrics and saved reports | Analytics module (`Rep.php`, report and column tables) and the `/report/run` screens | To measure |
+| Report dimensions, metrics and saved reports | `libraries/report/Report_*.php`, dimension rows and changes in migrations, `/report/run` screens | Measured: 91 reports, 1,489 live metrics, 455 dimensions, 3,505 report-dimension links after migrations |
 | Exports | `Export` controller, export queries | Partly: 561 fields carry an export query |
 | API responses | the 252 API methods: request and response shapes | To measure |
 | Outbound events and webhooks | push events, postbacks, connection pushes (doc 08) | To measure per event |
@@ -28,6 +28,7 @@ The bar is every output of the old system, not only its features (`docs/decision
 | Batch job effects | `Batch.php` (doc 01: 43 jobs) | Listed in doc 01; to map to rows |
 | Money movements | charges, refunds, voids, chargebacks, credits, balances | To map from the money tables (doc 05) |
 | Tenant-specific behaviour | `check_subdomain([...])` | Measured: 212 calls, 63 files, 71 subdomains |
+| Competitor capabilities | Public docs and API references of Stripe Billing, Chargebee, Recurly, Zuora, Recharge, Sticky.io, Konnektive and others | To research: capabilities the old system lacks |
 
 ## Ledger (to be built, step 3)
 
@@ -36,7 +37,7 @@ One row per output above. Columns:
 - where it was seen (code path or screen address) and kind;
 - core concept (`core-concepts-draft.md`);
 - disposition: keep, merge, move to another product, drop with reason; and how the rebuild meets or exceeds it;
-- **public API operation** that delivers it (API parity: required for keep and merge);
+- **public API operation** that delivers it, or "screen only" with a reason (API parity: required for keep and merge);
 - rebuild phase;
 - **migration:** data, configuration, callers, proof (each answered or "not applicable");
 - **guardrails** (per concept): latency budget, cost driver, analytics events.
@@ -77,7 +78,29 @@ Limits: a definition inside a loop is one row but several columns at runtime (82
 
 First run (2026-12-03, sublytics `0a3a5a6db`, measured in a scratch copy before JB's run): 118 controllers, 1,408 routable methods (252 also served as API), 7,058 field definitions (independent count 7,058), 1,987 distinct field names, 464 marked admin only. Limits: 62 definitions have a computed field name, 95 have no literal label, 993 have no literal input type (mostly search filters); methods inside block comments may be listed. Superseded by the second run: the first run counted commented-out definitions as live, read `'tracking'.$i` as the literal `tracking`, and could credit a key written before `'field'` to the previous record.
 
-## Files
+## Report extraction (step 3, first output source)
+
+The same `npm run inventory:extract` also writes:
+
+- `reports.csv`: the 91 report definitions (`libraries/report/Report_*.php`): identifier, title, category, query model, tables, date field, active, dimensions declared and after migrations, live metrics, migrations that change the report.
+- `report-metrics.csv`: every metric (`column_select`) with title, type, default, SQL expression and formula, commented out or not, and migrations that change it.
+- `dimension-catalog.csv`: every dimension defined in migrations (`filter_url`): title, GROUP BY expression, table, where first and last defined, reports using it, migrations that change it.
+- `report-dimensions.csv`: each report's dimensions in order after replaying migrations, marked `declared` or `added by migration`.
+
+How a report's dimensions are worked out: the report file declares a list, then migrations add and remove dimensions through `Report_init::add_filter` and `delete_filter` (140 calls: 1,029 additions, 317 removals). The extractor replays them in migration order. It follows literal calls, literal arrays and arrays returned by a method; it counts what it cannot follow (1 call: a run-time copy of the Processing report's dimensions onto Dispute, `20220227000000_vrio_3319.php`).
+
+Checks: per file, parsed metric and dimension-definition counts must equal independent counts of `'column_select' =>` and `'filter_url' =>` (all, and outside comments); each report file must have exactly one live report definition. Tests and mutants in `test/inventory/parse-reports.test.ts`; eight edits to the real parser were run against them on 2026-12-03 and each failed them (the first run of one left a gap, which a new fixture case closed).
+
+Checked against the live demo (2026-12-03, report 117, `_stock_plc`, Profit and Loss by Sale/Capture Date): the picker offers 83 dimensions; the replay gives 85. All 83 match by title, allowing for tenant-renamed tracking labels (`<track>Tracking 1</track>` shown as "Sales Channel (tracking1)") and one later rename ("Is Prepaid" shown as "Is Prepaid Card"). The 2 extra, `_charge_offer` and `_charge_offer_name` ("Offers", "Offer Names"), are linked to the report but not offered in the picker; no migration deletes them; reason not yet found (possibly dimensions the screen cannot group by).
+
+Measured (sublytics `0a3a5a6db`): 91 reports (56 active), 1,507 metric definitions (1,489 live, 1,474 distinct), 455 dimensions in the catalog, 3,505 report-dimension links after migrations (2,855 declared).
+
+Findings and limits:
+- 34 dimension IDs are referenced by reports (53 references) but defined nowhere in code: date families (`_omdate`… order modified, `_oocdate`…, `_sschdate`…), custom order fields (`of1`…, `of_fc1`…), item options (`option1`), `_oscrm_custom_key_xx` (a template), `_rlid`, `_is_renewal`, `_initial_campaign`, `_refund_offer_status`. Likely created per tenant or by hand in the database; to check live.
+- Metrics and reports are changed after creation by migrations (`migrations_changing_it` counts migrations that mention the identifier and update or delete that table); the code shows how each was created, not always its current SQL. The live builder is the check.
+- `Report_init::add_column` has an empty body: calls to it do nothing.
+- Dimension labels can be renamed per tenant (`<track>` titles).
+
 
 - `screens-from-settings.md`: first-level screen map taken from the admin's menu and Settings page.
 - `hidden-screens.md`: the 37 controllers with screens that no menu links, and what JB's user sees at each.
