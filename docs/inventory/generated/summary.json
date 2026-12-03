@@ -1,8 +1,10 @@
 {
-  "extractedAt": "2026-12-03T18:51:46.398Z",
+  "extractedAt": "2026-12-03T18:55:24.055Z",
   "sublyticsCommit": "0a3a5a6db",
   "controllers": 118,
   "routableMethods": 1408,
+  "screenMethods": 566,
+  "distinctPages": 343,
   "methodsAlsoServedAsApi": 252,
   "fieldDefinitions": 7058,
   "fieldDefinitionsCountedIndependently": 7058,

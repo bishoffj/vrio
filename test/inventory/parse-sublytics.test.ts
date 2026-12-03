@@ -7,8 +7,15 @@ class Offer extends MY_Controller {
     $this->add_api_method("index", ["post"]);
     $this->add_api_method("view", ["get", "post"]);
   }
-  public function index() {}
-  function view($offer_id = NULL) {}
+  public function index() {
+    $data->page = 'config/index/index';
+  }
+  function view($offer_id = NULL) {
+    $data->page = IS_VRIO ? 'structure_vrio/view' : 'offer/view';
+  }
+  public function doDelete() {
+    echo json_encode([]);
+  }
   private function get_timeframe($type) {}
   protected function helper() {}
   public function _remap() {}
@@ -48,7 +55,12 @@ class Fields {
 describe("listRoutableMethods", () => {
   it("lists public methods that the old CRM routes to, with their API verbs", () => {
     const methods = listRoutableMethods("Offer", controllerFixture);
-    expect(methods.map((entry) => entry.method)).toEqual(["index", "view"]);
+    expect(methods.map((entry) => entry.method)).toEqual(["index", "view", "doDelete"]);
+    expect(methods.map((entry) => entry.pages)).toEqual([
+      ["config/index/index"],
+      ["offer/view", "structure_vrio/view"],
+      [],
+    ]);
     expect(methods.find((entry) => entry.method === "view")?.applicationProgrammingInterfaceVerbs).toEqual([
       "get",
       "post",

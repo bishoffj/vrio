@@ -17,7 +17,7 @@ A coverage checker lists both sources again and fails if any item has no ledger 
 
 `npm run inventory:extract -- <sublytics commit>` reads `../../sublytics` (read only) and writes `generated/`:
 
-- `controller-methods.csv`: every public, routable controller method with its address and, where the controller also serves it as an API, its verbs.
+- `controller-methods.csv`: every public, routable controller method with its address; `screen` when it sets `$data->page` (with the page templates, both old and new UI), otherwise `action`; and its API verbs where the controller also serves it as an API.
 - `fields.csv`: every field definition the old CRM declares as data (in `libraries/config/Fields.php`, `Search.php`, the `fields/` folder, connection libraries and controllers): field, label, input type, required, admin only, editable, description.
 - `summary.json`: counts.
 
@@ -28,3 +28,4 @@ First run (2026-12-03, sublytics `0a3a5a6db`, measured in a scratch copy before 
 ## Files
 
 - `screens-from-settings.md`: first-level screen map taken from the admin's menu and Settings page.
+- `hidden-screens.md`: the 37 controllers with screens that no menu links, and what JB's user sees at each.

@@ -3,6 +3,7 @@ export interface RoutableMethod {
   readonly method: string;
   readonly line: number;
   readonly applicationProgrammingInterfaceVerbs: readonly string[];
+  readonly pages: readonly string[];
 }
 
 export interface FieldDefinition {
@@ -36,22 +37,34 @@ export function listRoutableMethods(controller: string, source: string): Routabl
     verbsByMethod.set(method, verbs);
   }
 
-  const methods: RoutableMethod[] = [];
-  source.split("\n").forEach((text, index) => {
+  const lines = source.split("\n");
+  const functionStarts: { index: number; visibility: string; method: string }[] = [];
+  lines.forEach((text, index) => {
     const match = functionPattern.exec(text);
-    if (match === null) {
+    if (match !== null) {
+      functionStarts.push({ index, visibility: match[1]?.trim() ?? "public", method: match[3] ?? "" });
+    }
+  });
+
+  const methods: RoutableMethod[] = [];
+  functionStarts.forEach((start, position) => {
+    if (start.visibility !== "public" || start.method.startsWith("_")) {
       return;
     }
-    const visibility = match[1]?.trim() ?? "public";
-    const method = match[3] ?? "";
-    if (visibility !== "public" || method.startsWith("_")) {
-      return;
+    const end = functionStarts[position + 1]?.index ?? lines.length;
+    const body = lines.slice(start.index, end).join("\n");
+    const pages = new Set<string>();
+    for (const assignment of body.matchAll(/\$data->page\s*=\s*([^;]+);/g)) {
+      for (const page of (assignment[1] ?? "").matchAll(/['"]([^'"]+)['"]/g)) {
+        pages.add(page[1] ?? "");
+      }
     }
     methods.push({
       controller,
-      method,
-      line: index + 1,
-      applicationProgrammingInterfaceVerbs: verbsByMethod.get(method) ?? [],
+      method: start.method,
+      line: start.index + 1,
+      applicationProgrammingInterfaceVerbs: verbsByMethod.get(start.method) ?? [],
+      pages: [...pages].sort(),
     });
   });
   return methods;

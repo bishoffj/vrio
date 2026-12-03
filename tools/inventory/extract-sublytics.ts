@@ -73,13 +73,15 @@ async function main(): Promise<void> {
   await writeFile(
     path.join(outputDirectory, "controller-methods.csv"),
     csv(
-      ["controller", "method", "address", "line", "api_verbs"],
+      ["controller", "method", "address", "line", "kind", "api_verbs", "pages"],
       methods.map((entry) => [
         entry.controller,
         entry.method,
         `/${entry.controller.toLowerCase()}/${entry.method}`,
         entry.line,
+        entry.pages.length > 0 ? "screen" : "action",
         entry.applicationProgrammingInterfaceVerbs.join(" "),
+        entry.pages.join(" "),
       ]),
     ),
   );
@@ -106,6 +108,8 @@ async function main(): Promise<void> {
     sublyticsCommit,
     controllers: controllerFiles.length,
     routableMethods: methods.length,
+    screenMethods: methods.filter((entry) => entry.pages.length > 0).length,
+    distinctPages: new Set(methods.flatMap((entry) => entry.pages)).size,
     methodsAlsoServedAsApi: methods.filter((entry) => entry.applicationProgrammingInterfaceVerbs.length > 0).length,
     fieldDefinitions: fields.length,
     fieldDefinitionsCountedIndependently: expectedFieldCount,
