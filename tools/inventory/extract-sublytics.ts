@@ -33,6 +33,7 @@ import {
   readResponderSlotUses,
   type EventReference,
 } from "./parse-events.ts";
+import { countSubdomainCallsIndependently, environmentNames, readTenantGates, tenantNameOf, type TenantGate } from "./parse-tenants.ts";
 import { countExportCalls, listExportCalls, readDerivedFieldSets, type ExportCall } from "./parse-exports.ts";
 
 const outputDirectory = path.join("docs", "inventory", "generated");
@@ -186,6 +187,22 @@ async function main(): Promise<void> {
   );
   if (eventTypes.length === 0 || unknownEventNames.length > 0) {
     mismatches.push(`event types ${String(eventTypes.length)}; referenced but not defined: ${unknownEventNames.join(" ")}`);
+  }
+
+  const tenantGates: TenantGate[] = [];
+  for (const file of await listPhpFiles(applicationDirectory)) {
+    const relative = path.relative(sublyticsRoot, file);
+    if (relative.includes("/migrations/")) {
+      continue;
+    }
+    const source = await readFile(file, "utf8");
+    const gates = readTenantGates(relative, source);
+    const parsedCalls = gates.filter((gate) => gate.gate === "check_subdomain").length;
+    const expectedCalls = countSubdomainCallsIndependently(source);
+    if (parsedCalls !== expectedCalls) {
+      mismatches.push(`${relative}: check_subdomain calls counted ${String(expectedCalls)}, parsed ${String(parsedCalls)}`);
+    }
+    tenantGates.push(...gates);
   }
 
   const apiControllerSource = await readFile(path.join(applicationDirectory, "controllers", "Api.php"), "utf8");
@@ -356,6 +373,39 @@ async function main(): Promise<void> {
   );
 
   const live = fields.filter((entry) => !entry.commentedOut);
+  await writeFile(
+    path.join(outputDirectory, "tenant-branches.csv"),
+    csv(
+      ["source_file", "function", "line", "kind", "gate", "names", "negated", "condition"],
+      tenantGates.map((gate) => [gate.sourceFile, gate.enclosingFunction, gate.line, gate.kind, gate.gate, gate.names.join(" "), gate.negated ? "TRUE" : "FALSE", gate.condition]),
+    ),
+  );
+  const tenantNames = new Map<string, TenantGate[]>();
+  for (const gate of tenantGates.filter((entry) => entry.kind === "named merchant")) {
+    for (const raw of gate.names.filter((name) => !name.startsWith("("))) {
+      const name = tenantNameOf(raw);
+      tenantNames.set(name, [...(tenantNames.get(name) ?? []), gate]);
+    }
+  }
+  const legacyAllowed = new Set(allowlist.subdomains.map((name) => name.toLowerCase()));
+  const tenantRows = [...tenantNames.entries()]
+    .map(([name, gates]) => ({
+      name,
+      classification: environmentNames.has(name) ? "environment" : "merchant",
+      branches: gates.length,
+      files: new Set(gates.map((gate) => gate.sourceFile)).size,
+      functions: new Set(gates.map((gate) => `${gate.sourceFile}::${gate.enclosingFunction}`)).size,
+      negated: gates.filter((gate) => gate.negated).length,
+      legacyApi: legacyAllowed.has(name),
+    }))
+    .sort((left, right) => right.branches - left.branches || left.name.localeCompare(right.name));
+  await writeFile(
+    path.join(outputDirectory, "tenant-rollup.csv"),
+    csv(
+      ["name", "classification", "branches", "files", "functions", "negated_branches", "in_legacy_api_allowlist"],
+      tenantRows.map((row) => [row.name, row.classification, row.branches, row.files, row.functions, row.negated, row.legacyApi ? "TRUE" : "FALSE"]),
+    ),
+  );
   const webhookConnector = "libraries/connection/Webhookv2.php";
   await writeFile(
     path.join(outputDirectory, "event-types.csv"),
@@ -512,6 +562,17 @@ async function main(): Promise<void> {
   );
   const isConditional = (value: string): boolean => !["", "TRUE", "FALSE", "NULL"].includes(value);
   const summary = {
+    tenantBranches: {
+      gates: tenantGates.length,
+      byKind: Object.fromEntries((["named merchant", "interface", "environment", "domain"] as const).map((kind) => [kind, tenantGates.filter((gate) => gate.kind === kind).length])),
+      byGate: Object.fromEntries([...new Set(tenantGates.map((gate) => gate.gate))].sort().map((gate) => [gate, tenantGates.filter((entry) => entry.gate === gate).length])),
+      namedMerchants: tenantRows.filter((row) => row.classification === "merchant").length,
+      namedEnvironments: tenantRows.filter((row) => row.classification === "environment").length,
+      merchantBranches: tenantRows.filter((row) => row.classification === "merchant").reduce((total, row) => total + row.branches, 0),
+      merchantsAlsoOnLegacyApi: tenantRows.filter((row) => row.classification === "merchant" && row.legacyApi).length,
+      unresolvedNames: [...new Set(tenantGates.flatMap((gate) => gate.names).filter((name) => name.startsWith("(")))].sort(),
+      environmentList: [...environmentNames].sort(),
+    },
     events: {
       eventTypes: eventTypes.length,
       references: eventReferences.length,

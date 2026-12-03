@@ -1,4 +1,49 @@
 {
+  "tenantBranches": {
+    "gates": 1826,
+    "byKind": {
+      "named merchant": 414,
+      "interface": 1216,
+      "environment": 189,
+      "domain": 7
+    },
+    "byGate": {
+      "ENVIRONMENT": 188,
+      "HTTP_HOST": 11,
+      "IS_DEMO": 1,
+      "IS_FLEXPAY": 120,
+      "IS_QUICKBOX": 75,
+      "IS_SUBLYTICS": 1,
+      "IS_VRIO": 1216,
+      "IS_VRIO_DOMAIN": 6,
+      "check_subdomain": 208
+    },
+    "namedMerchants": 62,
+    "namedEnvironments": 9,
+    "merchantBranches": 504,
+    "merchantsAlsoOnLegacyApi": 10,
+    "unresolvedNames": [
+      "(constant LEGACY_API_ALLOWED_SUBDOMAINS)",
+      "(variable $allowed)"
+    ],
+    "environmentList": [
+      "admin",
+      "crm",
+      "crm2",
+      "demo",
+      "demo2",
+      "developer",
+      "development",
+      "local",
+      "locald",
+      "preview",
+      "production",
+      "serverless",
+      "staging",
+      "staging2",
+      "testing"
+    ]
+  },
   "events": {
     "eventTypes": 36,
     "references": 249,
@@ -140,7 +185,7 @@
       "option1"
     ]
   },
-  "extractedAt": "2026-12-03T23:40:19.938Z",
+  "extractedAt": "2026-12-03T23:56:09.707Z",
   "sublyticsCommit": "0a3a5a6db",
   "controllers": 118,
   "routableMethods": 1408,

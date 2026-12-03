@@ -29,7 +29,7 @@ The bar is every output of the old system, not only its features (`docs/decision
 | Generated files | receipts, invoices, export files, labels | To measure |
 | Batch job effects | `Batch.php` (doc 01: 43 jobs) | Listed in doc 01; to map to rows |
 | Money movements | charges, refunds, voids, chargebacks, credits, balances | To map from the money tables (doc 05) |
-| Tenant-specific behaviour | `check_subdomain([...])` | Measured: 212 calls, 63 files, 71 subdomains |
+| Tenant-specific behaviour | `check_subdomain`, host flags (`IS_FLEXPAY`, `IS_QUICKBOX`), host comparisons, `IS_VRIO`, `ENVIRONMENT` | Measured: 1,826 gates; 504 branches name 62 merchants; 1,216 split the old and new interface |
 | Competitor capabilities | Public docs and API references of Stripe Billing, Chargebee, Recurly, Zuora, Recharge, Sticky.io, Konnektive and others | To research: capabilities the old system lacks |
 
 ## Ledger (to be built, step 3)
@@ -145,6 +145,25 @@ Checks: per file, parsed producer calls must equal an independent count outside 
 Measured (sublytics `0a3a5a6db`): 36 event types, all produced somewhere; 249 references (63 produce, 178 consume, 8 other); 47 connectors consume events; merchants' own webhooks carry 25 types and not these 11: `ORDER_OFFER_UPDATED`, `SHIPMENT_UPDATED`, `CONNECTION_ERROR`, and item, offer, merchant and campaign created and updated. 28 notice slots, all declared and used; the same notice (refund, return, RMA, shipped, void) can be set on the campaign, the offer and the offer cycle, a layered override.
 
 Still to map for these two sources: postbacks (URLs on offers, campaigns and cycles called during billing), connection push data (catalog and order sync), notice channels (email through SendGrid connections, SMS through Twilio), templates, and timed triggers (offer cycle: time of charge, days before, days after; abandoned-order schedules).
+
+## Tenant branches extraction
+
+`npm run inventory:extract` also writes:
+
+- `tenant-branches.csv`: every place the code behaves differently for a merchant, an install, an environment or the interface, with file, function, line, kind, the names involved, whether negated, and the condition line. Kinds: **named merchant** (`check_subdomain([...])`; host flags `IS_FLEXPAY` and `IS_QUICKBOX`; literal `HTTP_HOST` comparisons), **interface** (`IS_VRIO`), **environment** (`ENVIRONMENT`, `IS_DEMO`, `IS_PROD_TESTING`), **domain** (`IS_VRIO_DOMAIN`, `IS_SUBLYTICS`). Migrations are excluded.
+- `tenant-rollup.csv`: one row per name: merchant or environment, branches, files, functions, negated branches, and whether the name is also on the legacy API allowlist.
+
+What decides each flag (`config/constants.php`, `core/MY_Controller.php`): `IS_VRIO` is the new-interface switch, true when the merchant's `vrio_ui` setting is on, **or the browser sends the cookie `IS_VRIO_UI`**, or the host is `crm.vrio.app`; so the old and new interfaces live side by side in 1,216 branches, and a client cookie chooses which runs (it also changes server behaviour, for example the field set `Transaction::index` exports). `IS_FLEXPAY` and `IS_QUICKBOX` are named merchants recognised by host. `IS_PROD_TESTING` can be turned on by a cookie but its only use is commented out (`libraries/Rep.php`, line 1604): dead. `check_subdomain` adds `crm` whenever `staging`, `staging2` or `demo` is passed (`helpers/app_helper.php`, line 449).
+
+Environment names (everything else counts as a merchant until corrected): admin, crm, crm2, demo, demo2, developer, development, local, locald, preview, production, serverless, staging, staging2, testing. Hosts are mapped to their merchant (`connect.flexpay.io` → flexpay, `qbops.sublytics.com` → quickbox).
+
+Checks: per file, parsed `check_subdomain` calls must equal an independent count outside comments (the function's own definition excluded). Tests and mutants in `test/inventory/parse-tenants.test.ts`; five edits to the real parser were run against them on 2026-12-03 and each failed them; a sixth survived because it disabled a guard that could never fire, which was then removed (output unchanged).
+
+Measured (sublytics `0a3a5a6db`): 1,826 gates: 414 named merchant (208 `check_subdomain`, 124 `IS_FLEXPAY`, 79 `IS_QUICKBOX` and host comparisons, counted per name), 1,216 interface, 189 environment, 7 domain. 62 merchants are named in 504 branches; the most: flexpay 124, quickbox 79, fp 35, shakerspoon 20, paraiso 15, cliks 14, ftt 14, hemper 11. 10 of them are also on the legacy API allowlist. Two names resolve only at run time (`check_subdomain($allowed)` in `Search.php`, and `LEGACY_API_ALLOWED_SUBDOMAINS`).
+
+Open questions (need the live merchant list): `paraiso` and `parasio` are listed together in 6 branches, but 2 branches name only `parasio` (`Calculate.php` line 65, `Rep_m.php` line 299); if the live merchant is `paraiso`, those never run for it. `fp` (35 branches) is not FlexPay in the code (never listed with it, its own batch and webhook rules); who is it?
+
+Each branch becomes a ledger row: configuration (a setting or a flow node), or dropped with that merchant's agreement. That is decided in the ledger, partly by the business.
 
 ## Files
 
