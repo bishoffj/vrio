@@ -235,6 +235,7 @@ Measured (`vrio-api` `77bea66a4`, `sublytics` `0a3a5a6db`): 161 routes in 26 han
 
 ## Files
 
+- `competitor-capabilities.md`: what Stripe Billing, Chargebee, Recurly, Zuora, Recharge, Sticky.io and Konnektive offer, by concept, with the old system's measured answer and a proposal per row (third ledger source).
 - `screens-from-settings.md`: first-level screen map taken from the admin's menu and Settings page.
 - `hidden-screens.md`: the 37 controllers with screens that no menu links, and what JB's user sees at each.
 - `screens-capture.md`: what 234 list, add, edit and view pages show, compared with the code's field declarations (`generated/screens-captured.json`).
