@@ -1,6 +1,6 @@
 # Status and next step
 
-Updated 2026-12-03. Read this first in a new session, after `CLAUDE.md`.
+Updated 2026-12-03 (second session). Read this first in a new session, after `CLAUDE.md`.
 
 ## Where things stand
 
@@ -9,7 +9,26 @@ Updated 2026-12-03. Read this first in a new session, after `CLAUDE.md`.
 - Step 1 (skeleton) and step 2 (local stack: Postgres 18.4 and DynamoDB Local in Docker, smoke test, integration job in CI) are done.
 - **Current work: the capability inventory** of the old Vrio CRM (`docs/inventory/`). Step 3 (money spec) is paused until the inventory shows what the old system does with money.
 
-## Session handoff (2026-12-03, end of first build session)
+## Session handoff (2026-12-03, end of second session) — read this one
+
+**Access:** `~/Projects/vrio` read and write; `~/sublytics`, `~/Projects/vrio-api` and `~/Projects/commercecloud-catalog` read only (hard rules). Tests and lint run in a Linux scratch copy (`~/scratch-vrio` in the session shell) because the repo's `node_modules` are macOS; extract test runs go to `_diag/runN` (last: `run28`).
+
+**Done this session (all committed, last `1042eaa`):**
+- Code-based inventory complete: screens, columns, reports, exports, legacy API, events, notices, tenant branches, money, batch jobs, placeholders and postbacks, `api.vrio.app` routes and schemas (`docs/inventory/README.md`).
+- The extractor now reads `config/routes.php`. Correction: `order/doProcessPaypal` (and Afterpay, Sezzle) run `order/doProcess3ds`; nothing is missing. 10 allowlisted endpoints really have no method. Four screens have a second address (`subscription`, `partial_order`, `credit`, `item_bundle`). Lesson: check routing before calling anything missing.
+- Competitor capabilities (`docs/inventory/competitor-capabilities.md`): Stripe Billing, Chargebee, Recurly, Zuora, Recharge, Sticky.io, Konnektive, by concept, every row with a measured old-system answer and a proposal. Gaps, parity outcomes and where the old system is ahead are listed at the end.
+- Decisions (`docs/decisions.md`): parity means the outcome, not the mechanism, and every integration uses one defined process (published API in, versioned webhooks out, vendor adapters in rETL); activity after a payment is one dispute record per transaction, money moved only by Vrio Payments.
+
+**Next, in order:**
+1. **Production, read only (JB has AWS read access from 2026-12-04):** batch schedule (EventBridge or cron), live merchants (`/admin/clients/domains` in SSM), `api.vrio.app` usage, database sizes, costs. Aggregates only; no customer records; no account IDs or regions in the repo. Main question: which merchants rely on each parity outcome, which sets the migration order.
+2. **Ledger, step 1:** generate one row per measured output (screens, columns, reports, exports, API endpoints, events, notices, batch jobs, routes, competitor rows), each with empty slots for disposition, public API operation (or "screen only" with a reason), phase, the four migration answers and guardrails. Old integrations become one row per outcome, never a connector to rebuild.
+3. **Ledger, step 2:** a coverage checker that refuses to pass while any measured output has no ledger row, with a mutant.
+4. **Ledger, step 3:** dispositions by concept, starting with subscriptions and dunning.
+5. When the newer sublytics code passes QA: re-run the extract and record differences.
+
+**Still for JB:** the five decisions in `docs/inventory/core-concepts-draft.md`; the fixed flow backbone; the name "sales channel"; import ownership; agreement on money contract additions M8. Send the Vrio team questions (drafted earlier; the PayPal question is answered, drop it).
+
+## Session handoff (2026-12-03, end of first build session, superseded)
 
 **Access in the next session:**
 - `~/Projects/vrio`: this repo, read and write.
