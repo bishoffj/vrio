@@ -1,0 +1,4 @@
+sender,line,url_settings,placeholders_replaced
+order_postback,13386,order_postback_url,0
+transaction_postback,13411,transaction_postback_url,34
+order_offer_postback,13464,order_offer_postback_url,11

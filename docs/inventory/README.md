@@ -23,10 +23,10 @@ The bar is every output of the old system, not only its features (`docs/decision
 | Exports | `->export->export(...)` in controllers, report CSV and Google Sheets exports, background exports | Measured: 78 export calls in 74 controllers, 1,271 exported columns |
 | API (legacy, `sublytics`) | 252 API methods in code, the legacy allowlist, `assets/swagger.json` | Measured: 267 endpoints; 123 in code, allowlist and spec; 141 allowed but undocumented |
 | API (`api.vrio.app`) | second codebase: configuration endpoints and the transaction payload contract | Access pending; 22 calls from CommerceCloud measured |
-| Outbound events and webhooks | push events (`Push_event_m`, `Connect::store_push_event`), connectors' handlers, merchant webhooks (`Webhookv2`) | Measured: 36 event types, 63 producer sites, 47 consuming connectors, 25 types in merchant webhooks; postbacks and connection push data still to map |
-| Customer notices | responder slots on campaigns, offers, offer cycles and reward profiles | Measured: 28 notice slots; channels, templates and timed triggers still to map |
-| Staff alerts and tasks | `Alert`, `Task`, `Announcement` | To measure |
-| Generated files | receipts, invoices, export files, labels | To measure |
+| Outbound events and webhooks | push events (`Push_event_m`, `Connect::store_push_event`), connectors' handlers, merchant webhooks (`Webhookv2`) | Measured: 36 event types, 63 producer sites, 47 consuming connectors, 25 types in merchant webhooks; postbacks measured (3 senders); connection push data with rETL |
+| Customer notices | responder slots on campaigns, offers, offer cycles and reward profiles | Measured: 28 notice slots, 372 placeholders, 56 stock templates, Email and Text, 3 timed triggers |
+| Staff alerts and tasks | `Alert`, `Task`, `Announcement`, `notification_methods` | Measured: alerts are report metrics against thresholds; delivery Email or Text only |
+| Generated files | code and `composer.json` | Measured: no PDF or document generation; only CSV, Google Sheets and S3 export files and CSV import templates |
 | Batch job effects | `Batch`, `Batch_php8`, `Fpbatch`, `Webhookbatch`, `Appprocess`, `Trigger` controllers | Measured: 63 job methods; outputs traced three calls deep; schedule outside the repository |
 | Money movements | money columns (2019 schema dump plus migrations), transaction types, money actions | Measured: 161 money columns (23 floating point), 10 movement types, 20 money actions |
 | Tenant-specific behaviour | `check_subdomain`, host flags (`IS_FLEXPAY`, `IS_QUICKBOX`), host comparisons, `IS_VRIO`, `ENVIRONMENT` | Measured: 1,826 gates; 504 branches name 62 merchants; 1,216 split the old and new interface |
@@ -202,6 +202,21 @@ Checks: per controller, parsed job methods must equal an independent count. Test
 Measured (sublytics `0a3a5a6db`): 63 jobs, 31 with a lock flag (29 distinct flags), 1,328 functions reached in all. Within three calls: 12 jobs produce events, 10 touch movement types, 5 use notice slots, 47 call outside the system. `process` alone reaches 163 functions: order, subscription, shipment and transaction events; Sale, Auth and Capture movements; about a dozen notice slots; HTTP and email. 15 jobs have no traced output (housekeeping: log cleanup, cache and counter refreshes, token refresh, backfills; their effects are table writes, doc 01). Direct calls not followed: the HTTP helper (`curl`) and the sign-in library (`ion_auth`).
 
 Limits: three calls deep can miss outputs further down (`functions_reached` shows how far each job got); a call through a variable object is not followed; which jobs are scheduled, and how often, needs production (EventBridge rules or the app's `TRIGGER` log lines).
+
+## Notices, postbacks, staff alerts and files extraction
+
+`npm run inventory:extract` also writes:
+
+- `notice-placeholders.csv`: every placeholder a notice template or postback URL can use (`{name}`), how it is replaced (as a `'{name}'` literal in code, or through a data key such as `'old_shipping_city' => ...` passed with the notice), the files that replace it, spelling group, whether the template editor offers it, how many of the 56 stock templates (`views/responder/stock/`) use it, and which postback senders replace it.
+- `postbacks.csv`: the postback senders in `Sublyticsbilling`, the URL setting each reads, and how many placeholders each replaces.
+
+How they work (from the code): a notice (responder) is Email or Text (`responder_type`), sent through the merchant's connection (SendGrid, Twilio), with sender, subject and a body holding placeholders; it is triggered by an event slot (`notice-slots.csv`) or by time (`Time Of Charge`, `Days Before Charge`, `Days After Charge`). A 2024 migration also stores the merge tags each trigger provides (`responder_trigger_merge_tags`). Postbacks call a merchant's URL during billing: POST, or GET when the URL starts with `[GET]`, one-second timeout, response code and text stored. Staff alerts compare a report metric with a threshold over a timeframe and notify chosen users; alerts, scheduled report deliveries and payment-router capacity alerts share `notification_methods`: Email and Text only.
+
+Checks: per file, parsed placeholder literals must equal an independent count; parsed postback senders must equal an independent count; every placeholder a stock template uses must be replaced somewhere (none left). Tests and mutants in `test/inventory/parse-notices.test.ts`; six edits to the real parser were run against them on 2026-12-03 and each failed them.
+
+Measured (sublytics `0a3a5a6db`): 372 placeholders (364 literals, 8 through data keys; 22 pairs differ only by underscores, such as `{billing_city}` and `{billingcity}`, kept for old templates); the template editor offers 27 of them; `{tracking1}` to `{tracking20}` are added in a loop for postbacks. 3 postback senders: `transaction_postback` (34 placeholders), `order_offer_postback` (11), and `order_postback`, which **sends the URL exactly as configured with no placeholders replaced**. No PDF, invoice or receipt document is generated anywhere; files are the CSV and Google Sheets exports, S3 part files and import templates.
+
+**The code-based inventory is complete with this pass.** Still to add as sources: competitor capabilities, `api.vrio.app` (configuration endpoints and the payload contract), and the production answers; then the ledger.
 
 ## Files
 

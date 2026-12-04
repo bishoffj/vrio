@@ -46,6 +46,16 @@ import {
   type MovementTypeUse,
 } from "./parse-money.ts";
 import { countJobsIndependently, indexFunctionOutputs, readJobs, traceCalls, type FunctionOutputs, type Job } from "./parse-batch.ts";
+import {
+  countPlaceholderLiteralsIndependently,
+  countPostbackCallersIndependently,
+  placeholderGroup,
+  readDataKeyAssignments,
+  readLookupValues,
+  readPlaceholderLiterals,
+  readPostbackCalls,
+  readTemplatePlaceholders,
+} from "./parse-notices.ts";
 import { countExportCalls, listExportCalls, readDerivedFieldSets, type ExportCall } from "./parse-exports.ts";
 
 const outputDirectory = path.join("docs", "inventory", "generated");
@@ -267,6 +277,49 @@ async function main(): Promise<void> {
   const traceDepth = 3;
   const frameworkObjects = new Set(["load", "uri", "db", "input", "output", "session", "config", "lang", "benchmark", "router", "security", "upload", "zip", "encryption", "agent", "dbforge", "parser", "pagination", "table", "user_agent", "email"]);
 
+  const placeholderFiles = new Map<string, Map<string, number>>();
+  const codeSources = new Map<string, string>();
+  for (const file of [...new Set(eventSourceFiles)]) {
+    const relative = path.relative(sublyticsRoot, file);
+    if (relative.includes("/libraries/config/")) {
+      continue;
+    }
+    const source = await readFile(file, "utf8");
+    codeSources.set(relative, source);
+    const found = readPlaceholderLiterals(source);
+    const expected = countPlaceholderLiteralsIndependently(source);
+    const parsed = [...found.values()].reduce((total, count) => total + count, 0);
+    if (parsed !== expected) {
+      mismatches.push(`${relative}: placeholder literals counted ${String(expected)}, parsed ${String(parsed)}`);
+    }
+    for (const [name, count] of found) {
+      const perFile = placeholderFiles.get(name) ?? new Map<string, number>();
+      perFile.set(relative, count);
+      placeholderFiles.set(name, perFile);
+    }
+  }
+  const stockDirectory = path.join(applicationDirectory, "views", "responder", "stock");
+  const stockTemplates = new Map<string, Set<string>>();
+  for (const file of await listPhpFiles(stockDirectory)) {
+    stockTemplates.set(path.basename(file, ".php"), readTemplatePlaceholders(await readFile(file, "utf8")));
+  }
+  const templateOnly = new Set([...stockTemplates.values()].flatMap((names) => [...names]).filter((name) => !placeholderFiles.has(name) && !/^tracking\d+$/.test(name)));
+  const viaDataKeys = new Map<string, string[]>();
+  for (const [relative, source] of codeSources) {
+    for (const name of readDataKeyAssignments(source, templateOnly)) {
+      viaDataKeys.set(name, [...(viaDataKeys.get(name) ?? []), relative]);
+    }
+  }
+  const unreplacedInStockTemplates = [...templateOnly].filter((name) => !viaDataKeys.has(name)).sort();
+  const billingRelative = "application/libraries/connection/Sublyticsbilling.php";
+  const billingSource = codeSources.get(billingRelative) ?? "";
+  const postbackCalls = readPostbackCalls(billingSource);
+  const expectedPostbackCallers = countPostbackCallersIndependently(billingSource);
+  if (postbackCalls.length !== expectedPostbackCallers || postbackCalls.length === 0) {
+    mismatches.push(`${billingRelative}: postback senders counted ${String(expectedPostbackCallers)}, parsed ${String(postbackCalls.length)}`);
+  }
+  const editorPlaceholders = readPlaceholderLiterals(codeSources.get("application/controllers/Responder.php") ?? "");
+
   const apiControllerSource = await readFile(path.join(applicationDirectory, "controllers", "Api.php"), "utf8");
   const allowlist = readLegacyAllowlist(apiControllerSource, await readFile(path.join(applicationDirectory, "config", "constants.php"), "utf8"));
   const expectedAllowlist = countAllowlistEntriesIndependently(apiControllerSource);
@@ -435,6 +488,33 @@ async function main(): Promise<void> {
   );
 
   const live = fields.filter((entry) => !entry.commentedOut);
+  const placeholderNames = [...new Set([...placeholderFiles.keys(), ...viaDataKeys.keys()])].sort();
+  await writeFile(
+    path.join(outputDirectory, "notice-placeholders.csv"),
+    csv(
+      ["placeholder", "spelling_group", "replaced_by", "occurrences", "files", "offered_in_editor", "stock_templates_using", "postback_senders_using"],
+      placeholderNames.map((name) => {
+        const perFile = placeholderFiles.get(name);
+        return [
+          `{${name}}`,
+          placeholderGroup(name),
+          perFile === undefined ? "data key" : "literal",
+          perFile === undefined ? 0 : [...perFile.values()].reduce((total, count) => total + count, 0),
+          [...(perFile?.keys() ?? viaDataKeys.get(name) ?? [])].map((file) => file.split("/").at(-1)?.replace(/\.php$/, "") ?? "").join(" "),
+          editorPlaceholders.has(name) ? "TRUE" : "FALSE",
+          [...stockTemplates.entries()].filter(([, names]) => names.has(name)).length,
+          postbackCalls.filter((call) => call.placeholders.includes(name)).map((call) => call.function).join(" "),
+        ];
+      }),
+    ),
+  );
+  await writeFile(
+    path.join(outputDirectory, "postbacks.csv"),
+    csv(
+      ["sender", "line", "url_settings", "placeholders_replaced"],
+      postbackCalls.map((call) => [call.function, call.line, call.urlSettings.join(" "), call.placeholders.length]),
+    ),
+  );
   const producedBy = new Map<string, Set<string>>();
   for (const reference of eventReferences.filter((entry) => entry.role === "produce")) {
     const key = `${reference.sourceFile}::${reference.enclosingFunction}`;
@@ -724,6 +804,26 @@ async function main(): Promise<void> {
   );
   const isConditional = (value: string): boolean => !["", "TRUE", "FALSE", "NULL"].includes(value);
   const summary = {
+    noticesAndPostbacks: {
+      placeholders: placeholderNames.length,
+      replacedAsLiterals: placeholderFiles.size,
+      replacedThroughDataKeys: viaDataKeys.size,
+      spellingGroupsWithVariants: [...new Set(placeholderNames.map(placeholderGroup))].filter((group) => placeholderNames.filter((name) => placeholderGroup(name) === group).length > 1).length,
+      offeredInEditor: editorPlaceholders.size,
+      stockTemplates: stockTemplates.size,
+      unreplacedInStockTemplates,
+      trackingPlaceholdersBuiltInLoop: "{tracking1} to {tracking20} are added in a loop in Sublyticsbilling (postbacks), not as literals",
+      postbackSenders: postbackCalls.map((call) => `${call.function} (${String(call.placeholders.length)} placeholders)`),
+      postbackRequest: "POST, or GET when the URL starts with [GET]; one-second timeout; response code and text stored on the postback record",
+      noticeTypes: Object.fromEntries(readLookupValues(schemaDump, "responder_type")),
+      timedNoticeTriggers: Object.fromEntries(readLookupValues(schemaDump, "responder_trigger_type")),
+    },
+    staffAlerts: {
+      notificationMethods: Object.fromEntries(readLookupValues(schemaDump, "notification_methods")),
+      usedBy: "staff alerts (report metric against a threshold), scheduled report deliveries, payment-router capacity alerts",
+      alertDefinitionFields: live.filter((entry) => entry.sourceFile.endsWith("libraries/config/Fields.php") && entry.enclosingFunction === "alert").length,
+      generatedFiles: "no PDF or document generation in the code or composer.json; files are CSV exports, Google Sheets exports, S3 part files and CSV import templates",
+    },
     batchJobs: {
       jobs: jobs.length,
       byController: Object.fromEntries(jobControllers.map((controller) => [controller, jobs.filter((job) => job.controller === controller).length])),

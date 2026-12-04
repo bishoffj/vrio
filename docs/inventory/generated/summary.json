@@ -1,4 +1,38 @@
 {
+  "noticesAndPostbacks": {
+    "placeholders": 372,
+    "replacedAsLiterals": 364,
+    "replacedThroughDataKeys": 8,
+    "spellingGroupsWithVariants": 22,
+    "offeredInEditor": 27,
+    "stockTemplates": 56,
+    "unreplacedInStockTemplates": [],
+    "trackingPlaceholdersBuiltInLoop": "{tracking1} to {tracking20} are added in a loop in Sublyticsbilling (postbacks), not as literals",
+    "postbackSenders": [
+      "order_postback (0 placeholders)",
+      "transaction_postback (34 placeholders)",
+      "order_offer_postback (11 placeholders)"
+    ],
+    "postbackRequest": "POST, or GET when the URL starts with [GET]; one-second timeout; response code and text stored on the postback record",
+    "noticeTypes": {
+      "1": "Email",
+      "2": "Text"
+    },
+    "timedNoticeTriggers": {
+      "1": "Time Of Charge",
+      "2": "Days Before Charge",
+      "3": "Days After Charge"
+    }
+  },
+  "staffAlerts": {
+    "notificationMethods": {
+      "1": "Email",
+      "2": "Text"
+    },
+    "usedBy": "staff alerts (report metric against a threshold), scheduled report deliveries, payment-router capacity alerts",
+    "alertDefinitionFields": 25,
+    "generatedFiles": "no PDF or document generation in the code or composer.json; files are CSV exports, Google Sheets exports, S3 part files and CSV import templates"
+  },
   "batchJobs": {
     "jobs": 63,
     "byController": {
@@ -265,7 +299,7 @@
       "option1"
     ]
   },
-  "extractedAt": "2026-12-04T00:31:55.878Z",
+  "extractedAt": "2026-12-04T00:43:44.783Z",
   "sublyticsCommit": "0a3a5a6db",
   "controllers": 118,
   "routableMethods": 1408,
