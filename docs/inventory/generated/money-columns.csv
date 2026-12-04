@@ -1,0 +1,162 @@
+table,column,type,role,floating_point,nullable,default,has_usd_copy,origin
+campaigns,campaign_cpa,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+campaigns,flat_rate_shipping,"DECIMAL(10,2)",rate or percentage,FALSE,TRUE,NULL,FALSE,2019 schema dump
+campaigns_revision,campaign_cpa,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+campaigns_revision,flat_rate_shipping,"DECIMAL(10,2)",rate or percentage,FALSE,TRUE,NULL,FALSE,2019 schema dump
+chargebacks,chargeback_total,"DECIMAL(10,2)",amount,FALSE,FALSE,'0.00',FALSE,2019 schema dump
+currency_rates,rate,"DECIMAL(14,12)",rate or percentage,FALSE,TRUE,NULL,FALSE,2019 schema dump
+currency_rates_revision,rate,"DECIMAL(14,12)",rate or percentage,FALSE,TRUE,NULL,FALSE,2019 schema dump
+customers,customer_balance,"DECIMAL(10,2)",amount,FALSE,FALSE,'0.00',FALSE,2019 schema dump; changed application/migrations/20191124120001_vrio_68.php
+customers_revision,customer_balance,"DECIMAL(10,2)",amount,FALSE,TRUE,'0.00',FALSE,2019 schema dump; changed application/migrations/20191124120001_vrio_68.php
+discounts_cycle,discount_cycle_flat_rate,"DECIMAL(10,2)",rate or percentage,FALSE,TRUE,NULL,FALSE,2019 schema dump
+discounts_cycle_revision,discount_cycle_flat_rate,"DECIMAL(10,2)",rate or percentage,FALSE,TRUE,NULL,FALSE,2019 schema dump
+items,item_price,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+items,item_cost,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+items,item_weight,"DECIMAL(10,2)",rate or percentage,FALSE,TRUE,NULL,FALSE,2019 schema dump
+items_revision,item_price,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+items_revision,item_cost,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+items_revision,item_weight,"DECIMAL(10,2)",rate or percentage,FALSE,TRUE,NULL,FALSE,2019 schema dump
+merchants,gateway_sale_fee,"FLOAT(10,2)",amount,TRUE,TRUE,'0.00',FALSE,2019 schema dump
+merchants,gateway_refund_fee,"FLOAT(10,2)",amount,TRUE,TRUE,'0.00',FALSE,2019 schema dump
+merchants,gateway_void_fee,"FLOAT(10,2)",amount,TRUE,TRUE,'0.00',FALSE,2019 schema dump
+merchants,gateway_decline_fee,"FLOAT(10,2)",amount,TRUE,TRUE,'0.00',FALSE,2019 schema dump
+merchants,merchant_processing_perc,"FLOAT(10,2)",rate or percentage,TRUE,TRUE,'0.00',FALSE,2019 schema dump
+merchants,merchant_reserve_perc,"FLOAT(10,2)",rate or percentage,TRUE,TRUE,'0.00',FALSE,2019 schema dump
+merchants,merchant_tax,"DECIMAL(10,2)",amount,FALSE,FALSE,'0.00',FALSE,2019 schema dump
+merchants_revision,gateway_sale_fee,"FLOAT(10,2)",amount,TRUE,TRUE,'0.00',FALSE,2019 schema dump
+merchants_revision,gateway_refund_fee,"FLOAT(10,2)",amount,TRUE,TRUE,'0.00',FALSE,2019 schema dump
+merchants_revision,gateway_void_fee,"FLOAT(10,2)",amount,TRUE,TRUE,'0.00',FALSE,2019 schema dump
+merchants_revision,gateway_decline_fee,"FLOAT(10,2)",amount,TRUE,TRUE,'0.00',FALSE,2019 schema dump
+merchants_revision,merchant_processing_limit,"FLOAT(10,2)",amount,TRUE,TRUE,'0.00',FALSE,2019 schema dump
+merchants_revision,merchant_processing_perc,"FLOAT(10,2)",rate or percentage,TRUE,TRUE,'0.00',FALSE,2019 schema dump
+merchants_revision,merchant_reserve_cap,"FLOAT(10,2)",amount,TRUE,TRUE,NULL,FALSE,2019 schema dump
+merchants_revision,merchant_tax,"DECIMAL(10,2)",amount,FALSE,FALSE,'0.00',FALSE,2019 schema dump
+offers_cycle,offer_cycle_price,FLOAT,amount,TRUE,FALSE,,FALSE,2019 schema dump
+offers_cycle,offer_cycle_shipping_price,FLOAT,amount,TRUE,FALSE,,FALSE,2019 schema dump
+offers_cycle,offer_cycle_reward_flat_rate,"DECIMAL(10,2)",rate or percentage,FALSE,TRUE,NULL,FALSE,2019 schema dump
+offers_cycle_revision,offer_cycle_price,FLOAT,amount,TRUE,FALSE,,FALSE,2019 schema dump
+offers_cycle_revision,offer_cycle_shipping_price,FLOAT,amount,TRUE,FALSE,,FALSE,2019 schema dump
+offers_cycle_revision,offer_cycle_reward_flat_rate,"DECIMAL(10,2)",rate or percentage,FALSE,TRUE,NULL,FALSE,2019 schema dump
+orders_offer,order_offer_shipping,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+orders_offer,order_offer_price,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+orders_offer_revision,order_offer_shipping,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+orders_offer_revision,order_offer_price,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+orders_reward,order_reward_total,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+responders_events,responder_event_refund,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+tax_profiles_record,tax_rate,"DECIMAL(10,2)",rate or percentage,FALSE,FALSE,'0.00',FALSE,2019 schema dump
+transactions,transaction_total,"DECIMAL(10,2)",amount,FALSE,FALSE,,TRUE,2019 schema dump
+transactions,transaction_sub_total,"DECIMAL(10,2)",amount,FALSE,FALSE,,TRUE,2019 schema dump
+transactions,transaction_shipping,"DECIMAL(10,2)",amount,FALSE,FALSE,,TRUE,2019 schema dump
+transactions,transaction_tax,"DECIMAL(10,2)",amount,FALSE,FALSE,,TRUE,2019 schema dump
+transactions,odd_rebill,"DECIMAL(10,2)",amount,FALSE,FALSE,'0.00',FALSE,2019 schema dump
+transactions,odd_cancel,"DECIMAL(10,2)",amount,FALSE,FALSE,'0.00',FALSE,2019 schema dump
+transactions,transaction_total_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+transactions,transaction_shipping_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+transactions,transaction_sub_total_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+transactions,transaction_tax_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+transactions,transaction_price_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+transactions,transaction_discount_total_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+transactions,customer_balance_applied_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+transactions,gift_card_applied_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+transactions,transaction_fee_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+transactions,customer_balance_applied,"DECIMAL(10,2)",amount,FALSE,TRUE,'0.00',TRUE,2019 schema dump
+transactions,transaction_price,"DECIMAL(10,2)",amount,FALSE,TRUE,'0.00',TRUE,2019 schema dump
+transactions,transaction_discount_total,"DECIMAL(10,2)",amount,FALSE,TRUE,'0.00',TRUE,2019 schema dump
+transactions,check_amount,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+transactions,promotional_profile_discount_total,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+transactions_revision,transaction_total,"DECIMAL(10,2)",amount,FALSE,FALSE,,TRUE,2019 schema dump
+transactions_revision,transaction_sub_total,"DECIMAL(10,2)",amount,FALSE,FALSE,,TRUE,2019 schema dump
+transactions_revision,transaction_shipping,"DECIMAL(10,2)",amount,FALSE,FALSE,,TRUE,2019 schema dump
+transactions_revision,transaction_tax,"DECIMAL(10,2)",amount,FALSE,FALSE,,TRUE,2019 schema dump
+transactions_revision,odd_rebill,"DECIMAL(10,2)",amount,FALSE,FALSE,'0.00',FALSE,2019 schema dump
+transactions_revision,odd_cancel,"DECIMAL(10,2)",amount,FALSE,FALSE,'0.00',FALSE,2019 schema dump
+transactions_revision,transaction_total_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+transactions_revision,transaction_shipping_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+transactions_revision,transaction_sub_total_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+transactions_revision,transaction_tax_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+transactions_revision,transaction_price_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+transactions_revision,transaction_discount_total_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+transactions_revision,customer_balance_applied_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+transactions_revision,gift_card_applied_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+transactions_revision,transaction_fee_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+transactions_revision,customer_balance_applied,"DECIMAL(10,2)",amount,FALSE,TRUE,'0.00',TRUE,2019 schema dump
+transactions_revision,transaction_price,"DECIMAL(10,2)",amount,FALSE,TRUE,'0.00',TRUE,2019 schema dump
+transactions_revision,transaction_discount_total,"DECIMAL(10,2)",amount,FALSE,TRUE,'0.00',TRUE,2019 schema dump
+transactions_revision,check_amount,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+transactions_revision,promotional_profile_discount_total,"DECIMAL(10,2)",amount,FALSE,TRUE,NULL,FALSE,2019 schema dump
+shipping_profiles_config_revision,shipping_profile_config_min,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20191103000000_shipping_profile.php
+shipping_profiles_config,shipping_profile_config_min,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20191103000000_shipping_profile.php
+shipping_profiles_config_revision,shipping_profile_config_price,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20191103000000_shipping_profile.php
+shipping_profiles_config,shipping_profile_config_price,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20191103000000_shipping_profile.php
+orders_reward,order_reward_total_used,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20191124120001_vrio_68.php
+offers_cycle_revision,offer_cycle_gift_card_total,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20191128120001_vrio_20.php
+offers_cycle,offer_cycle_gift_card_total,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20191128120001_vrio_20.php
+transactions_revision,gift_card_applied,"DECIMAL(10,2)",amount,FALSE,TRUE,,TRUE,added application/migrations/20191128120001_vrio_20.php
+transactions,gift_card_applied,"DECIMAL(10,2)",amount,FALSE,TRUE,,TRUE,added application/migrations/20191128120001_vrio_20.php
+gift_cards_revision,gift_card_total,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20191128120001_vrio_20.php
+gift_cards,gift_card_total,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20191128120001_vrio_20.php
+orders_gift_card,gift_card_total,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20191128120001_vrio_20.php
+transactions_revision,quantity_discount_cycle_total,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20191209120000_vrio_150.php
+transactions,quantity_discount_cycle_total,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20191209120000_vrio_150.php
+transactions_revision,discount_cycle_total,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20191209120000_vrio_150.php
+transactions,discount_cycle_total,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20191209120000_vrio_150.php
+transactions_revision,dunning_cycle_total,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20191209120000_vrio_150.php
+transactions,dunning_cycle_total,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20191209120000_vrio_150.php
+transactions_revision,order_discount_total,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20191209120000_vrio_150.php
+transactions,order_discount_total,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20191209120000_vrio_150.php
+quantity_discounts_cycle_revision,quantity_discount_cycle_flat_rate,"DECIMAL(10,2)",rate or percentage,FALSE,TRUE,,FALSE,added application/migrations/20191209120000_vrio_150.php
+quantity_discounts_cycle,quantity_discount_cycle_flat_rate,"DECIMAL(10,2)",rate or percentage,FALSE,TRUE,,FALSE,added application/migrations/20191209120000_vrio_150.php
+quantity_discounts_cycle_revision,quantity_discount_cycle_percentage,"DECIMAL(10,2)",rate or percentage,FALSE,TRUE,,FALSE,added application/migrations/20191209120000_vrio_150.php
+quantity_discounts_cycle,quantity_discount_cycle_percentage,"DECIMAL(10,2)",rate or percentage,FALSE,TRUE,,FALSE,added application/migrations/20191209120000_vrio_150.php
+offers_cycle_revision,offer_cycle_price_minimum,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20191213120000_vrio_150_2.php
+offers_cycle,offer_cycle_price_minimum,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20191213120000_vrio_150_2.php
+ads_spend,spend_total,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20200191000000_vrio_151.php
+trackers,tracker_avg_cpc,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20200191000000_vrio_151.php
+trackers_revision,tracker_avg_cpc,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20200191000000_vrio_151.php
+items_options_variations,items_option_variation_price,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20200208100000_vrio_232.php
+transactions_revision,transaction_total_due,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20200318000000_vrio_355.php
+transactions,transaction_total_due,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20200318000000_vrio_355.php
+merchants_revision,merchant_cb_fee,"FLOAT(10,2)",amount,TRUE,TRUE,,FALSE,added application/migrations/20200509900000_vrio_657.php
+merchants,merchant_cb_fee,"FLOAT(10,2)",amount,TRUE,TRUE,,FALSE,added application/migrations/20200509900000_vrio_657.php
+merchants_revision,merchant_alert_fee,"FLOAT(10,2)",amount,TRUE,TRUE,,FALSE,added application/migrations/20200509900000_vrio_657.php
+merchants,merchant_alert_fee,"FLOAT(10,2)",amount,TRUE,TRUE,,FALSE,added application/migrations/20200509900000_vrio_657.php
+transactions_revision,transaction_fee,"DECIMAL(10,2)",amount,FALSE,TRUE,,TRUE,added application/migrations/20200509900000_vrio_657.php
+transactions_revision,transaction_cpa,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20200509900000_vrio_657.php
+transactions,transaction_fee,"DECIMAL(10,2)",amount,FALSE,TRUE,,TRUE,added application/migrations/20200509900000_vrio_657.php
+transactions,transaction_cpa,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20200509900000_vrio_657.php
+transactions_forecast,transaction_forecast_type_rebill_value,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20200521100000_vrio_658.php
+transactions_forecast,transaction_forecast_type_cancel_value,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20200521100000_vrio_658.php
+items_options_variations,items_option_variation_cost,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20200602300000_vrio_613.php
+transactions_charge_clv,recurring_gpr,"DECIMAL(10,2)",amount,FALSE,TRUE,,TRUE,added application/migrations/20200611300000_vrio_861.php
+transactions_charge_clv,recurring_gpr_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20200611300000_vrio_861.php
+transactions_charge_clv,cogs,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20200611300000_vrio_861.php
+transactions_offer_refund,offer_refund_total,"DECIMAL(10,2)",amount,FALSE,TRUE,,TRUE,added application/migrations/20200611300000_vrio_861.php
+transactions_offer_refund,offer_refund_total_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20200611300000_vrio_861.php
+transactions_offer_refund,offer_refund_shipping,"DECIMAL(10,2)",amount,FALSE,TRUE,,TRUE,added application/migrations/20200611300000_vrio_861.php
+transactions_offer_refund,offer_refund_shipping_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20200611300000_vrio_861.php
+transactions_offer_refund,offer_refund_tax,"DECIMAL(10,2)",amount,FALSE,TRUE,,TRUE,added application/migrations/20200611300000_vrio_861.php
+transactions_offer_refund,offer_refund_tax_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20200611300000_vrio_861.php
+transactions_offer_refund,charge_refund_total,"DECIMAL(10,2)",amount,FALSE,TRUE,,TRUE,added application/migrations/20200611300000_vrio_861.php
+transactions_offer_refund,charge_refund_total_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20200611300000_vrio_861.php
+transactions_offer_refund,charge_refund_shipping,"DECIMAL(10,2)",amount,FALSE,TRUE,,TRUE,added application/migrations/20200611300000_vrio_861.php
+transactions_offer_refund,charge_refund_shipping_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20200611300000_vrio_861.php
+transactions_offer_refund,charge_refund_tax,"DECIMAL(10,2)",amount,FALSE,TRUE,,TRUE,added application/migrations/20200611300000_vrio_861.php
+transactions_offer_refund,charge_refund_tax_usd,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20200611300000_vrio_861.php
+trackers_revision,tracker_flat_rate,"DECIMAL(10,2)",rate or percentage,FALSE,TRUE,,FALSE,added application/migrations/20201121000000_vrio_1581.php; changed application/migrations/20201127000001_vrio_1604.php
+trackers,tracker_flat_rate,"DECIMAL(10,2)",rate or percentage,FALSE,TRUE,,FALSE,added application/migrations/20201121000000_vrio_1581.php; changed application/migrations/20201127000001_vrio_1604.php
+ads,ad_flat_rate,"DECIMAL(10,2)",rate or percentage,FALSE,TRUE,,FALSE,added application/migrations/20201127000001_vrio_1604.php
+ads,ad_cpc,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20201127000001_vrio_1604.php
+ads,ad_cpa,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20201127000001_vrio_1604.php
+campaigns_tracking_pixels_revision,campaign_tracking_cpa,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20210305000001_vrio_2026.php
+campaigns_tracking_pixels,campaign_tracking_cpa,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20210305000001_vrio_2026.php
+offers_cycle_variations_price,price,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20210404000000_vrio_2211.php; changed application/migrations/20211015000001_vrio_2860.php
+merchants_revision,merchant_mtd_revenue,"FLOAT(10,2)",amount,TRUE,TRUE,,FALSE,added application/migrations/20210619000000_vrio_2495.php
+merchants,merchant_mtd_revenue,"FLOAT(10,2)",amount,TRUE,TRUE,,FALSE,added application/migrations/20210619000000_vrio_2495.php
+items_options_variations,items_option_variation_weight,"DECIMAL(10,2)",rate or percentage,FALSE,TRUE,,FALSE,added application/migrations/20211001000003_vrio_2352.php
+items_revision,item_msrp,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20211001000004_vrio_2542.php
+items,item_msrp,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20211001000004_vrio_2542.php
+items_options_variations,items_option_variation_msrp,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20211001000004_vrio_2542.php
+offers_items,offer_item_price,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20211001000005_vrio_2542_2.php
+offers_items_variations_price,price,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20211015000001_vrio_2860.php
+items_cost_history,item_cost,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20260302000000_vegie_799.php
+items_cost_history_revision,item_cost,"DECIMAL(10,2)",amount,FALSE,TRUE,,FALSE,added application/migrations/20260302000000_vegie_799.php

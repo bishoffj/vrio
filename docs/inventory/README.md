@@ -28,7 +28,7 @@ The bar is every output of the old system, not only its features (`docs/decision
 | Staff alerts and tasks | `Alert`, `Task`, `Announcement` | To measure |
 | Generated files | receipts, invoices, export files, labels | To measure |
 | Batch job effects | `Batch.php` (doc 01: 43 jobs) | Listed in doc 01; to map to rows |
-| Money movements | charges, refunds, voids, chargebacks, credits, balances | To map from the money tables (doc 05) |
+| Money movements | money columns (2019 schema dump plus migrations), transaction types, money actions | Measured: 161 money columns (23 floating point), 10 movement types, 20 money actions |
 | Tenant-specific behaviour | `check_subdomain`, host flags (`IS_FLEXPAY`, `IS_QUICKBOX`), host comparisons, `IS_VRIO`, `ENVIRONMENT` | Measured: 1,826 gates; 504 branches name 62 merchants; 1,216 split the old and new interface |
 | Competitor capabilities | Public docs and API references of Stripe Billing, Chargebee, Recurly, Zuora, Recharge, Sticky.io, Konnektive and others | To research: capabilities the old system lacks |
 
@@ -164,6 +164,30 @@ Measured (sublytics `0a3a5a6db`): 1,826 gates: 414 named merchant (208 `check_su
 Answered by JB (2026-12-03): `paraiso` and `parasio` were the same customer under a correct and a misspelled subdomain; the code names merchants by subdomain, so both were written in. 6 branches name both; 2 name only `parasio` (`Calculate.php` line 65, price calculation; `Rep_m.php` line 299, admin-only reporting), so they would not apply under `paraiso`. `fp` is a prospect needing a large data import; its 35 branches are special handling of import by API, and map to the migration toolkit and quiet import, not to a merchant feature. Rebuild rule: behaviour for a merchant is a setting or flow node on the merchant record, never a name in code.
 
 Each branch becomes a ledger row: configuration (a setting or a flow node), or dropped with that merchant's agreement. That is decided in the ledger, partly by the business.
+
+## Money extraction
+
+`npm run inventory:extract` also writes:
+
+- `money-columns.csv`: every money column, starting from the 2019 schema dump (`mysql/vrio_latest.sql`, 218 tables) and replaying every migration's `ADD`, `MODIFY` and new tables in order: table, column, final type, role (amount, or rate or percentage), floating point, nullable, default, whether a stored USD copy exists, and where it came from. A column in a field list belongs to every table created or altered from that list, including lists combined with `array_merge`.
+- `movement-types.csv`: the 10 transaction types (Sale, Refund, Void, Chargeback, Alert, Auth, Capture, COD, Chargeback Reversal, Returned Check), with how often code assigns or filters on each and how often it compares (the code cannot tell writing a movement from filtering on it).
+- `money-actions.csv`: the 20 controller actions that move money or change what is owed, whether each is also an API method, and a first-pass owner under the split (Vrio Payments executes at the gateway, Vrio Config decides and records; Vrio Config alone for record-only actions such as chargeback, alert, change price, apply balance, cash, credit).
+
+Checks: per migration, column definitions plus casts plus report display types must equal an independent count of the words `DECIMAL`, `FLOAT` and `DOUBLE` outside comments (93 in all); no column may be left without a table. Tests and mutants in `test/inventory/parse-money.test.ts`; seven edits to the real parser were run against them on 2026-12-03 and each failed them. The tests found two real attribution bugs on the way, both fixed: a table named before an unrelated field list was taking its columns (26 columns had been under the wrong table, types unaffected), and a list shared by two tables was given only to the first.
+
+### Measured against CommerceCloud's money contract (M1 to M7, `commercecloud-catalog/docs/BUILD-PLAN-22-money-and-price-scope.md`)
+
+| Rule | Old Vrio CRM (sublytics `0a3a5a6db`) |
+|---|---|
+| M1: money is an integer in minor units plus an ISO 4217 code; the exponent belongs to the currency | Fails. 136 amount columns are `DECIMAL(10,2)`, which fixes two decimals for every currency (wrong for JPY, BHD). 23 money columns are floating point, including **`offers_cycle.offer_cycle_price` and `offer_cycle_shipping_price` (the price every renewal charges from, `FLOAT`)**, the merchants' fee settings and `company.merchant_mtd_revenue`; a 2021 migration fixed a sibling table (`offers_cycle_variations_price`) but not these. Transactions carry one `currency_id`; catalog prices carry none. |
+| M2: a price is a scoped row, never a field on a product | Fails. Prices are fields on the offer cycle row (`offer_cycle_price`); per-variation prices were added as a side table. |
+| M3: every price records whether it was typed or derived | Not present. |
+| M4: an order records its currencies and the rate used; settlement filled in later | Partly. 25 amount columns keep a stored USD copy computed at write time (`transaction_total_usd` and others); no presentment versus settlement distinction. |
+| M5: formatted values are never stored or used as data | Fails. 25 report formulas convert displayed amounts back to numbers (`(float)str_replace(['$', ','], '', ...)`), which only works for `$` currencies and goes through floating point. |
+| M6: absent is not zero | Fails in places. 24 amount columns in the 2019 dump default to `'0.00'`; 12 are `NOT NULL` with no default. Defaults of columns added by migrations are not parsed yet. |
+| M7: never sum or compare across currencies | Fails. 465 report metrics sum amount columns; none use the USD copies; nothing forces grouping by currency (Currency is an optional dimension), so a report covering two currencies adds them together. Whether a live merchant has mixed currencies needs production. |
+
+Other findings: movement type 8, COD, is never referenced in the code (dead). The live column types need confirming in production (the floats could have been changed by hand).
 
 ## Files
 

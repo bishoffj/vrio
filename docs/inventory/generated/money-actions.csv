@@ -1,0 +1,21 @@
+controller,method,also_api,executes_at_gateway,proposed_owner
+Bulk_update,doReprocess,FALSE,TRUE,Vrio Payments executes; Vrio Config decides and records
+Customer,doAddCredit,TRUE,FALSE,Vrio Config
+Order,doProcess,TRUE,TRUE,Vrio Payments executes; Vrio Config decides and records
+Order,doProcess3ds,TRUE,TRUE,Vrio Payments executes; Vrio Config decides and records
+Order,doCapture,TRUE,TRUE,Vrio Payments executes; Vrio Config decides and records
+Order,doCompleteReward,FALSE,FALSE,Vrio Config
+Sale,doReprocess,TRUE,TRUE,Vrio Payments executes; Vrio Config decides and records
+Shipment,doProcess,TRUE,TRUE,Vrio Payments executes; Vrio Config decides and records
+Transaction,doProcess,TRUE,TRUE,Vrio Payments executes; Vrio Config decides and records
+Transaction,doCapture,TRUE,TRUE,Vrio Payments executes; Vrio Config decides and records
+Transaction,doProcessCheck,FALSE,FALSE,Vrio Config
+Transaction,doProcessCash,FALSE,FALSE,Vrio Config
+Transaction,doReprocess,FALSE,TRUE,Vrio Payments executes; Vrio Config decides and records
+Transaction,doRefund,TRUE,TRUE,Vrio Payments executes; Vrio Config decides and records
+Transaction,doChargeback,TRUE,FALSE,Vrio Config
+Transaction,doReverse,FALSE,FALSE,Vrio Config
+Transaction,doAlert,TRUE,FALSE,Vrio Config
+Transaction,doVoid,TRUE,TRUE,Vrio Payments executes; Vrio Config decides and records
+Transaction,doChangePrice,TRUE,FALSE,Vrio Config
+Transaction,doApplyBalance,TRUE,FALSE,Vrio Config

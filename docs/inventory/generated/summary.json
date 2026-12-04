@@ -1,4 +1,62 @@
 {
+  "money": {
+    "moneyColumns": 161,
+    "byType": {
+      "DECIMAL(10,2)": 136,
+      "DECIMAL(14,12)": 2,
+      "FLOAT": 4,
+      "FLOAT(10,2)": 19
+    },
+    "amountColumns": 139,
+    "rateOrPercentageColumns": 22,
+    "floatingPointColumns": [
+      "merchants.gateway_sale_fee FLOAT(10,2)",
+      "merchants.gateway_refund_fee FLOAT(10,2)",
+      "merchants.gateway_void_fee FLOAT(10,2)",
+      "merchants.gateway_decline_fee FLOAT(10,2)",
+      "merchants.merchant_processing_perc FLOAT(10,2)",
+      "merchants.merchant_reserve_perc FLOAT(10,2)",
+      "merchants_revision.gateway_sale_fee FLOAT(10,2)",
+      "merchants_revision.gateway_refund_fee FLOAT(10,2)",
+      "merchants_revision.gateway_void_fee FLOAT(10,2)",
+      "merchants_revision.gateway_decline_fee FLOAT(10,2)",
+      "merchants_revision.merchant_processing_limit FLOAT(10,2)",
+      "merchants_revision.merchant_processing_perc FLOAT(10,2)",
+      "merchants_revision.merchant_reserve_cap FLOAT(10,2)",
+      "offers_cycle.offer_cycle_price FLOAT",
+      "offers_cycle.offer_cycle_shipping_price FLOAT",
+      "offers_cycle_revision.offer_cycle_price FLOAT",
+      "offers_cycle_revision.offer_cycle_shipping_price FLOAT",
+      "merchants_revision.merchant_cb_fee FLOAT(10,2)",
+      "merchants.merchant_cb_fee FLOAT(10,2)",
+      "merchants_revision.merchant_alert_fee FLOAT(10,2)",
+      "merchants.merchant_alert_fee FLOAT(10,2)",
+      "merchants_revision.merchant_mtd_revenue FLOAT(10,2)",
+      "merchants.merchant_mtd_revenue FLOAT(10,2)"
+    ],
+    "amountColumnsWithUsdCopy": 25,
+    "amountColumnsDefaultingToZero": 24,
+    "amountColumnsNotNullWithoutDefault": 12,
+    "movementTypes": {
+      "1": "Sale",
+      "2": "Refund",
+      "3": "Void",
+      "4": "Chargeback",
+      "5": "Alert",
+      "6": "Auth",
+      "7": "Capture",
+      "8": "COD",
+      "9": "Chargeback Reversal",
+      "10": "Returned Check"
+    },
+    "movementTypesNeverReferenced": [
+      "COD"
+    ],
+    "moneyActions": 20,
+    "moneyActionsAlsoApi": 14,
+    "reportFormulasParsingFormattedMoney": 25,
+    "reportMetricsSummingAmountColumns": 465
+  },
   "tenantBranches": {
     "gates": 1826,
     "byKind": {
@@ -185,7 +243,7 @@
       "option1"
     ]
   },
-  "extractedAt": "2026-12-03T23:56:09.707Z",
+  "extractedAt": "2026-12-04T00:20:07.614Z",
   "sublyticsCommit": "0a3a5a6db",
   "controllers": 118,
   "routableMethods": 1408,

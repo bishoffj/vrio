@@ -34,6 +34,17 @@ import {
   type EventReference,
 } from "./parse-events.ts";
 import { countSubdomainCallsIndependently, environmentNames, readTenantGates, tenantNameOf, type TenantGate } from "./parse-tenants.ts";
+import {
+  applyMoneyChanges,
+  countMoneyTypeWords,
+  moneyColumnRole,
+  readDumpMoneyColumns,
+  readMigrationMoneyChanges,
+  readMovementTypes,
+  readMovementTypeUses,
+  type MoneyColumnChange,
+  type MovementTypeUse,
+} from "./parse-money.ts";
 import { countExportCalls, listExportCalls, readDerivedFieldSets, type ExportCall } from "./parse-exports.ts";
 
 const outputDirectory = path.join("docs", "inventory", "generated");
@@ -205,6 +216,27 @@ async function main(): Promise<void> {
     tenantGates.push(...gates);
   }
 
+  const schemaDump = await readFile(path.join(sublyticsRoot, "mysql", "vrio_latest.sql"), "utf8");
+  const baseMoneyColumns = readDumpMoneyColumns(schemaDump);
+  const moneyChanges: MoneyColumnChange[] = [];
+  for (const [relative, source] of migrationSources) {
+    const parsed = readMigrationMoneyChanges(relative, source);
+    const expected = countMoneyTypeWords(source);
+    if (parsed.definitions + parsed.casts + parsed.displayTypes !== expected) {
+      mismatches.push(`${relative}: money type words counted ${String(expected)}, parsed ${String(parsed.definitions + parsed.casts + parsed.displayTypes)}`);
+    }
+    moneyChanges.push(...parsed.changes);
+  }
+  const moneyColumns = applyMoneyChanges(baseMoneyColumns, moneyChanges);
+  if (moneyChanges.some((change) => change.table === "(unknown)")) {
+    mismatches.push(`money columns with no table: ${moneyChanges.filter((change) => change.table === "(unknown)").map((change) => `${change.sourceFile}:${change.column}`).join(" ")}`);
+  }
+  const movementTypes = readMovementTypes(schemaDump, [...migrationSources.values()]);
+  const movementUses: MovementTypeUse[] = [];
+  for (const file of [...new Set(eventSourceFiles)]) {
+    movementUses.push(...readMovementTypeUses(path.relative(sublyticsRoot, file), await readFile(file, "utf8")));
+  }
+
   const apiControllerSource = await readFile(path.join(applicationDirectory, "controllers", "Api.php"), "utf8");
   const allowlist = readLegacyAllowlist(apiControllerSource, await readFile(path.join(applicationDirectory, "config", "constants.php"), "utf8"));
   const expectedAllowlist = countAllowlistEntriesIndependently(apiControllerSource);
@@ -373,6 +405,60 @@ async function main(): Promise<void> {
   );
 
   const live = fields.filter((entry) => !entry.commentedOut);
+  const usdTwins = new Set(moneyColumns.filter((column) => column.column.endsWith("_usd")).map((column) => `${column.table}.${column.column.replace(/_usd$/, "")}`));
+  await writeFile(
+    path.join(outputDirectory, "money-columns.csv"),
+    csv(
+      ["table", "column", "type", "role", "floating_point", "nullable", "default", "has_usd_copy", "origin"],
+      moneyColumns.map((column) => [
+        column.table,
+        column.column,
+        column.type,
+        moneyColumnRole(column.column, column.type),
+        /FLOAT|DOUBLE/.test(column.type) ? "TRUE" : "FALSE",
+        column.nullable ? "TRUE" : "FALSE",
+        column.defaultValue,
+        usdTwins.has(`${column.table}.${column.column}`) ? "TRUE" : "FALSE",
+        column.origin,
+      ]),
+    ),
+  );
+  await writeFile(
+    path.join(outputDirectory, "movement-types.csv"),
+    csv(
+      ["id", "name", "assign_or_filter_sites", "compare_sites", "functions_assigning_or_filtering"],
+      [...movementTypes.entries()].map(([id, name]) => {
+        const uses = movementUses.filter((use) => use.typeId === id);
+        return [
+          id,
+          name,
+          uses.filter((use) => use.role === "assigns or filters").length,
+          uses.filter((use) => use.role === "compares").length,
+          [...new Set(uses.filter((use) => use.role === "assigns or filters").map((use) => `${use.sourceFile.split("/").at(-1)?.replace(/\.php$/, "") ?? ""}::${use.enclosingFunction}`))].sort().join(" "),
+        ];
+      }),
+    ),
+  );
+  const gatewayVerbs = /process|authori[sz]e|capture|refund|void|reprocess|complete|3ds|paypal|afterpay|sezzle|klarna/i;
+  const moneyActions = methods.filter((entry) => /^do(refund|void|chargeback|reverse|changeprice|applybalance|processcash|addcredit|editbalance|reprocess|capture|authori[sz]e|alert|process|complete|returnedcheck)/i.test(entry.method));
+  await writeFile(
+    path.join(outputDirectory, "money-actions.csv"),
+    csv(
+      ["controller", "method", "also_api", "executes_at_gateway", "proposed_owner"],
+      moneyActions.map((entry) => {
+        const atGateway = gatewayVerbs.test(entry.method) && !/cash|alert|chargeback|reverse|reward|check/i.test(entry.method);
+        return [
+          entry.controller,
+          entry.method,
+          entry.applicationProgrammingInterfaceVerbs.length > 0 ? "TRUE" : "FALSE",
+          atGateway ? "TRUE" : "FALSE",
+          atGateway ? "Vrio Payments executes; Vrio Config decides and records" : "Vrio Config",
+        ];
+      }),
+    ),
+  );
+  const amountColumns = moneyColumns.filter((column) => moneyColumnRole(column.column, column.type) === "amount");
+  const amountNames = new Set(amountColumns.map((column) => column.column));
   await writeFile(
     path.join(outputDirectory, "tenant-branches.csv"),
     csv(
@@ -562,6 +648,22 @@ async function main(): Promise<void> {
   );
   const isConditional = (value: string): boolean => !["", "TRUE", "FALSE", "NULL"].includes(value);
   const summary = {
+    money: {
+      moneyColumns: moneyColumns.length,
+      byType: Object.fromEntries([...new Set(moneyColumns.map((column) => column.type))].sort().map((type) => [type, moneyColumns.filter((column) => column.type === type).length])),
+      amountColumns: amountColumns.length,
+      rateOrPercentageColumns: moneyColumns.length - amountColumns.length,
+      floatingPointColumns: moneyColumns.filter((column) => /FLOAT|DOUBLE/.test(column.type)).map((column) => `${column.table}.${column.column} ${column.type}`),
+      amountColumnsWithUsdCopy: usdTwins.size,
+      amountColumnsDefaultingToZero: amountColumns.filter((column) => /^'0(\.0+)?'$/.test(column.defaultValue)).length,
+      amountColumnsNotNullWithoutDefault: amountColumns.filter((column) => !column.nullable && column.defaultValue === "").length,
+      movementTypes: Object.fromEntries(movementTypes),
+      movementTypesNeverReferenced: [...movementTypes.entries()].filter(([id]) => !movementUses.some((use) => use.typeId === id)).map(([, name]) => name),
+      moneyActions: moneyActions.length,
+      moneyActionsAlsoApi: moneyActions.filter((entry) => entry.applicationProgrammingInterfaceVerbs.length > 0).length,
+      reportFormulasParsingFormattedMoney: metrics.filter((metric) => !metric.commentedOut && /str_replace\(\s*\[\s*\\?'\$/.test(`${metric.formula} ${metric.formulaTotal}`)).length,
+      reportMetricsSummingAmountColumns: metrics.filter((metric) => !metric.commentedOut && /SUM\(/i.test(metric.query) && [...amountNames].some((name) => metric.query.includes(name))).length,
+    },
     tenantBranches: {
       gates: tenantGates.length,
       byKind: Object.fromEntries((["named merchant", "interface", "environment", "domain"] as const).map((kind) => [kind, tenantGates.filter((gate) => gate.kind === kind).length])),
