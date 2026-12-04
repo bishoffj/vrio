@@ -27,7 +27,7 @@ The bar is every output of the old system, not only its features (`docs/decision
 | Customer notices | responder slots on campaigns, offers, offer cycles and reward profiles | Measured: 28 notice slots; channels, templates and timed triggers still to map |
 | Staff alerts and tasks | `Alert`, `Task`, `Announcement` | To measure |
 | Generated files | receipts, invoices, export files, labels | To measure |
-| Batch job effects | `Batch.php` (doc 01: 43 jobs) | Listed in doc 01; to map to rows |
+| Batch job effects | `Batch`, `Batch_php8`, `Fpbatch`, `Webhookbatch`, `Appprocess`, `Trigger` controllers | Measured: 63 job methods; outputs traced three calls deep; schedule outside the repository |
 | Money movements | money columns (2019 schema dump plus migrations), transaction types, money actions | Measured: 161 money columns (23 floating point), 10 movement types, 20 money actions |
 | Tenant-specific behaviour | `check_subdomain`, host flags (`IS_FLEXPAY`, `IS_QUICKBOX`), host comparisons, `IS_VRIO`, `ENVIRONMENT` | Measured: 1,826 gates; 504 branches name 62 merchants; 1,216 split the old and new interface |
 | Competitor capabilities | Public docs and API references of Stripe Billing, Chargebee, Recurly, Zuora, Recharge, Sticky.io, Konnektive and others | To research: capabilities the old system lacks |
@@ -188,6 +188,20 @@ Checks: per migration, column definitions plus casts plus report display types m
 | M7: never sum or compare across currencies | Fails. 465 report metrics sum amount columns; none use the USD copies; nothing forces grouping by currency (Currency is an optional dimension), so a report covering two currencies adds them together. Whether a live merchant has mixed currencies needs production. |
 
 Other findings: movement type 8, COD, is never referenced in the code (dead). The live column types need confirming in production (the floats could have been changed by hand).
+
+## Batch jobs extraction
+
+`npm run inventory:extract` also writes `batch-jobs.csv`: one row per public method of the job controllers (`Batch` 44, `Batch_php8` 3, `Fpbatch` 2, `Webhookbatch` 2, `Appprocess` 5, `Trigger` 7), with its lock flags (`*_running` on `company`), and the outputs it reaches within three calls: events produced, movement types assigned or filtered, notice slots used, and outside calls (HTTP, email, SMS, AWS), plus how many functions were reached and which direct calls could not be followed. Doc 01's traced table writes are not repeated here.
+
+How jobs run: the schedule is **outside the repository**. Something calls `/batch/trigger/<job>`; `Batch::trigger` then posts to `https://<domain>/batch/<job>` for every domain in the parameter-store value `/admin/clients/domains` (only `staging.vrio.com` on staging), with a one-second timeout. That parameter is the authoritative list of live merchants.
+
+How outputs are traced: calls of the form `$this->object->method(...)` (and `$this->_ci->object->method(...)`) are resolved to the library or model file of that name, and `$this->method(...)` to the same class; the walk is breadth first, each function once, three levels deep (doc 01's convention). Outputs come from the earlier extractions per function (event producers, movement types, notice slots) and from outside-call markers.
+
+Checks: per controller, parsed job methods must equal an independent count. Tests and mutants in `test/inventory/parse-batch.test.ts`; ten edits to the real parser and the call walk were run against them on 2026-12-03 and each failed them.
+
+Measured (sublytics `0a3a5a6db`): 63 jobs, 31 with a lock flag (29 distinct flags), 1,328 functions reached in all. Within three calls: 12 jobs produce events, 10 touch movement types, 5 use notice slots, 47 call outside the system. `process` alone reaches 163 functions: order, subscription, shipment and transaction events; Sale, Auth and Capture movements; about a dozen notice slots; HTTP and email. 15 jobs have no traced output (housekeeping: log cleanup, cache and counter refreshes, token refresh, backfills; their effects are table writes, doc 01). Direct calls not followed: the HTTP helper (`curl`) and the sign-in library (`ion_auth`).
+
+Limits: three calls deep can miss outputs further down (`functions_reached` shows how far each job got); a call through a variable object is not followed; which jobs are scheduled, and how often, needs production (EventBridge rules or the app's `TRIGGER` log lines).
 
 ## Files
 

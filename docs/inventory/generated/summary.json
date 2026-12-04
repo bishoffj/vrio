@@ -1,4 +1,26 @@
 {
+  "batchJobs": {
+    "jobs": 63,
+    "byController": {
+      "Batch": 44,
+      "Batch_php8": 3,
+      "Fpbatch": 2,
+      "Webhookbatch": 2,
+      "Appprocess": 5,
+      "Trigger": 7
+    },
+    "withLockFlag": 31,
+    "distinctLockFlags": 29,
+    "producingEvents": 12,
+    "touchingMovementTypes": 10,
+    "usingNoticeSlots": 5,
+    "callingOutside": 47,
+    "callsTotal": 520,
+    "traceDepth": 3,
+    "functionsReached": 1328,
+    "directCallsNotFollowed": 6,
+    "triggerSource": "outside the repository: something calls /batch/trigger/<job>; Batch::trigger posts to every domain in the parameter /admin/clients/domains"
+  },
   "money": {
     "moneyColumns": 161,
     "byType": {
@@ -243,7 +265,7 @@
       "option1"
     ]
   },
-  "extractedAt": "2026-12-04T00:20:07.614Z",
+  "extractedAt": "2026-12-04T00:31:55.878Z",
   "sublyticsCommit": "0a3a5a6db",
   "controllers": 118,
   "routableMethods": 1408,

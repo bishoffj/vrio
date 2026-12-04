@@ -45,6 +45,7 @@ import {
   type MoneyColumnChange,
   type MovementTypeUse,
 } from "./parse-money.ts";
+import { countJobsIndependently, indexFunctionOutputs, readJobs, traceCalls, type FunctionOutputs, type Job } from "./parse-batch.ts";
 import { countExportCalls, listExportCalls, readDerivedFieldSets, type ExportCall } from "./parse-exports.ts";
 
 const outputDirectory = path.join("docs", "inventory", "generated");
@@ -237,6 +238,35 @@ async function main(): Promise<void> {
     movementUses.push(...readMovementTypeUses(path.relative(sublyticsRoot, file), await readFile(file, "utf8")));
   }
 
+  const jobControllers = ["Batch", "Batch_php8", "Fpbatch", "Webhookbatch", "Appprocess", "Trigger"];
+  const jobs: Job[] = [];
+  for (const controller of jobControllers) {
+    const source = await readFile(path.join(applicationDirectory, "controllers", `${controller}.php`), "utf8");
+    const parsed = readJobs(controller, source);
+    const expected = countJobsIndependently(source);
+    if (parsed.length !== expected) {
+      mismatches.push(`controllers/${controller}.php: job methods counted ${String(expected)}, parsed ${String(parsed.length)}`);
+    }
+    jobs.push(...parsed);
+  }
+  const functionIndex = new Map<string, FunctionOutputs>();
+  const fileOfObject = new Map<string, string>();
+  for (const file of [...new Set(eventSourceFiles)]) {
+    const relative = path.relative(sublyticsRoot, file);
+    for (const [key, outputs] of indexFunctionOutputs(relative, await readFile(file, "utf8"))) {
+      functionIndex.set(key, outputs);
+    }
+    const base = path.basename(file, ".php").toLowerCase();
+    if (!relative.includes("/controllers/")) {
+      fileOfObject.set(base.replace(/^my_/, ""), relative);
+      if (!fileOfObject.has(base)) {
+        fileOfObject.set(base, relative);
+      }
+    }
+  }
+  const traceDepth = 3;
+  const frameworkObjects = new Set(["load", "uri", "db", "input", "output", "session", "config", "lang", "benchmark", "router", "security", "upload", "zip", "encryption", "agent", "dbforge", "parser", "pagination", "table", "user_agent", "email"]);
+
   const apiControllerSource = await readFile(path.join(applicationDirectory, "controllers", "Api.php"), "utf8");
   const allowlist = readLegacyAllowlist(apiControllerSource, await readFile(path.join(applicationDirectory, "config", "constants.php"), "utf8"));
   const expectedAllowlist = countAllowlistEntriesIndependently(apiControllerSource);
@@ -405,6 +435,52 @@ async function main(): Promise<void> {
   );
 
   const live = fields.filter((entry) => !entry.commentedOut);
+  const producedBy = new Map<string, Set<string>>();
+  for (const reference of eventReferences.filter((entry) => entry.role === "produce")) {
+    const key = `${reference.sourceFile}::${reference.enclosingFunction}`;
+    producedBy.set(key, new Set([...(producedBy.get(key) ?? []), reference.eventName.replace(/^EVENT_/, "")]));
+  }
+  const movementsBy = new Map<string, Set<string>>();
+  for (const use of movementUses.filter((entry) => entry.role === "assigns or filters")) {
+    const key = `${use.sourceFile}::${use.enclosingFunction}`;
+    movementsBy.set(key, new Set([...(movementsBy.get(key) ?? []), movementTypes.get(use.typeId) ?? String(use.typeId)]));
+  }
+  const jobRows = jobs.map((job) => {
+    const own = `application/controllers/${job.controller}.php::${job.method}`;
+    const traced = traceCalls(own, job.calls, functionIndex, fileOfObject, frameworkObjects, traceDepth);
+    const resolved = traced.reached;
+    const unresolved = traced.notFollowed;
+    const reach = [own, ...resolved];
+    const collect = (pick: (key: string) => Iterable<string>): string[] => [...new Set(reach.flatMap((key) => [...pick(key)]))].sort();
+    return {
+      job,
+      resolved,
+      unresolved,
+      events: collect((key) => producedBy.get(key) ?? []),
+      movements: collect((key) => movementsBy.get(key) ?? []),
+      slots: collect((key) => functionIndex.get(key)?.noticeSlots ?? []),
+      external: collect((key) => functionIndex.get(key)?.external ?? []),
+    };
+  });
+  await writeFile(
+    path.join(outputDirectory, "batch-jobs.csv"),
+    csv(
+      ["controller", "method", "line", "lock_flags", "events_produced", "movement_types", "notice_slots", "external", "direct_calls", "functions_reached", "direct_calls_not_followed"],
+      jobRows.map((row) => [
+        row.job.controller,
+        row.job.method,
+        row.job.line,
+        row.job.lockFlags.join(" "),
+        row.events.join(" "),
+        row.movements.join(" "),
+        row.slots.join(" "),
+        row.external.join(" "),
+        row.job.calls.length,
+        row.resolved.length,
+        row.unresolved.join(" "),
+      ]),
+    ),
+  );
   const usdTwins = new Set(moneyColumns.filter((column) => column.column.endsWith("_usd")).map((column) => `${column.table}.${column.column.replace(/_usd$/, "")}`));
   await writeFile(
     path.join(outputDirectory, "money-columns.csv"),
@@ -648,6 +724,21 @@ async function main(): Promise<void> {
   );
   const isConditional = (value: string): boolean => !["", "TRUE", "FALSE", "NULL"].includes(value);
   const summary = {
+    batchJobs: {
+      jobs: jobs.length,
+      byController: Object.fromEntries(jobControllers.map((controller) => [controller, jobs.filter((job) => job.controller === controller).length])),
+      withLockFlag: jobs.filter((job) => job.lockFlags.length > 0).length,
+      distinctLockFlags: new Set(jobs.flatMap((job) => job.lockFlags)).size,
+      producingEvents: jobRows.filter((row) => row.events.length > 0).length,
+      touchingMovementTypes: jobRows.filter((row) => row.movements.length > 0).length,
+      usingNoticeSlots: jobRows.filter((row) => row.slots.length > 0).length,
+      callingOutside: jobRows.filter((row) => row.external.length > 0).length,
+      callsTotal: jobRows.reduce((total, row) => total + row.job.calls.length, 0),
+      traceDepth,
+      functionsReached: jobRows.reduce((total, row) => total + row.resolved.length, 0),
+      directCallsNotFollowed: jobRows.reduce((total, row) => total + row.unresolved.length, 0),
+      triggerSource: "outside the repository: something calls /batch/trigger/<job>; Batch::trigger posts to every domain in the parameter /admin/clients/domains",
+    },
     money: {
       moneyColumns: moneyColumns.length,
       byType: Object.fromEntries([...new Set(moneyColumns.map((column) => column.type))].sort().map((type) => [type, moneyColumns.filter((column) => column.type === type).length])),
