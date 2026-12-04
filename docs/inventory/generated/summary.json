@@ -1,4 +1,51 @@
 {
+  "vrioApi": {
+    "present": true,
+    "commit": "77bea66a4",
+    "routes": 161,
+    "handlers": 26,
+    "byMatch": {
+      "does not forward": 14,
+      "exact": 77,
+      "handler-level": 70
+    },
+    "routesForwardingToMissingSublyticsMethods": [
+      "POST /orders/{order_id}/complete -> order/doprocesspaypal"
+    ],
+    "routesForwardingOutsideLegacyAllowlist": 0,
+    "byOwner": {
+      "Vrio Config": 149,
+      "Vrio Payments": 12
+    },
+    "ownStores": {
+      "src/assets.js": [
+        "S3"
+      ],
+      "lib/utils.js": [
+        "DynamoDB"
+      ],
+      "lib/s3.js": [
+        "S3"
+      ],
+      "lib/api.js": [
+        "DynamoDB"
+      ],
+      "lib/order.js": [
+        "Payments Vault"
+      ],
+      "lib/cloudformation.js": [
+        "S3"
+      ]
+    },
+    "schemas": 73,
+    "requestSchemas": 6,
+    "responseSchemas": 67,
+    "schemaFields": 14105,
+    "moneyLikeFieldsByType": {
+      "integer": 24,
+      "string": 1163
+    }
+  },
   "noticesAndPostbacks": {
     "placeholders": 372,
     "replacedAsLiterals": 364,
@@ -299,7 +346,7 @@
       "option1"
     ]
   },
-  "extractedAt": "2026-12-04T00:43:44.783Z",
+  "extractedAt": "2026-12-04T01:07:30.400Z",
   "sublyticsCommit": "0a3a5a6db",
   "controllers": 118,
   "routableMethods": 1408,

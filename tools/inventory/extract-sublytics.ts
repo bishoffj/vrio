@@ -56,6 +56,20 @@ import {
   readPostbackCalls,
   readTemplatePlaceholders,
 } from "./parse-notices.ts";
+import {
+  countApiEventsIndependently,
+  countForwardAssignmentsIndependently,
+  isMoneyLikeField,
+  readForwardAssignments,
+  readSchemaFields,
+  readTemplateRoutes,
+  requiredLibraries,
+  sublyticsEndpointOf,
+  type ApiRoute,
+  type ForwardAssignment,
+  type SchemaField,
+} from "./parse-vrio-api.ts";
+import { access } from "node:fs/promises";
 import { countExportCalls, listExportCalls, readDerivedFieldSets, type ExportCall } from "./parse-exports.ts";
 
 const outputDirectory = path.join("docs", "inventory", "generated");
@@ -333,6 +347,60 @@ async function main(): Promise<void> {
     mismatches.push(`assets/swagger.json: operations counted ${String(expectedSpecOperations)}, parsed ${String(specOperations.length)}`);
   }
 
+  const vrioApiRoot = process.env.VRIO_API_ROOT ?? path.join("..", "vrio-api");
+  const vrioApiPresent = await access(path.join(vrioApiRoot, "template.yaml")).then(() => true, () => false);
+  let vrioApiCommit = "(not found)";
+  let apiRoutes: ApiRoute[] = [];
+  const forwardsByHandler = new Map<string, ForwardAssignment[]>();
+  const vrioApiStores = new Map<string, string[]>();
+  const apiSchemas = new Map<string, SchemaField[]>();
+  if (vrioApiPresent) {
+    const head = (await readFile(path.join(vrioApiRoot, ".git", "HEAD"), "utf8").catch(() => "")).trim();
+    const reference = /^ref:\s*(\S+)$/.exec(head)?.[1];
+    vrioApiCommit = reference === undefined ? head.slice(0, 9) : (await readFile(path.join(vrioApiRoot, ".git", reference), "utf8").catch(() => "(unknown)")).trim().slice(0, 9);
+    const template = await readFile(path.join(vrioApiRoot, "template.yaml"), "utf8");
+    apiRoutes = readTemplateRoutes(template);
+    const expectedRoutes = countApiEventsIndependently(template);
+    if (apiRoutes.length !== expectedRoutes) {
+      mismatches.push(`vrio-api/template.yaml: API events counted ${String(expectedRoutes)}, parsed ${String(apiRoutes.length)}`);
+    }
+    for (const handler of new Set(apiRoutes.map((route) => route.handler))) {
+      const handlerFile = `${handler.replace(/\.[A-Za-z]+$/, "")}.js`;
+      const handlerSource = await readFile(path.join(vrioApiRoot, handlerFile), "utf8").catch(() => undefined);
+      if (handlerSource === undefined) {
+        mismatches.push(`vrio-api: handler file missing for ${handler}`);
+        continue;
+      }
+      const assignments: ForwardAssignment[] = [];
+      for (const file of [handlerFile, ...requiredLibraries(handlerSource)]) {
+        const source = await readFile(path.join(vrioApiRoot, file), "utf8").catch(() => undefined);
+        if (source === undefined) {
+          continue;
+        }
+        const parsed = readForwardAssignments(file, source);
+        const expected = countForwardAssignmentsIndependently(source);
+        if (parsed.length !== expected) {
+          mismatches.push(`vrio-api/${file}: forwarding assignments counted ${String(expected)}, parsed ${String(parsed.length)}`);
+        }
+        assignments.push(...parsed);
+        const stores = [
+          /client-dynamodb|DynamoDB/.test(source) ? "DynamoDB" : "",
+          /mysql2|rds-signer/.test(source) ? "MySQL direct" : "",
+          /client-s3|\bs3\b/.test(source) ? "S3" : "",
+          /lib\/vault|vault\./.test(source) ? "Payments Vault" : "",
+        ].filter((store) => store !== "");
+        if (stores.length > 0) {
+          vrioApiStores.set(file, stores);
+        }
+      }
+      forwardsByHandler.set(handler, assignments);
+    }
+    const dereferencedDirectory = path.join(vrioApiRoot, "schema_dereferences");
+    for (const entry of (await readdir(dereferencedDirectory).catch(() => [] as string[])).filter((name) => name.endsWith(".json")).sort()) {
+      apiSchemas.set(entry.replace(/\.json$/, ""), readSchemaFields(await readFile(path.join(dereferencedDirectory, entry), "utf8")));
+    }
+  }
+
   if (controllerFiles.length === 0 || fields.length === 0 || mismatches.length > 0) {
     process.stderr.write(
       `Refusing to write: controllers ${String(controllerFiles.length)}, fields ${String(fields.length)}\n${mismatches.join("\n")}\n`,
@@ -488,6 +556,60 @@ async function main(): Promise<void> {
   );
 
   const live = fields.filter((entry) => !entry.commentedOut);
+  const routableEndpoints = new Set(methods.map((entry) => `${entry.controller.toLowerCase()}/${entry.method.toLowerCase()}`));
+  const paymentsPath = /\/(process|authorize|capture|complete|refund|void|reprocess|cards|payment_tokens)(\/|$)/;
+  const apiRouteRows = apiRoutes.map((route) => {
+    const assignments = forwardsByHandler.get(route.handler) ?? [];
+    const exact = assignments.filter((assignment) => assignment.resource === route.path && (assignment.method === "" || assignment.method === route.method));
+    const forwards = exact.length > 0 ? exact : assignments.filter((assignment) => assignment.resource === "");
+    const endpoints = [...new Set(forwards.map((assignment) => sublyticsEndpointOf(assignment.url)))];
+    const aliased = (endpoint: string): string => {
+      const [controller = "", method = ""] = endpoint.split("/");
+      return `${allowlist.aliases.get(controller) ?? controller}/${method}`;
+    };
+    return {
+      route,
+      match: assignments.length === 0 ? "does not forward" : exact.length > 0 ? "exact" : forwards.length > 0 ? "handler-level" : "none found",
+      endpoints,
+      notAllowed: endpoints.filter((endpoint) => !allowlist.endpoints.has(aliased(endpoint))),
+      notInCode: endpoints.filter((endpoint) => !routableEndpoints.has(aliased(endpoint))),
+      owner: paymentsPath.test(route.path) ? "Vrio Payments" : "Vrio Config",
+    };
+  });
+  await writeFile(
+    path.join(outputDirectory, "vrio-api-endpoints.csv"),
+    csv(
+      ["method", "path", "function", "handler", "match", "forwards_to_sublytics", "not_on_legacy_allowlist", "not_in_sublytics_code", "proposed_owner"],
+      apiRouteRows.map((row) => [
+        row.route.method,
+        row.route.path,
+        row.route.function,
+        row.route.handler,
+        row.match,
+        row.endpoints.join(" "),
+        row.notAllowed.join(" "),
+        row.notInCode.join(" "),
+        row.owner,
+      ]),
+    ),
+  );
+  await writeFile(
+    path.join(outputDirectory, "vrio-api-schemas.csv"),
+    csv(
+      ["schema", "kind", "field", "type", "required", "money_like"],
+      [...apiSchemas.entries()].flatMap(([schema, schemaFields]) =>
+        schemaFields.map((field) => [
+          schema,
+          schema.startsWith("requests_") ? "request" : schema.startsWith("responses_") ? "response" : "other",
+          field.path,
+          field.type,
+          field.required ? "TRUE" : "FALSE",
+          isMoneyLikeField(field.path, field.type) ? "TRUE" : "FALSE",
+        ]),
+      ),
+    ),
+  );
+  const moneyLikeFields = [...apiSchemas.values()].flat().filter((field) => isMoneyLikeField(field.path, field.type));
   const placeholderNames = [...new Set([...placeholderFiles.keys(), ...viaDataKeys.keys()])].sort();
   await writeFile(
     path.join(outputDirectory, "notice-placeholders.csv"),
@@ -804,6 +926,22 @@ async function main(): Promise<void> {
   );
   const isConditional = (value: string): boolean => !["", "TRUE", "FALSE", "NULL"].includes(value);
   const summary = {
+    vrioApi: {
+      present: vrioApiPresent,
+      commit: vrioApiCommit,
+      routes: apiRoutes.length,
+      handlers: forwardsByHandler.size,
+      byMatch: Object.fromEntries([...new Set(apiRouteRows.map((row) => row.match))].sort().map((match) => [match, apiRouteRows.filter((row) => row.match === match).length])),
+      routesForwardingToMissingSublyticsMethods: apiRouteRows.filter((row) => row.notInCode.length > 0).map((row) => `${row.route.method} ${row.route.path} -> ${row.notInCode.join(" ")}`),
+      routesForwardingOutsideLegacyAllowlist: apiRouteRows.filter((row) => row.notAllowed.length > 0).length,
+      byOwner: Object.fromEntries(["Vrio Config", "Vrio Payments"].map((owner) => [owner, apiRouteRows.filter((row) => row.owner === owner).length])),
+      ownStores: Object.fromEntries(vrioApiStores),
+      schemas: apiSchemas.size,
+      requestSchemas: [...apiSchemas.keys()].filter((name) => name.startsWith("requests_")).length,
+      responseSchemas: [...apiSchemas.keys()].filter((name) => name.startsWith("responses_")).length,
+      schemaFields: [...apiSchemas.values()].reduce((total, schemaFields) => total + schemaFields.length, 0),
+      moneyLikeFieldsByType: Object.fromEntries([...new Set(moneyLikeFields.map((field) => field.type || "(untyped)"))].sort().map((type) => [type, moneyLikeFields.filter((field) => (field.type || "(untyped)") === type).length])),
+    },
     noticesAndPostbacks: {
       placeholders: placeholderNames.length,
       replacedAsLiterals: placeholderFiles.size,

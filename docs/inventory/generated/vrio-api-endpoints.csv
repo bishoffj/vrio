@@ -1,0 +1,162 @@
+method,path,function,handler,match,forwards_to_sublytics,not_on_legacy_allowlist,not_in_sublytics_code,proposed_owner
+POST,/auth/api_keys,ApiKeysFunction,src/auth/api_keys.lambdaHandler,does not forward,,,,Vrio Config
+PUT,/auth/api_keys/{api_key},ApiKeysFunction,src/auth/api_keys.lambdaHandler,does not forward,,,,Vrio Config
+POST,/assets,AssetsFunction,src/assets.lambdaHandler,does not forward,,,,Vrio Config
+DELETE,/assets,AssetsFunction,src/assets.lambdaHandler,does not forward,,,,Vrio Config
+GET,/carts,CartsFunction,src/carts.lambdaHandler,handler-level,cart/doedit cart/dodelete cart/doadd,,,Vrio Config
+GET,/carts/preview,CartsFunction,src/carts.lambdaHandler,handler-level,cart/doedit cart/dodelete cart/doadd,,,Vrio Config
+GET,/carts/{cart_token},CartsFunction,src/carts.lambdaHandler,handler-level,cart/doedit cart/dodelete cart/doadd,,,Vrio Config
+GET,/carts/{cart_token}/preview,CartsFunction,src/carts.lambdaHandler,handler-level,cart/doedit cart/dodelete cart/doadd,,,Vrio Config
+PUT,/carts/{cart_token}/quantity,CartsFunction,src/carts.lambdaHandler,exact,cart/checkout_quantity,,,Vrio Config
+PUT,/carts/{cart_token}/discount_code,CartsFunction,src/carts.lambdaHandler,exact,cart/checkout_discount,,,Vrio Config
+POST,/carts/{cart_token}/payment_tokens,CartsFunction,src/carts.lambdaHandler,exact,cart/checkout_payment_tokens,,,Vrio Payments
+GET,/carts/{cart_token}/payment_tokens/{payment_token_id},CartsFunction,src/carts.lambdaHandler,handler-level,cart/doedit cart/dodelete cart/doadd,,,Vrio Payments
+POST,/carts,CartsFunction,src/carts.lambdaHandler,handler-level,cart/doedit cart/dodelete cart/doadd,,,Vrio Config
+PUT,/carts/{cart_token},CartsFunction,src/carts.lambdaHandler,handler-level,cart/doedit cart/dodelete cart/doadd,,,Vrio Config
+DELETE,/carts/{cart_token},CartsFunction,src/carts.lambdaHandler,handler-level,cart/doedit cart/dodelete cart/doadd,,,Vrio Config
+GET,/orders,OrdersFunction,src/orders.lambdaHandler,handler-level,order/doaddauth order/doaddprocess order/doadd order/index order/doupdate,,,Vrio Config
+POST,/orders,OrdersFunction,src/orders.lambdaHandler,handler-level,order/doaddauth order/doaddprocess order/doadd order/index order/doupdate,,,Vrio Config
+GET,/orders/{order_id},OrdersFunction,src/orders.lambdaHandler,exact,order/view,,,Vrio Config
+PUT,/orders/{order_id},OrdersFunction,src/orders.lambdaHandler,exact,order/view,,,Vrio Config
+PATCH,/orders/{order_id},OrdersFunction,src/orders.lambdaHandler,exact,order/view,,,Vrio Config
+POST,/orders/{order_id}/authorize,OrdersFunction,src/orders.lambdaHandler,exact,order/doauth,,,Vrio Payments
+POST,/orders/{order_id}/capture,OrdersFunction,src/orders.lambdaHandler,exact,order/docapture,,,Vrio Payments
+POST,/orders/{order_id}/process,OrdersFunction,src/orders.lambdaHandler,exact,order/doprocess,,,Vrio Payments
+POST,/orders/{order_id}/complete,OrdersFunction,src/orders.lambdaHandler,exact,order/doprocesspaypal,,order/doprocesspaypal,Vrio Payments
+POST,/orders/{order_id}/archive,OrdersFunction,src/orders.lambdaHandler,exact,order/doarchive,,,Vrio Config
+POST,/orders/{order_id}/unarchive,OrdersFunction,src/orders.lambdaHandler,exact,order/dounarchive,,,Vrio Config
+POST,/orders/{order_id}/notes,OrdersFunction,src/orders.lambdaHandler,exact,order/donote,,,Vrio Config
+GET,/orders/{order_id}/upsells,OrdersFunction,src/orders.lambdaHandler,exact,order/upsells,,,Vrio Config
+GET,/order_offers,OrderOffersFunction,src/order_offers.lambdaHandler,handler-level,order_offer/doadd order_offer/index order_offer/doedit order_offer/view,,,Vrio Config
+POST,/order_offers,OrderOffersFunction,src/order_offers.lambdaHandler,handler-level,order_offer/doadd order_offer/index order_offer/doedit order_offer/view,,,Vrio Config
+GET,/order_offers/{order_offer_id},OrderOffersFunction,src/order_offers.lambdaHandler,handler-level,order_offer/doadd order_offer/index order_offer/doedit order_offer/view,,,Vrio Config
+PATCH,/order_offers/{order_offer_id},OrderOffersFunction,src/order_offers.lambdaHandler,handler-level,order_offer/doadd order_offer/index order_offer/doedit order_offer/view,,,Vrio Config
+PUT,/order_offers/{order_offer_id}/map,OrderOffersFunction,src/order_offers.lambdaHandler,exact,order_offer/doeditmap,,,Vrio Config
+POST,/order_offers/{order_offer_id}/cancel,OrderOffersFunction,src/order_offers.lambdaHandler,exact,order_offer/docancel,,,Vrio Config
+POST,/order_offers/{order_offer_id}/reactivate,OrderOffersFunction,src/order_offers.lambdaHandler,exact,order_offer/doreactivate,,,Vrio Config
+POST,/order_offers/{order_offer_id}/pause,OrderOffersFunction,src/order_offers.lambdaHandler,exact,order_offer/dopause,,,Vrio Config
+POST,/order_offers/{order_offer_id}/unpause,OrderOffersFunction,src/order_offers.lambdaHandler,exact,order_offer/dounpause,,,Vrio Config
+POST,/order_offers/{order_offer_id}/shipment,OrderOffersFunction,src/order_offers.lambdaHandler,exact,order_offer/doaddshipment,,,Vrio Config
+POST,/order_offers/{order_offer_id}/expire,OrderOffersFunction,src/order_offers.lambdaHandler,exact,order_offer/doexpire,,,Vrio Config
+POST,/order_offers/{order_offer_id}/notes,OrderOffersFunction,src/order_offers.lambdaHandler,exact,order_offer/donote,,,Vrio Config
+GET,/order_offers/{order_offer_id}/swap_options,OrderOffersFunction,src/order_offers.lambdaHandler,exact,order_offer/swap_options order_offer/frequency_options,,,Vrio Config
+POST,/order_offers/{order_offer_id}/swap,OrderOffersFunction,src/order_offers.lambdaHandler,exact,order_offer/doswap,,,Vrio Config
+POST,/order_offers/{order_offer_id}/swap_item,OrderOffersFunction,src/order_offers.lambdaHandler,exact,order_offer/doswapitem,,,Vrio Config
+GET,/order_offers/{order_offer_id}/frequency_options,OrderOffersFunction,src/order_offers.lambdaHandler,handler-level,order_offer/doadd order_offer/index order_offer/doedit order_offer/view,,,Vrio Config
+PUT,/order_offers/{order_offer_id}/frequency,OrderOffersFunction,src/order_offers.lambdaHandler,exact,order_offer/dochangefrequency,,,Vrio Config
+PUT,/order_offers/{order_offer_id}/quantity,OrderOffersFunction,src/order_offers.lambdaHandler,exact,order_offer/dochangequantity,,,Vrio Config
+GET,/order_offers/{order_offer_id}/gift,OrderOffersFunction,src/order_offers.lambdaHandler,exact,order_offer/doeditgift order_offer/viewgift,,,Vrio Config
+PATCH,/order_offers/{order_offer_id}/gift,OrderOffersFunction,src/order_offers.lambdaHandler,exact,order_offer/doeditgift order_offer/viewgift,,,Vrio Config
+POST,/order_offers/{order_offer_id}/resend_gift,OrderOffersFunction,src/order_offers.lambdaHandler,exact,order_offer/doresendgift,,,Vrio Config
+GET,/customers,CustomersFunction,src/customers.lambdaHandler,handler-level,customer/doadd customer/index customer/doeditaddress order/doeditreward customer/doedit customer/view,,,Vrio Config
+GET,/customers/{customer_id},CustomersFunction,src/customers.lambdaHandler,exact,customer/dodelete customer/dodeleteaddress customer/dodeletecard,,,Vrio Config
+POST,/customers,CustomersFunction,src/customers.lambdaHandler,handler-level,customer/doadd customer/index customer/doeditaddress order/doeditreward customer/doedit customer/view,,,Vrio Config
+PATCH,/customers/{customer_id},CustomersFunction,src/customers.lambdaHandler,exact,customer/dodelete customer/dodeleteaddress customer/dodeletecard,,,Vrio Config
+DELETE,/customers/{customer_id},CustomersFunction,src/customers.lambdaHandler,exact,customer/dodelete customer/dodeleteaddress customer/dodeletecard,,,Vrio Config
+POST,/customers/{customer_id}/addresses,CustomersFunction,src/customers.lambdaHandler,exact,customer/doaddaddress,,,Vrio Config
+PATCH,/customers/{customer_id}/addresses/{customer_address_id},CustomersFunction,src/customers.lambdaHandler,handler-level,customer/doadd customer/index customer/doeditaddress order/doeditreward customer/doedit customer/view,,,Vrio Config
+DELETE,/customers/{customer_id}/addresses/{customer_address_id},CustomersFunction,src/customers.lambdaHandler,handler-level,customer/doadd customer/index customer/doeditaddress order/doeditreward customer/doedit customer/view,,,Vrio Config
+POST,/customers/{customer_id}/cards,CustomersFunction,src/customers.lambdaHandler,exact,customer/doaddcard,,,Vrio Payments
+DELETE,/customers/{customer_id}/cards/{customer_card_id},CustomersFunction,src/customers.lambdaHandler,handler-level,customer/doadd customer/index customer/doeditaddress order/doeditreward customer/doedit customer/view,,,Vrio Payments
+GET,/customers/{customer_id}/rewards,CustomersFunction,src/customers.lambdaHandler,exact,customer/rewards,,,Vrio Config
+GET,/customers/{customer_id}/balance,CustomersFunction,src/customers.lambdaHandler,exact,customer/viewbalance,,,Vrio Config
+POST,/customers/{customer_id}/credits,CustomersFunction,src/customers.lambdaHandler,exact,customer/doaddcredit,,,Vrio Config
+PATCH,/customers/{customer_id}/balance/{balance_history_id},CustomersFunction,src/customers.lambdaHandler,handler-level,customer/doadd customer/index customer/doeditaddress order/doeditreward customer/doedit customer/view,,,Vrio Config
+GET,/transactions,TransactionsFunction,src/transactions.lambdaHandler,handler-level,transaction/index sale/index line_item/index transaction/view sale/doreprocess sale/view,,,Vrio Config
+GET,/transactions/{transaction_id},TransactionsFunction,src/transactions.lambdaHandler,handler-level,transaction/index sale/index line_item/index transaction/view sale/doreprocess sale/view,,,Vrio Config
+POST,/transactions/{transaction_id}/process,TransactionsFunction,src/transactions.lambdaHandler,exact,transaction/doprocess,,,Vrio Payments
+POST,/transactions/{transaction_id}/refund,TransactionsFunction,src/transactions.lambdaHandler,exact,transaction/dorefund,,,Vrio Payments
+POST,/transactions/{transaction_id}/chargeback,TransactionsFunction,src/transactions.lambdaHandler,exact,transaction/dochargeback,,,Vrio Config
+POST,/transactions/{transaction_id}/alert,TransactionsFunction,src/transactions.lambdaHandler,exact,transaction/doalert,,,Vrio Config
+POST,/transactions/{transaction_id}/void,TransactionsFunction,src/transactions.lambdaHandler,exact,transaction/dovoid,,,Vrio Payments
+POST,/transactions/{transaction_id}/schedule,TransactionsFunction,src/transactions.lambdaHandler,exact,transaction/dochangescheduled,,,Vrio Config
+POST,/transactions/{transaction_id}/skip,TransactionsFunction,src/transactions.lambdaHandler,exact,transaction/doskip,,,Vrio Config
+POST,/transactions/{transaction_id}/unskip,TransactionsFunction,src/transactions.lambdaHandler,exact,transaction/dounskip,,,Vrio Config
+POST,/transactions/{transaction_id}/price,TransactionsFunction,src/transactions.lambdaHandler,exact,transaction/dochangeprice,,,Vrio Config
+GET,/sales,TransactionsFunction,src/transactions.lambdaHandler,handler-level,transaction/index sale/index line_item/index transaction/view sale/doreprocess sale/view,,,Vrio Config
+GET,/sales/{sale_id},TransactionsFunction,src/transactions.lambdaHandler,handler-level,transaction/index sale/index line_item/index transaction/view sale/doreprocess sale/view,,,Vrio Config
+POST,/sales/{sale_id}/reprocess,TransactionsFunction,src/transactions.lambdaHandler,handler-level,transaction/index sale/index line_item/index transaction/view sale/doreprocess sale/view,,,Vrio Payments
+GET,/line_items,TransactionsFunction,src/transactions.lambdaHandler,handler-level,transaction/index sale/index line_item/index transaction/view sale/doreprocess sale/view,,,Vrio Config
+POST,/transactions/{transaction_id}/apply_balance,TransactionsFunction,src/transactions.lambdaHandler,exact,transaction/doapplybalance,,,Vrio Config
+GET,/shipments,ShipmentsFunction,src/shipments.lambdaHandler,handler-level,shipment/index shipment/view,,,Vrio Config
+GET,/shipments/{shipment_id},ShipmentsFunction,src/shipments.lambdaHandler,handler-level,shipment/index shipment/view,,,Vrio Config
+PUT,/shipments/{shipment_id}/address,ShipmentsFunction,src/shipments.lambdaHandler,exact,shipment/doeditaddress,,,Vrio Config
+POST,/shipments/{shipment_id}/post,ShipmentsFunction,src/shipments.lambdaHandler,exact,shipment/dopost,,,Vrio Config
+POST,/shipments/{shipment_id}/repost,ShipmentsFunction,src/shipments.lambdaHandler,exact,shipment/dorepost,,,Vrio Config
+POST,/shipments/{shipment_id}/track,ShipmentsFunction,src/shipments.lambdaHandler,exact,shipment/dotracking,,,Vrio Config
+POST,/shipments/{shipment_id}/deliver,ShipmentsFunction,src/shipments.lambdaHandler,exact,shipment/dodeliver,,,Vrio Config
+POST,/shipments/{shipment_id}/cancel,ShipmentsFunction,src/shipments.lambdaHandler,exact,shipment/docancel,,,Vrio Config
+POST,/shipments/{shipment_id}/error,ShipmentsFunction,src/shipments.lambdaHandler,exact,shipment/doerror,,,Vrio Config
+POST,/shipments/{shipment_id}/rma,ShipmentsFunction,src/shipments.lambdaHandler,exact,shipment/dorma,,,Vrio Config
+POST,/shipments/{shipment_id}/return,ShipmentsFunction,src/shipments.lambdaHandler,exact,shipment/doreturn,,,Vrio Config
+POST,/shipments/{shipment_id}/reship,ShipmentsFunction,src/shipments.lambdaHandler,exact,shipment/doreship,,,Vrio Config
+POST,/shipments/{shipment_id}/skip,ShipmentsFunction,src/shipments.lambdaHandler,exact,shipment/doskip,,,Vrio Config
+POST,/shipments/{shipment_id}/unskip,ShipmentsFunction,src/shipments.lambdaHandler,exact,shipment/dounskip,,,Vrio Config
+POST,/shipments/{shipment_id}/swap,ShipmentsFunction,src/shipments.lambdaHandler,exact,shipment/doswapitem,,,Vrio Config
+POST,/shipments/{shipment_id}/schedule,ShipmentsFunction,src/shipments.lambdaHandler,exact,shipment/dochangescheduled,,,Vrio Config
+POST,/shipments/{shipment_id}/items,ShipmentsFunction,src/shipments.lambdaHandler,exact,shipment/doadditem shipment/dodeleteitem,,,Vrio Config
+POST,/shipments/{shipment_id}/items/{shipment_item_id}/delete,ShipmentsFunction,src/shipments.lambdaHandler,handler-level,shipment/index shipment/view,,,Vrio Config
+GET,/discounts,DiscountsFunction,src/discounts.lambdaHandler,handler-level,discount/index discount/view,,,Vrio Config
+GET,/discounts/{discount_id},DiscountsFunction,src/discounts.lambdaHandler,handler-level,discount/index discount/view,,,Vrio Config
+POST,/discounts/validate,DiscountsFunction,src/discounts.lambdaHandler,exact,discount/validate_discount,,,Vrio Config
+POST,/discounts/calculate,DiscountsFunction,src/discounts.lambdaHandler,exact,discount/calculate_discount,,,Vrio Config
+POST,/discounts/related,DiscountsFunction,src/discounts.lambdaHandler,exact,discount/related_discount,,,Vrio Config
+GET,/campaigns,CampaignsFunction,src/campaigns.lambdaHandler,handler-level,campaign/index campaign/calculate_item_price,,,Vrio Config
+GET,/campaigns/{campaign_id},CampaignsFunction,src/campaigns.lambdaHandler,exact,campaign/view campaign/view_item,,,Vrio Config
+GET,/campaigns/{campaign_id}/items,CampaignsFunction,src/campaigns.lambdaHandler,exact,campaign/items,,,Vrio Config
+GET,/campaigns/{campaign_id}/items/{campaign_item_id},CampaignsFunction,src/campaigns.lambdaHandler,handler-level,campaign/index campaign/calculate_item_price,,,Vrio Config
+GET,/campaigns/{campaign_id}/item_categories,CampaignsFunction,src/campaigns.lambdaHandler,exact,campaign/item_categories,,,Vrio Config
+GET,/campaigns/{campaign_id}/item_filters,CampaignsFunction,src/campaigns.lambdaHandler,exact,campaign/item_filters,,,Vrio Config
+POST,/campaigns/{campaign_id}/calculate_price,CampaignsFunction,src/campaigns.lambdaHandler,handler-level,campaign/index campaign/calculate_item_price,,,Vrio Config
+GET,/campaigns/{campaign_id}/pages,CampaignsFunction,src/campaigns.lambdaHandler,exact,campaign/pages,,,Vrio Config
+GET,/campaigns/{campaign_id}/menus,CampaignsFunction,src/campaigns.lambdaHandler,exact,campaign/menus,,,Vrio Config
+GET,/campaigns/{campaign_id}/reviews,CampaignsFunction,src/campaigns.lambdaHandler,exact,campaign/reviews,,,Vrio Config
+GET,/campaigns/{campaign_id}/route_merchant,CampaignsFunction,src/campaigns.lambdaHandler,exact,route/getmerchant,,,Vrio Config
+GET,/gift_cards,GiftCardsFunction,src/gift_cards.lambdaHandler,handler-level,gift_card/doadd gift_card/index gift_card/doedit gift_card/dodelete gift_card/view,,,Vrio Config
+POST,/gift_cards,GiftCardsFunction,src/gift_cards.lambdaHandler,handler-level,gift_card/doadd gift_card/index gift_card/doedit gift_card/dodelete gift_card/view,,,Vrio Config
+GET,/gift_cards/{gift_card_id},GiftCardsFunction,src/gift_cards.lambdaHandler,handler-level,gift_card/doadd gift_card/index gift_card/doedit gift_card/dodelete gift_card/view,,,Vrio Config
+PATCH,/gift_cards/{gift_card_id},GiftCardsFunction,src/gift_cards.lambdaHandler,handler-level,gift_card/doadd gift_card/index gift_card/doedit gift_card/dodelete gift_card/view,,,Vrio Config
+DELETE,/gift_cards/{gift_card_id},GiftCardsFunction,src/gift_cards.lambdaHandler,handler-level,gift_card/doadd gift_card/index gift_card/doedit gift_card/dodelete gift_card/view,,,Vrio Config
+POST,/gift_cards/claim,GiftCardsFunction,src/gift_cards.lambdaHandler,exact,gift_card/doclaim,,,Vrio Config
+GET,/items,ItemsFunction,src/items.lambdaHandler,handler-level,item/doadd item/index item/doedit item/dodelete item/view,,,Vrio Config
+POST,/items,ItemsFunction,src/items.lambdaHandler,handler-level,item/doadd item/index item/doedit item/dodelete item/view,,,Vrio Config
+GET,/items/{item_id},ItemsFunction,src/items.lambdaHandler,handler-level,item/doadd item/index item/doedit item/dodelete item/view,,,Vrio Config
+PATCH,/items/{item_id},ItemsFunction,src/items.lambdaHandler,handler-level,item/doadd item/index item/doedit item/dodelete item/view,,,Vrio Config
+DELETE,/items/{item_id},ItemsFunction,src/items.lambdaHandler,handler-level,item/doadd item/index item/doedit item/dodelete item/view,,,Vrio Config
+GET,/item_categories,ItemCategoriesFunction,src/item_categories.lambdaHandler,handler-level,item_category/doadd item_category/index item_category/doedit item_category/dodelete item_category/view,,,Vrio Config
+POST,/item_categories,ItemCategoriesFunction,src/item_categories.lambdaHandler,handler-level,item_category/doadd item_category/index item_category/doedit item_category/dodelete item_category/view,,,Vrio Config
+GET,/item_categories/{item_category_id},ItemCategoriesFunction,src/item_categories.lambdaHandler,handler-level,item_category/doadd item_category/index item_category/doedit item_category/dodelete item_category/view,,,Vrio Config
+PATCH,/item_categories/{item_category_id},ItemCategoriesFunction,src/item_categories.lambdaHandler,handler-level,item_category/doadd item_category/index item_category/doedit item_category/dodelete item_category/view,,,Vrio Config
+DELETE,/item_categories/{item_category_id},ItemCategoriesFunction,src/item_categories.lambdaHandler,handler-level,item_category/doadd item_category/index item_category/doedit item_category/dodelete item_category/view,,,Vrio Config
+GET,/item_bundles,ItemBundlesFunction,src/item_bundles.lambdaHandler,handler-level,product/doadd product/index product/doedit product/doadditem product/view,,,Vrio Config
+POST,/item_bundles,ItemBundlesFunction,src/item_bundles.lambdaHandler,handler-level,product/doadd product/index product/doedit product/doadditem product/view,,,Vrio Config
+GET,/item_bundles/{item_bundle_id},ItemBundlesFunction,src/item_bundles.lambdaHandler,handler-level,product/doadd product/index product/doedit product/doadditem product/view,,,Vrio Config
+PATCH,/item_bundles/{item_bundle_id},ItemBundlesFunction,src/item_bundles.lambdaHandler,handler-level,product/doadd product/index product/doedit product/doadditem product/view,,,Vrio Config
+POST,/item_bundles/{item_bundle_id}/items,ItemBundlesFunction,src/item_bundles.lambdaHandler,handler-level,product/doadd product/index product/doedit product/doadditem product/view,,,Vrio Config
+GET,/merchants,MerchantsFunction,src/merchants.lambdaHandler,handler-level,merchant/index merchant/view,,,Vrio Config
+GET,/merchants/{merchant_id},MerchantsFunction,src/merchants.lambdaHandler,handler-level,merchant/index merchant/view,,,Vrio Config
+GET,/offers,OffersFunction,src/offers.lambdaHandler,handler-level,offer/index offer/doaddswap offer/dodeleteswap offer/view,,,Vrio Config
+GET,/offers/{offer_id},OffersFunction,src/offers.lambdaHandler,handler-level,offer/index offer/doaddswap offer/dodeleteswap offer/view,,,Vrio Config
+POST,/offers/{offer_id}/offer_swap_options,OffersFunction,src/offers.lambdaHandler,handler-level,offer/index offer/doaddswap offer/dodeleteswap offer/view,,,Vrio Config
+DELETE,/offers/{offer_id}/offer_swap_options/{swap_offer_id},OffersFunction,src/offers.lambdaHandler,handler-level,offer/index offer/doaddswap offer/dodeleteswap offer/view,,,Vrio Config
+POST,/responders/{responder_id}/send,RespondersFunction,src/responders.lambdaHandler,handler-level,responder/dosend,,,Vrio Config
+GET,/reports/{report_id}/data,ReportsFunction,src/reports.lambdaHandler,exact,report/data,,,Vrio Config
+GET,/reports/{report_id}/filters,ReportsFunction,src/reports.lambdaHandler,handler-level,report/filters,,,Vrio Config
+POST,/reward_profiles/referral,RewardProfilesFunction,src/reward_profiles.lambdaHandler,handler-level,reward_profile/dosendreferral,,,Vrio Config
+POST,/reward_profiles/claim,RewardProfilesFunction,src/reward_profiles.lambdaHandler,exact,reward_profile/doclaimreward,,,Vrio Config
+GET,/routes,RoutesFunction,src/routes.lambdaHandler,handler-level,route/index route/view,,,Vrio Config
+GET,/routes/{route_id},RoutesFunction,src/routes.lambdaHandler,handler-level,route/index route/view,,,Vrio Config
+GET,/timeframes,TimeframesFunction,src/timeframes.lambdaHandler,handler-level,timeframe/index,,,Vrio Config
+POST,/users,UsersFunction,src/users.lambdaHandler,handler-level,user/doadd user/dodelete user/view,,,Vrio Config
+GET,/users/{user_id},UsersFunction,src/users.lambdaHandler,handler-level,user/doadd user/dodelete user/view,,,Vrio Config
+DELETE,/users/{user_id},UsersFunction,src/users.lambdaHandler,handler-level,user/doadd user/dodelete user/view,,,Vrio Config
+POST,/custom_domains,CustomDomainsFunction,src/custom_domains.lambdaHandler,does not forward,,,,Vrio Config
+GET,/custom_domains/{id},CustomDomainsFunction,src/custom_domains.lambdaHandler,does not forward,,,,Vrio Config
+PUT,/custom_domains/{id},CustomDomainsFunction,src/custom_domains.lambdaHandler,does not forward,,,,Vrio Config
+DELETE,/custom_domains/{id},CustomDomainsFunction,src/custom_domains.lambdaHandler,does not forward,,,,Vrio Config
+POST,/sublytics_domain,SublyticsDomainFunction,src/sublytics_domain.lambdaHandler,does not forward,,,,Vrio Config
+GET,/sublytics_domain/{id},SublyticsDomainFunction,src/sublytics_domain.lambdaHandler,does not forward,,,,Vrio Config
+PUT,/sublytics_domain/{id},SublyticsDomainFunction,src/sublytics_domain.lambdaHandler,does not forward,,,,Vrio Config
+DELETE,/sublytics_domain/{id},SublyticsDomainFunction,src/sublytics_domain.lambdaHandler,does not forward,,,,Vrio Config
+GET,/api_requests/{id},ApiRequestsFunction,src/api_requests.lambdaHandler,does not forward,,,,Vrio Config
+GET,/,RootFunction,src/root.lambdaHandler,does not forward,,,,Vrio Config
