@@ -134,6 +134,19 @@ Each entry: what was decided, what was rejected and why. Newest first.
 - **Decided:** the old Vrio CRM (`sublytics`) is reference only.
 - **Rejected:** porting or seeding from its code. The point is to rebuild around outcomes, not to carry its design forward.
 
+## 2026-12-04 — Admin screens live in Vrio Workspace; every action goes through the public API
+
+- **Decided (JB):** Vrio Billing's admin screens are built in Vrio Workspace. Every action a screen performs is a call to Vrio Billing's public API, so a customer can do anything in the screens through the API too. This matches Stripe, Zuora and Sticky.io, whose whole product is usable through the API, and exceeds the old system, where 252 of 1,408 routable methods are API (`inventory/competitor-capabilities.md`).
+- **Rejected:** Vrio Billing as its own registered application with its own UI (a second admin surface for merchants, while Workspace is defined as the configuration surface for Vrio's tools, `vrio-workspace` spec 0040); screens calling private or internal endpoints (breaks API parity, the 2026-12-03 decision).
+- **Consequence:** the API is designed first and the Workspace screens are its first client. "Screen only" ledger rows need a stated reason.
+
+## 2026-12-04 — Scope: Vrio Billing manages the billing of Vrio and its sister services
+
+- **Decided (JB):** "make this manage the billing of Vrio and its sister services."
+- **Context:** Workspace's organization record already carries billing terms (`auto_charge`, `net_15`, `net_30`), a default currency and up to two payment methods held as Payments Vault tokens (`vrio-workspace` spec 0040), so Vrio bills its own organizations somewhere today.
+- **Rejected:** limiting Vrio Billing to merchants billing their own customers (the old Vrio CRM's scope only), which would leave Vrio's own billing to a separate system.
+- **Open:** how Workspace's billing fields hand over to Vrio Billing (Workspace keeps them as the record and Vrio Billing reads them, or Vrio Billing becomes the record).
+
 ## Proposed — money contract: CommerceCloud's M1 to M7 plus billing additions (2026-12-03)
 
 - **Proposed, for the data design document:** adopt CommerceCloud's money contract (`commercecloud-catalog/docs/BUILD-PLAN-22-money-and-price-scope.md`, M1 to M7) as the shared contract across CommerceCloud and Vrio, and add rules billing needs that a storefront contract does not cover. Assessed on its merits, not adopted because it exists; only plan 22's rules section was read (plans 25 and 27 may cover some additions).

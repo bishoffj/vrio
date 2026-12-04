@@ -1,6 +1,6 @@
 # Status and next step
 
-Updated 2026-12-03 (second session). Read this first in a new session, after `CLAUDE.md`.
+Updated 2026-12-04. Read this first in a new session, after `CLAUDE.md`.
 
 ## Where things stand
 
@@ -9,7 +9,26 @@ Updated 2026-12-03 (second session). Read this first in a new session, after `CL
 - Step 1 (skeleton) and step 2 (local stack: Postgres 18.4 and DynamoDB Local in Docker, smoke test, integration job in CI) are done.
 - **Current work: the capability inventory** of the old Vrio CRM (`docs/inventory/`). Step 3 (money spec) is paused until the inventory shows what the old system does with money.
 
-## Session handoff (2026-12-03, end of second session) — read this one
+## Session handoff (2026-12-04) — read this one first
+
+**Access:** as before, plus `~/vrio-workspace` connected read only. AWS: the "AWS Sublytics Production" connector (load the `aws-mcp` skill first; sessions last about an hour). It is the legacy Sublytics account only. Vrio Security (Drew) will not grant SSM values, Secrets Manager or EC2 access in it (PCI / SOC 2, least privilege); every further permission is one consolidated, justified list. Vrio Billing's future home is the Vrio environment, which holds every application except Sublytics; its setup is Drew's, and he has asked for no input on it.
+
+**Done:**
+- Production discovery, read only: `_diag/production-discovery-2026-12-04.md` (gitignored; no account IDs). AWS bill $16.8K in November; Firebolt $13,750 a quarter through Marketplace; database $10.9K (7 Aurora MySQL clusters, 12 instances mostly r5, about 12.5 TB, 35-day backups, no reservations anywhere). Step 1 savings re-estimated at about $4–5K a month; Aurora I/O-Optimized rejected (about $0.8K a month dearer).
+- Batch schedule: EventBridge → SNS `vrio-jobs` → `master.vrio.com/trigger/sns`. Renewals (`process`), capture, ship and responder are disabled there; Drew says the other batch jobs run on the EC2 batch servers (not visible to us).
+- Production databases: one per merchant (`vrio-<subdomain>`, `config/database.php`); 159 `/vrio/<name>/db` parameter names (includes environments).
+- `_diag/production-aggregate-queries.sql`: read-only aggregate queries (sizes, largest tables, live types of the 23 floating-point money columns, batch runs per merchant from `cron_activity`, currencies per merchant), tested on MariaDB 10.11 against a fixture with a write mutant; for someone with database access.
+- Vrio Workspace reviewed (`~/vrio-workspace` at `666ebcb`): every Vrio project is seeded from `vrio-framework-and-standards` and syncs through a `framework-and-standards` branch; Bitbucket → CircleCI; SAM, Node 22, strict TypeScript, Playwright e2e as a deploy gate, LocalStack; sign-in through accounts.vrio; applications register in the framework (Sublytics is a "coming soon" entry).
+- Decided (`docs/decisions.md`): admin screens in Workspace with every action through the public API; Vrio Billing manages the billing of Vrio and its sister services.
+- Security team doc for AWS access: https://claude.ai/artifact/X2LEak2DfDHUeG5ZJ14E9L (now out of date; becomes the consolidated request for the Vrio account).
+
+**Next, in order:**
+1. Send Drew the closing note (no new Sublytics permissions; ask Ryan for batch job names and times; the query file for someone with database access).
+2. JB to decide: reshape this repo to the framework's layout now (proposed: yes, before step 3, staying in JB's environment), which would supersede "Build standalone, portable to Vrio later". Get `vrio-framework-and-standards` read only first.
+3. Ledger steps 1 to 3 as listed below.
+4. When the Vrio account exists: one consolidated permission list with a reason for each item.
+
+## Session handoff (2026-12-03, end of second session)
 
 **Access:** `~/Projects/vrio` read and write; `~/sublytics`, `~/Projects/vrio-api` and `~/Projects/commercecloud-catalog` read only (hard rules). Tests and lint run in a Linux scratch copy (`~/scratch-vrio` in the session shell) because the repo's `node_modules` are macOS; extract test runs go to `_diag/runN` (last: `run28`).
 
