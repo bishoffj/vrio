@@ -147,6 +147,14 @@ Each entry: what was decided, what was rejected and why. Newest first.
 - **Rejected:** limiting Vrio Billing to merchants billing their own customers (the old Vrio CRM's scope only), which would leave Vrio's own billing to a separate system.
 - **Open:** how Workspace's billing fields hand over to Vrio Billing (Workspace keeps them as the record and Vrio Billing reads them, or Vrio Billing becomes the record).
 
+## Proposal v1 (2026-12-04) — the core loop; not decided until tested
+
+- **Status:** current proposal, version 1. Locked only when the full build specification is agreed and Phase 0 has tested it.
+- **Proposal:** Vrio Billing is one decision loop. A trigger arrives (a request from the API, a screen or a staff member; a timer; or an outcome reported by an executor). Vrio Billing decides from the merchant's configuration and the current state, then records facts (append-only, money as a rule-bound ledger), schedules follow-ups (durable timers), and instructs executors (Vrio Payments and the vault for payments, rETL for shipping and other connectors, notices, versioned webhooks). It never moves money or ships anything itself. Executors report outcomes back into the loop. Read models serve the screens, the API and reports. Subscriptions, dunning, routing and fulfilment are state and configuration on this loop, not separate subsystems.
+- **Measured fit (sublytics `0a3a5a6db`, `_diag/process-fit/`):** all 1,408 routable methods have a home: 1,031 Vrio Billing core loop, 111 Vrio Billing read side, 130 Workspace, 97 rETL, 13 Vrio Payments, 10 ScriptGate, 16 dropped. Inside Vrio Billing (1,142): 448 reads, 261 non-money records, 296 operations on money, orders, shipments or customers, 38 instruct only from requests; 48 timer and 18 outcome processes; 26 not followed by the tracer (calls through a variable) and to be traced by hand.
+- **To test before locking:** Phase 0 tests T2, T3 and T5 (allocation, renewal exactly once, merchant cap); a checkout through the loop within the latency budget; the 26 hand traces.
+- **Alternatives considered:** one subsystem per domain with its own jobs and tables (the old design: 63 batch jobs sweeping every merchant, events drained from a table); a stateless request pipeline (cannot hold subscriptions, timers or the ledger).
+
 ## Proposed — money contract: CommerceCloud's M1 to M7 plus billing additions (2026-12-03)
 
 - **Proposed, for the data design document:** adopt CommerceCloud's money contract (`commercecloud-catalog/docs/BUILD-PLAN-22-money-and-price-scope.md`, M1 to M7) as the shared contract across CommerceCloud and Vrio, and add rules billing needs that a storefront contract does not cover. Assessed on its merits, not adopted because it exists; only plan 22's rules section was read (plans 25 and 27 may cover some additions).
