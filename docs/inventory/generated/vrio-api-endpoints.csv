@@ -22,7 +22,7 @@ PATCH,/orders/{order_id},OrdersFunction,src/orders.lambdaHandler,exact,order/vie
 POST,/orders/{order_id}/authorize,OrdersFunction,src/orders.lambdaHandler,exact,order/doauth,,,Vrio Payments
 POST,/orders/{order_id}/capture,OrdersFunction,src/orders.lambdaHandler,exact,order/docapture,,,Vrio Payments
 POST,/orders/{order_id}/process,OrdersFunction,src/orders.lambdaHandler,exact,order/doprocess,,,Vrio Payments
-POST,/orders/{order_id}/complete,OrdersFunction,src/orders.lambdaHandler,exact,order/doprocesspaypal,,order/doprocesspaypal,Vrio Payments
+POST,/orders/{order_id}/complete,OrdersFunction,src/orders.lambdaHandler,exact,order/doprocesspaypal,,,Vrio Payments
 POST,/orders/{order_id}/archive,OrdersFunction,src/orders.lambdaHandler,exact,order/doarchive,,,Vrio Config
 POST,/orders/{order_id}/unarchive,OrdersFunction,src/orders.lambdaHandler,exact,order/dounarchive,,,Vrio Config
 POST,/orders/{order_id}/notes,OrdersFunction,src/orders.lambdaHandler,exact,order/donote,,,Vrio Config

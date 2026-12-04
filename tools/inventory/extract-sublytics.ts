@@ -5,6 +5,10 @@ import {
   findCountMismatches,
   listFieldDefinitions,
   listRoutableMethods,
+  readRoutes,
+  countRoutesIndependently,
+  resolveRoute,
+  controllerMethodOfRoute,
   type FieldDefinition,
   type RoutableMethod,
 } from "./parse-sublytics.ts";
@@ -121,6 +125,16 @@ async function main(): Promise<void> {
 
   const fields: FieldDefinition[] = [];
   const mismatches: string[] = [...exportMismatches];
+  const routesSource = await readFile(path.join(applicationDirectory, "config", "routes.php"), "utf8");
+  const routes = readRoutes(routesSource);
+  const expectedRouteCount = countRoutesIndependently(routesSource);
+  if (routes.length !== expectedRouteCount) {
+    mismatches.push(`config/routes.php: routes counted ${String(expectedRouteCount)}, parsed ${String(routes.length)}`);
+  }
+  const routedKeyOf = (key: string): string | undefined => {
+    const resolved = resolveRoute(key, routes);
+    return resolved === undefined ? undefined : controllerMethodOfRoute(resolved);
+  };
   let expectedFieldCount = 0;
   for (const file of fieldSourceFiles) {
     const source = await readFile(file, "utf8");
@@ -572,7 +586,7 @@ async function main(): Promise<void> {
       match: assignments.length === 0 ? "does not forward" : exact.length > 0 ? "exact" : forwards.length > 0 ? "handler-level" : "none found",
       endpoints,
       notAllowed: endpoints.filter((endpoint) => !allowlist.endpoints.has(aliased(endpoint))),
-      notInCode: endpoints.filter((endpoint) => !routableEndpoints.has(aliased(endpoint))),
+      notInCode: endpoints.filter((endpoint) => !routableEndpoints.has(routedKeyOf(aliased(endpoint)) ?? aliased(endpoint))),
       owner: paymentsPath.test(route.path) ? "Vrio Payments" : "Vrio Config",
     };
   });
@@ -835,12 +849,14 @@ async function main(): Promise<void> {
     ]),
   ].sort();
   const endpointRows = endpointKeys.map((key) => {
-    const method = routable.get(key);
+    const routedTo = routedKeyOf(key);
+    const method = routable.get(routedTo ?? key);
     const codeVerbs = method?.applicationProgrammingInterfaceVerbs ?? [];
     const allowVerbs = allowlist.endpoints.get(key) ?? [];
     const spec = specByKey.get(key) ?? [];
     return {
       key,
+      routedTo: routedTo ?? "",
       routable: method !== undefined,
       codeVerbs,
       allowVerbs,
@@ -851,9 +867,10 @@ async function main(): Promise<void> {
   await writeFile(
     path.join(outputDirectory, "api-endpoints.csv"),
     csv(
-      ["endpoint", "routable_in_code", "code_api_verbs", "legacy_allowlist_verbs", "spec_verbs", "spec_paths", "in_code_api", "in_allowlist", "in_spec"],
+      ["endpoint", "routed_to", "routable_in_code", "code_api_verbs", "legacy_allowlist_verbs", "spec_verbs", "spec_paths", "in_code_api", "in_allowlist", "in_spec"],
       endpointRows.map((row) => [
         row.key,
+        row.routedTo,
         row.routable ? "TRUE" : "FALSE",
         row.codeVerbs.join(" "),
         row.allowVerbs.join(" "),
@@ -863,6 +880,23 @@ async function main(): Promise<void> {
         row.allowVerbs.length > 0 ? "TRUE" : "FALSE",
         row.specVerbs.length > 0 ? "TRUE" : "FALSE",
       ]),
+    ),
+  );
+  const controllersInCode = new Set(methods.map((entry) => entry.controller.toLowerCase()));
+  const routeRows = routes.map((route) => {
+    const target = route.kind === "setting" ? "" : controllerMethodOfRoute(route.to.toLowerCase());
+    const [targetController = ""] = target.split("/");
+    return {
+      route,
+      targetControllerExists: route.kind === "setting" ? "" : controllersInCode.has(targetController) ? "TRUE" : "FALSE",
+      targetMethodExists: route.kind === "setting" || target.includes("$") ? "" : routable.has(target) ? "TRUE" : "FALSE",
+    };
+  });
+  await writeFile(
+    path.join(outputDirectory, "routes.csv"),
+    csv(
+      ["from", "to", "kind", "line", "target_controller_exists", "target_method_exists"],
+      routeRows.map((row) => [row.route.from, row.route.to, row.route.kind, row.route.line, row.targetControllerExists, row.targetMethodExists]),
     ),
   );
   await writeFile(
@@ -1022,8 +1056,16 @@ async function main(): Promise<void> {
       usedButNotDeclared: slotNames.filter((slot) => !slotDeclarations.has(slot) && (slotUses.get(slot) ?? 0) > 0),
       declaredButUnused: slotNames.filter((slot) => slotDeclarations.has(slot) && (slotUses.get(slot) ?? 0) === 0),
     },
+    routes: {
+      total: routes.length,
+      settings: routes.filter((route) => route.kind === "setting").length,
+      exact: routes.filter((route) => route.kind === "exact").length,
+      patterns: routes.filter((route) => route.kind === "pattern").length,
+      targetsMissing: routeRows.filter((row) => row.targetControllerExists === "FALSE" || row.targetMethodExists === "FALSE").map((row) => row.route.from),
+    },
     legacyApi: {
       endpoints: endpointRows.length,
+      routedElsewhere: countRows((row) => row.routedTo !== "" && row.routedTo !== row.key),
       inCodeApi: countRows((row) => row.codeVerbs.length > 0),
       inAllowlist: countRows((row) => row.allowVerbs.length > 0),
       inSpec: countRows((row) => row.specVerbs.length > 0),

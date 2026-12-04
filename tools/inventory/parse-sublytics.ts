@@ -424,3 +424,60 @@ export function findCountMismatches(source: string, definitions: readonly FieldD
   }
   return mismatches;
 }
+
+export type RouteKind = "setting" | "exact" | "pattern";
+
+export interface Route {
+  readonly from: string;
+  readonly to: string;
+  readonly line: number;
+  readonly kind: RouteKind;
+}
+
+const routeSettings = new Set(["default_controller", "404_override", "translate_uri_dashes"]);
+const routeAssignmentPattern = /\$route\[\s*(['"])(.*?)\1\s*\]\s*=\s*(?:(['"])(.*?)\3|([A-Za-z_]+))\s*;/g;
+
+function blankCommentsKeepingLines(source: string): string {
+  return source.replace(stringOrCommentPattern, (token) => (token.startsWith("'") || token.startsWith('"') ? token : token.replace(/[^\n]/g, "")));
+}
+
+export function readRoutes(source: string): Route[] {
+  const live = blankCommentsKeepingLines(source);
+  return [...live.matchAll(routeAssignmentPattern)].map((match) => {
+    const from = match[2] ?? "";
+    const kind: RouteKind = routeSettings.has(from) ? "setting" : /[(:]/.test(from) ? "pattern" : "exact";
+    return {
+      from,
+      to: match[4] ?? match[5] ?? "",
+      line: live.slice(0, match.index).split("\n").length,
+      kind,
+    };
+  });
+}
+
+export function countRoutesIndependently(source: string): number {
+  return [...removeCommentsIndependently(source).matchAll(/\$route\s*\[/g)].length;
+}
+
+export function resolveRoute(uri: string, routes: readonly Route[]): string | undefined {
+  const target = uri.toLowerCase();
+  const exact = routes.find((route) => route.kind === "exact" && route.from.toLowerCase() === target);
+  if (exact !== undefined) {
+    return exact.to.toLowerCase();
+  }
+  for (const route of routes) {
+    if (route.kind !== "pattern") {
+      continue;
+    }
+    const expression = new RegExp(`^${route.from.replaceAll(":any", "[^/]+").replaceAll(":num", "[0-9]+")}$`, "i");
+    if (expression.test(target)) {
+      return target.replace(expression, route.to).toLowerCase();
+    }
+  }
+  return undefined;
+}
+
+export function controllerMethodOfRoute(resolved: string): string {
+  const [controller = "", method = "index"] = resolved.split("/");
+  return `${controller}/${method}`;
+}

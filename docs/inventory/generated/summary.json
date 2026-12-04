@@ -9,9 +9,7 @@
       "exact": 77,
       "handler-level": 70
     },
-    "routesForwardingToMissingSublyticsMethods": [
-      "POST /orders/{order_id}/complete -> order/doprocesspaypal"
-    ],
+    "routesForwardingToMissingSublyticsMethods": [],
     "routesForwardingOutsideLegacyAllowlist": 0,
     "byOwner": {
       "Vrio Config": 149,
@@ -235,18 +233,26 @@
     "usedButNotDeclared": [],
     "declaredButUnused": []
   },
+  "routes": {
+    "total": 23,
+    "settings": 3,
+    "exact": 16,
+    "patterns": 4,
+    "targetsMissing": []
+  },
   "legacyApi": {
     "endpoints": 267,
-    "inCodeApi": 252,
+    "routedElsewhere": 3,
+    "inCodeApi": 255,
     "inAllowlist": 265,
     "inSpec": 126,
-    "allThree": 123,
+    "allThree": 124,
     "codeApiNotAllowed": 0,
-    "allowedNotInCodeApi": 13,
-    "allowedNotRoutable": 13,
+    "allowedNotInCodeApi": 10,
+    "allowedNotRoutable": 10,
     "allowedUndocumented": 141,
     "documentedNotAllowed": 2,
-    "documentedNotRoutable": 1,
+    "documentedNotRoutable": 0,
     "specOperations": 126,
     "allowedSubdomains": [
       "aspire",
@@ -346,7 +352,7 @@
       "option1"
     ]
   },
-  "extractedAt": "2026-12-04T01:07:30.400Z",
+  "extractedAt": "2026-12-04T02:32:39.043Z",
   "sublyticsCommit": "0a3a5a6db",
   "controllers": 118,
   "routableMethods": 1408,

@@ -5,6 +5,10 @@ import {
   findCountMismatches,
   listFieldDefinitions,
   listRoutableMethods,
+  readRoutes,
+  countRoutesIndependently,
+  resolveRoute,
+  controllerMethodOfRoute,
   type FieldDefinition,
 } from "../../tools/inventory/parse-sublytics.ts";
 
@@ -202,5 +206,58 @@ describe("list columns", () => {
     expect(fieldKindOf(listColumnsFile)).toBe("list column");
     expect(fieldKindOf("application/libraries/config/Fields.php")).toBe("form field");
     expect(fieldKindOf("application/libraries/config/fields/Checkout_fields.php")).toBe("form field");
+  });
+});
+
+const routesFixture = `<?php
+$route['default_controller'] = 'load';
+$route['translate_uri_dashes'] = FALSE;
+$route['order/(:any)'] = 'other/$1';
+/* a block comment
+$route['order/doBlocked'] = 'order/nowhere';
+*/
+$route['order/doProcessPaypal'] = 'order/doProcess3ds';
+// $route['order/doProcessSezzle'] = 'order/doProcess3ds';
+$route['credit'] = 'charge';
+$route['item_bundle/(:any)/(:any)'] = 'product/$1/$2';
+$route['api/(.*)'] = 'api/index';
+$route['Legacy/(:any)'] = 'charge/$1';
+`;
+
+describe("readRoutes", () => {
+  it("reads live routes with their kind and line, skipping commented ones", () => {
+    const routes = readRoutes(routesFixture);
+    expect(routes.map((route) => [route.from, route.to, route.kind, route.line])).toEqual([
+      ["default_controller", "load", "setting", 2],
+      ["translate_uri_dashes", "FALSE", "setting", 3],
+      ["order/(:any)", "other/$1", "pattern", 4],
+      ["order/doProcessPaypal", "order/doProcess3ds", "exact", 8],
+      ["credit", "charge", "exact", 10],
+      ["item_bundle/(:any)/(:any)", "product/$1/$2", "pattern", 11],
+      ["api/(.*)", "api/index", "pattern", 12],
+      ["Legacy/(:any)", "charge/$1", "pattern", 13],
+    ]);
+    expect(countRoutesIndependently(routesFixture)).toBe(routes.length);
+  });
+});
+
+describe("resolveRoute", () => {
+  const routes = readRoutes(routesFixture);
+  it("prefers an exact route over an earlier pattern, ignoring case", () => {
+    expect(resolveRoute("order/doprocesspaypal", routes)).toBe("order/doprocess3ds");
+  });
+  it("fills pattern placeholders", () => {
+    expect(resolveRoute("order/view", routes)).toBe("other/view");
+    expect(resolveRoute("item_bundle/edit/7", routes)).toBe("product/edit/7");
+    expect(resolveRoute("legacy/view", routes)).toBe("charge/view");
+  });
+  it("leaves unrouted and commented-out addresses alone", () => {
+    expect(resolveRoute("charge/view", routes)).toBeUndefined();
+    expect(resolveRoute("item_bundle/edit", routes)).toBeUndefined();
+    expect(resolveRoute("default_controller", routes)).toBeUndefined();
+  });
+  it("names the controller and method a route lands on", () => {
+    expect(controllerMethodOfRoute(resolveRoute("credit", routes) ?? "")).toBe("charge/index");
+    expect(controllerMethodOfRoute("product/edit/7")).toBe("product/edit");
   });
 });
