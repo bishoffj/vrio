@@ -112,6 +112,22 @@ Each entry: what was decided, what was rejected and why. Newest first.
 - **Decided:** the old Vrio CRM (`sublytics`) is reference only.
 - **Rejected:** porting or seeding from its code. The point is to rebuild around outcomes, not to carry its design forward.
 
+## Proposed — money contract: CommerceCloud's M1 to M7 plus billing additions (2026-12-03)
+
+- **Proposed, for the data design document:** adopt CommerceCloud's money contract (`commercecloud-catalog/docs/BUILD-PLAN-22-money-and-price-scope.md`, M1 to M7) as the shared contract across CommerceCloud and Vrio, and add rules billing needs that a storefront contract does not cover. Assessed on its merits, not adopted because it exists; only plan 22's rules section was read (plans 25 and 27 may cover some additions).
+- **M1 to M7, kept as written:** integer minor units plus ISO 4217 code with the exponent from the currency; a price is a scoped row; every price records whether typed or derived; an order records its currencies and rate, settlement filled in later; formatted values never stored; absent is not zero; never sum or compare across currencies.
+- **Additions (M8 onward), proposed:**
+  1. A unit-rate type finer than a minor unit (usage prices such as 0.0025 per call), rounded only when an invoice line is computed.
+  2. Written rounding and allocation rules: where rounding happens (per line or per invoice, tax included), the rounding mode, and largest-remainder allocation when a discount, credit or partial payment is spread across lines.
+  3. Refunds and chargebacks settle in the original charged currency and amount, never re-converted at a later rate.
+  4. A sign convention and append-only money records: corrections are new entries, never edits.
+  5. Price scope includes country and whether tax is included, not currency alone.
+  6. ISO 4217 exponents in storage; conversion to a processor's or network's exponent (HUF, ISK, CLP and others differ) happens once, at the Vrio Payments boundary.
+  7. Amounts travel as integers within JavaScript's safe range or as strings; the TypeScript core uses `bigint`.
+  8. Reports convert into a reporting currency only as an explicit operation with a declared rate source and date.
+- **Next:** write these into the data design document; propose the additions to the CommerceCloud side so both products keep one contract.
+- **Rejected:** a separate Vrio money contract (two contracts drift, and CommerceCloud is a caller of Vrio); adopting M1 to M7 unchanged (cannot represent usage rates, refund FX or rounding, which billing needs).
+
 ## Open — who owns importing data (raised 2026-12-03)
 
 - **Context:** the old system's import by API has special handling for at least one prospect (`fp`, 35 branches); doc 08 §3.5 plans a platform migration toolkit; doc 11 plans quiet import (history written without charges, emails or webhooks).
