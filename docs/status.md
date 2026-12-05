@@ -9,7 +9,25 @@ Updated 2026-12-05. Read this first in a new session, after `CLAUDE.md`.
 - Step 1 (skeleton) and step 2 (local stack: Postgres 18.4 and DynamoDB Local in Docker, smoke test, integration job in CI) are done.
 - **Current work (from 2026-12-05): business and functional requirements, plus an on-paper parity matrix** (every scenario the old code supports, its old result traced from code, and whether the new design gives the same result). Architecture, test tooling, pipeline and deploy belong to Vrio's AI framework, not to us (Drew, 2026-12-05; `docs/decisions.md`).
 
-## Session handoff (2026-12-05, afternoon) — read this one first
+## Session handoff (2026-12-05, evening) — read this one first
+
+**Offers and billing parity review: all seven batches drafted** (`docs/parity/offers-and-billing.md`, generated `offers-and-billing.csv` and `offers-and-billing-coverage.csv`; sheet https://claude.ai/artifact/B7yeogfL2bW4xNV9meUPuX, copied from the CSVs). 90 scenarios: 42 match, 36 intended change, 11 design gaps, 1 moved to integrations. Coverage: capabilities 40 of 40, interaction rows 36 of 39 (3 routing rows belong to the payments domain), form fields 199 of 199 (offer, offer cycle, subscription record). "Covered" means traced in a row; 24 rows are marked "to confirm" and need a run on the old system.
+
+**Defects:** `docs/defect-findings.md`, 45 entries (DEF-001 to 045), each typed, with trigger, impact, confidence and rebuild rule. Nothing relayed: JB holds all relays until the whole review is done and findings are verified (decisions 2026-12-05). DEF-038 and DEF-041 are flagged to consider for `security-findings.md` at sorting time.
+
+**Tools:** `tools/parity_matrix_csv.py` (matrix document → CSV) then `tools/parity_coverage.py` (coverage list), run from the repository root after any change to the matrix. They analyse review documents only; no product code.
+
+**Design gaps for JB at the recast (each has a proposed fix in its row):** 013 ($0 signup card check), 014 (trial flag), 025 (customer frequency scope, past dates), 026 (next date in the past, catch-up rule), 027 (event-started schedule timeout), 030 (signup price override scope), 039 (sticky dunning discount duration), 057 (one per card needs a card fingerprint from the provider), 059 (cancel missing from the catalogue, proposed C41), 070 ("days before" notice catch-up), 083 (what retiring an offer blocks). Also doc 14 §6 questions 6 and 7: both proposed defaults differ from today (048, 052).
+
+**Doc 14 corrections:** 32 listed at the end of the parity document, to apply in the recast.
+
+**Next, in order:**
+1. JB locks this section; commit.
+2. Doc 14 recast into the requirement format (status 2026-12-05 afternoon, next step 2), fed by the matrix and its corrections; add C41 cancel and the parity requirement.
+3. Payments and routing next (the 3 routing interaction rows start it), then subscription actions outside offers, notices and events, integrations (PAR-OFF-087).
+4. Drew session list unchanged (afternoon handoff), plus: the 24 "to confirm" rows as the first run on their local setup.
+
+## Session handoff (2026-12-05, afternoon)
 
 **Uncommitted at the start of this handoff, committed with it:** `docs/plan/14-offer-model-proposal-v1.md` (now with §2.7 third pass, §2.8 one place per concept, §9 items 8 to 10; project copy `claude/14-offer-model-proposal-v1.md` matches), `docs/notes/sublytics-scriptgate-connection.md`, `docs/status.md`, `docs/decisions.md`.
 
@@ -129,7 +147,7 @@ Updated 2026-12-05. Read this first in a new session, after `CLAUDE.md`.
 **Ways of working agreed this session:**
 - Answer from the code or the live screens before asking JB; ask only for what neither can show (a login, a business decision).
 - Raise any considerable security risk the moment it is found, with a paste-ready message for the team, and record it in `docs/security-findings.md`.
-- Product defects (not security) go in the inventory docs; six demo pages fail with HTTP 500 on load (`screens-capture.md`), not yet relayed.
+- Product defects (not security) go in `docs/defect-findings.md` (from 2026-12-05): type, trigger, impact, confidence, rebuild rule, relay status. Nothing is relayed until verified (JB, 2026-12-05); money-impact findings carry a held paste-ready draft.
 
 ## Decided 2026-12-03
 

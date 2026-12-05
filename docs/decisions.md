@@ -2,6 +2,12 @@
 
 Each entry: what was decided, what was rejected and why. Newest first.
 
+## 2026-12-05 — Finish the whole review before sorting findings (JB)
+
+- **Decided (JB):** keep uncovering differences and gaps until the entire review is complete. Only then sort them: defects in the old system are the Vrio team's to judge and fix; the expected outcome is our north star for the new design; migration of the gap solutions comes after that.
+- **Why:** sorting or solving now is a moving target, because later batches keep changing earlier conclusions (batch 3 revised a batch 1 citation; batch 4 answered three "to test" items).
+- **Rejected:** relaying or fixing findings batch by batch (unverified, and they may change); designing migration per gap now (the gap list is not final).
+
 ## 2026-12-05 — Our work stays at business and functional requirements; building follows Vrio's AI framework (direction from Vrio)
 
 - **Direction (Drew Ronchetti, Vrio):** Claude makes no direct AWS writes, ever (enforced for all). Our output is business and functional requirements; development, unit tests, end-to-end tests and deploy are solved by Vrio's AI framework, used with their team. He will create the Vrio Billing project from their standards, and its `CLAUDE.md` guides the build, so requirements go into the framework from inception with nothing to port.
