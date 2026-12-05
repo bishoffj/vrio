@@ -1,0 +1,199 @@
+kind,id,form,covered_by,status,reason
+field,campaign: address_validation_connection_id,campaign,PAR-CMP-006,covered,
+field,campaign: bin_profile_id,campaign,PAR-CMP-004,covered,
+field,campaign: campaign_active,campaign,PAR-CMP-002,covered,
+field,campaign: campaign_auto_capture_schedule_on_capture,campaign,PAR-CMP-005,covered,
+field,campaign: campaign_auto_capture_trigger_id,campaign,PAR-CMP-005,covered,
+field,campaign: campaign_auto_capture_trigger_recurring,campaign,PAR-CMP-005,covered,
+field,campaign: campaign_auto_check_terms,campaign,PAR-CMP-012,covered,
+field,campaign: campaign_billing_fields_optional,campaign,PAR-CMP-004,covered,
+field,campaign: campaign_checkout_confirm_url,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_checkout_contact_url,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_checkout_editable,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_checkout_editable_override,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_checkout_footer_color,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_checkout_google_tag_manager,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_checkout_header_color,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_checkout_mobile_cart_display,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_checkout_opt_in_text,campaign,PAR-CMP-012,covered,
+field,campaign: campaign_checkout_privacy_policy_url,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_checkout_style,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_checkout_terms,campaign,PAR-CMP-012,covered,
+field,campaign: campaign_checkout_terms_application,campaign,PAR-CMP-012,covered,
+field,campaign: campaign_checkout_terms_optional,campaign,PAR-CMP-012,covered,
+field,campaign: campaign_checkout_terms_optional_application,campaign,PAR-CMP-012,covered,
+field,campaign: campaign_checkout_terms_url,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_checkout_title,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_checkout_type_id,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_checkout_upsell_offer_id,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_company_name,campaign,PAR-CMP-007,covered,
+field,campaign: campaign_cpa,campaign,PAR-CMP-009,covered,
+field,campaign: campaign_customer_account,campaign,PAR-CMP-008,covered,
+field,campaign: campaign_customer_account_responder_id,campaign,PAR-CMP-008,covered,
+field,campaign: campaign_global_css,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_global_js,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_global_seo_description,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_global_seo_keywords,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_global_seo_title,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_group_transactions,campaign,PAR-CMP-004,covered,
+field,campaign: campaign_id,campaign,PAR-CMP-002,covered,
+field,campaign: campaign_logo_icon,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_logo_icon_file,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_logo_primary,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_logo_primary_file,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_logo_secondary,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_logo_secondary_file,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_name,campaign,PAR-CMP-002,covered,
+field,campaign: campaign_notes,campaign,PAR-CMP-002,covered,
+field,campaign: campaign_payment_method_required,campaign,PAR-CMP-004,covered,
+field,campaign: campaign_phone_number,campaign,PAR-CMP-007,covered,
+field,campaign: campaign_phone_required,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_phone_validate,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_pixel_block,campaign,PAR-CMP-009,covered,
+field,campaign: campaign_pixel_percentage,campaign,PAR-CMP-009,covered,
+field,campaign: campaign_pixel_type_id,campaign,PAR-CMP-009,covered,
+field,campaign: campaign_portal_footer_font_color,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_portal_nav_font_color,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_portal_restrict_orders,campaign,PAR-CMP-008,covered,
+field,campaign: campaign_prepaid,campaign,PAR-CMP-004,covered,
+field,campaign: campaign_primary_color,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_primary_font,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_primary_font_color,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_refund_limit,campaign,PAR-CMP-004,covered,
+field,campaign: campaign_responder_connection_id,campaign,PAR-CMP-007,covered,
+field,campaign: campaign_responder_from,campaign,PAR-CMP-007,covered,
+field,campaign: campaign_responder_from_email,campaign,PAR-CMP-007,covered,
+field,campaign: campaign_secondary_color,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_secondary_font,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_secondary_font_color,campaign,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign: campaign_shipping_profile_recurring,campaign,PAR-CMP-003,covered,
+field,campaign: campaign_shipping_profile_restrict,campaign,PAR-CMP-003,covered,
+field,campaign: campaign_sms_responder_connection_id,campaign,PAR-CMP-007,covered,
+field,campaign: campaigns_countries,campaign,PAR-CMP-003,covered,
+field,campaign: campaigns_offers,campaign,PAR-CMP-011,covered,
+field,campaign: campaigns_reward_profiles,campaign,PAR-CMP-010,covered,
+field,campaign: campaigns_shipping_profiles,campaign,PAR-CMP-003,covered,
+field,campaign: campaigns_states,campaign,PAR-CMP-003,covered,
+field,campaign: campaigns_terms_offers,campaign,PAR-CMP-012,covered,
+field,campaign: campaigns_terms_optional_offers,campaign,PAR-CMP-012,covered,
+field,campaign: checkout_connection_id,campaign,PAR-CMP-006,covered,
+field,campaign: created_by,campaign,PAR-CMP-002,covered,
+field,campaign: date_created,campaign,PAR-CMP-002,covered,
+field,campaign: date_modified,campaign,PAR-CMP-002,covered,
+field,campaign: deliver_responder_id,campaign,PAR-CMP-007,covered,
+field,campaign: fraud_connection_id,campaign,PAR-CMP-006,covered,
+field,campaign: fulfillment_connection_id,campaign,PAR-CMP-006,covered,
+field,campaign: fulfillment_router_id,campaign,PAR-CMP-006,covered,
+field,campaign: merchant_id,campaign,PAR-CMP-001,covered,
+field,campaign: modified_by,campaign,PAR-CMP-002,covered,
+field,campaign: order_abandoned_delay,campaign,PAR-CMP-005,covered,
+field,campaign: order_auth_responder_id,campaign,PAR-CMP-007,covered,
+field,campaign: order_responder_delay,campaign,PAR-CMP-007,covered,
+field,campaign: order_responder_group,campaign,PAR-CMP-007,covered,
+field,campaign: order_responder_id,campaign,PAR-CMP-007,covered,
+field,campaign: original_campaign_id,campaign,PAR-CMP-002,covered,
+field,campaign: partial_responder_id,campaign,PAR-CMP-007,covered,
+field,campaign: payment_type_id,campaign,PAR-CMP-001,covered,
+field,campaign: primary_campaign_category_id,campaign,PAR-CMP-002,covered,
+field,campaign: refund_responder_id,campaign,PAR-CMP-007,covered,
+field,campaign: return_responder_id,campaign,PAR-CMP-007,covered,
+field,campaign: rma_responder_id,campaign,PAR-CMP-007,covered,
+field,campaign: route_id,campaign,PAR-CMP-001,covered,
+field,campaign: secondary_campaign_category_id,campaign,PAR-CMP-002,covered,
+field,campaign: shipment_address_updated_responder_id,campaign,PAR-CMP-007,covered,
+field,campaign: shipped_responder_id,campaign,PAR-CMP-007,covered,
+field,campaign: tax_connection_id,campaign,PAR-CMP-006,covered,
+field,campaign: tax_profile_id,campaign,PAR-CMP-006,covered,
+field,campaign: threeds_connection_id,campaign,PAR-CMP-006,covered,
+field,campaign: void_responder_id,campaign,PAR-CMP-007,covered,
+field,campaign_simple: campaign_id,campaign_simple,PAR-CMP-002,covered,
+field,campaign_simple: campaign_name,campaign_simple,PAR-CMP-002,covered,
+field,campaign_setup: connection_data_id,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: connection_item_data_id,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: connection_name,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: connection_offer_id,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: date_sync,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: fulfillment_connection,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: incart_upsell,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: internal_offer_id,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: item_category,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: item_date_sync,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: item_id,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: item_name,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: item_option_name,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: item_shippable,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: item_sku,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: item_variation_data_id,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: item_variation_date_sync,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: items_option_variation_name,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: items_option_variation_sku,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: offer_cycle_length,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: offer_cycle_multiple_count,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: offer_cycle_multiple_shipments,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: offer_cycle_multiple_shipments_interval,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: offer_cycle_price,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: offer_cycle_skippable,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: offer_cycle_weight,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: offer_gift,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: offer_name,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: offer_terms,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: offer_type,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: postcart_upsell,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: quantity_discount_name,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: return_profile_name,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: synced_connection,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: variation_offer_id,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: variation_offer_name,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_setup: variation_offer_sync,campaign_setup,,out,outside-platform catalogue sync view: integrations domain
+field,campaign_checkout: campaign_checkout_css,campaign_checkout,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign_checkout: campaign_checkout_facebook,campaign_checkout,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign_checkout: campaign_checkout_footer,campaign_checkout,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign_checkout: campaign_checkout_google_analytics,campaign_checkout,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign_checkout: campaign_checkout_google_tag_manager,campaign_checkout,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign_checkout: campaign_checkout_js,campaign_checkout,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign_checkout: campaign_checkout_logo,campaign_checkout,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign_checkout: campaign_checkout_logo_file,campaign_checkout,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign_checkout: campaign_checkout_logo_img,campaign_checkout,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign_checkout: campaign_checkout_pixel_connection_id,campaign_checkout,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign_checkout: campaign_checkout_style,campaign_checkout,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign_checkout: campaign_checkout_success_content,campaign_checkout,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign_checkout: campaign_checkout_terms,campaign_checkout,PAR-CMP-012,covered,
+field,campaign_checkout: campaign_checkout_terms_application,campaign_checkout,PAR-CMP-012,covered,
+field,campaign_checkout: campaign_checkout_terms_optional,campaign_checkout,PAR-CMP-012,covered,
+field,campaign_checkout: campaign_checkout_terms_optional_application,campaign_checkout,PAR-CMP-012,covered,
+field,campaign_checkout: campaign_checkout_terms_url,campaign_checkout,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign_checkout: campaign_checkout_title,campaign_checkout,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign_checkout: campaign_checkout_type_id,campaign_checkout,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign_checkout: campaign_checkout_upsell_offer_id,campaign_checkout,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign_checkout: campaign_checkout_url,campaign_checkout,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign_checkout: campaign_customer_account,campaign_checkout,PAR-CMP-008,covered,
+field,campaign_checkout: campaign_customer_account_responder_id,campaign_checkout,PAR-CMP-008,covered,
+field,campaign_checkout: campaign_hosted_checkout,campaign_checkout,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign_checkout: campaign_id,campaign_checkout,PAR-CMP-012,covered,
+field,campaign_checkout: campaign_marketing_connection_id,campaign_checkout,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign_checkout: campaign_storefront_distribution_id,campaign_checkout,,out,"storefront look, content, scripts, analytics or checkout behaviour: Webdra (doc 10)"
+field,campaign_checkout: campaigns_terms_offers,campaign_checkout,PAR-CMP-012,covered,
+field,campaign_checkout: campaigns_terms_optional_offers,campaign_checkout,PAR-CMP-012,covered,
+field,campaign_offers: campaign_id,campaign_offers,PAR-CMP-011,covered,
+field,campaign_offers: campaign_offer_id,campaign_offers,PAR-CMP-011,covered,
+field,campaign_offers: checkout_link,campaign_offers,PAR-CMP-011,covered,
+field,campaign_offers: created_by,campaign_offers,PAR-CMP-011,covered,
+field,campaign_offers: date_created,campaign_offers,PAR-CMP-011,covered,
+field,campaign_offers: date_modified,campaign_offers,PAR-CMP-011,covered,
+field,campaign_offers: modified_by,campaign_offers,PAR-CMP-011,covered,
+field,campaign_offers: offer_id,campaign_offers,PAR-CMP-011,covered,
+field,campaign_offers: offer_name,campaign_offers,PAR-CMP-011,covered,
+field,campaign_offers: offer_type_id,campaign_offers,PAR-CMP-011,covered,
+field,campaign_offers_add: campaign_id,campaign_offers_add,PAR-CMP-011,covered,
+field,campaign_offers_add: campaigns_offers,campaign_offers_add,PAR-CMP-011,covered,
+field,campaign_offer: campaign_offer_id,campaign_offer,PAR-CMP-011,covered,
+field,campaign_offer: offer_active,campaign_offer,PAR-CMP-011,covered,
+field,campaign_offer: offer_code,campaign_offer,PAR-CMP-011,covered,
+field,campaign_offer: offer_cycles,campaign_offer,PAR-CMP-011,covered,
+field,campaign_offer: offer_description,campaign_offer,PAR-CMP-011,covered,
+field,campaign_offer: offer_global,campaign_offer,PAR-CMP-011,covered,
+field,campaign_offer: offer_id,campaign_offer,PAR-CMP-011,covered,
+field,campaign_offer: offer_name,campaign_offer,PAR-CMP-011,covered,
+field,campaign_offer: offer_price,campaign_offer,PAR-CMP-011,covered,
+field,campaign_offer: offer_type_id,campaign_offer,PAR-CMP-011,covered,
+field,campaign_offer: offer_url,campaign_offer,PAR-CMP-011,covered,

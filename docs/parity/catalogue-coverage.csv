@@ -255,136 +255,136 @@ field,items_option_variation_image: items_option_variation_id,items_option_varia
 field,items_option_variation_image: items_option_variation_image,items_option_variation_image,PAR-CAT-003,covered,
 field,items_option_variation_image: items_option_variation_image_file,items_option_variation_image,PAR-CAT-003,covered,
 field,items_option_variation_image: items_option_variation_image_img,items_option_variation_image,PAR-CAT-003,covered,
-field,offer_add_wizard: advanced_offer,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: campaign_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: cancel_responder_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: charge_ship_cutoff,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: charge_timeframe_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: connection_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: decline_responder_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: dunning_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: expired_reminder_responder_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: expired_responder_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: fulfillment_delay,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: gift_responder_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: item_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_active,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_add_shipment,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_cancel_postback_url,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_code,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_cycle_gift_card_expiration,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_cycle_gift_card_total,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_cycle_multiple_shipments,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_cycle_multiple_shipments_count,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_cycle_price_minimum,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_cycle_product_type_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_cycle_reward_expiration,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_cycle_reward_flat_rate,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_cycle_reward_percentage,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_cycle_reward_type_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_cycle_shipping_price,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_cycle_skippable,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_cycle_trigger_type_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_description,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_frequency_editable,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_giftable,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_global,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_image,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_image_file,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_name,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_one_per_card,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_one_per_customer,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_one_per_customer_period,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_pause,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_reactivate_postback_url,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_terms,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_title,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_type_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_upsell,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_upsell_description,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_upsell_global,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_upsell_image,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_upsell_image_file,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_upsell_quantity_discount_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offer_upsell_title,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offers_post_upsells,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offers_recurring_upsells,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offers_timeframes,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: offers_upsells,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: one_time_offer_price,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: pause_responder_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: post_upsell_profile_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: preview_offer_result,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: product_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: quantity_discount_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: reactivate_responder_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: recurring_advanced_setup,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: recurring_offer_price,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: recurring_quick_setup,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: recurring_upsell_profile_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: refund_responder_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: responder_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: return_profile_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: return_responder_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: rma_responder_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: shipped_responder_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: shipping_cutoff_timeframe_next,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: shipping_timeframe_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: timeframe_frequency,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: transaction_postback_url,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: unpause_responder_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: upsell_profile_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: void_responder_id,offer_add_wizard,,not yet,batch 4
-field,offer_add_wizard: wizard_type,offer_add_wizard,,not yet,batch 4
-field,offer_category: created_by,offer_category,,not yet,batch 4
-field,offer_category: date_created,offer_category,,not yet,batch 4
-field,offer_category: date_modified,offer_category,,not yet,batch 4
-field,offer_category: modified_by,offer_category,,not yet,batch 4
-field,offer_category: offer_category_id,offer_category,,not yet,batch 4
-field,offer_category: offer_category_name,offer_category,,not yet,batch 4
-field,offer_category: offer_category_notes,offer_category,,not yet,batch 4
-field,offer_item: created_by,offer_item,,not yet,batch 4
-field,offer_item: date_created,offer_item,,not yet,batch 4
-field,offer_item: date_modified,offer_item,,not yet,batch 4
-field,offer_item: item_id,offer_item,,not yet,batch 4
-field,offer_item: item_name,offer_item,,not yet,batch 4
-field,offer_item: modified_by,offer_item,,not yet,batch 4
-field,offer_item: offer_id,offer_item,,not yet,batch 4
-field,offer_item: offer_item_id,offer_item,,not yet,batch 4
-field,offer_item: offer_item_price,offer_item,,not yet,batch 4
-field,offer_item: offers_items_variations_price,offer_item,,not yet,batch 4
-field,offer_item_wizard: campaigns,offer_item_wizard,,not yet,batch 4
-field,offer_item_wizard: item_id,offer_item_wizard,,not yet,batch 4
-field,offer_item_wizard: offer_id,offer_item_wizard,,not yet,batch 4
-field,offer_item_wizard: offer_item_price,offer_item_wizard,,not yet,batch 4
-field,offer_swap: created_by,offer_swap,,not yet,batch 4
-field,offer_swap: date_created,offer_swap,,not yet,batch 4
-field,offer_swap: date_modified,offer_swap,,not yet,batch 4
-field,offer_swap: modified_by,offer_swap,,not yet,batch 4
-field,offer_swap: offer_id,offer_swap,,not yet,batch 4
-field,offer_swap: offer_swap_id,offer_swap,,not yet,batch 4
-field,offer_swap: swap_offer_description,offer_swap,,not yet,batch 4
-field,offer_swap: swap_offer_id,offer_swap,,not yet,batch 4
-field,offer_swap: swap_offer_type_id,offer_swap,,not yet,batch 4
-field,offer_upsell: offer_body_html,offer_upsell,,not yet,batch 4
-field,offer_upsell: offer_id,offer_upsell,,not yet,batch 4
-field,offer_upsell: offer_terms,offer_upsell,,not yet,batch 4
-field,offer_upsell: offer_upsell,offer_upsell,,not yet,batch 4
-field,offer_upsell: offer_upsell_description,offer_upsell,,not yet,batch 4
-field,offer_upsell: offer_upsell_global,offer_upsell,,not yet,batch 4
-field,offer_upsell: offer_upsell_image,offer_upsell,,not yet,batch 4
-field,offer_upsell: offer_upsell_image_file,offer_upsell,,not yet,batch 4
-field,offer_upsell: offer_upsell_image_img,offer_upsell,,not yet,batch 4
-field,offer_upsell: offer_upsell_parent_price,offer_upsell,,not yet,batch 4
-field,offer_upsell: offer_upsell_quantity_discount_id,offer_upsell,,not yet,batch 4
-field,offer_upsell: offer_upsell_title,offer_upsell,,not yet,batch 4
-field,offer_upsell: offer_url,offer_upsell,,not yet,batch 4
-field,offer_upsell: offers_post_upsells,offer_upsell,,not yet,batch 4
-field,offer_upsell: offers_recurring_upsells,offer_upsell,,not yet,batch 4
-field,offer_upsell: offers_upsells,offer_upsell,,not yet,batch 4
-field,offer_upsell: post_upsell_profile_id,offer_upsell,,not yet,batch 4
-field,offer_upsell: recurring_upsell_profile_id,offer_upsell,,not yet,batch 4
-field,offer_upsell: upsell_profile_id,offer_upsell,,not yet,batch 4
+field,offer_add_wizard: advanced_offer,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: campaign_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: cancel_responder_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: charge_ship_cutoff,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: charge_timeframe_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: connection_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: decline_responder_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: dunning_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: expired_reminder_responder_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: expired_responder_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: fulfillment_delay,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: gift_responder_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: item_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_active,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_add_shipment,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_cancel_postback_url,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_code,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_cycle_gift_card_expiration,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_cycle_gift_card_total,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_cycle_multiple_shipments,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_cycle_multiple_shipments_count,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_cycle_price_minimum,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_cycle_product_type_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_cycle_reward_expiration,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_cycle_reward_flat_rate,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_cycle_reward_percentage,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_cycle_reward_type_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_cycle_shipping_price,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_cycle_skippable,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_cycle_trigger_type_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_description,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_frequency_editable,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_giftable,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_global,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_image,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_image_file,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_name,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_one_per_card,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_one_per_customer,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_one_per_customer_period,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_pause,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_reactivate_postback_url,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_terms,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_title,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_type_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_upsell,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_upsell_description,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_upsell_global,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_upsell_image,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_upsell_image_file,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_upsell_quantity_discount_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offer_upsell_title,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offers_post_upsells,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offers_recurring_upsells,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offers_timeframes,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: offers_upsells,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: one_time_offer_price,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: pause_responder_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: post_upsell_profile_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: preview_offer_result,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: product_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: quantity_discount_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: reactivate_responder_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: recurring_advanced_setup,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: recurring_offer_price,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: recurring_quick_setup,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: recurring_upsell_profile_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: refund_responder_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: responder_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: return_profile_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: return_responder_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: rma_responder_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: shipped_responder_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: shipping_cutoff_timeframe_next,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: shipping_timeframe_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: timeframe_frequency,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: transaction_postback_url,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: unpause_responder_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: upsell_profile_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: void_responder_id,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_add_wizard: wizard_type,offer_add_wizard,PAR-CAT-024,covered,
+field,offer_category: created_by,offer_category,PAR-CAT-028,covered,
+field,offer_category: date_created,offer_category,PAR-CAT-028,covered,
+field,offer_category: date_modified,offer_category,PAR-CAT-028,covered,
+field,offer_category: modified_by,offer_category,PAR-CAT-028,covered,
+field,offer_category: offer_category_id,offer_category,PAR-CAT-028,covered,
+field,offer_category: offer_category_name,offer_category,PAR-CAT-028,covered,
+field,offer_category: offer_category_notes,offer_category,PAR-CAT-028,covered,
+field,offer_item: created_by,offer_item,PAR-CAT-025,covered,
+field,offer_item: date_created,offer_item,PAR-CAT-025,covered,
+field,offer_item: date_modified,offer_item,PAR-CAT-025,covered,
+field,offer_item: item_id,offer_item,PAR-CAT-025,covered,
+field,offer_item: item_name,offer_item,PAR-CAT-025,covered,
+field,offer_item: modified_by,offer_item,PAR-CAT-025,covered,
+field,offer_item: offer_id,offer_item,PAR-CAT-025,covered,
+field,offer_item: offer_item_id,offer_item,PAR-CAT-025,covered,
+field,offer_item: offer_item_price,offer_item,PAR-CAT-025,covered,
+field,offer_item: offers_items_variations_price,offer_item,PAR-CAT-025,covered,
+field,offer_item_wizard: campaigns,offer_item_wizard,PAR-CAT-025,covered,
+field,offer_item_wizard: item_id,offer_item_wizard,PAR-CAT-025,covered,
+field,offer_item_wizard: offer_id,offer_item_wizard,PAR-CAT-025,covered,
+field,offer_item_wizard: offer_item_price,offer_item_wizard,PAR-CAT-025,covered,
+field,offer_swap: created_by,offer_swap,PAR-CAT-026,covered,
+field,offer_swap: date_created,offer_swap,PAR-CAT-026,covered,
+field,offer_swap: date_modified,offer_swap,PAR-CAT-026,covered,
+field,offer_swap: modified_by,offer_swap,PAR-CAT-026,covered,
+field,offer_swap: offer_id,offer_swap,PAR-CAT-026,covered,
+field,offer_swap: offer_swap_id,offer_swap,PAR-CAT-026,covered,
+field,offer_swap: swap_offer_description,offer_swap,PAR-CAT-026,covered,
+field,offer_swap: swap_offer_id,offer_swap,PAR-CAT-026,covered,
+field,offer_swap: swap_offer_type_id,offer_swap,PAR-CAT-026,covered,
+field,offer_upsell: offer_body_html,offer_upsell,PAR-CAT-027,covered,
+field,offer_upsell: offer_id,offer_upsell,PAR-CAT-027,covered,
+field,offer_upsell: offer_terms,offer_upsell,PAR-CAT-027,covered,
+field,offer_upsell: offer_upsell,offer_upsell,PAR-CAT-027,covered,
+field,offer_upsell: offer_upsell_description,offer_upsell,PAR-CAT-027,covered,
+field,offer_upsell: offer_upsell_global,offer_upsell,PAR-CAT-027,covered,
+field,offer_upsell: offer_upsell_image,offer_upsell,PAR-CAT-027,covered,
+field,offer_upsell: offer_upsell_image_file,offer_upsell,PAR-CAT-027,covered,
+field,offer_upsell: offer_upsell_image_img,offer_upsell,PAR-CAT-027,covered,
+field,offer_upsell: offer_upsell_parent_price,offer_upsell,PAR-CAT-027,covered,
+field,offer_upsell: offer_upsell_quantity_discount_id,offer_upsell,PAR-CAT-027,covered,
+field,offer_upsell: offer_upsell_title,offer_upsell,PAR-CAT-027,covered,
+field,offer_upsell: offer_url,offer_upsell,PAR-CAT-027,covered,
+field,offer_upsell: offers_post_upsells,offer_upsell,PAR-CAT-027,covered,
+field,offer_upsell: offers_recurring_upsells,offer_upsell,PAR-CAT-027,covered,
+field,offer_upsell: offers_upsells,offer_upsell,PAR-CAT-027,covered,
+field,offer_upsell: post_upsell_profile_id,offer_upsell,PAR-CAT-027,covered,
+field,offer_upsell: recurring_upsell_profile_id,offer_upsell,PAR-CAT-027,covered,
+field,offer_upsell: upsell_profile_id,offer_upsell,PAR-CAT-027,covered,
 field,product: created_by,product,PAR-CAT-006,covered,
 field,product: date_created,product,PAR-CAT-006,covered,
 field,product: date_modified,product,PAR-CAT-006,covered,
@@ -448,77 +448,77 @@ field,quantity_discount_cycle: quantity_discount_cycle_type_id,quantity_discount
 field,quantity_discount_cycle: quantity_discount_cycle_weight,quantity_discount_cycle,PAR-CAT-017,covered,
 field,quantity_discount_cycle: quantity_discount_id,quantity_discount_cycle,PAR-CAT-017,covered,
 field,replace_tags: tag_slug,replace_tags,PAR-CAT-012,covered,
-field,reward_profile: created_by,reward_profile,,not yet,batch 3
-field,reward_profile: date_created,reward_profile,,not yet,batch 3
-field,reward_profile: date_modified,reward_profile,,not yet,batch 3
-field,reward_profile: modified_by,reward_profile,,not yet,batch 3
-field,reward_profile: reward_profile_active,reward_profile,,not yet,batch 3
-field,reward_profile: reward_profile_discount_id,reward_profile,,not yet,batch 3
-field,reward_profile: reward_profile_id,reward_profile,,not yet,batch 3
-field,reward_profile: reward_profile_name,reward_profile,,not yet,batch 3
-field,reward_profile: reward_profile_notes,reward_profile,,not yet,batch 3
-field,reward_profile: reward_profile_one_per_customer,reward_profile,,not yet,batch 3
-field,reward_profile: reward_profile_progress_responder_id,reward_profile,,not yet,batch 3
-field,reward_profile: reward_profile_responder_id,reward_profile,,not yet,batch 3
-field,reward_profile: reward_profile_type_id,reward_profile,,not yet,batch 3
-field,reward_profile: reward_profile_url,reward_profile,,not yet,batch 3
-field,reward_profile: reward_profiles_items,reward_profile,,not yet,batch 3
-field,reward_profile: reward_profiles_offers,reward_profile,,not yet,batch 3
-field,reward_profile_action: date_complete,reward_profile_action,,not yet,batch 3
-field,reward_profile_action: date_created,reward_profile_action,,not yet,batch 3
-field,reward_profile_action: reward_profile_action_email,reward_profile_action,,not yet,batch 3
-field,reward_profile_action: reward_profile_action_id,reward_profile_action,,not yet,batch 3
-field,reward_profile_action: reward_profile_action_name,reward_profile_action,,not yet,batch 3
-field,reward_profile_action: reward_profile_action_status,reward_profile_action,,not yet,batch 3
-field,reward_profile_action: reward_profile_action_type,reward_profile_action,,not yet,batch 3
-field,reward_profile_action: reward_profile_claim_id,reward_profile_action,,not yet,batch 3
-field,reward_profile_claim: claimed,reward_profile_claim,,not yet,batch 3
-field,reward_profile_claim: date_claimed,reward_profile_claim,,not yet,batch 3
-field,reward_profile_claim: date_created,reward_profile_claim,,not yet,batch 3
-field,reward_profile_claim: order_offer_id,reward_profile_claim,,not yet,batch 3
-field,reward_profile_claim: reward_profile_claim_id,reward_profile_claim,,not yet,batch 3
-field,reward_profile_claim: reward_profile_cycle_type_id,reward_profile_claim,,not yet,batch 3
-field,reward_profile_claim: reward_profile_cycle_type_name,reward_profile_claim,,not yet,batch 3
-field,reward_profile_cycle: created_by,reward_profile_cycle,,not yet,batch 3
-field,reward_profile_cycle: date_created,reward_profile_cycle,,not yet,batch 3
-field,reward_profile_cycle: date_modified,reward_profile_cycle,,not yet,batch 3
-field,reward_profile_cycle: item_id,reward_profile_cycle,,not yet,batch 3
-field,reward_profile_cycle: items_option_variation_id,reward_profile_cycle,,not yet,batch 3
-field,reward_profile_cycle: modified_by,reward_profile_cycle,,not yet,batch 3
-field,reward_profile_cycle: reward_discount_id,reward_profile_cycle,,not yet,batch 3
-field,reward_profile_cycle: reward_offer_id,reward_profile_cycle,,not yet,batch 3
-field,reward_profile_cycle: reward_profile_cycle_active,reward_profile_cycle,,not yet,batch 3
-field,reward_profile_cycle: reward_profile_cycle_id,reward_profile_cycle,,not yet,batch 3
-field,reward_profile_cycle: reward_profile_cycle_responder_id,reward_profile_cycle,,not yet,batch 3
-field,reward_profile_cycle: reward_profile_cycle_threshold,reward_profile_cycle,,not yet,batch 3
-field,reward_profile_cycle: reward_profile_cycle_type_id,reward_profile_cycle,,not yet,batch 3
-field,reward_profile_cycle: reward_profile_id,reward_profile_cycle,,not yet,batch 3
-field,reward_profile_referral: campaign_id,reward_profile_referral,,not yet,batch 3
-field,reward_profile_referral: email,reward_profile_referral,,not yet,batch 3
-field,reward_profile_referral: name,reward_profile_referral,,not yet,batch 3
-field,reward_profile_referral: reward_profile_customer_token_id,reward_profile_referral,,not yet,batch 3
-field,shipping_profile: carrier_id,shipping_profile,,not yet,batch 3
-field,shipping_profile: connection_id,shipping_profile,,not yet,batch 3
-field,shipping_profile: created_by,shipping_profile,,not yet,batch 3
-field,shipping_profile: date_created,shipping_profile,,not yet,batch 3
-field,shipping_profile: date_modified,shipping_profile,,not yet,batch 3
-field,shipping_profile: modified_by,shipping_profile,,not yet,batch 3
-field,shipping_profile: shipping_profile_active,shipping_profile,,not yet,batch 3
-field,shipping_profile: shipping_profile_code,shipping_profile,,not yet,batch 3
-field,shipping_profile: shipping_profile_countries,shipping_profile,,not yet,batch 3
-field,shipping_profile: shipping_profile_id,shipping_profile,,not yet,batch 3
-field,shipping_profile: shipping_profile_name,shipping_profile,,not yet,batch 3
-field,shipping_profile: shipping_profile_notes,shipping_profile,,not yet,batch 3
-field,shipping_profile_config: created_by,shipping_profile_config,,not yet,batch 3
-field,shipping_profile_config: date_created,shipping_profile_config,,not yet,batch 3
-field,shipping_profile_config: date_modified,shipping_profile_config,,not yet,batch 3
-field,shipping_profile_config: modified_by,shipping_profile_config,,not yet,batch 3
-field,shipping_profile_config: shipping_profile_config_id,shipping_profile_config,,not yet,batch 3
-field,shipping_profile_config: shipping_profile_config_min,shipping_profile_config,,not yet,batch 3
-field,shipping_profile_config: shipping_profile_config_price,shipping_profile_config,,not yet,batch 3
-field,shipping_profile_config: shipping_profile_config_range,shipping_profile_config,,not yet,batch 3
-field,shipping_profile_config: shipping_profile_config_type_id,shipping_profile_config,,not yet,batch 3
-field,shipping_profile_config: shipping_profile_id,shipping_profile_config,,not yet,batch 3
+field,reward_profile: created_by,reward_profile,PAR-CAT-020,covered,
+field,reward_profile: date_created,reward_profile,PAR-CAT-020,covered,
+field,reward_profile: date_modified,reward_profile,PAR-CAT-020,covered,
+field,reward_profile: modified_by,reward_profile,PAR-CAT-020,covered,
+field,reward_profile: reward_profile_active,reward_profile,PAR-CAT-020,covered,
+field,reward_profile: reward_profile_discount_id,reward_profile,PAR-CAT-020,covered,
+field,reward_profile: reward_profile_id,reward_profile,PAR-CAT-020,covered,
+field,reward_profile: reward_profile_name,reward_profile,PAR-CAT-020,covered,
+field,reward_profile: reward_profile_notes,reward_profile,PAR-CAT-020,covered,
+field,reward_profile: reward_profile_one_per_customer,reward_profile,PAR-CAT-020,covered,
+field,reward_profile: reward_profile_progress_responder_id,reward_profile,PAR-CAT-020,covered,
+field,reward_profile: reward_profile_responder_id,reward_profile,PAR-CAT-020,covered,
+field,reward_profile: reward_profile_type_id,reward_profile,PAR-CAT-020,covered,
+field,reward_profile: reward_profile_url,reward_profile,PAR-CAT-020,covered,
+field,reward_profile: reward_profiles_items,reward_profile,PAR-CAT-020,covered,
+field,reward_profile: reward_profiles_offers,reward_profile,PAR-CAT-020,covered,
+field,reward_profile_action: date_complete,reward_profile_action,PAR-CAT-021,covered,
+field,reward_profile_action: date_created,reward_profile_action,PAR-CAT-021,covered,
+field,reward_profile_action: reward_profile_action_email,reward_profile_action,PAR-CAT-021,covered,
+field,reward_profile_action: reward_profile_action_id,reward_profile_action,PAR-CAT-021,covered,
+field,reward_profile_action: reward_profile_action_name,reward_profile_action,PAR-CAT-021,covered,
+field,reward_profile_action: reward_profile_action_status,reward_profile_action,PAR-CAT-021,covered,
+field,reward_profile_action: reward_profile_action_type,reward_profile_action,PAR-CAT-021,covered,
+field,reward_profile_action: reward_profile_claim_id,reward_profile_action,PAR-CAT-021,covered,
+field,reward_profile_claim: claimed,reward_profile_claim,PAR-CAT-021,covered,
+field,reward_profile_claim: date_claimed,reward_profile_claim,PAR-CAT-021,covered,
+field,reward_profile_claim: date_created,reward_profile_claim,PAR-CAT-021,covered,
+field,reward_profile_claim: order_offer_id,reward_profile_claim,PAR-CAT-021,covered,
+field,reward_profile_claim: reward_profile_claim_id,reward_profile_claim,PAR-CAT-021,covered,
+field,reward_profile_claim: reward_profile_cycle_type_id,reward_profile_claim,PAR-CAT-021,covered,
+field,reward_profile_claim: reward_profile_cycle_type_name,reward_profile_claim,PAR-CAT-021,covered,
+field,reward_profile_cycle: created_by,reward_profile_cycle,PAR-CAT-020,covered,
+field,reward_profile_cycle: date_created,reward_profile_cycle,PAR-CAT-020,covered,
+field,reward_profile_cycle: date_modified,reward_profile_cycle,PAR-CAT-020,covered,
+field,reward_profile_cycle: item_id,reward_profile_cycle,PAR-CAT-020,covered,
+field,reward_profile_cycle: items_option_variation_id,reward_profile_cycle,PAR-CAT-020,covered,
+field,reward_profile_cycle: modified_by,reward_profile_cycle,PAR-CAT-020,covered,
+field,reward_profile_cycle: reward_discount_id,reward_profile_cycle,PAR-CAT-020,covered,
+field,reward_profile_cycle: reward_offer_id,reward_profile_cycle,PAR-CAT-020,covered,
+field,reward_profile_cycle: reward_profile_cycle_active,reward_profile_cycle,PAR-CAT-020,covered,
+field,reward_profile_cycle: reward_profile_cycle_id,reward_profile_cycle,PAR-CAT-020,covered,
+field,reward_profile_cycle: reward_profile_cycle_responder_id,reward_profile_cycle,PAR-CAT-020,covered,
+field,reward_profile_cycle: reward_profile_cycle_threshold,reward_profile_cycle,PAR-CAT-020,covered,
+field,reward_profile_cycle: reward_profile_cycle_type_id,reward_profile_cycle,PAR-CAT-020,covered,
+field,reward_profile_cycle: reward_profile_id,reward_profile_cycle,PAR-CAT-020,covered,
+field,reward_profile_referral: campaign_id,reward_profile_referral,PAR-CAT-020,covered,
+field,reward_profile_referral: email,reward_profile_referral,PAR-CAT-020,covered,
+field,reward_profile_referral: name,reward_profile_referral,PAR-CAT-020,covered,
+field,reward_profile_referral: reward_profile_customer_token_id,reward_profile_referral,PAR-CAT-020,covered,
+field,shipping_profile: carrier_id,shipping_profile,PAR-CAT-023,covered,
+field,shipping_profile: connection_id,shipping_profile,PAR-CAT-023,covered,
+field,shipping_profile: created_by,shipping_profile,PAR-CAT-023,covered,
+field,shipping_profile: date_created,shipping_profile,PAR-CAT-023,covered,
+field,shipping_profile: date_modified,shipping_profile,PAR-CAT-023,covered,
+field,shipping_profile: modified_by,shipping_profile,PAR-CAT-023,covered,
+field,shipping_profile: shipping_profile_active,shipping_profile,PAR-CAT-023,covered,
+field,shipping_profile: shipping_profile_code,shipping_profile,PAR-CAT-023,covered,
+field,shipping_profile: shipping_profile_countries,shipping_profile,PAR-CAT-023,covered,
+field,shipping_profile: shipping_profile_id,shipping_profile,PAR-CAT-023,covered,
+field,shipping_profile: shipping_profile_name,shipping_profile,PAR-CAT-023,covered,
+field,shipping_profile: shipping_profile_notes,shipping_profile,PAR-CAT-023,covered,
+field,shipping_profile_config: created_by,shipping_profile_config,PAR-CAT-023,covered,
+field,shipping_profile_config: date_created,shipping_profile_config,PAR-CAT-023,covered,
+field,shipping_profile_config: date_modified,shipping_profile_config,PAR-CAT-023,covered,
+field,shipping_profile_config: modified_by,shipping_profile_config,PAR-CAT-023,covered,
+field,shipping_profile_config: shipping_profile_config_id,shipping_profile_config,PAR-CAT-023,covered,
+field,shipping_profile_config: shipping_profile_config_min,shipping_profile_config,PAR-CAT-023,covered,
+field,shipping_profile_config: shipping_profile_config_price,shipping_profile_config,PAR-CAT-023,covered,
+field,shipping_profile_config: shipping_profile_config_range,shipping_profile_config,PAR-CAT-023,covered,
+field,shipping_profile_config: shipping_profile_config_type_id,shipping_profile_config,PAR-CAT-023,covered,
+field,shipping_profile_config: shipping_profile_id,shipping_profile_config,PAR-CAT-023,covered,
 field,tag: tag_hide,tag,PAR-CAT-012,covered,
 field,tag: tag_id,tag,PAR-CAT-012,covered,
 field,tag: tag_image,tag,PAR-CAT-012,covered,
@@ -528,82 +528,82 @@ field,tag: tag_name,tag,PAR-CAT-012,covered,
 field,tag: tag_notes,tag,PAR-CAT-012,covered,
 field,tag: tag_slug,tag,PAR-CAT-012,covered,
 field,tag: tag_type,tag,PAR-CAT-012,covered,
-field,tax_profile: created_by,tax_profile,,not yet,batch 3
-field,tax_profile: date_created,tax_profile,,not yet,batch 3
-field,tax_profile: date_modified,tax_profile,,not yet,batch 3
-field,tax_profile: modified_by,tax_profile,,not yet,batch 3
-field,tax_profile: tax_profile_active,tax_profile,,not yet,batch 3
-field,tax_profile: tax_profile_id,tax_profile,,not yet,batch 3
-field,tax_profile: tax_profile_name,tax_profile,,not yet,batch 3
-field,tax_profile: tax_profile_notes,tax_profile,,not yet,batch 3
-field,tax_profile_record: country_code,tax_profile_record,,not yet,batch 3
-field,tax_profile_record: created_by,tax_profile_record,,not yet,batch 3
-field,tax_profile_record: date_created,tax_profile_record,,not yet,batch 3
-field,tax_profile_record: date_modified,tax_profile_record,,not yet,batch 3
-field,tax_profile_record: modified_by,tax_profile_record,,not yet,batch 3
-field,tax_profile_record: state_code,tax_profile_record,,not yet,batch 3
-field,tax_profile_record: tax_profile_id,tax_profile_record,,not yet,batch 3
-field,tax_profile_record: tax_profile_record_id,tax_profile_record,,not yet,batch 3
-field,tax_profile_record: tax_rate,tax_profile_record,,not yet,batch 3
-field,timeframe: company_id,timeframe,,not yet,batch 4
-field,timeframe: created_by,timeframe,,not yet,batch 4
-field,timeframe: date_created,timeframe,,not yet,batch 4
-field,timeframe: date_modified,timeframe,,not yet,batch 4
-field,timeframe: modified_by,timeframe,,not yet,batch 4
-field,timeframe: timeframe_frequency,timeframe,,not yet,batch 4
-field,timeframe: timeframe_id,timeframe,,not yet,batch 4
-field,timeframe: timeframe_monthday_day,timeframe,,not yet,batch 4
-field,timeframe: timeframe_monthday_day_end,timeframe,,not yet,batch 4
-field,timeframe: timeframe_monthday_operator,timeframe,,not yet,batch 4
-field,timeframe: timeframe_monthday_operator_end,timeframe,,not yet,batch 4
-field,timeframe: timeframe_monthday_operator_value,timeframe,,not yet,batch 4
-field,timeframe: timeframe_monthday_operator_value_end,timeframe,,not yet,batch 4
-field,timeframe: timeframe_name,timeframe,,not yet,batch 4
-field,timeframe: timeframe_number,timeframe,,not yet,batch 4
-field,timeframe: timeframe_number_end,timeframe,,not yet,batch 4
-field,timeframe: timeframe_operator,timeframe,,not yet,batch 4
-field,timeframe: timeframe_operator_end,timeframe,,not yet,batch 4
-field,timeframe: timeframe_operator_value,timeframe,,not yet,batch 4
-field,timeframe: timeframe_operator_value_end,timeframe,,not yet,batch 4
-field,timeframe: timeframe_quarter_day,timeframe,,not yet,batch 4
-field,timeframe: timeframe_quarter_day_end,timeframe,,not yet,batch 4
-field,timeframe: timeframe_quarter_operator,timeframe,,not yet,batch 4
-field,timeframe: timeframe_quarter_operator_end,timeframe,,not yet,batch 4
-field,timeframe: timeframe_stock,timeframe,,not yet,batch 4
-field,timeframe: timeframe_type,timeframe,,not yet,batch 4
-field,timeframe: timeframe_value,timeframe,,not yet,batch 4
-field,timeframe: timeframe_value_end,timeframe,,not yet,batch 4
-field,timeframe: timeframe_weekday_day,timeframe,,not yet,batch 4
-field,timeframe: timeframe_weekday_day_end,timeframe,,not yet,batch 4
-field,timeframe: timeframe_weekday_operator,timeframe,,not yet,batch 4
-field,timeframe: timeframe_weekday_operator_end,timeframe,,not yet,batch 4
-field,timeframe: timeframe_year_day,timeframe,,not yet,batch 4
-field,timeframe: timeframe_year_day_end,timeframe,,not yet,batch 4
-field,timeframe: timeframe_year_operator,timeframe,,not yet,batch 4
-field,timeframe: timeframe_year_operator_end,timeframe,,not yet,batch 4
-field,timeframe_frequency: computed,timeframe_frequency,,not yet,batch 4
-field,timeframe_frequency: created_by,timeframe_frequency,,not yet,batch 4
-field,timeframe_frequency: date_created,timeframe_frequency,,not yet,batch 4
-field,timeframe_frequency: date_modified,timeframe_frequency,,not yet,batch 4
-field,timeframe_frequency: modified_by,timeframe_frequency,,not yet,batch 4
-field,timeframe_frequency: timeframe_frequency,timeframe_frequency,,not yet,batch 4
-field,timeframe_frequency: timeframe_id,timeframe_frequency,,not yet,batch 4
-field,upsell: place_order_upsells,upsell,,not yet,batch 3
-field,upsell_profile: created_by,upsell_profile,,not yet,batch 3
-field,upsell_profile: date_created,upsell_profile,,not yet,batch 3
-field,upsell_profile: date_modified,upsell_profile,,not yet,batch 3
-field,upsell_profile: modified_by,upsell_profile,,not yet,batch 3
-field,upsell_profile: upsell_profile_active,upsell_profile,,not yet,batch 3
-field,upsell_profile: upsell_profile_description,upsell_profile,,not yet,batch 3
-field,upsell_profile: upsell_profile_id,upsell_profile,,not yet,batch 3
-field,upsell_profile: upsell_profile_name,upsell_profile,,not yet,batch 3
-field,upsell_profile: upsell_profile_notes,upsell_profile,,not yet,batch 3
-field,upsell_profile_cycle: created_by,upsell_profile_cycle,,not yet,batch 3
-field,upsell_profile_cycle: date_created,upsell_profile_cycle,,not yet,batch 3
-field,upsell_profile_cycle: date_modified,upsell_profile_cycle,,not yet,batch 3
-field,upsell_profile_cycle: modified_by,upsell_profile_cycle,,not yet,batch 3
-field,upsell_profile_cycle: upsell_offer_id,upsell_profile_cycle,,not yet,batch 3
-field,upsell_profile_cycle: upsell_profile_cycle_active,upsell_profile_cycle,,not yet,batch 3
-field,upsell_profile_cycle: upsell_profile_cycle_id,upsell_profile_cycle,,not yet,batch 3
-field,upsell_profile_cycle: upsell_profile_cycle_weight,upsell_profile_cycle,,not yet,batch 3
-field,upsell_profile_cycle: upsell_profile_id,upsell_profile_cycle,,not yet,batch 3
+field,tax_profile: created_by,tax_profile,PAR-CAT-022,covered,
+field,tax_profile: date_created,tax_profile,PAR-CAT-022,covered,
+field,tax_profile: date_modified,tax_profile,PAR-CAT-022,covered,
+field,tax_profile: modified_by,tax_profile,PAR-CAT-022,covered,
+field,tax_profile: tax_profile_active,tax_profile,PAR-CAT-022,covered,
+field,tax_profile: tax_profile_id,tax_profile,PAR-CAT-022,covered,
+field,tax_profile: tax_profile_name,tax_profile,PAR-CAT-022,covered,
+field,tax_profile: tax_profile_notes,tax_profile,PAR-CAT-022,covered,
+field,tax_profile_record: country_code,tax_profile_record,PAR-CAT-022,covered,
+field,tax_profile_record: created_by,tax_profile_record,PAR-CAT-022,covered,
+field,tax_profile_record: date_created,tax_profile_record,PAR-CAT-022,covered,
+field,tax_profile_record: date_modified,tax_profile_record,PAR-CAT-022,covered,
+field,tax_profile_record: modified_by,tax_profile_record,PAR-CAT-022,covered,
+field,tax_profile_record: state_code,tax_profile_record,PAR-CAT-022,covered,
+field,tax_profile_record: tax_profile_id,tax_profile_record,PAR-CAT-022,covered,
+field,tax_profile_record: tax_profile_record_id,tax_profile_record,PAR-CAT-022,covered,
+field,tax_profile_record: tax_rate,tax_profile_record,PAR-CAT-022,covered,
+field,timeframe: company_id,timeframe,PAR-CAT-029,covered,
+field,timeframe: created_by,timeframe,PAR-CAT-029,covered,
+field,timeframe: date_created,timeframe,PAR-CAT-029,covered,
+field,timeframe: date_modified,timeframe,PAR-CAT-029,covered,
+field,timeframe: modified_by,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_frequency,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_id,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_monthday_day,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_monthday_day_end,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_monthday_operator,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_monthday_operator_end,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_monthday_operator_value,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_monthday_operator_value_end,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_name,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_number,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_number_end,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_operator,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_operator_end,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_operator_value,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_operator_value_end,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_quarter_day,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_quarter_day_end,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_quarter_operator,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_quarter_operator_end,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_stock,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_type,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_value,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_value_end,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_weekday_day,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_weekday_day_end,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_weekday_operator,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_weekday_operator_end,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_year_day,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_year_day_end,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_year_operator,timeframe,PAR-CAT-029,covered,
+field,timeframe: timeframe_year_operator_end,timeframe,PAR-CAT-029,covered,
+field,timeframe_frequency: computed,timeframe_frequency,PAR-CAT-029,covered,
+field,timeframe_frequency: created_by,timeframe_frequency,PAR-CAT-029,covered,
+field,timeframe_frequency: date_created,timeframe_frequency,PAR-CAT-029,covered,
+field,timeframe_frequency: date_modified,timeframe_frequency,PAR-CAT-029,covered,
+field,timeframe_frequency: modified_by,timeframe_frequency,PAR-CAT-029,covered,
+field,timeframe_frequency: timeframe_frequency,timeframe_frequency,PAR-CAT-029,covered,
+field,timeframe_frequency: timeframe_id,timeframe_frequency,PAR-CAT-029,covered,
+field,upsell: place_order_upsells,upsell,PAR-CAT-019,covered,
+field,upsell_profile: created_by,upsell_profile,PAR-CAT-019,covered,
+field,upsell_profile: date_created,upsell_profile,PAR-CAT-019,covered,
+field,upsell_profile: date_modified,upsell_profile,PAR-CAT-019,covered,
+field,upsell_profile: modified_by,upsell_profile,PAR-CAT-019,covered,
+field,upsell_profile: upsell_profile_active,upsell_profile,PAR-CAT-019,covered,
+field,upsell_profile: upsell_profile_description,upsell_profile,PAR-CAT-019,covered,
+field,upsell_profile: upsell_profile_id,upsell_profile,PAR-CAT-019,covered,
+field,upsell_profile: upsell_profile_name,upsell_profile,PAR-CAT-019,covered,
+field,upsell_profile: upsell_profile_notes,upsell_profile,PAR-CAT-019,covered,
+field,upsell_profile_cycle: created_by,upsell_profile_cycle,PAR-CAT-019,covered,
+field,upsell_profile_cycle: date_created,upsell_profile_cycle,PAR-CAT-019,covered,
+field,upsell_profile_cycle: date_modified,upsell_profile_cycle,PAR-CAT-019,covered,
+field,upsell_profile_cycle: modified_by,upsell_profile_cycle,PAR-CAT-019,covered,
+field,upsell_profile_cycle: upsell_offer_id,upsell_profile_cycle,PAR-CAT-019,covered,
+field,upsell_profile_cycle: upsell_profile_cycle_active,upsell_profile_cycle,PAR-CAT-019,covered,
+field,upsell_profile_cycle: upsell_profile_cycle_id,upsell_profile_cycle,PAR-CAT-019,covered,
+field,upsell_profile_cycle: upsell_profile_cycle_weight,upsell_profile_cycle,PAR-CAT-019,covered,
+field,upsell_profile_cycle: upsell_profile_id,upsell_profile_cycle,PAR-CAT-019,covered,

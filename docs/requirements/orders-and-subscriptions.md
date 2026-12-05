@@ -176,6 +176,14 @@ Held (JB, 2026-12-05): none is answered until the whole review is done.
 - Given a 10.00 auto-apply credit and a 25.00 renewal, when it runs, then 15.00 is charged and the credit is used.
 **Covers:** PAR-ORD-057; DEF-063.
 
+### FR-ORD-018 Bulk actions
+**Business need:** staff act on many orders, subscriptions or customers at once without new risks.
+**The system must:** run a bulk action as the same API action per item, with the same checks, permissions and events, recording each item's result; offer no bulk hard delete (orders and customers are closed or erased, FR-CUS-005); move an order to another customer by copying its address and payment method reference, never reassigning a record other orders use.
+**Today:** bulk delete removes order rows (DEF-071) and customers (DEF-069) with no checks; bulk reactivate calls the function directly (to confirm); moving an order reassigns shared address and card records.
+**Acceptance:**
+- Given 50 subscriptions selected for bulk cancel, 3 of which cannot be cancelled, when it runs, then 47 are cancelled, 3 are refused with the single-action reason, and each has an event.
+**Covers:** PAR-ORD-058; DEF-069, 071.
+
 ## 5. Migration
 
 ### FR-ORD-017 Proof of parity and settings carried

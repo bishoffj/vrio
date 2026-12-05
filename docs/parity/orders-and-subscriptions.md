@@ -1,6 +1,6 @@
 # Parity matrix: orders and the subscription lifecycle beyond offers (on paper)
 
-**Status:** batches 1 to 5 drafted 2026-12-05; coverage complete (computed). 57 scenarios: 39 match, 11 intended change, 7 design gaps; 6 marked "to confirm". Verdicts not yet walked; decisions they raise are held until the whole review is done.
+**Status:** batches 1 to 5 drafted 2026-12-05; coverage complete (computed). 58 scenarios: 39 match, 11 intended change, 8 design gaps; 7 marked "to confirm" (PAR-ORD-058 added from the cross-checks). Verdicts not yet walked; decisions they raise are held until the whole review is done.
 **Old system read at:** `sublytics` `0a3a5a6db`. Every old result is re-read from code, not taken from earlier documents.
 **New design compared:** doc 04 (subscription lifecycle), doc 05 (catalogue and commercial model: invoices, ledger, credits), doc 11, and the offers and payments requirements (`docs/requirements/`).
 **Row shape:** as `offers-and-billing.md` (Given, When, Old, New, Verdict, Covers; verdict match, intended change or design gap; confidence read from code or to confirm). Rows are `PAR-ORD-NNN`.
@@ -431,6 +431,7 @@ A "transaction" in the old system is one charge attempt or money movement (sale,
 | PAR-ORD-055 | Claiming a gift card for a gift subscription | match | read from code (PAR-OFF-077) |
 | PAR-ORD-056 | The gift card ledger on orders | match | read from code |
 | PAR-ORD-057 | Customer balance: adding, approving, applying, expiring, editing and deleting credit | intended change | read from code |
+| PAR-ORD-058 | Bulk updates | design gap | read from code; to confirm (checks on bulk reactivate) |
 
 ### PAR-ORD-053 A gift card's balance and when it can be used
 - **Given** a gift card with a total, an expiry date and an active flag. **When** it is applied to a charge. **Then** it is refused if the code does not exist, it is inactive, its expiry date has passed, or its balance is less than the amount asked (`valid_gift_card` 6017 to 6046; `check_gc_balance`, `MY_Form_validation` 6683). The balance is the total less its uses plus its returns, worked out from the ledger each time (`Gift_card_m` 225 to 250). Spreading across lines is PAR-OFF-046; gift card products are PAR-OFF-076.
@@ -461,3 +462,9 @@ A "transaction" in the old system is one charge attempt or money movement (sale,
 - **New:** customer credit as ledger entries with approval (doc 05).
 - **Verdict:** intended change: keep request and approval by permission, auto-apply and expiry; an amount change or removal is a new entry with a reason, never an edit or delete of the old one (DEF-063).
 - **Covers:** customer_balance customer_id, email, first_name, last_name, balance; order_reward order_id, order_offer_id, order_reward_total; order_reward_complete order_reward_id; order_reward_edit order_reward_id, order_id, order_reward_total, order_reward_auto_apply, date_expire; order_reward_delete order_reward_id; DEF-063.
+
+### PAR-ORD-058 Bulk updates
+- **Given** a list of IDs chosen by staff with delete-level permission and a typed confirmation. **When** they run a bulk update (`Bulk_update.php`; added from the cross-checks, `docs/parity/cross-checks.md`). **Then** by type: (1) retry declined sales, queued and run by `Batch::check_bulk_update` with the single-sale check `sale_can_reprocess` (PAR-PAY-051); (2) cancel subscriptions, with `order_offer_can_cancel` (PAR-ORD-025); (3) reactivate subscriptions, calling `reactivate_order_offer` with no form check (*to confirm* whether the function checks inside); (4) delete orders: the order rows are deleted outright, 200 at most, leaving their subscriptions and charges (DEF-071); (5) reschedule waiting charges, with the single checks (PAR-ORD-047); (6) move waiting charges to another merchant account (PAR-PAY-052); (7) move orders to another customer, moving the order's billing and shipping address records and card with it even when the old customer's other orders use them; (8) merge customers (PAR-CUS-012); (9) delete customers, with no check for active subscriptions (DEF-069). Each item's result is recorded.
+- **New:** bulk actions call the same API actions as single ones, with the same checks, each item an event; no bulk hard delete; moving an order copies the address and card reference rather than reassigning a shared record.
+- **Verdict:** design gap.
+- **Covers:** bulk updates (cross-checks ledger: `bulk_update`, `bulk_update_record`).

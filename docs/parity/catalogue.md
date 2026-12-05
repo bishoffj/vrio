@@ -1,6 +1,6 @@
 # Parity matrix: the catalogue beyond the offer (on paper)
 
-**Status:** batches 1 (items, products and options) and 2 (discounts and promotions) drafted 2026-12-05.
+**Status:** batches 1 to 4 drafted 2026-12-05; coverage complete (computed). 30 scenarios: 18 match, 6 intended change, 6 design gaps; 3 marked "to confirm" (PAR-CAT-030 added from the cross-checks). Verdicts not yet walked; decisions held until the whole review is done.
 **Old system read at:** `sublytics` `0a3a5a6db`. Every old result is re-read from code.
 **New design compared:** doc 05 (catalogue and commercial model), doc 14 (offers), `docs/requirements/offers-and-billing.md`.
 **Row shape:** as `offers-and-billing.md`; rows are `PAR-CAT-NNN`. In Covers lines a field is written after its form's function name.
@@ -22,6 +22,8 @@
 
 **At batch 1 (2026-12-05):** fields 244 of 604; types 0 of 4.
 **At batch 2 (2026-12-05):** fields 324 of 604; types 4 of 4.
+**At batch 3 (2026-12-05):** fields 431 of 604; types 4 of 4.
+**At batch 4 (2026-12-05), complete:** fields 604 of 604; types 4 of 4.
 
 ## Batch 1: items, products and options
 
@@ -164,3 +166,101 @@ How discounts are applied to a charge is traced in offers and billing (PAR-OFF-0
 - **New:** FR-OFF-023, FR-OFF-024.
 - **Verdict:** match.
 - **Covers:** promotional_profile promotional_profile_id, promotional_profile_name, promotional_profile_description, promotional_profile_value_type_id, promotional_profile_value, promotional_profile_start, promotional_profile_end, promotional_profiles_offers, promotional_profile_active, promotional_profile_notes, created_by, modified_by, date_created, date_modified.
+
+## Batch 3: upsell, reward, tax and shipping profiles
+
+| ID | Scenario | Verdict | Confidence |
+|---|---|---|---|
+| PAR-CAT-019 | Upsell profiles | match | read from code (PAR-OFF-078) |
+| PAR-CAT-020 | Referral programmes: links, the referred customer's discount, tiers and rewards | design gap | read from code; to confirm (whether renewals and refunded orders count) |
+| PAR-CAT-021 | Reward claims and the actions behind them | match | read from the field definitions |
+| PAR-CAT-022 | Tax profiles: a rate per country and state | intended change | read from code (PAR-PAY-038) |
+| PAR-CAT-023 | Shipping profiles: price or weight tiers, countries, carrier | design gap | read from code (PAR-OFF-041, 042) |
+
+### PAR-CAT-019 Upsell profiles
+- **Given** an upsell profile: an ordered list of upsell offers, each active or not. **When** an offer using it is sold. **Then** its upsells are offered in that order (PAR-OFF-078); the screen shows the upsells placed with an order.
+- **New:** FR-OFF-050.
+- **Verdict:** match.
+- **Covers:** upsell place_order_upsells; upsell_profile upsell_profile_id, upsell_profile_name, upsell_profile_description, upsell_profile_active, upsell_profile_notes, created_by, modified_by, date_created, date_modified; upsell_profile_cycle upsell_profile_cycle_id, upsell_profile_id, upsell_profile_cycle_weight, upsell_offer_id, upsell_profile_cycle_active, created_by, modified_by, date_created, date_modified.
+
+### PAR-CAT-020 Referral programmes: links, the referred customer's discount, tiers and rewards
+- **Given** a referral reward profile (type "referral link") with a URL, offers and items it applies to, a discount for the referred customer, tiers with thresholds, notices, and "one per customer". **When** a referred customer buys and the referrer reaches a threshold. **Then** ?
+- **Old:** a referred checkout with the referrer's token gets the profile's discount (`RewardUtil::check_order_reward_profile_discount` 135, `apply_reward_profile_discount` 189). After every approved sale or capture on the order (`process` 4704 to 4710), `apply_order_reward_profile` (202 onward) records an action for the referrer when the token belongs to another customer, the referred customer has no other order with that token, and the order holds a qualifying offer and item; the referrer gets a progress notice. When the referrer's unclaimed actions reach the next tier's threshold, a claim is created (`check_reward_claim`); claiming gives the tier's reward: a free order of an offer, item or variation, a discount code, or a free shipment (`claim_reward` 522 onward). After the last tier the programme starts again unless "one per customer". Staff can send a referral invitation by email (`send_referral` 684). *To confirm:* whether renewals add actions, and whether a refunded or charged-back referred order removes one.
+- **New:** rewards to balance are in offers (FR-OFF-047); referral programmes are not mentioned in docs 04, 05 or 10.
+- **Verdict:** design gap: where referral programmes live (Vrio Billing, Webdra or rETL) is not decided. If in Billing: an action is earned once per referred customer's first approved order, reversed on refund or chargeback within a stated window, and every reward is a ledger entry or an order with a reason.
+- **Covers:** reward_profile reward_profile_id, reward_profile_name, reward_profile_type_id, reward_profile_url, reward_profile_responder_id, reward_profile_progress_responder_id, reward_profile_discount_id, reward_profiles_offers, reward_profiles_items, reward_profile_one_per_customer, reward_profile_active, reward_profile_notes, created_by, modified_by, date_created, date_modified; reward_profile_cycle reward_profile_cycle_id, reward_profile_id, reward_profile_cycle_threshold, reward_profile_cycle_type_id, reward_profile_cycle_responder_id, reward_offer_id, item_id, items_option_variation_id, reward_discount_id, reward_profile_cycle_active, created_by, modified_by, date_created, date_modified; reward_profile_referral campaign_id, reward_profile_customer_token_id, name, email.
+
+### PAR-CAT-021 Reward claims and the actions behind them
+- **Given** a referrer. **When** actions and claims build up. **Then** each action (who, email, type, status, completion, claim it went to) and each claim (subscription, reward type, claimed or not, when) is listed.
+- **New:** records of the programme, wherever it lives (PAR-CAT-020).
+- **Verdict:** match.
+- **Covers:** reward_profile_action reward_profile_action_id, date_created, reward_profile_action_name, reward_profile_action_email, reward_profile_action_type, reward_profile_action_status, date_complete, reward_profile_claim_id; reward_profile_claim reward_profile_claim_id, order_offer_id, reward_profile_cycle_type_id, reward_profile_cycle_type_name, date_created, claimed, date_claimed.
+
+### PAR-CAT-022 Tax profiles: a rate per country and state
+- **Given** a campaign with a tax profile listing rates by country and state. **When** tax is worked out. **Then** the rate for the shipping state is used, but only after a caller-supplied amount, an outside tax connection and a merchant account rate (`calculate_tax` 12337 to 12395; PAR-ORD-007, PAR-PAY-038).
+- **New:** tax is part of the price calculation, by what is sold, to whom and where (FR-PAY-024).
+- **Verdict:** intended change: rates by region stay as data; precedence becomes: tax service, else rate tables; never the merchant account.
+- **Covers:** tax_profile tax_profile_id, tax_profile_name, tax_profile_active, tax_profile_notes, created_by, modified_by, date_created, date_modified; tax_profile_record tax_profile_record_id, tax_profile_id, country_code, state_code, tax_rate, created_by, modified_by, date_created, date_modified.
+
+### PAR-CAT-023 Shipping profiles: price or weight tiers, countries, carrier
+- **Given** a shipping profile with a carrier, code, countries, an optional fulfilment connection, and tiers by order total or by weight (minimum, range, price). **When** shipping is priced. **Then** ?
+- **Old:** an outside connection on the profile, or a branch written for the tenant `shakerspoon.sublytics`, can price it first (`calculate_custom_shipping` 6494 onward, tenant branch at 6692; DEF-058); otherwise the price tier for the order total and the weight tier for the order weight (ounces divided by 16) are looked up, and the price tier wins if both match (`calculate_shipping` 6771 to 6830). A caller may post `order_shipping`, which replaces the tier's price. If no tier matches, shipping is 0.00 with "No Range Found" (6817 to 6822), so an order outside the configured ranges ships free (DEF-065). Renewals use PAR-OFF-041, 042.
+- **New:** one shipping-rate table (FR-OFF-030).
+- **Verdict:** design gap: no tier is an error, not free shipping; a caller-supplied shipping price needs the same permission as supplied tax (PAR-ORD-007).
+- **Covers:** shipping_profile shipping_profile_id, shipping_profile_name, shipping_profile_code, carrier_id, connection_id, shipping_profile_countries, shipping_profile_active, shipping_profile_notes, created_by, modified_by, date_created, date_modified; shipping_profile_config shipping_profile_config_id, shipping_profile_id, shipping_profile_config_type_id, shipping_profile_config_min, shipping_profile_config_range, shipping_profile_config_price, created_by, modified_by, date_created, date_modified; DEF-058, DEF-065.
+
+## Batch 4: offer setup screens and date rules
+
+The offer, offer edit and offer cycle forms are counted in offers and billing; these are the other screens that set the same things, and the date-rule records the steps point to.
+
+| ID | Scenario | Verdict | Confidence |
+|---|---|---|---|
+| PAR-CAT-024 | Creating an offer with the wizard | match | read from the field definitions (PAR-OFF-089) |
+| PAR-CAT-025 | Item-specific and variation prices on an offer | match | read from the field definitions (PAR-OFF-031, 032) |
+| PAR-CAT-026 | The offers a subscription may be swapped to | match | read from the field definitions (PAR-OFF-052) |
+| PAR-CAT-027 | Upsell settings and store content on an offer | match | read from the field definitions (PAR-OFF-078, 079) |
+| PAR-CAT-028 | Offer categories | match | read from the field definitions |
+| PAR-CAT-029 | Date rules: named rules for charge, shipping and reporting dates | match | read from code (PAR-OFF-017 to 026, 082) |
+| PAR-CAT-030 | Deleting items and item categories | design gap | read from code; to confirm (renewals of a deleted item) |
+
+### PAR-CAT-024 Creating an offer with the wizard
+- **Given** the offer wizard (one-time, quick recurring or advanced setup). **When** staff create an offer. **Then** the same settings as the offer and step forms are set in one pass (product type, item, price, frequency, shipping, cutoffs, prepaid shipments, rewards, gift card amount, notices, dunning, return profile, gifting, one per customer or card, pause, skip, frequency change, upsells, price floor, trigger, postbacks), with a 12-month preview; each setting behaves as its offers and billing row (quick setup PAR-OFF-089).
+- **New:** quick setup and the preview (FR-OFF-056; the merchant simulation).
+- **Verdict:** match.
+- **Covers:** offer_add_wizard wizard_type, offer_active, offer_cycle_product_type_id, product_id, item_id, offer_cycle_reward_type_id, offer_cycle_reward_flat_rate, offer_cycle_reward_percentage, offer_cycle_reward_expiration, offer_cycle_gift_card_total, offer_cycle_gift_card_expiration, offer_name, offer_title, offer_description, connection_id, offer_code, offer_image_file, offer_image, offer_type_id, one_time_offer_price, recurring_quick_setup, recurring_offer_price, charge_timeframe_id, timeframe_frequency, charge_ship_cutoff, shipping_cutoff_timeframe_next, offer_cycle_multiple_shipments, offer_cycle_multiple_shipments_count, shipping_timeframe_id, fulfillment_delay, preview_offer_result, recurring_advanced_setup, advanced_offer, campaign_id, offer_terms, dunning_id, responder_id, refund_responder_id, void_responder_id, cancel_responder_id, reactivate_responder_id, pause_responder_id, unpause_responder_id, expired_responder_id, expired_reminder_responder_id, shipped_responder_id, rma_responder_id, return_responder_id, decline_responder_id, offer_cycle_shipping_price, return_profile_id, offer_giftable, gift_responder_id, offer_one_per_customer, offer_one_per_customer_period, offer_one_per_card, offer_global, offer_cycle_skippable, offer_pause, offer_add_shipment, offer_frequency_editable, offers_timeframes, quantity_discount_id, offer_cycle_price_minimum, offer_cycle_trigger_type_id, transaction_postback_url, offer_cancel_postback_url, offer_reactivate_postback_url, offer_upsell, offer_upsell_global, offer_upsell_quantity_discount_id, offer_upsell_title, offer_upsell_description, offer_upsell_image_file, offer_upsell_image, upsell_profile_id, offers_upsells, post_upsell_profile_id, offers_post_upsells, recurring_upsell_profile_id, offers_recurring_upsells.
+
+### PAR-CAT-025 Item-specific and variation prices on an offer
+- **Given** an offer selling several items, each with its own price, and variations with their own prices on that offer. **When** an item or variation is chosen. **Then** the offer's price for it applies (PAR-OFF-031, 032); the item wizard sets an item's price on an offer and its campaigns.
+- **New:** prices as scoped rows (FR-OFF-022; data rules M1 to M7).
+- **Verdict:** match.
+- **Covers:** offer_item offer_item_id, offer_id, item_id, item_name, offer_item_price, offers_items_variations_price, created_by, modified_by, date_created, date_modified; offer_item_wizard offer_id, offer_item_price, campaigns, item_id.
+
+### PAR-CAT-026 The offers a subscription may be swapped to
+- **Given** an offer with swap targets, each with a type and description. **When** a customer or staff swap. **Then** only those targets are offered (PAR-OFF-052; decision D9 held).
+- **New:** FR-OFF-033.
+- **Verdict:** match.
+- **Covers:** offer_swap offer_swap_id, offer_id, swap_offer_id, swap_offer_type_id, swap_offer_description, created_by, modified_by, date_created, date_modified.
+
+### PAR-CAT-027 Upsell settings and store content on an offer
+- **Given** an offer marked as an upsell (global or not, title, description, image, quantity discount, priced from its parent) with in-cart, post-purchase and recurring upsell profiles, and store content (HTML body, URL, terms). **When** sold. **Then** as PAR-OFF-078, 079; the content is shown by the store (decision D18 held).
+- **New:** FR-OFF-050, FR-OFF-057.
+- **Verdict:** match.
+- **Covers:** offer_upsell offer_id, offer_upsell, offer_upsell_global, offer_upsell_quantity_discount_id, offer_upsell_title, offer_upsell_description, offer_upsell_image_img, offer_upsell_image_file, offer_upsell_image, offer_upsell_parent_price, upsell_profile_id, offers_upsells, post_upsell_profile_id, offers_post_upsells, recurring_upsell_profile_id, offers_recurring_upsells, offer_body_html, offer_url, offer_terms.
+
+### PAR-CAT-028 Offer categories
+- **Given** offer categories. **When** offers are filed under them. **Then** they group offers in lists, reports and stores.
+- **New:** labels on catalogue records.
+- **Verdict:** match.
+- **Covers:** offer_category offer_category_id, offer_category_name, offer_category_notes, created_by, modified_by, date_created, date_modified.
+
+### PAR-CAT-029 Date rules: named rules for charge, shipping and reporting dates
+- **Given** a date rule: a name, a start expression (a number of days, weeks or months, or a day of the week, month, quarter or year with an operator such as "first", "last" or "next") and an optional end expression, marked as a frequency or not, and "stock" rules shipped with the platform for every tenant (`libraries/customization/timeframe/`). **When** a step, dunning step, cap, cutoff or report uses it. **Then** dates are worked out by `set_timeframe` as traced in PAR-OFF-017 to 026 (with DEF-014 on month ends); frequencies are the rules offered to customers (PAR-OFF-082); the same rules define report periods.
+- **New:** one date-rule component with a preview (FR-OFF-011).
+- **Verdict:** match.
+- **Covers:** timeframe timeframe_id, company_id, timeframe_name, timeframe_type, timeframe_value, timeframe_operator, timeframe_number, timeframe_operator_value, timeframe_weekday_day, timeframe_weekday_operator, timeframe_monthday_day, timeframe_monthday_operator, timeframe_monthday_operator_value, timeframe_quarter_day, timeframe_quarter_operator, timeframe_year_day, timeframe_year_operator, timeframe_value_end, timeframe_operator_end, timeframe_number_end, timeframe_operator_value_end, timeframe_weekday_day_end, timeframe_weekday_operator_end, timeframe_monthday_day_end, timeframe_monthday_operator_end, timeframe_monthday_operator_value_end, timeframe_quarter_day_end, timeframe_quarter_operator_end, timeframe_year_day_end, timeframe_year_operator_end, timeframe_stock, timeframe_frequency, created_by, modified_by, date_created, date_modified; timeframe_frequency timeframe_id, timeframe_frequency, computed, created_by, modified_by, date_created, date_modified.
+
+### PAR-CAT-030 Deleting items and item categories
+- **Given** an item used by offer steps, subscriptions, charges and shipments, or an item category. **When** staff delete it (`Item::doDelete`, `Item_category::doDelete`; API `item/doDelete`, `item_category/doDelete`, which validate no form; added from the cross-checks). **Then** the row is deleted outright with no check of what uses it, and the item's image is removed from storage (`Item_m::delete`, `Item_category_m::delete`). Offer steps and charges join items optionally (`Offer_m` 271, `Transaction_m` 86), so renewals keep running with no item details: DEF-076 (*to confirm* what the renewal and its shipment then carry). Items in a deleted category keep its ID.
+- **New:** an item in use is retired, not deleted (as offers, PAR-OFF-083); deleting is refused while anything uses it.
+- **Verdict:** design gap.
+- **Covers:** deleting items (cross-checks ledger: API endpoints).

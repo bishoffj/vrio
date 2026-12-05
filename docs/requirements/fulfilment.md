@@ -1,0 +1,82 @@
+# Requirements: fulfilment release
+
+**Status:** draft 1, 2026-12-05. From `docs/parity/fulfilment.md` (16 scenarios) and the fulfilment rows of offers and billing (PAR-OFF-055, 060 to 067). Decisions held until the whole review is done.
+**Scope:** the shipment record, releasing goods from a charge, routing to a fulfilment connection, posting, tracking, delivery, changes before release, cancel, reship and returns. Each 3PL and carrier integration is rETL's (doc 10); this document states what Vrio Billing asks of it and records.
+**For:** Vrio's AI framework. Business and functional requirements only.
+
+## Decisions for JB
+
+| # | Question | Today | Proposed | What the choice changes | Entries |
+|---|---|---|---|---|---|
+| F1 | Grouping shipments to one address | shipments due up to 6 hours later are posted with the first, so some go out early; one tenant has its own rule | group only shipments already due when posting; the window is a tenant setting | whether goods can leave before their date | FR-FUL-003 |
+| F2 | Staff setting a status, tracking or date directly | allowed, with no event or notice | removed; staff use the actions, plus a "correct shipment" action with a reason that raises an event | whether downstream systems and customers hear of every change | FR-FUL-001 |
+| F3 | Which pool sends fulfilment and shipped notices | the marketing pool | transactional | whether customers who left marketing still get shipping updates | FR-FUL-004 |
+| F4 | Staff skip ignoring the step's "skippable" setting | allowed | allowed as a recorded override | whether staff can skip what customers cannot | FR-FUL-005 |
+
+## FR-FUL-001 One shipment state machine with its history
+**Business need:** merchants, support and other systems must know where every shipment is, and every change must be told once.
+**The system must:** hold each shipment's state (pending release, released, shipped, delivered, cancelled, skipped, error, held for address, returned) and change it only through the actions in this document, each recording who, when and why and raising one event; keep the dates of each transition as history; correct a shipment only through a "correct shipment" action with a reason (proposed F2).
+**Today:** ten statuses, jobs select by dates; "Bad Address" is never set; staff can set status, tracking and dates with no event or notice (PAR-FUL-015).
+**Acceptance:**
+- Given a shipment marked shipped by staff, when it is saved, then a shipped event is raised and the shipped notice rule runs.
+**Covers:** PAR-FUL-001, 015.
+
+## FR-FUL-002 Release from a charge, and routing
+**Business need:** goods go out only for what has been paid for, from the right warehouse.
+**The system must:** create shipments from a charge by the release rule (FR-OFF on release: product type, prepaid count and interval, delay, quantity, item); choose the fulfilment connection by the tenant's routing table (country and region, then country, then the step's default), ignoring inactive tables; record the route chosen and why.
+**Today:** as stated (PAR-OFF-060 to 064; campaign router).
+**Acceptance:**
+- Given a router with a record for US and one for US-CA, when a California customer is charged, then the US-CA connection is chosen.
+**Covers:** PAR-FUL-002, 003.
+
+## FR-FUL-003 Posting through rETL
+**Business need:** released shipments reach the warehouse once, combined where it saves cost, never early.
+**The system must:** post a shipment only when it is due and its charge is complete, not declined and not skipped; group shipments to the same address only within the tenant's window and only when already due (proposed F1); send the corrected address when one exists; record the fulfilment id or the failure reason from rETL; let staff mark an error and repost; keep request and response logs in rETL with retention, not on the shipment.
+**Today:** grouping reaches 6 hours ahead; one tenant has its own grouping rule (DEF-058); full request and response texts stored on the shipment.
+**Acceptance:**
+- Given two shipments to one address due at 09:00 and 13:00, when posting runs at 09:05, then only the 09:00 shipment is posted.
+**Covers:** PAR-FUL-004, 011; DEF-058.
+
+## FR-FUL-004 Tracking, shipped and delivered
+**Business need:** customers and merchants know when goods ship and arrive.
+**The system must:** accept tracking and delivery from rETL or staff; validate the tracking number; apply it to grouped shipments unless staff choose otherwise; raise shipped and delivered events; send the shipped notice by the most specific rule through the transactional pool (proposed F3); record scan and delivery dates and the 3PL's backorder, allocation and cutoff detail as events; compute transit days in reporting with a tenant calendar.
+**Today:** as stated, except notices go through the marketing pool; business transit days are wrong (DEF-068); backorder, allocation and cutoff dates are written by something outside the repository (PAR-FUL-016, to confirm); capture on shipment on 4 hosts (DEF-058).
+**Acceptance:**
+- Given a customer who unsubscribed from marketing, when their order ships, then they get the shipped notice.
+**Covers:** PAR-FUL-005, 006, 016; DEF-058, 068.
+
+## FR-FUL-005 Changes before release
+**Business need:** staff and customers can fix or adjust a shipment until it leaves.
+**The system must:** while a shipment is not released, allow: changing the address (and after release, a request to the 3PL through rETL with its answer recorded); moving the date, posting now, or charging now and posting; skip and unskip (skipping the charge when it has not happened, moving later prepaid shipments; staff override of the step's skippable setting recorded, proposed F4); adding, changing, removing or swapping items from the step's allowed list. A refund for a removed item is that item's share through the refund rules, and the change and the refund succeed or fail together.
+**Today:** after release only an event is raised for an address change (PAR-FUL-007, to confirm); swaps take any item at no price change; removing an item with refund refunds the whole charge, and deletes the item even if the refund fails (DEF-067).
+**Acceptance:**
+- Given a charge of 60.00 for three items, when staff remove one item worth 20.00 with refund, then 20.00 is refunded and the item is removed only if the refund succeeds.
+**Covers:** PAR-FUL-007, 008, 009, 012; PAR-OFF-065; DEF-067.
+
+## FR-FUL-006 Cancelling a shipment
+**Business need:** a shipment no longer wanted is stopped wherever it is.
+**The system must:** cancel an unreleased shipment at once; for a released one, ask the 3PL through rETL and cancel only on its confirmation, recording the answer; re-post the rest of a group without it; raise the cancelled event; leave refunds to the refund action.
+**Today:** as stated; 37 connection libraries can cancel.
+**Acceptance:**
+- Given a released shipment whose 3PL refuses the cancel, when staff cancel it, then it stays released and the refusal is shown.
+**Covers:** PAR-FUL-010.
+
+## FR-FUL-007 Reships and free shipments
+**Business need:** replace lost or damaged goods, or add a free shipment, without charging.
+**The system must:** create a linked shipment with a reason, items and quantities (or another item), a shipping profile and a short edit window; against the original charge at no charge; raise an event.
+**Today:** as stated (PAR-OFF-055 for free shipments).
+**Acceptance:**
+- Given a shipped order, when staff reship one item with reason "damaged", then a new shipment linked to the first is released after the edit window with no charge.
+**Covers:** PAR-FUL-013; PAR-OFF-055.
+
+## FR-FUL-008 Returns
+**Business need:** returns are authorised, received and settled by the offer's policy.
+**The system must:** issue an RMA (with an optional label request through rETL and an optional cancel); record a return once with quantities per item; send return notices; settle by the returns policy (trial, window, RMA or not, refund percentage or cancel, the partial-return rule).
+**Today:** as stated (PAR-OFF-066, 067; partial returns DEF-036); labels only through the two ShipStation connections.
+**Acceptance:**
+- Given an RMA issued with a 30-day window and 80% refund, when the package is received on day 10, then 80% of the charge is refunded once.
+**Covers:** PAR-FUL-014; PAR-OFF-066, 067; DEF-036.
+
+## FR-FUL-009 Migration
+As FR-OFF-059 for these scenarios; open shipments carried in their state with their fulfilment ids; history carried as transitions; routing tables and return profiles carried per tenant.
+**Covers:** all rows of the fulfilment matrix.

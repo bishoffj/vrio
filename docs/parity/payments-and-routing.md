@@ -1,6 +1,6 @@
 # Parity matrix: payments and routing (on paper)
 
-**Status:** batches 1 to 8 drafted 2026-12-05; coverage complete (computed). 59 scenarios: 28 match, 16 intended change, 15 design gaps; 13 marked "to confirm". Verdicts not yet walked; decisions they raise are held with D1 to D18 until the whole review is done (`docs/decisions.md`).
+**Status:** batches 1 to 8 drafted 2026-12-05; coverage complete (computed). 60 scenarios: 29 match, 16 intended change, 15 design gaps; 13 marked "to confirm" (PAR-PAY-060 added from the cross-checks). Verdicts not yet walked; decisions they raise are held with D1 to D18 until the whole review is done (`docs/decisions.md`).
 **Old system read at:** `sublytics` `0a3a5a6db`. Every old result below was re-read from code, not taken from doc 02 or doc 14.
 **New design compared:** `docs/plan/02-payment-orchestration.md` §4 (target design: `route`, `classify`, `next`, counters and health), doc 14 §2.6 "In the new model", doc 11.
 **Machine-readable copy:** `payments-and-routing.csv` from `tools/parity_matrix_csv.py payments-and-routing`, then `payments-and-routing-coverage.csv` from `tools/parity_coverage_payments.py`. Both run from the repository root after each batch.
@@ -537,6 +537,7 @@ The library methods are in `Sublyticsbilling.php`; the screens and API methods i
 | PAR-PAY-057 | Dunning profile settings also traced in offers and billing | match | read from code |
 | PAR-PAY-058 | Route currency | match | read from code |
 | PAR-PAY-059 | Names, notes, identifiers and audit fields on payment records | match | read from the field definitions |
+| PAR-PAY-060 | Testing a route | match | read from code |
 
 ### PAR-PAY-057 Dunning profile settings also traced in offers and billing
 - **Given** a dunning profile's name, "sticky" recovery discount and "original attempt date" setting. **When** a declined renewal recovers. **Then** the next date and the discount follow PAR-OFF-022 and PAR-OFF-039 (re-read there; decision D7 held). The profile and step identifiers link steps to profiles and profiles to offers (`dunning_id` on the offer).
@@ -555,3 +556,9 @@ The library methods are in `Sublyticsbilling.php`; the screens and API methods i
 - **New:** every record carries its tenant and audit trail; history is only added to (repository rules 5 and 10; decisions 2026-12-03).
 - **Verdict:** match.
 - **Covers:** merchant `created_by`, `modified_by`, `date_created`, `date_modified`; route `created_by`, `modified_by`, `date_created`, `date_modified`; route merchant `route_id`, `route_merchant_id`, `created_by`, `modified_by`, `date_created`, `date_modified`; merchant group `merchant_group_id`, `merchant_group_notes`, `created_by`, `modified_by`, `date_created`, `date_modified`; dunning profile `created_by`, `modified_by`, `date_created`, `date_modified`; dunning step `created_by`, `modified_by`, `date_created`, `date_modified`; BIN profile `created_by`, `modified_by`, `date_created`, `date_modified`; BIN profile entry `created_by`, `modified_by`, `date_created`, `date_modified`; order 3DS record `date_created`.
+
+### PAR-PAY-060 Testing a route
+- **Given** a route. **When** staff test it with a payment method, card type, BIN, customer, items and a count (`Route::doTest` 891; added from the cross-checks). **Then** the route pipeline is run in test mode (`Routing::route_merchants` with the test flag) and the merchants it would choose are shown, without charging.
+- **New:** a routing simulator on the same rules, showing each rule's effect (doc 02).
+- **Verdict:** match.
+- **Covers:** routing simulator (cross-checks ledger: `route_test`).

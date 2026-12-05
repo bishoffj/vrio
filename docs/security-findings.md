@@ -119,7 +119,7 @@ For contrast, `Bulk_update::doReprocess` and `doChangeMerchant` do call `permiss
 
 **Rebuild rule:** no API response ever carries a payment credential; credentials live with the payment provider (Vrio Vault), and Vrio Billing holds references only. Numbered slots with per-provider meaning are not carried into the new model.
 
-**Relay:** held under the 2026-12-05 decision; raised with JB the same day because it may expose live credentials now.
+**Relay:** relayed by JB to the Vrio team 2026-12-05 (afternoon), as an exception to the hold (`docs/decisions.md`), with the checks asked for: which tenants have Gr4vy, Payarc or Revolv3 merchant accounts on a route, who can call `route/getMerchant`, its API logs, and credential rotation where exposed. Open: their answer.
 
 ## 6. Processor portal passwords stored in plain text and included in merchant exports (found 2026-12-05)
 
@@ -132,6 +132,42 @@ For contrast, `Bulk_update::doReprocess` and `doChangeMerchant` do call `permiss
 **Rebuild rule:** Vrio Billing stores no third-party portal logins (PAR-PAY-040).
 
 **Relay:** held under the 2026-12-05 decision.
+
+## 7. Links in notices carry unsigned, guessable IDs (found 2026-12-05; provisional, to confirm)
+
+**Severity, provisional:** unknown until the receiving application is read; high if it acts on the ID alone.
+
+**What was read:** notice merge tags build consent, cancel and opt-out links as `/main/c?t=`, `/main/ca?o=` and `/main/optout?o=` followed by the charge or subscription ID in base64, with no signature or expiry (`Sublyticsbilling.php` 11445 to 11451). No handler for these paths exists in `sublytics`; another application serves them.
+
+**To confirm:** which application serves `/main/c`, `/main/ca` and `/main/optout`, and whether it checks anything beyond the decoded ID. If not, anyone could consent to a renewal, cancel a subscription or opt someone out by changing the number.
+
+**Rebuild rule:** a link that acts for a customer carries a signed, expiring token bound to that customer and action (PAR-NOT-004).
+
+**Relay:** held under the 2026-12-05 decision; a question for the Drew session.
+
+## 8. Legacy local passwords kept as salted SHA-1 (found 2026-12-05; provisional, to confirm)
+
+**Severity, provisional:** medium if many rows remain; low if few.
+
+**What was read:** `config/ion_auth.php` 69 sets `hash_method` to `sha1`; `Ion_auth_model::hash_password` (309) stores `salt + sha1(salt + password)` for staff and customer users created with a local password (824). Sign-in goes to Cognito, or Stytch when a campaign names it; the local hash is used only to move a user to Cognito on their next successful sign-in (1043 onward). Rows never migrated keep a fast, unstretched hash, which is crackable if the users table leaks.
+
+**To confirm:** whether `Cognito::$migrateUser` is on, and how many users still hold a local password hash.
+
+**Rebuild rule:** no local passwords; sign-in only through the identity provider (PAR-CUS-010). Remaining local hashes are cleared at migration.
+
+**Relay:** held under the 2026-12-05 decision; a question for the Drew session.
+
+## 9. Report index hints are written into SQL as posted (found 2026-12-05; provisional, to confirm)
+
+**Severity, provisional:** high if confirmed: a user with rights to edit their own reports could run SQL of their choosing in the tenant database, reaching data their role does not show (users, gateway settings with finding 6's passwords).
+
+**What was read:** `Report::pin_structural_fields` (added 2026-10-20) pins a report's model, tables, where clause and date filters to the stored values on add and edit, with a comment that these are "used by the query builder as code". `report_force_index` and `report_ignore_index` are in the same form as hidden, editable, non-admin fields (`Fields.php`), are not pinned, pass through `get_post` (which strips markup, not SQL), and are concatenated into the query as `FORCE INDEX(...)` / `IGNORE INDEX(...)` (`Rep_m::check_index` 2470 to 2473). Who may edit: administrators, and creators of non-stock reports with edit rights (`Permission::check_stock` 483 to 502).
+
+**To confirm:** on a copy, that a posted index hint is saved and reaches the query; whether newer code pins these two fields as well.
+
+**Rebuild rule:** no SQL in data (PAR-REP-002; doc 06 §2 item 3).
+
+**Relay:** held under the 2026-12-05 decision; a question for the Drew session. If JB judges it urgent, it is a one-line addition to Vrio's own fix (pin the two index fields).
 
 ## Defects found alongside (not security findings)
 

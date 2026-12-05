@@ -343,6 +343,14 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 - Given the email service is down, when a renewal is approved, then the charge and next date are recorded and the notice is sent when the service returns.
 **Covers:** PAR-PAY-055.
 
+### FR-PAY-033 Routing simulator
+**Business need:** merchants check a route before sending money through it.
+**The system must:** run the routing rules in test mode for a given payment method, card type, BIN, customer, items and count, and show the merchants chosen and the rule behind each choice, without charging or moving counters.
+**Today:** route test shows the merchants chosen.
+**Acceptance:**
+- Given a route with a BIN block on 411111, when it is tested with BIN 411111, then the blocked merchant is shown as excluded with the BIN rule as the reason.
+**Covers:** PAR-PAY-060.
+
 ## 7. Migration
 
 ### FR-PAY-031 Proof of parity before any merchant moves

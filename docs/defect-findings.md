@@ -73,13 +73,25 @@ All read from `sublytics` `0a3a5a6db` unless stated. Nothing here was exercised 
 | DEF-055 | Timeframe goal routing divides by zero when a merchant's goal is 0 | setting breaks the engine | merchant setting | to confirm | to confirm | Drew session | PAR-PAY-023 |
 | DEF-056 | A gateway error is saved as a decline, and most libraries send no stable idempotency key | setting breaks the engine | integration or gateway | wrong money (possible double charge); billing stops wrongly | to confirm | held: verify first | PAR-PAY-025 |
 | DEF-057 | Tax depends on which merchant account routing picks | wrong calculation | merchant setting | wrong money | read from code | held: verify first | PAR-PAY-038 |
-| DEF-058 | Sales, renewal and capture rules written into the code for named tenants | inconsistent by provider or host | merchant setting | wrong record or status | read from code | Drew session | PAR-PAY-046, PAR-PAY-050 |
+| DEF-058 | Sales, renewal and capture rules written into the code for named tenants | inconsistent by provider or host | merchant setting | wrong record or status | read from code | Drew session | PAR-PAY-046, PAR-PAY-050, PAR-CAT-023 |
 | DEF-059 | Staff retry of a declined subscription charge skips every pre-charge check and takes any merchant ID | action undone | staff action | wrong money | read from code | held: verify first | PAR-PAY-051 |
 | DEF-060 | Refund parts (price, discount, shipping, tax) rounded separately can differ from the refund | wrong calculation | staff action | wrong record or status | read from code | Drew session | PAR-PAY-048 |
 | DEF-061 | Charge responses hide gateway details from unpermitted API users only on four hosts | inconsistent by provider or host | integration or gateway | wrong record (exposure of gateway details) | read from code | Drew session | PAR-ORD-012 |
 | DEF-062 | Archiving a subscription stops its renewals; unarchiving charges the missed one at once | setting does not do what it says | staff action | billing stops wrongly | read from code | Drew session | PAR-ORD-034 |
 | DEF-063 | Gift cards and store credit can be edited or deleted after use, changing balances with no history | action undone | staff action | wrong money | read from code | held: verify first | PAR-ORD-054, PAR-ORD-057 |
 | DEF-064 | "Restrict quantities to the tiers" on a quantity discount is enforced only by the hosted cart | setting does not do what it says | integration or gateway | wrong money | read from code | Drew session | PAR-CAT-017 |
+| DEF-065 | An order outside every shipping tier ships free | setting does not do what it says | merchant setting | wrong money | read from code | held: verify first | PAR-CAT-023 |
+| DEF-066 | Abandoned-checkout emails and texts go to customers who did not opt in to marketing | setting does not do what it says | timer | nothing visible (consent risk) | read from code; to confirm (provider suppression) | held: verify first | PAR-NOT-005 |
+| DEF-067 | Deleting a shipment item "with refund" refunds the whole charge, and deletes the item even when the refund fails | action undone | staff action | wrong money | read from code; to confirm (refund on a partly refunded charge) | held: verify first | PAR-FUL-012 |
+| DEF-068 | Business transit days subtract Sundays only and a fixed list of 2021 holidays | wrong calculation | timer | wrong record or status | read from code | held: verify first | PAR-FUL-006 |
+| DEF-069 | Deleting a customer leaves their subscriptions renewing with no customer record | setting breaks the engine | staff action | billing continues or stops wrongly | read from code | held: verify first | PAR-CUS-005 |
+| DEF-070 | An order placed with an existing customer's email overwrites their profile, opt-in and attribution, with no sign-in | action undone | customer action | wrong record or status | read from code | held: verify first | PAR-CUS-001 |
+| DEF-071 | Bulk delete of orders removes the order rows and leaves their subscriptions and charges behind | setting breaks the engine | staff action | billing continues or stops wrongly | read from code; to confirm (what renewals of the orphaned subscriptions do) | held: verify first | PAR-ORD-058 |
+| DEF-072 | "Always Store Discount" also lets discount codes work on offers and items they are not set for | setting does not do what it says | merchant setting | wrong money | read from code; to confirm (no later check refuses the code) | held: verify first | PAR-TEN-002 |
+| DEF-073 | Two tenant settings are read by nothing ("Campaign Tracking Pixel Percentage", "Status") | silent dead setup | merchant setting | nothing visible | read from code | held: verify first | PAR-TEN-007 |
+| DEF-074 | A batch job that stops part way leaves its lock set, and the job (renewals included) does not run again until staff clear it | setting breaks the engine | timer | billing continues or stops wrongly | read from code; to confirm (operations runbook) | held: verify first | PAR-TEN-008 |
+| DEF-075 | The inactive-card clean-up job reports cards deleted but deletes nothing | setting does not do what it says | timer | nothing visible (card data kept longer than stated) | read from code | held: verify first | cross-checks (batch jobs) |
+| DEF-076 | Deleting an item removes it outright, while offer steps, subscriptions and charges still use it | setting breaks the engine | staff action | wrong record or status | read from code; to confirm (what renewals and shipments then carry) | held: verify first | PAR-CAT-030 |
 
 ## DEF-001 Staff "final" lost when that charge declines and recovers
 - **Old:** staff mark a waiting charge final (`Transaction::doMarkFinal`, `controllers/Transaction.php` 2255), which sets the flag on that charge only. If it declines, the retry is created with the step's final flag (`Sublyticsbilling::_transaction_id` 4033); the line that carried the charge's own flag forward is commented out (4032). A recovered retry is therefore not final, and billing continues to the next step.
@@ -338,8 +350,9 @@ All read from `sublytics` `0a3a5a6db` unless stated. Nothing here was exercised 
 - **Paste-ready draft (held until verified):** "Found in code review of sublytics 0a3a5a6db, not tested live: the tax calculation in Sublyticsbilling (around lines 12345 to 12395) applies the merchant account's merchant_tax whenever the shipping state matches merchant_state, before the campaign tax profile. Tax on the same order therefore depends on which merchant account routing selects, including on reattempts and renewals moved to another merchant."
 
 ## DEF-058 Sales, renewal and capture rules written into the code for named tenants
-- **Old:** `Sublyticsbilling::check_invalid_state` (1016 to 1066) holds 12 lists of US states and about 120 item IDs, applied only on hosts `hemper` and `demo` (1073); `MY_Form_validation::transaction_can_process` holds a "test rule" that stops a renewal before the previous charge or shipment date plus an offset, applied only on hosts `local`, `shakerspoon`, `demo` and `staging`. Capture on shipment (`Batch::auto_capture` 657 to 662) runs only on hosts `fp`, `everything420`, `ryanstore`, `crm` and `local`, and its campaign fields are shown only there (PAR-PAY-050). Changing any of these needs a code release; other tenants cannot use them.
+- **Old:** `Sublyticsbilling::check_invalid_state` (1016 to 1066) holds 12 lists of US states and about 120 item IDs, applied only on hosts `hemper` and `demo` (1073); `MY_Form_validation::transaction_can_process` holds a "test rule" that stops a renewal before the previous charge or shipment date plus an offset, applied only on hosts `local`, `shakerspoon`, `demo` and `staging`. Custom shipping pricing has a branch for the tenant `shakerspoon.sublytics` (`calculate_custom_shipping`, 6692; PAR-CAT-023). Capture on shipment (`Batch::auto_capture` 657 to 662) runs only on hosts `fp`, `everything420`, `ryanstore`, `crm` and `local`, and its campaign fields are shown only there (PAR-PAY-050). Changing any of these needs a code release; other tenants cannot use them.
 - **Rebuild rule:** no behaviour depends on the host; tenant rules are data (PAR-PAY-046).
+- **Widened 2026-12-05 (fulfilment and reporting):** grouping of shipments on the QBOPS tenant (`Ship.php` 239, PAR-FUL-004); capture brought forward when all shipments ship, on `aspire` and `lifesprout` (`Ship.php` 737, PAR-FUL-005); the `malemd` tenant's ad spend report always answered by the warehouse (`Rep.php` 1627, PAR-REP-001).
 
 ## DEF-059 Staff retry of a declined subscription charge skips every pre-charge check and takes any merchant ID
 - **Old:** `Sublyticsbilling::reprocess` (4242 to 4360), for a subscription charge, re-creates it with `schedule_transaction`, writes the posted `merchant_id` straight onto it (`edit_no_revision`) and calls `process` at once. `process` does not run `transaction_can_process`, so merchant active, processing limit, daily rebill limit, rebill BIN block and consent are not checked; the validation for the screen and API (`Fields::sale_reprocess`, `sale_can_reprocess`) checks the sale, not the merchant. *To confirm:* whether the screen offers only active merchants (the API takes any ID).
@@ -368,3 +381,70 @@ All read from `sublytics` `0a3a5a6db` unless stated. Nothing here was exercised 
 ## DEF-064 "Restrict quantities to the tiers" on a quantity discount is enforced only by the hosted cart
 - **Old:** `quantity_discount_restrict` is read by the hosted cart (`CartUtil.php` 2737), the quantity options (`Options.php` 2669) and the Builder.io connection (`Builderio.php` 1051, 1063); nothing in the order API (`Sublyticsbilling::_validate_order_offers`) reads it, so an API caller can buy any quantity.
 - **Rebuild rule:** every policy shown on an offer or profile is enforced by the API (as DEF-043).
+
+## DEF-065 An order outside every shipping tier ships free
+- **Old:** `Sublyticsbilling::calculate_shipping` (6771 onward) looks up the price tier for the order total and the weight tier for the weight; when neither matches it returns 0.00 with the description "No Range Found" (6817 to 6822). An order above the highest tier, below the lowest, or in a gap between tiers is shipped at no charge.
+- **Rebuild rule:** a shipping rate table must cover every order it can be applied to, or the order is refused with the reason (PAR-CAT-023).
+- **Paste-ready draft (held until verified):** "Found in code review of sublytics 0a3a5a6db, not tested live: Sublyticsbilling::calculate_shipping returns a shipping price of 0.00 ('No Range Found') when the order total and weight match no tier of the shipping profile (around lines 6817 to 6822). Orders outside the configured ranges, or in gaps between them, appear to ship free."
+
+## DEF-066 Abandoned-checkout emails and texts go to customers who did not opt in to marketing
+- **Old:** the abandoned-checkout job (`Batch.php` 960 to 990) sends each sequence step for unpaid orders through `responder` with the "marketing" pool; neither the query (`Partial_responder_m::get_scheduled`) nor the send path reads the customer's `optout` (set when the "offers opt in" box is left empty, PAR-ORD-014). The pool only chooses the sending IP (`Sgrid.php` 71). *To confirm:* whether SendGrid unsubscribe groups or Twilio opt-out lists stop some of these at the provider.
+- **Impact:** marketing messages, including text messages, reach people who did not consent (a legal exposure for texts in the US).
+- **Rebuild rule:** marketing messages check recorded consent per channel before sending (PAR-NOT-005).
+- **Widened 2026-12-05 (customer domain):** no code in the repository reads the customer's `optout` flag at all; it is rewritten on every order from the checkout box, with no history (PAR-CUS-002).
+- **Paste-ready draft (held until verified):** "Found in code review of sublytics 0a3a5a6db, not tested live: the partial (abandoned checkout) responder job in Batch.php (around lines 960 to 990) sends emails and SMS to every unpaid order's customer via the 'marketing' pool; Partial_responder_m::get_scheduled and the send path never check the customer's optout flag, so customers who did not tick the offers opt-in appear to receive marketing messages, including texts."
+
+## DEF-067 Deleting a shipment item "with refund" refunds the whole charge, and deletes the item even when the refund fails
+- **Old:** `Shipment::doDeleteItem` (1708 onward) refunds `transaction_total` of the item's charge when "refund" is ticked (1737), then deletes the item (1741) whatever the refund returned. A charge that paid for several items, shipping and tax, or for several prepaid shipments, is refunded in full for removing one item; a failed refund still removes the item with no note of the failure.
+- **Impact:** over-refunds; or an item removed with no refund and nothing recording why.
+- **Rebuild rule:** removing an item refunds that item's share through the refund rules, and the item change and the refund succeed or fail together (PAR-FUL-012).
+- **Paste-ready draft (held until verified):** "Found in code review of sublytics 0a3a5a6db, not tested live: Shipment::doDeleteItem, when refund=1, calls refund() for the full transaction_total of the item's transaction (around line 1737) and then deletes the shipment item (around line 1741) regardless of the refund result. Removing one item from a multi-item or prepaid charge appears to refund the whole charge; a failed refund still removes the item."
+
+## DEF-068 Business transit days subtract Sundays only and a fixed list of 2021 holidays
+- **Old:** `Ship::get_transit_days` (1352 to 1400) subtracts a day for each Sunday and for each date in a hard-coded list of 2021 US holidays; Saturdays count as business days and no holiday after 2021 is excluded. The figure is stored on each delivered shipment (`shipment_business_transit_days`).
+- **Impact:** business transit days reported on carriers and 3PLs are overstated.
+- **Rebuild rule:** transit days are computed in reporting from the scan and delivery dates with a tenant calendar (PAR-FUL-006).
+
+## DEF-069 Deleting a customer leaves their subscriptions renewing with no customer record
+- **Old:** `Customer::doDelete` (2794) deletes the customer row and their sign-in (`Customer_m::delete`) with no check for orders or active subscriptions; the API is limited to staging and demo, the staff screen is not. Orders, subscriptions, addresses and cards remain. The renewal run joins customers optionally (`Transaction_m::get_scheduled`, left join), so renewals keep charging the stored card while the customer cannot be found by search and notices have no email to go to.
+- **Impact:** a customer staff believe is gone keeps being charged, with no receipts.
+- **Rebuild rule:** a customer with anything active cannot be deleted; erasure is a recorded process (PAR-CUS-005).
+- **Widened 2026-12-05 (cross-checks):** the bulk update "delete customers" (`Bulk_update::doDeleteCustomer` 2095) does the same for a list of customers, with only a permission check and a typed confirmation (PAR-ORD-058).
+- **Paste-ready draft (held until verified):** "Found in code review of sublytics 0a3a5a6db, not tested live: Customer::doDelete (around line 2794) hard-deletes the customers row without checking for active subscriptions. Transaction_m::get_scheduled joins customers with a LEFT JOIN, so renewals for that customer's subscriptions appear to keep charging, with no customer record and no email for receipts."
+
+## DEF-070 An order placed with an existing customer's email overwrites their profile, opt-in and attribution, with no sign-in
+- **Old:** `Sublyticsbilling::_customer_id` (1384 onward) finds the customer by email and billing platform and, when found, replaces first and last name, phone, birthday, gender and pronoun with what the order posted, sets the opt-in flag from the checkout box, and replaces the campaign, offer and 20 tracking values. No sign-in or verification is needed; the code carries a "todo" about the opt-in.
+- **Impact:** anyone who knows a customer's email can change the name and phone staff see; staff corrections are undone by the next order; marketing consent and the original attribution are lost.
+- **Rebuild rule:** checkout attaches to an existing customer but changes the profile only when signed in or verified; consent and attribution are history, not overwritten (PAR-CUS-001, 002).
+
+## DEF-071 Bulk delete of orders removes the order rows and leaves their subscriptions and charges behind
+- **Old:** the bulk update "delete" for orders (`Bulk_update::doDelete` 345 onward) calls `Order_m::delete_ids`, which deletes up to 200 rows from `orders` and nothing else. Subscriptions (`orders_offer`), charges and shipments keep pointing at the deleted orders. The renewal run joins `orders` with an inner join (`Transaction_m::get_scheduled`), so renewals for those subscriptions silently stop; the charges stay in reports with no order.
+- **Impact:** subscriptions stop billing with no cancel record; financial history loses its orders.
+- **Rebuild rule:** no hard delete of orders; bulk actions are single actions with their checks (PAR-ORD-058).
+- **Paste-ready draft (held until verified):** "Found in code review of sublytics 0a3a5a6db, not tested live: Bulk_update::doDelete with object=order calls Order_m::delete_ids, which deletes rows from orders only. Subscriptions and transactions referencing those orders remain; Transaction_m::get_scheduled inner-joins orders, so their renewals appear to stop silently."
+
+## DEF-072 "Always Store Discount" also lets discount codes work on offers and items they are not set for
+- **Old:** `Discount_m::discount_offer_by_code` (590 to 640) applies the offer and item restrictions, and the active offer and item checks, only when the tenant setting `company_setting_1` ("Always Store Discount") is off. When it is on, any active code with the right text is found for any offer. `Sublyticsbilling::valid_discount_code` (5938 onward) checks that the offer allows discounts at all, then active, expiry, item presence and usage limits, but not that the code is set for this offer.
+- **Impact:** a code meant for one offer discounts any offer, on tenants with the setting on.
+- **Rebuild rule:** where a code is valid is a rule on the discount, independent of whether it is stored (PAR-TEN-002).
+- **Paste-ready draft (held until verified):** "Found in code review of sublytics 0a3a5a6db, not tested live: Discount_m::discount_offer_by_code only restricts discount codes to their offers and items when company_setting_1 ('Always Store Discount') is off (around lines 592 to 623). With it on, a code limited to one offer appears to be accepted for any offer."
+
+## DEF-073 Two tenant settings are read by nothing
+- **Old:** `company_setting_2` ("Campaign Tracking Pixel Percentage") and `company_setting_9` ("Status") are on the tenant form but appear in no code other than their migrations.
+- **Rebuild rule:** not carried (PAR-TEN-007).
+
+## DEF-074 A batch job that stops part way leaves its lock set
+- **Old:** each job sets a "running" flag on the tenant record at start and clears it at the end (for example `Batch::process` 210 and 263). `Batch::check_status` refuses to start while the flag is set and emails Vrio's notifications address. Nothing resets a stale company flag (`Appprocess.php` 518 resets connection fetch flags only); staff can clear it on the tenant form (PAR-TEN-008).
+- **Impact:** after a crash, renewals (or capture, shipping, notices) stop for that tenant until someone clears the flag.
+- **Rebuild rule:** scheduled jobs with expiring leases, idempotent steps and a missed-run alarm (PAR-TEN-008).
+- **Paste-ready draft (held until verified):** "Found in code review of sublytics 0a3a5a6db, not tested live: batch jobs lock with company.*_running flags (e.g. batch_process_running set at Batch.php ~210, cleared ~263). If a run dies between those points, check_status blocks every later run and only emails; no code resets stale company flags."
+
+## DEF-075 The inactive-card clean-up job reports cards deleted but deletes nothing
+- **Old:** `Batch::delete_inactive_customer_cards` (1437 onward) finds cards whose last charge is over two years old; the line that would clear their tokens is commented out, yet the job's notice and activity log say "Deleted N customer cards".
+- **Impact:** card references are kept longer than the job claims; anyone relying on the log for retention is misled.
+- **Rebuild rule:** card retention is Vrio Vault's and its jobs report what they did (cross-checks, batch jobs).
+
+## DEF-076 Deleting an item removes it outright, while offer steps, subscriptions and charges still use it
+- **Old:** `Item::doDelete` deletes the `items` row (`Item_m::delete`) and its image with no check; the API endpoint `item/doDelete` validates no form. Offer steps and charges join items with left joins (`Offer_m` 271; `Transaction_m` 86, 394, 1397), so renewals of steps that named the item go on with no item name, SKU or weight.
+- **Impact:** renewals and shipments with no product; reports lose the item.
+- **Rebuild rule:** items in use are retired, never deleted (PAR-CAT-030).

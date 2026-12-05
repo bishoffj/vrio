@@ -1,0 +1,144 @@
+# Requirements: the catalogue beyond the offer
+
+**Status:** draft 1, 2026-12-05. Written from the parity matrix (`docs/parity/catalogue.md`, 29 scenarios traced from `sublytics` `0a3a5a6db`) and doc 05. Not agreed: every "proposed" answer waits for JB, and all decisions are held until the whole review is done (decisions 2026-12-05).
+**Scope:** items, products, options and variations, stock, discount codes, quantity discounts, promotions, upsell, reward, tax and shipping profiles, offer setup screens and date rules. Offer and phase behaviour is in `offers-and-billing.md`.
+**For:** Vrio's AI framework (decisions 2026-12-05). Business and functional requirements only.
+
+## How to read an entry
+
+As `offers-and-billing.md`. Covers name parity rows (PAR-CAT) and defects (DEF).
+
+## Decisions for JB
+
+Held (JB, 2026-12-05).
+
+| # | Question | Today | Proposed | What the choice changes | Entries |
+|---|---|---|---|---|---|
+| K1 | Stock on renewals, and reservation | checked at new orders only, not reserved; renewals ignore stock | reserve at confirmation; the item states whether renewals are held or back-ordered when stock runs out | oversells and renewals of out-of-stock boxes | FR-CAT-002 |
+| K2 | How "one per customer" on a discount code recognises a customer | by customer record | by a stated key: record, email, or card fingerprint (as D12 for offers) | whether codes can be reused under a new record | FR-CAT-004 |
+| K3 | Where referral programmes live | in the old CRM: links, referred discount, tiers, claims | a choice between Vrio Billing (rewards as ledger entries), Webdra or rETL | ownership of a growth feature | FR-CAT-008 |
+| K4 | An order outside every shipping tier | ships free | refused with the reason, or a stated fallback rate per profile | shipping revenue on large or heavy orders | FR-CAT-010 |
+| K5 | Monthly linked items | stored, read by nothing in billing, shown on five hosts | carried as a fulfilment rule only for merchants who confirm they use it | "item of the month" boxes | FR-CAT-001 |
+
+## 1. Items and products
+
+### FR-CAT-001 Items, variations and bundles
+**Business need:** merchants sell items in variations and bundles, with their own codes, prices, costs and weights.
+**The system must:**
+1. Hold for each item: name, SKU, UPC, price, list price, cost, weight, shippable, tax code, active, default offer, notes, and revisions.
+2. Hold options, values and variations, each variation with its own SKU, UPC, price, list price, cost, weight, stock and image.
+3. Hold products as bundles of items with quantities, a tax code and an active flag; a bundle's stock and cost come from its items.
+4. Hold swap choices per item, and cost history with effective dates for reports.
+5. Keep store content (descriptions, media, categories, tags, slugs) for Webdra; keep perishable and turnaround time as fulfilment attributes; carry monthly linked items only as a fulfilment rule where confirmed (proposed K5).
+**Today:** as stated; monthly links are read by nothing in billing.
+**Acceptance:**
+- Given a variation with its own price on an offer, when it is chosen, then that price applies.
+**Covers:** PAR-CAT-001, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012.
+
+### FR-CAT-002 Stock
+**Business need:** merchants must not sell what they do not have, and must know what happens to renewals when stock runs out.
+**The system must:** reserve stock when an order or renewal is confirmed and release it if the charge fails; apply the out-of-stock rule at checkout and, as the item states, to renewals (hold or back-order; proposed K1); count prepaid and bundle quantities per shipped unit; record every stock change with its cause; never move stock for test orders.
+**Today:** checked at new orders only, without reservation; renewals not checked; stock goes down on approval.
+**Acceptance:**
+- Given 1 left and two checkouts at the same moment with the block on, when both confirm, then one succeeds and one is refused "out of stock".
+**Covers:** PAR-CAT-002.
+
+## 2. Discounts
+
+### FR-CAT-003 Discount codes: values and scope
+**Business need:** merchants run codes that differ by charge, apply to an offer or the whole cart, or to shipping only.
+**The system must:** hold each code's steps per charge number (percentage or amount, final step, active), whether it applies at offer or cart level, shipping only, global or limited to offers and items, a category, and related codes a store may suggest; apply them as FR-OFF-023 to 025, 029.
+**Today:** as stated.
+**Acceptance:**
+- Given a code with 50% on charge 1 and 10% after, when charges 1 and 2 run, then 50% and 10% apply.
+**Covers:** PAR-CAT-014, 015, 016.
+
+### FR-CAT-004 When a code is valid
+**Business need:** limits on a code must hold.
+**The system must:** refuse a code, with a reason code, when the offer excludes discounts, the code is inactive, expired, not valid for the offer or item, at its usage limit, or already used by this customer (recognised as stated, proposed K2); count uses with a reservation at confirmation.
+**Today:** usage counted without reservation; "one per customer" by customer record only.
+**Acceptance:**
+- Given a code with one use left and two checkouts at the same moment, when both confirm, then one gets the discount.
+**Covers:** PAR-CAT-013.
+
+### FR-CAT-005 Quantity discounts
+**Business need:** merchants reward larger quantities and may sell only certain quantities.
+**The system must:** hold tiers by quantity (percentage or amount) and apply them as FR-OFF-026; when "restrict to the tiers" is set, refuse other quantities on every entry point, API included.
+**Today:** the restriction is applied only by the hosted cart and Builder.io (DEF-064).
+**Acceptance:**
+- Given tiers of 1, 3 and 6 with the restriction, when an API order asks for 4, then it is refused naming the allowed quantities.
+**Covers:** PAR-CAT-017; DEF-064.
+
+### FR-CAT-006 Promotions
+**Business need:** merchants run time-limited automatic discounts.
+**The system must:** hold promotions (percentage or amount, start and end dates, offers, active) and apply them automatically in the stated discount order, within the price floor (FR-OFF-024).
+**Today:** applied before other discounts, without checking the floor (PAR-OFF-034).
+**Acceptance:**
+- Given a promotion of 15.00 and a price floor leaving 10.00 of room, when priced, then 10.00 comes off and the price steps say the floor limited it.
+**Covers:** PAR-CAT-018.
+
+## 3. Profiles
+
+### FR-CAT-007 Upsell profiles and upsell offers
+**Business need:** merchants offer add-ons in the cart, after purchase and on renewals.
+**The system must:** hold ordered upsell lists (in-cart, post-purchase, recurring) and an offer's upsell settings (global, title, description, image, quantity discount, priced from its parent), applied as FR-OFF-050.
+**Today:** as stated.
+**Acceptance:**
+- Given an upsell priced from its parent, when bought with the parent, then charge 1 uses the parent's price and renewals the upsell's own (PAR-OFF-079).
+**Covers:** PAR-CAT-019, 027.
+
+### FR-CAT-008 Referral programmes
+**Business need:** merchants grow by rewarding customers who refer others.
+**The system must:** wherever it lives (proposed K3): give the referred customer the programme's discount; earn the referrer one action per referred customer's first approved order, never their own; reverse it on refund or chargeback within a stated window; reward tiers (free order, item, discount code, free shipment) by threshold, with claims and notices; restart after the last tier unless "one per customer"; record every reward as a ledger entry or order with a reason.
+**Today:** as stated, except reversal on refund (to confirm) and whether renewals add actions (to confirm).
+**Acceptance:**
+- Given a referrer at 2 of 3 and a referred order refunded within the window, when the refund completes, then the count returns to 2.
+**Covers:** PAR-CAT-020, 021.
+
+### FR-CAT-009 Tax rates
+**Business need:** merchants without a tax service charge tax by region.
+**The system must:** hold rates by country and region; use them when no tax service answers; never use a merchant account's rate (FR-PAY-024); record a caller-supplied amount only with permission (FR-ORD-004).
+**Today:** tax profile is used after a supplied amount, a tax connection and a merchant account rate.
+**Acceptance:**
+- Given no tax service and a rate of 6% for Utah, when a Utah order is priced, then tax is 6% whichever merchant account is routed.
+**Covers:** PAR-CAT-022.
+
+### FR-CAT-010 Shipping rates
+**Business need:** shipping must be charged for every order the merchant ships.
+**The system must:** hold shipping rate tables by order total or weight (minimum, range, price), countries, carrier and code, or an outside rating service; refuse, or use the profile's stated fallback, when no tier matches (proposed K4); accept a caller-supplied shipping price only with permission; no tenant-specific pricing code.
+**Today:** no tier means free shipping (DEF-065); any caller can post a shipping price; one tenant has its own branch (DEF-058).
+**Acceptance:**
+- Given tiers up to 100.00 and a 150.00 order with no fallback, when priced, then it is refused naming the shipping profile.
+**Covers:** PAR-CAT-023; DEF-058, DEF-065.
+
+## 4. Setup and date rules
+
+### FR-CAT-011 Offer setup screens
+**Business need:** merchants set up offers quickly and keep them organised.
+**The system must:** offer a wizard (one-time, quick recurring, advanced) that sets the same settings as the offer and phase forms with the 12-month preview; item-specific and variation prices per offer; swap targets; categories.
+**Today:** as stated.
+**Acceptance:**
+- Given a quick recurring setup at 29.00 monthly, when saved, then the offer and its phase match what the full form would create, and the preview shows 12 charges.
+**Covers:** PAR-CAT-024, 025, 026, 028.
+
+### FR-CAT-012 Date rules
+**Business need:** merchants bill and ship on calendars, not only every N days.
+**The system must:** hold named date rules (start and optional end by days, weeks, months, weekday, month day, quarter, year, with operators), platform-provided rules for every tenant, and which rules customers may choose as frequencies; one component used by phases, retries, caps, cutoffs and reports (FR-OFF-011).
+**Today:** as stated, with month-end drift (DEF-014).
+**Acceptance:**
+- Given "monthly on day 31", when started on 31 January, then charges fall on the last day of each month and return to the 31st when the month has one.
+**Covers:** PAR-CAT-029.
+
+### FR-CAT-014 Retiring items instead of deleting them
+**Business need:** an item that has been sold stays explainable on every charge and shipment that used it.
+**The system must:** retire an item in use (no new sales, existing subscriptions keep it or are moved by a stated rule); refuse to delete an item or category while anything uses it; record who retired or deleted what.
+**Today:** items and categories are deleted outright (DEF-076).
+**Acceptance:**
+- Given an item on an active subscription's next step, when staff delete it, then the request is refused and they are offered retirement.
+**Covers:** PAR-CAT-030; DEF-076.
+
+## 5. Migration
+
+### FR-CAT-013 Proof of parity and carried settings
+As FR-OFF-059, for this document's scenarios. At migration: stock counts as opening stock entries; codes with their use counts; referral programmes, claims and actions per K3; shipping profiles listed where tiers leave gaps (K4); monthly links listed for confirmation (K5).
+**Covers:** all rows of the catalogue matrix.

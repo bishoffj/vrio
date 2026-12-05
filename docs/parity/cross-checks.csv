@@ -1,0 +1,565 @@
+ledger,item,placed
+form,_2fa_code,traced in PAR-CUS-010
+form,_sf__connection_wiz_submit,counted in integrations
+form,ad,"out: ads, traffic and attribution: ScriptGate"
+form,add,"traced in PAR-CAT-014, PAR-OFF-068"
+form,addCard,out: card and bank data entry: Vrio Vault (doc 10)
+form,add_address_fields,out: storefront and checkout: Webdra (doc 10)
+form,add_vrio_fields,out: storefront and checkout: Webdra (doc 10)
+form,address,out: storefront and checkout: Webdra (doc 10)
+form,address_states,out: storefront and checkout: Webdra (doc 10)
+form,alert,counted in reporting
+form,alert_event,counted in reporting
+form,analytics,counted in reporting
+form,analytics_category,counted in reporting
+form,analytics_search,counted in reporting
+form,apilog,"out: platform operations (logs, job activity); no merchant-facing behaviour"
+form,bank_fields,out: card and bank data entry: Vrio Vault (doc 10)
+form,bin_profile,counted in payments and routing
+form,bin_profile_bin,counted in payments and routing
+form,bulk_update,traced in PAR-ORD-058
+form,bulk_update_record,traced in PAR-ORD-058
+form,campaign,counted in campaigns
+form,campaign_category,counted in reporting
+form,campaign_checkout,counted in campaigns
+form,campaign_collection,out: storefront and checkout: Webdra (doc 10)
+form,campaign_custom_domain,out: storefront and checkout: Webdra (doc 10)
+form,campaign_item,out: storefront and checkout: Webdra (doc 10)
+form,campaign_item_edit,out: storefront and checkout: Webdra (doc 10)
+form,campaign_items,out: storefront and checkout: Webdra (doc 10)
+form,campaign_items_add,out: storefront and checkout: Webdra (doc 10)
+form,campaign_menu,out: storefront and checkout: Webdra (doc 10)
+form,campaign_menu_item,out: storefront and checkout: Webdra (doc 10)
+form,campaign_offer,counted in campaigns
+form,campaign_offers,counted in campaigns
+form,campaign_offers_add,counted in campaigns
+form,campaign_page,out: storefront and checkout: Webdra (doc 10)
+form,campaign_page_blank,out: storefront and checkout: Webdra (doc 10)
+form,campaign_page_edit,out: storefront and checkout: Webdra (doc 10)
+form,campaign_page_property,out: storefront and checkout: Webdra (doc 10)
+form,campaign_page_section,out: storefront and checkout: Webdra (doc 10)
+form,campaign_page_section_property,out: storefront and checkout: Webdra (doc 10)
+form,campaign_redirect,out: storefront and checkout: Webdra (doc 10)
+form,campaign_review,out: storefront and checkout: Webdra (doc 10)
+form,campaign_setup,counted in campaigns
+form,campaign_simple,counted in campaigns
+form,campaign_tracking_pixel,out: storefront and checkout: Webdra (doc 10)
+form,cancel_type,"traced in PAR-OFF-059, PAR-ORD-025, PAR-FUL-010"
+form,card_type,counted in customer
+form,cart,counted in orders and subscriptions
+form,cash_fields,traced in PAR-PAY-053
+form,category,counted in reporting
+form,chargeback,"traced in PAR-PAY-056, PAR-ORD-049"
+form,check_fields,traced in PAR-PAY-053
+form,checkout_link,out: storefront and checkout: Webdra (doc 10)
+form,checkout_upgrade,out: storefront and checkout: Webdra (doc 10)
+form,cohort,counted in reporting
+form,cohort_edit,counted in reporting
+form,company,counted in tenant settings
+form,company_edit,counted in tenant settings
+form,connection,counted in integrations
+form,connection_api_test,counted in integrations
+form,connection_backfill,counted in integrations
+form,connection_cart,counted in integrations
+form,connection_cart_edit,counted in integrations
+form,connection_marketing_action,counted in integrations
+form,connection_marketing_action_customer,counted in integrations
+form,connection_marketing_automation,counted in integrations
+form,connection_marketing_list,counted in integrations
+form,connection_marketing_list_customer,counted in integrations
+form,connection_offer_map,counted in integrations
+form,connection_push_data,counted in integrations
+form,connection_push_data_item,counted in integrations
+form,connection_push_data_item_connection,counted in integrations
+form,connection_push_data_item_edit,counted in integrations
+form,connection_push_data_request,counted in integrations
+form,connection_push_data_request_item,counted in integrations
+form,counter,counted in reporting
+form,counter_dashboard,counted in reporting
+form,create_customer_address,counted in customer
+form,credit_card_fields,counted in customer
+form,cron_activity,"out: platform operations (logs, job activity); no merchant-facing behaviour"
+form,csrf,out: storefront and checkout: Webdra (doc 10)
+form,currency,"traced in PAR-PAY-034, PAR-PAY-058"
+form,customer,counted in customer
+form,customer_address,counted in customer
+form,customer_address_delete,counted in customer
+form,customer_address_edit,counted in customer
+form,customer_address_valid,counted in customer
+form,customer_balance,counted in orders and subscriptions
+form,customer_card,counted in customer
+form,customer_card_delete,counted in customer
+form,customer_card_edit,counted in customer
+form,customer_edit,counted in customer
+form,customer_email,counted in customer
+form,customer_info,out: storefront and checkout: Webdra (doc 10)
+form,customer_note,counted in customer
+form,customer_order,counted in customer
+form,customer_password,counted in customer
+form,customer_reward,counted in customer
+form,customer_rewards,counted in customer
+form,customer_user,counted in customer
+form,dashboard,counted in reporting
+form,digital_wallet_fields,out: card and bank data entry: Vrio Vault (doc 10)
+form,discount,counted in catalogue
+form,discount_category,counted in catalogue
+form,discount_category_edit,counted in catalogue
+form,discount_cycle,counted in catalogue
+form,dunning,counted in payments and routing
+form,dunning_cycle,counted in payments and routing
+form,duplicate,"out: screen action that copies a campaign, discount or item; the copy's settings are traced in their domains"
+form,export,counted in reporting
+form,fields,"traced in PAR-INT-016, PAR-PAY-033"
+form,fields_wizard,traced in PAR-INT-016
+form,footer,out: storefront and checkout: Webdra (doc 10)
+form,format_property_field,out: storefront and checkout: Webdra (doc 10)
+form,format_sections,out: storefront and checkout: Webdra (doc 10)
+form,fulfillment_router,counted in fulfilment
+form,fulfillment_router_record,counted in fulfilment
+form,gateway,counted in payments and routing
+form,gateway_code,counted in payments and routing
+form,generate_payment_form,out: card and bank data entry: Vrio Vault (doc 10)
+form,get_ids,out: helper form with no stored field
+form,get_ruleset_filters,counted in reporting
+form,gift_card,counted in orders and subscriptions
+form,gift_card_claim,counted in orders and subscriptions
+form,gift_card_delete,counted in orders and subscriptions
+form,gift_card_edit,counted in orders and subscriptions
+form,group,"out: tenancy, staff users, roles and onboarding: Workspace (doc 10)"
+form,hidden,out: storefront and checkout: Webdra (doc 10)
+form,image,counted in catalogue
+form,image_edit,counted in catalogue
+form,item,counted in catalogue
+form,item_add_wizard,counted in catalogue
+form,item_campaign,counted in catalogue
+form,item_campaign_offer,counted in catalogue
+form,item_category,counted in catalogue
+form,item_category_edit,counted in catalogue
+form,item_cost_history,counted in catalogue
+form,item_edit,counted in catalogue
+form,item_link,counted in catalogue
+form,item_offer,counted in catalogue
+form,item_offers_add,counted in catalogue
+form,item_option,counted in catalogue
+form,item_option_value,counted in catalogue
+form,item_swap,counted in catalogue
+form,items_option_variation,counted in catalogue
+form,items_option_variation_image,counted in catalogue
+form,marketing_list,"traced in PAR-INT-010, PAR-REP-008"
+form,merchant,counted in payments and routing
+form,merchant_category,counted in reporting
+form,merchant_group,counted in payments and routing
+form,metric,counted in reporting
+form,new_password,traced in PAR-CUS-010
+form,offer,counted in offers and billing
+form,offer_add_wizard,counted in catalogue
+form,offer_category,counted in catalogue
+form,offer_cycle,counted in offers and billing
+form,offer_edit,counted in offers and billing
+form,offer_item,counted in catalogue
+form,offer_item_wizard,counted in catalogue
+form,offer_swap,counted in catalogue
+form,offer_upsell,counted in catalogue
+form,one_page_payment_address,out: storefront and checkout: Webdra (doc 10)
+form,one_page_payment_billing_address,out: storefront and checkout: Webdra (doc 10)
+form,order,counted in orders and subscriptions
+form,order_3ds,counted in payments and routing
+form,order_address,counted in orders and subscriptions
+form,order_archive,counted in orders and subscriptions
+form,order_auth,counted in orders and subscriptions
+form,order_browser_details,counted in orders and subscriptions
+form,order_capture,counted in orders and subscriptions
+form,order_cart,counted in orders and subscriptions
+form,order_details,counted in orders and subscriptions
+form,order_discount_code,counted in orders and subscriptions
+form,order_edit,counted in orders and subscriptions
+form,order_edit_address,counted in orders and subscriptions
+form,order_edit_discount,counted in orders and subscriptions
+form,order_fraud,counted in orders and subscriptions
+form,order_generate_cart,counted in orders and subscriptions
+form,order_gift_card,counted in orders and subscriptions
+form,order_note,counted in orders and subscriptions
+form,order_offer,counted in offers and billing
+form,order_offer_activate,counted in orders and subscriptions
+form,order_offer_archive,counted in orders and subscriptions
+form,order_offer_cancel,counted in orders and subscriptions
+form,order_offer_edit,counted in orders and subscriptions
+form,order_offer_edit_map,counted in orders and subscriptions
+form,order_offer_expire,counted in orders and subscriptions
+form,order_offer_frequency,counted in orders and subscriptions
+form,order_offer_gift,counted in orders and subscriptions
+form,order_offer_gift_resend,counted in orders and subscriptions
+form,order_offer_note,counted in orders and subscriptions
+form,order_offer_offers,counted in orders and subscriptions
+form,order_offer_pause,counted in orders and subscriptions
+form,order_offer_postback,counted in integrations
+form,order_offer_quantity,counted in orders and subscriptions
+form,order_offer_revision,counted in orders and subscriptions
+form,order_offer_rma,counted in orders and subscriptions
+form,order_offer_shipment,counted in orders and subscriptions
+form,order_offer_swap,counted in orders and subscriptions
+form,order_offer_swap_item,counted in orders and subscriptions
+form,order_offer_unarchive,counted in orders and subscriptions
+form,order_offer_unpause,counted in orders and subscriptions
+form,order_offer_upsell,counted in orders and subscriptions
+form,order_offers,counted in orders and subscriptions
+form,order_place,counted in orders and subscriptions
+form,order_place_order,counted in orders and subscriptions
+form,order_postback,counted in integrations
+form,order_process,counted in orders and subscriptions
+form,order_process_3ds,counted in orders and subscriptions
+form,order_refund,counted in orders and subscriptions
+form,order_revision,counted in orders and subscriptions
+form,order_reward,counted in orders and subscriptions
+form,order_reward_complete,counted in orders and subscriptions
+form,order_reward_delete,counted in orders and subscriptions
+form,order_reward_edit,counted in orders and subscriptions
+form,order_shipping,counted in orders and subscriptions
+form,order_unarchive,counted in orders and subscriptions
+form,order_update,counted in orders and subscriptions
+form,order_upsell,counted in orders and subscriptions
+form,order_upsell_cart,counted in orders and subscriptions
+form,orders_gift_card,counted in orders and subscriptions
+form,partial_responder,counted in notices and events
+form,partial_responder_cycle,counted in notices and events
+form,payment,out: card and bank data entry: Vrio Vault (doc 10)
+form,payment_address,out: storefront and checkout: Webdra (doc 10)
+form,payment_billing_address,out: storefront and checkout: Webdra (doc 10)
+form,payment_method,traced in PAR-PAY-034
+form,payment_method_fields,"traced in PAR-PAY-034, PAR-PAY-043"
+form,payment_verify,out: card and bank data entry: Vrio Vault (doc 10)
+form,portal_upgrade,counted in customer
+form,product,counted in catalogue
+form,product_edit,counted in catalogue
+form,product_item,counted in catalogue
+form,promotional_profile,counted in catalogue
+form,prospect,"out: tenancy, staff users, roles and onboarding: Workspace (doc 10)"
+form,push_event,counted in notices and events
+form,push_event_log,counted in notices and events
+form,quantity_discount,counted in catalogue
+form,quantity_discount_cycle,counted in catalogue
+form,register,traced in PAR-CUS-010
+form,replace_tags,counted in catalogue
+form,report,counted in reporting
+form,report_category,counted in reporting
+form,report_description,counted in reporting
+form,reset_password,traced in PAR-CUS-010
+form,responder,counted in notices and events
+form,responder_event,counted in notices and events
+form,responder_resend,counted in notices and events
+form,responder_send,counted in notices and events
+form,return_profile,counted in fulfilment
+form,reward_profile,counted in catalogue
+form,reward_profile_action,counted in catalogue
+form,reward_profile_claim,counted in catalogue
+form,reward_profile_cycle,counted in catalogue
+form,reward_profile_referral,counted in catalogue
+form,route,counted in payments and routing
+form,route_log,traced in PAR-PAY-001
+form,route_merchant,counted in payments and routing
+form,route_merchant_add,traced in PAR-PAY-013
+form,route_merchant_data,traced in PAR-PAY-013
+form,route_test,traced in PAR-PAY-060
+form,ruleset,counted in reporting
+form,sale_reprocess,traced in PAR-PAY-051
+form,schedule,counted in reporting
+form,settings,out: helper form with no stored field
+form,shipment,counted in fulfilment
+form,shipment_address,counted in fulfilment
+form,shipment_cancel,counted in fulfilment
+form,shipment_deliver,counted in fulfilment
+form,shipment_edit,counted in fulfilment
+form,shipment_error,counted in fulfilment
+form,shipment_item,counted in fulfilment
+form,shipment_item_delete,counted in fulfilment
+form,shipment_item_edit,counted in fulfilment
+form,shipment_post,counted in fulfilment
+form,shipment_process,counted in fulfilment
+form,shipment_reship,counted in fulfilment
+form,shipment_return,counted in fulfilment
+form,shipment_rma,counted in fulfilment
+form,shipment_scheduled,counted in fulfilment
+form,shipment_skip,counted in fulfilment
+form,shipment_swap_item,counted in fulfilment
+form,shipment_tracking,counted in fulfilment
+form,shipment_unskip,counted in fulfilment
+form,shipping_address,out: storefront and checkout: Webdra (doc 10)
+form,shipping_profile,counted in catalogue
+form,shipping_profile_config,counted in catalogue
+form,shipping_reship_type,traced in PAR-FUL-013
+form,shopify_prospect,"out: tenancy, staff users, roles and onboarding: Workspace (doc 10)"
+form,shopify_shop,"out: tenancy, staff users, roles and onboarding: Workspace (doc 10)"
+form,skip_type,"traced in PAR-OFF-065, PAR-FUL-009"
+form,states,out: storefront and checkout: Webdra (doc 10)
+form,storefrontUpgrade,out: storefront and checkout: Webdra (doc 10)
+form,tag,counted in catalogue
+form,task,counted in notices and events
+form,tasks_assignment,counted in notices and events
+form,tax_profile,counted in catalogue
+form,tax_profile_record,counted in catalogue
+form,team,"out: tenancy, staff users, roles and onboarding: Workspace (doc 10)"
+form,team_user,"out: tenancy, staff users, roles and onboarding: Workspace (doc 10)"
+form,test_card,counted in customer
+form,theme_colors,out: storefront and checkout: Webdra (doc 10)
+form,theme_logos,out: storefront and checkout: Webdra (doc 10)
+form,timeframe,counted in catalogue
+form,timeframe_frequency,counted in catalogue
+form,tracker,"out: ads, traffic and attribution: ScriptGate"
+form,tracking,out: helper form with no stored field
+form,transaction,counted in orders and subscriptions
+form,transaction_alert,counted in orders and subscriptions
+form,transaction_cancel,counted in orders and subscriptions
+form,transaction_capture,counted in orders and subscriptions
+form,transaction_charge,counted in orders and subscriptions
+form,transaction_chargeback,counted in orders and subscriptions
+form,transaction_complete,counted in orders and subscriptions
+form,transaction_consent,counted in orders and subscriptions
+form,transaction_delivery_extend,counted in orders and subscriptions
+form,transaction_edit_check,counted in orders and subscriptions
+form,transaction_final,counted in orders and subscriptions
+form,transaction_offer,counted in orders and subscriptions
+form,transaction_onetime_oo,counted in orders and subscriptions
+form,transaction_oo,counted in orders and subscriptions
+form,transaction_oo_linked,counted in orders and subscriptions
+form,transaction_postback,counted in integrations
+form,transaction_price,counted in orders and subscriptions
+form,transaction_process,counted in orders and subscriptions
+form,transaction_process_cash,counted in orders and subscriptions
+form,transaction_process_check,counted in orders and subscriptions
+form,transaction_refund,counted in orders and subscriptions
+form,transaction_reprocess,counted in orders and subscriptions
+form,transaction_return_check,counted in orders and subscriptions
+form,transaction_reversal,counted in orders and subscriptions
+form,transaction_reward,counted in orders and subscriptions
+form,transaction_scheduled,counted in orders and subscriptions
+form,transaction_skip,counted in orders and subscriptions
+form,transaction_swap_item,counted in orders and subscriptions
+form,transaction_unskip,counted in orders and subscriptions
+form,transaction_void,counted in orders and subscriptions
+form,update_customer_data,traced in PAR-INT-010
+form,update_password,traced in PAR-CUS-010
+form,upsell,counted in catalogue
+form,upsell_profile,counted in catalogue
+form,upsell_profile_cycle,counted in catalogue
+form,user,"out: tenancy, staff users, roles and onboarding: Workspace (doc 10)"
+form,user_edit,"out: tenancy, staff users, roles and onboarding: Workspace (doc 10)"
+form,user_permission,"out: tenancy, staff users, roles and onboarding: Workspace (doc 10)"
+form,user_reset,"out: tenancy, staff users, roles and onboarding: Workspace (doc 10)"
+form,visit,"out: ads, traffic and attribution: ScriptGate"
+form,vrio_prospect,"out: tenancy, staff users, roles and onboarding: Workspace (doc 10)"
+form,vrio_testdrive,"out: tenancy, staff users, roles and onboarding: Workspace (doc 10)"
+form,widget,counted in reporting
+form,widget_column_target,counted in reporting
+form,widget_dashboard,counted in reporting
+batch job,Appprocess::backfill_check,traced in PAR-INT-002
+batch job,Appprocess::checkPendingAcmCerts,out: certificates for custom domains (Webdra)
+batch job,Appprocess::clean_log,"out: platform operations (logs, job activity); no merchant-facing behaviour"
+batch job,Appprocess::job_check,out: batch server health; job locks are PAR-TEN-008
+batch job,Appprocess::refreshRedis,out: cache refresh (platform)
+batch job,Batch::alert,traced in PAR-REP-004
+batch job,Batch::auto_capture,"traced in PAR-PAY-050, PAR-CMP-005"
+batch job,Batch::cache_merchants,traced in PAR-PAY-035
+batch job,Batch::capture,traced in PAR-PAY-050
+batch job,Batch::chargebacks,"traced in PAR-ORD-049, PAR-PAY-056, PAR-INT-003"
+batch job,Batch::check_access,out: access check for the job routes
+batch job,Batch::check_bulk_update,traced in PAR-ORD-058
+batch job,Batch::check_export,traced in PAR-REP-006
+batch job,Batch::check_inactive_users,"out: tenancy, staff users, roles and onboarding: Workspace (doc 10)"
+batch job,Batch::clean_api_log,"out: platform operations (logs, job activity); no merchant-facing behaviour"
+batch job,Batch::consent,"traced in PAR-ORD-052, PAR-PAY-047"
+batch job,Batch::counter,traced in PAR-REP-005
+batch job,Batch::customer_calculation,traced in PAR-CUS-001
+batch job,Batch::delete_inactive_customer_cards,out: card retention: Vrio Vault; deletes nothing today (DEF-075)
+batch job,Batch::delivery,traced in PAR-FUL-006
+batch job,Batch::expire,"traced in PAR-OFF-054, PAR-ORD-027"
+batch job,Batch::fraud,out: does nothing: its one call is commented out
+batch job,Batch::init_backfill,traced in PAR-INT-002
+batch job,Batch::init_backfill_calculate,traced in PAR-REP-001
+batch job,Batch::init_cache_reports,traced in PAR-REP-005
+batch job,Batch::init_connection,traced in PAR-INT-002
+batch job,Batch::init_connection_push,traced in PAR-INT-017
+batch job,Batch::init_etl,traced in PAR-REP-001
+batch job,Batch::init_etl_new,traced in PAR-REP-001
+batch job,Batch::init_event_push,"traced in PAR-NOT-006, PAR-INT-014"
+batch job,Batch::init_event_push_type,"traced in PAR-NOT-006, PAR-INT-014"
+batch job,Batch::init_forecast,traced in PAR-REP-001
+batch job,Batch::init_sublytics_tracking,traced in PAR-INT-011
+batch job,Batch::init_warm_lambda,out: keeps serverless functions warm (platform)
+batch job,Batch::marketing,traced in PAR-REP-008
+batch job,Batch::move_api_log,"out: platform operations (logs, job activity); no merchant-facing behaviour"
+batch job,Batch::order_abandoned,"traced in PAR-NOT-005, PAR-NOT-006"
+batch job,Batch::partial_responder,traced in PAR-NOT-005
+batch job,Batch::pause,"traced in PAR-OFF-050, PAR-ORD-026"
+batch job,Batch::process,"traced in PAR-PAY-003, PAR-PAY-047, PAR-PAY-055"
+batch job,Batch::refresh_tokens,traced in PAR-REP-001
+batch job,Batch::responder,traced in PAR-NOT-003
+batch job,Batch::responder_event,"traced in PAR-NOT-002, PAR-NOT-003"
+batch job,Batch::schedule,traced in PAR-REP-011
+batch job,Batch::ship,traced in PAR-FUL-004
+batch job,Batch::track,traced in PAR-FUL-005
+batch job,Batch::trigger,out: starts jobs through an internal endpoint (platform scheduling)
+batch job,Batch::validate_connection,traced in PAR-INT-002
+batch job,Batch::widget,traced in PAR-REP-005
+batch job,Batch_php8::check_access,out: access check for the job routes
+batch job,Batch_php8::facebook,traced in PAR-INT-011
+batch job,Batch_php8::init_ad_spend,"traced in PAR-INT-011, PAR-REP-001"
+batch job,Fpbatch::direct_fetch,traced in PAR-INT-002
+batch job,Fpbatch::init_connection_v2,traced in PAR-INT-002
+batch job,Trigger::cache_counts,out: cache refresh (platform)
+batch job,Trigger::check_connection_missing_all,traced in PAR-INT-002
+batch job,Trigger::index,out: empty entry point
+batch job,Trigger::sns,out: notification entry point (platform)
+batch job,Trigger::update_keys,out: loads platform keys from parameter storage (platform)
+batch job,Trigger::validate_connection_all,traced in PAR-INT-002
+batch job,Trigger::validate_connection_qbops,"traced in PAR-INT-002, PAR-TEN-001"
+batch job,Webhookbatch::direct_fetch,traced in PAR-INT-002
+batch job,Webhookbatch::init_connection_webhooks,traced in PAR-INT-014
+api,campaign/doadd,forms campaign
+api,campaign_category/doadd,forms campaign_category
+api,campaign_category/doedit,forms campaign_category
+api,cart/doadd,out: storefront cart: Webdra; what it places is traced in PAR-ORD-001 to 016
+api,cart/dodelete,out: storefront cart: Webdra
+api,cart/doedit,out: storefront cart: Webdra
+api,chargeback/docancel,not routable in code (allowlist only)
+api,chargeback/doedit,forms chargeback
+api,chargeback/doreship,not routable in code (allowlist only)
+api,connection/doadd,forms fields
+api,customer/doadd,"forms create_customer_address, customer"
+api,customer/doaddaddress,forms customer_address
+api,customer/doaddcard,"forms customer_address, customer_address_valid, customer_card"
+api,customer/doaddcredit,forms customer_reward
+api,customer/doaddcustomeraddress,forms create_customer_address
+api,customer/dodelete,traced in PAR-CUS-005
+api,customer/dodeleteaddress,forms customer_address_delete
+api,customer/dodeletecard,forms customer_card_delete
+api,customer/doedit,"forms customer, customer_edit"
+api,customer/doeditaddress,forms customer_address_edit
+api,customer/doeditcard,forms customer_card_edit
+api,discount_category/doadd,forms discount_category
+api,discount_category/doedit,forms discount_category_edit
+api,gift_card/doadd,forms gift_card
+api,gift_card/doclaim,forms gift_card_claim
+api,gift_card/dodelete,forms gift_card_delete
+api,gift_card/doedit,forms gift_card_edit
+api,item/doadd,forms item
+api,item/doaddoffer,traced in PAR-CAT-011
+api,item/dodelete,traced in PAR-CAT-030
+api,item/doedit,forms item_edit
+api,item_category/doadd,forms item_category
+api,item_category/dodelete,traced in PAR-CAT-030
+api,item_category/doedit,forms item_category_edit
+api,merchant/doadd,forms merchant
+api,merchant_category/doadd,forms merchant_category
+api,merchant_category/doedit,forms merchant_category
+api,offer/doadd,forms offer_edit
+api,offer/doaddcycle,forms offer_cycle
+api,offer/doaddswap,forms offer_swap
+api,offer/dodeleteswap,traced in PAR-OFF-052
+api,offer_category/doadd,forms offer_category
+api,offer_category/doedit,forms offer_category
+api,order/doadd,forms order
+api,order/doaddauth,forms order_place
+api,order/doaddoffer,not routable in code (allowlist only)
+api,order/doaddprocess,forms order_place
+api,order/doaddprocessorder,forms order_place_order
+api,order/doarchive,forms order_archive
+api,order/doauth,forms order_auth
+api,order/docancel,not routable in code (allowlist only)
+api,order/docanceloffer,not routable in code (allowlist only)
+api,order/docapture,forms order_capture
+api,order/doedit,forms order_edit
+api,order/doeditreward,forms order_reward_edit
+api,order/donote,forms order_note
+api,order/doprocess,forms order_process
+api,order/doprocess3ds,forms order_process_3ds
+api,order/doreactivate,not routable in code (allowlist only)
+api,order/doreactivateoffer,not routable in code (allowlist only)
+api,order/doreward,"forms order_offer_cancel, order_reward"
+api,order/dounarchive,forms order_unarchive
+api,order/doupdate,forms order_update
+api,order_offer/doadd,forms order_offers
+api,order_offer/doaddshipment,forms order_offer_shipment
+api,order_offer/doarchive,forms order_offer_archive
+api,order_offer/docancel,forms order_offer_cancel
+api,order_offer/dochangefrequency,forms order_offer_frequency
+api,order_offer/dochangequantity,forms order_offer_quantity
+api,order_offer/doedit,forms order_offer_edit
+api,order_offer/doeditgift,forms order_offer_gift
+api,order_offer/doeditmap,forms order_offer_edit_map
+api,order_offer/doexpire,forms order_offer_expire
+api,order_offer/donote,forms order_offer_note
+api,order_offer/dopause,forms order_offer_pause
+api,order_offer/doreactivate,forms order_offer_activate
+api,order_offer/doresendgift,forms order_offer_gift_resend
+api,order_offer/doswap,forms order_offer_swap
+api,order_offer/doswapitem,forms order_offer_swap_item
+api,order_offer/dounarchive,forms order_offer_unarchive
+api,order_offer/dounpause,forms order_offer_unpause
+api,product/doadd,"forms product, product_item"
+api,product/doadditem,forms product_item
+api,product/doedit,forms product_edit
+api,report_category/doadd,forms report_category
+api,report_category/doedit,forms report_category
+api,responder/doadd,forms responder
+api,responder/dosend,forms responder_send
+api,reward_profile/doclaimreward,traced in PAR-CAT-021
+api,reward_profile/dosendreferral,forms reward_profile_referral
+api,sale/doreprocess,forms sale_reprocess
+api,shipment/doadditem,forms shipment_item_edit
+api,shipment/docancel,forms shipment_cancel
+api,shipment/dochangescheduled,forms shipment_scheduled
+api,shipment/dodeleteitem,traced in PAR-FUL-012
+api,shipment/dodeliver,forms shipment_deliver
+api,shipment/doedit,forms shipment_edit
+api,shipment/doeditaddress,forms shipment_address
+api,shipment/doerror,forms shipment_error
+api,shipment/dofetchtracking,traced in PAR-FUL-005
+api,shipment/dopost,forms shipment_post
+api,shipment/doprocess,forms shipment_process
+api,shipment/dorepost,traced in PAR-FUL-011
+api,shipment/doreship,forms shipment_reship
+api,shipment/doreturn,forms shipment_return
+api,shipment/dorma,forms shipment_rma
+api,shipment/doskip,forms shipment_skip
+api,shipment/doswapitem,forms shipment_swap_item
+api,shipment/dotracking,forms shipment_tracking
+api,shipment/dounskip,forms shipment_unskip
+api,shopify_shop/doeditdomain,traced in PAR-INT-013
+api,test_cards/doadd,forms test_card
+api,test_cards/doedit,forms test_card
+api,transaction/doalert,forms transaction_alert
+api,transaction/doapplybalance,forms transaction_reward
+api,transaction/docapture,forms transaction_capture
+api,transaction/dochangeprice,traced in PAR-OFF-045
+api,transaction/dochangescheduled,traced in PAR-OFF-024
+api,transaction/dochargeback,forms transaction_chargeback
+api,transaction/doprocess,forms transaction_process
+api,transaction/doprocess3ds,not routable in code (allowlist only)
+api,transaction/dorefund,forms transaction_refund
+api,transaction/doreorder,out: builds a storefront cart from an earlier charge for a reorder link: Webdra
+api,transaction/doskip,forms transaction_skip
+api,transaction/doswapitem,forms transaction_swap_item
+api,transaction/dounskip,forms transaction_unskip
+api,transaction/dovoid,forms transaction_void
+api,user/doadd,forms user
+api,user/dodelete,"out: tenancy, staff users, roles and onboarding: Workspace (doc 10)"
+money action,Bulk_update::doReprocess,"traced in PAR-ORD-058, PAR-PAY-051"
+money action,Customer::doAddCredit,traced in PAR-ORD-057
+money action,Order::doCapture,traced in PAR-PAY-050
+money action,Order::doCompleteReward,traced in PAR-ORD-057
+money action,Order::doProcess,traced in PAR-PAY-001
+money action,Order::doProcess3ds,traced in PAR-PAY-026
+money action,Sale::doReprocess,traced in PAR-PAY-051
+money action,Shipment::doProcess,traced in PAR-FUL-008
+money action,Transaction::doAlert,"traced in PAR-ORD-049, PAR-TEN-004"
+money action,Transaction::doApplyBalance,traced in PAR-ORD-057
+money action,Transaction::doCapture,traced in PAR-PAY-050
+money action,Transaction::doChangePrice,traced in PAR-OFF-045
+money action,Transaction::doChargeback,traced in PAR-ORD-049
+money action,Transaction::doProcess,traced in PAR-ORD-047
+money action,Transaction::doProcessCash,traced in PAR-PAY-053
+money action,Transaction::doProcessCheck,traced in PAR-PAY-053
+money action,Transaction::doRefund,traced in PAR-PAY-048
+money action,Transaction::doReprocess,traced in PAR-PAY-051
+money action,Transaction::doReverse,traced in PAR-ORD-048
+money action,Transaction::doVoid,traced in PAR-PAY-049

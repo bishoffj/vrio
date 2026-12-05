@@ -1,0 +1,96 @@
+# Requirements: reporting
+
+**Status:** draft 1, 2026-12-05. From `docs/parity/reporting.md` (11 scenarios) and doc 06 (target architecture). Decisions held until the whole review is done.
+**Scope:** metrics and reports, saved rule groups, threshold alerts, dashboards, exports, saved analyses, cohorts sent to marketing tools, grouping categories and data scope. How the analytics store is built is doc 06's; this document states what merchants must be able to do.
+**For:** Vrio's AI framework. Business and functional requirements only.
+
+## Decisions for JB
+
+| # | Question | Today | Proposed | What the choice changes | Entries |
+|---|---|---|---|---|---|
+| R1 | Which stock reports carry over | every stock report and stock dashboard carried by default | carry those used in the last 90 days (doc 06 open question 3, measured from request logs); the rest on request | migration effort and what merchants find on day one | FR-REP-001, 010 |
+| R2 | How long exports are kept | 30 days, fixed | a tenant setting, default 30 days | storage and what staff can re-download | FR-REP-005 |
+
+## FR-REP-001 Metrics and reports
+**Business need:** merchants see revenue, subscriptions, churn, declines, shipments and costs, grouped and filtered as they need, with numbers they can trust.
+**The system must:** define each metric once, as reviewed and versioned code, answered from one analytics store with its freshness shown; offer reports as saved views (metrics, dimensions, filters, timeframes, totals, links to the customer); let tenants make their own views without writing SQL; never take query text, table names or index hints from stored or posted data.
+**Today:** two engines chosen by heuristics and a tenant hard-code (DEF-058); report rows hold SQL fragments; index hints written into SQL as posted (security finding 9, provisional).
+**Acceptance:**
+- Given a saved view with a posted field holding SQL text, when it is saved and run, then the text is refused or treated as a literal value and no query changes.
+**Covers:** PAR-REP-001, 002; DEF-058.
+
+## FR-REP-002 Saved segments
+**Business need:** reuse the same customer or transaction slice across reports, alerts and lists.
+**The system must:** save named rule groups usable by views, alerts and cohorts; let a view lock its segment.
+**Today:** rulesets as stated.
+**Acceptance:**
+- Given a view locked to segment "Trials", when a user opens it, then they cannot change the segment.
+**Covers:** PAR-REP-003.
+
+## FR-REP-003 Threshold alerts
+**Business need:** merchants hear when a number crosses a line (approval rate, refunds, stock) without watching dashboards.
+**The system must:** alert chosen users by chosen channels when a metric, per group, crosses a threshold (with an optional minimum volume) in a timeframe, from a chosen hour; once per group per timeframe; keep each alert event with its message and recipients.
+**Today:** as stated, hourly.
+**Acceptance:**
+- Given an alert on approval rate below 70% with at least 50 attempts per gateway today, when one gateway reaches 65% on 60 attempts, then each chosen user is told once today for that gateway.
+**Covers:** PAR-REP-004.
+
+## FR-REP-004 Dashboards
+**Business need:** a merchant's key numbers at a glance, against targets.
+**The system must:** hold dashboards of widgets (a view, graph type, trend, limit), counters and cohorts, with targets per metric; answer from the analytics store with no per-tenant cache jobs.
+**Today:** caches filled by batch jobs per tenant.
+**Acceptance:**
+- Given a widget with a target of 1,000 sales, when the dashboard opens, then the widget shows the value, the target and the freshness.
+**Covers:** PAR-REP-005.
+
+## FR-REP-005 Exports
+**Business need:** take data out for finance and other tools.
+**The system must:** export any view in the background with exactly the columns the user may see on screen; keep the file for the tenant's retention (proposed R2); record who exported what.
+**Today:** background exports to S3 deleted after 30 days; administrator-only columns included for every user.
+**Acceptance:**
+- Given a user who cannot see an administrator-only column on screen, when they export the view, then the file does not contain it.
+**Covers:** PAR-REP-006.
+
+## FR-REP-006 Saved analyses library
+**Business need:** staff find the right view quickly.
+**The system must:** keep saved views in ordered folders with titles, descriptions and search.
+**Today:** analyses, categories and a searchable list.
+**Acceptance:**
+- Given a saved analysis "Refunds by offer", when a user searches "refund", then it is listed.
+**Covers:** PAR-REP-007.
+
+## FR-REP-007 Cohorts sent to marketing tools
+**Business need:** reach a slice of customers in the merchant's marketing tool, kept up to date.
+**The system must:** publish a segment's members, added and removed, on a schedule, as events to rETL, each with the customer's consent per channel (FR-CUS-002), so no tool adds someone who has not agreed.
+**Today:** lists pushed through marketing connections whatever the customer's opt-in.
+**Acceptance:**
+- Given a cohort of 100 customers, 10 of whom have not consented to email, when it syncs to an email tool, then the 10 are sent without email consent marked and the tool's list adds only 90.
+**Covers:** PAR-REP-008; DEF-066.
+
+## FR-REP-008 Grouping dimensions
+**Business need:** group results by the merchant's own categories of merchant accounts and channels.
+**The system must:** hold tags on merchant accounts (primary, secondary) and channels as dimensions in the analytics store.
+**Today:** merchant and campaign categories, used only by reports and lists.
+**Acceptance:**
+- Given merchant accounts tagged "High risk", when revenue is grouped by merchant category, then they form one group.
+**Covers:** PAR-REP-009.
+
+## FR-REP-009 Data scope
+**Business need:** staff, partners and affiliates see only the data they are allowed.
+**The system must:** take each user's data scope from their grants on the server, for views, alerts, dashboards and exports, never from the request.
+**Today:** taken from the request in the snapshot reviewed (security finding 3; reported fixed).
+**Acceptance:**
+- Given a user restricted to campaign A, when they change the request to campaign B, then no campaign B data is returned.
+**Covers:** PAR-REP-010.
+
+## FR-REP-011 Scheduled report deliveries
+**Business need:** managers get the numbers they watch without logging in.
+**The system must:** send a saved view to chosen users by chosen channels daily, weekly or monthly at an hour, optionally with a CSV or a file saved to a storage destination through rETL, with each user's data scope applied.
+**Today:** as stated.
+**Acceptance:**
+- Given a weekly schedule on Monday at 08:00 with CSV, when Monday 08:00 passes, then each chosen user receives the view and a CSV limited to their scope.
+**Covers:** PAR-REP-011.
+
+## FR-REP-010 Migration
+As FR-OFF-059 for these scenarios; stock reports carried as shipped metric sets (proposed R1); tenant views, segments, alerts, dashboards, cohorts and categories carried per tenant, with any SQL in them rewritten as metrics or dropped with a note to the tenant; export files not carried.
+**Covers:** all rows of the reporting matrix.

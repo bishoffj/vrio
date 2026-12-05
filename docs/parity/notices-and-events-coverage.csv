@@ -1,0 +1,140 @@
+kind,id,form,covered_by,status,reason
+field,responder: created_by,responder,PAR-NOT-001,covered,
+field,responder: date_created,responder,PAR-NOT-001,covered,
+field,responder: date_modified,responder,PAR-NOT-001,covered,
+field,responder: modified_by,responder,PAR-NOT-001,covered,
+field,responder: responder_active,responder,PAR-NOT-001,covered,
+field,responder: responder_body,responder,PAR-NOT-001,covered,
+field,responder: responder_connection_id,responder,PAR-NOT-001,covered,
+field,responder: responder_from,responder,PAR-NOT-001,covered,
+field,responder: responder_from_email,responder,PAR-NOT-001,covered,
+field,responder: responder_id,responder,PAR-NOT-001,covered,
+field,responder: responder_name,responder,PAR-NOT-001,covered,
+field,responder: responder_notes,responder,PAR-NOT-001,covered,
+field,responder: responder_stock,responder,PAR-NOT-001,covered,
+field,responder: responder_subject,responder,PAR-NOT-001,covered,
+field,responder: responder_trigger_id,responder,PAR-NOT-002,covered,
+field,responder: responder_type_id,responder,PAR-NOT-001,covered,
+field,responder_event: created_by,responder_event,PAR-NOT-003,covered,
+field,responder_event: date_created,responder_event,PAR-NOT-003,covered,
+field,responder_event: date_deliver,responder_event,PAR-NOT-003,covered,
+field,responder_event: date_modified,responder_event,PAR-NOT-003,covered,
+field,responder_event: date_read,responder_event,PAR-NOT-003,covered,
+field,responder_event: date_scheduled,responder_event,PAR-NOT-003,covered,
+field,responder_event: date_sent,responder_event,PAR-NOT-003,covered,
+field,responder_event: modified_by,responder_event,PAR-NOT-003,covered,
+field,responder_event: order_id,responder_event,PAR-NOT-003,covered,
+field,responder_event: order_offer_id,responder_event,PAR-NOT-003,covered,
+field,responder_event: responder_connection_id,responder_event,PAR-NOT-003,covered,
+field,responder_event: responder_event_id,responder_event,PAR-NOT-003,covered,
+field,responder_event: responder_event_message,responder_event,PAR-NOT-003,covered,
+field,responder_event: responder_event_parent_id,responder_event,PAR-NOT-003,covered,
+field,responder_event: responder_id,responder_event,PAR-NOT-003,covered,
+field,responder_event: responder_source_id,responder_event,PAR-NOT-003,covered,
+field,responder_event: responder_type_id,responder_event,PAR-NOT-003,covered,
+field,responder_event: transaction_id,responder_event,PAR-NOT-003,covered,
+field,responder_resend: responder_event_id,responder_resend,PAR-NOT-003,covered,
+field,responder_send: merge_tags,responder_send,PAR-NOT-003,covered,
+field,responder_send: order_id,responder_send,PAR-NOT-003,covered,
+field,responder_send: responder_id,responder_send,PAR-NOT-003,covered,
+field,responder_send: transaction_id,responder_send,PAR-NOT-003,covered,
+field,partial_responder: created_by,partial_responder,PAR-NOT-005,covered,
+field,partial_responder: date_created,partial_responder,PAR-NOT-005,covered,
+field,partial_responder: date_modified,partial_responder,PAR-NOT-005,covered,
+field,partial_responder: modified_by,partial_responder,PAR-NOT-005,covered,
+field,partial_responder: partial_responder_active,partial_responder,PAR-NOT-005,covered,
+field,partial_responder: partial_responder_id,partial_responder,PAR-NOT-005,covered,
+field,partial_responder: partial_responder_name,partial_responder,PAR-NOT-005,covered,
+field,partial_responder: partial_responder_notes,partial_responder,PAR-NOT-005,covered,
+field,partial_responder_cycle: created_by,partial_responder_cycle,PAR-NOT-005,covered,
+field,partial_responder_cycle: date_created,partial_responder_cycle,PAR-NOT-005,covered,
+field,partial_responder_cycle: date_modified,partial_responder_cycle,PAR-NOT-005,covered,
+field,partial_responder_cycle: modified_by,partial_responder_cycle,PAR-NOT-005,covered,
+field,partial_responder_cycle: partial_responder_cycle_active,partial_responder_cycle,PAR-NOT-005,covered,
+field,partial_responder_cycle: partial_responder_cycle_id,partial_responder_cycle,PAR-NOT-005,covered,
+field,partial_responder_cycle: partial_responder_cycle_minutes,partial_responder_cycle,PAR-NOT-005,covered,
+field,partial_responder_cycle: partial_responder_cycle_weight,partial_responder_cycle,PAR-NOT-005,covered,
+field,partial_responder_cycle: partial_responder_id,partial_responder_cycle,PAR-NOT-005,covered,
+field,partial_responder_cycle: responder_id,partial_responder_cycle,PAR-NOT-005,covered,
+field,push_event: created_by,push_event,PAR-NOT-006,covered,
+field,push_event: customer_id,push_event,PAR-NOT-006,covered,
+field,push_event: date_created,push_event,PAR-NOT-006,covered,
+field,push_event: date_modified,push_event,PAR-NOT-006,covered,
+field,push_event: date_scheduled,push_event,PAR-NOT-006,covered,
+field,push_event: email,push_event,PAR-NOT-006,covered,
+field,push_event: modified_by,push_event,PAR-NOT-006,covered,
+field,push_event: next_event,push_event,PAR-NOT-006,covered,
+field,push_event: push_event_data,push_event,PAR-NOT-006,covered,
+field,push_event: push_event_id,push_event,PAR-NOT-006,covered,
+field,push_event: push_event_object_id,push_event,PAR-NOT-006,covered,
+field,push_event: push_event_type_id,push_event,PAR-NOT-006,covered,
+field,push_event: pushed,push_event,PAR-NOT-006,covered,
+field,push_event: transaction_id,push_event,PAR-NOT-006,covered,
+field,push_event_log: connection_id,push_event_log,PAR-NOT-006,covered,
+field,push_event_log: date_created,push_event_log,PAR-NOT-006,covered,
+field,push_event_log: date_request,push_event_log,PAR-NOT-006,covered,
+field,push_event_log: date_response,push_event_log,PAR-NOT-006,covered,
+field,push_event_log: push_event_id,push_event_log,PAR-NOT-006,covered,
+field,push_event_log: push_event_log_id,push_event_log,PAR-NOT-006,covered,
+field,push_event_log: push_event_log_request,push_event_log,PAR-NOT-006,covered,
+field,push_event_log: push_event_log_response,push_event_log,PAR-NOT-006,covered,
+field,push_event_log: push_event_log_response_code,push_event_log,PAR-NOT-006,covered,
+field,push_event_log: push_event_log_url,push_event_log,PAR-NOT-006,covered,
+field,push_event_log: push_event_type_webhook_event,push_event_log,PAR-NOT-006,covered,
+field,alert: alert_active,alert,,out,report threshold alerts: reporting domain
+field,alert: alert_additional_data,alert,,out,report threshold alerts: reporting domain
+field,alert: alert_description,alert,,out,report threshold alerts: reporting domain
+field,alert: alert_hour,alert,,out,report threshold alerts: reporting domain
+field,alert: alert_id,alert,,out,report threshold alerts: reporting domain
+field,alert: alert_minimum_column_id,alert,,out,report threshold alerts: reporting domain
+field,alert: alert_minumum,alert,,out,report threshold alerts: reporting domain
+field,alert: alert_name,alert,,out,report threshold alerts: reporting domain
+field,alert: alert_notes,alert,,out,report threshold alerts: reporting domain
+field,alert: alert_operator,alert,,out,report threshold alerts: reporting domain
+field,alert: alert_stock,alert,,out,report threshold alerts: reporting domain
+field,alert: alert_threshold,alert,,out,report threshold alerts: reporting domain
+field,alert: alerts_methods,alert,,out,report threshold alerts: reporting domain
+field,alert: alerts_users,alert,,out,report threshold alerts: reporting domain
+field,alert: column_id,alert,,out,report threshold alerts: reporting domain
+field,alert: company_id,alert,,out,report threshold alerts: reporting domain
+field,alert: created_by,alert,,out,report threshold alerts: reporting domain
+field,alert: date_created,alert,,out,report threshold alerts: reporting domain
+field,alert: date_modified,alert,,out,report threshold alerts: reporting domain
+field,alert: filter_id,alert,,out,report threshold alerts: reporting domain
+field,alert: modified_by,alert,,out,report threshold alerts: reporting domain
+field,alert: report_id,alert,,out,report threshold alerts: reporting domain
+field,alert: ruleset_id,alert,,out,report threshold alerts: reporting domain
+field,alert: timeframe,alert,,out,report threshold alerts: reporting domain
+field,alert: timeframe_id,alert,,out,report threshold alerts: reporting domain
+field,alert_event: alert_event_id,alert_event,,out,report threshold alerts: reporting domain
+field,alert_event: alert_event_message,alert_event,,out,report threshold alerts: reporting domain
+field,alert_event: alert_event_notes,alert_event,,out,report threshold alerts: reporting domain
+field,alert_event: alert_event_row_name,alert_event,,out,report threshold alerts: reporting domain
+field,alert_event: alert_event_users,alert_event,,out,report threshold alerts: reporting domain
+field,alert_event: alert_name,alert_event,,out,report threshold alerts: reporting domain
+field,alert_event: date_complete,alert_event,,out,report threshold alerts: reporting domain
+field,alert_event: date_created,alert_event,,out,report threshold alerts: reporting domain
+field,alert_event: date_modified,alert_event,,out,report threshold alerts: reporting domain
+field,task: created_by,task,,out,staff onboarding tasks: Workspace
+field,task: date_created,task,,out,staff onboarding tasks: Workspace
+field,task: date_modified,task,,out,staff onboarding tasks: Workspace
+field,task: modified_by,task,,out,staff onboarding tasks: Workspace
+field,task: task_description,task,,out,staff onboarding tasks: Workspace
+field,task: task_id,task,,out,staff onboarding tasks: Workspace
+field,task: task_identifier,task,,out,staff onboarding tasks: Workspace
+field,task: task_level,task,,out,staff onboarding tasks: Workspace
+field,task: task_name,task,,out,staff onboarding tasks: Workspace
+field,task: task_pinned,task,,out,staff onboarding tasks: Workspace
+field,task: task_priority,task,,out,staff onboarding tasks: Workspace
+field,task: task_template,task,,out,staff onboarding tasks: Workspace
+field,tasks_assignment: created_by,tasks_assignment,,out,staff onboarding tasks: Workspace
+field,tasks_assignment: date_created,tasks_assignment,,out,staff onboarding tasks: Workspace
+field,tasks_assignment: date_modified,tasks_assignment,,out,staff onboarding tasks: Workspace
+field,tasks_assignment: task_id,tasks_assignment,,out,staff onboarding tasks: Workspace
+field,tasks_assignment: tasks_assignment_data,tasks_assignment,,out,staff onboarding tasks: Workspace
+field,tasks_assignment: tasks_assignment_dismissed,tasks_assignment,,out,staff onboarding tasks: Workspace
+field,tasks_assignment: tasks_assignment_due_date,tasks_assignment,,out,staff onboarding tasks: Workspace
+field,tasks_assignment: tasks_assignment_expire_date,tasks_assignment,,out,staff onboarding tasks: Workspace
+field,tasks_assignment: tasks_assignment_id,tasks_assignment,,out,staff onboarding tasks: Workspace
+field,tasks_assignment: tasks_assignment_status,tasks_assignment,,out,staff onboarding tasks: Workspace
+field,tasks_assignment: user_id,tasks_assignment,,out,staff onboarding tasks: Workspace
