@@ -2,6 +2,13 @@
 
 Each entry: what was decided, what was rejected and why. Newest first.
 
+## 2026-12-05 — Payments and routing coverage denominator (Claude; JB: the review is Claude's to run)
+
+- **Decided (Claude):** the payments and routing matrix must cover 215 live form fields (merchant, route, route merchant, dunning profile and step, merchant group, BIN profiles, rulesets, response codes, gateway, 3DS record), the 15 unique gateway library settings, the route pipeline's 5 override paths and 12 steps, the six outcome stages and every retry mechanism. Listed in `docs/parity/payments-and-routing.md`.
+- **Why:** the same rule as offers and billing: every setting a merchant can set, and every decision point the code takes, is traced to a row, so "covered" can be counted rather than claimed. Gateway library settings: *corrected the same day* — 14 of the 15 names are numbered slots whose meaning differs per gateway (125 distinct labels), so each label is classed as connector configuration (out, Vrio Vault) or business behaviour (counted, one row per behaviour), not counted by field name.
+- **JB's part (2026-12-05):** the review method is Claude's call. JB answers business decisions (held until the review is done), supplies access through Drew, and says what merchants rely on where the code cannot.
+- **Rejected:** counting every gateway library field separately (332 fields; the credentials among them are not billing behaviour); counting the 15 field names once each (first version of this decision: the slots mean different things per gateway, so it would have hidden business settings); leaving out gateway library settings as Vrio Vault's (some, such as the $0 bypass, are business behaviour merchants set); including connection fields (integrations domain, judged by outcome under the 2026-12-03 decision).
+
 ## 2026-12-05 — Offers and billing decisions D1 to D18 held until the whole review is done (JB)
 
 - **Decided (JB):** D1 to D18 in `docs/requirements/offers-and-billing.md` are not answered now. The review continues (payments and routing next) and the list keeps growing; the decisions are taken once the entire view is in hand.

@@ -1,15 +1,23 @@
-"""Generate docs/parity/offers-and-billing.csv from the parity matrix document.
+"""Generate a parity matrix CSV from its matrix document.
 
-Rows come from each "### PAR-OFF-NNN" section; the verdict and confidence come from the
+Domains: offers-and-billing (rows PAR-OFF-NNN, the default) and payments-and-routing
+(rows PAR-PAY-NNN). Pass the domain as the only argument.
+Rows come from each "### PAR-XXX-NNN" section; the verdict and confidence come from the
 batch index tables; defects come from the index in docs/defect-findings.md.
-Run from the repository root after each batch, before tools/parity_coverage.py.
+Run from the repository root after each batch, before the domain's coverage tool.
 """
 import csv
 import re
+import sys
 
-MATRIX = 'docs/parity/offers-and-billing.md'
+DOMAINS = {'offers-and-billing': 'OFF', 'payments-and-routing': 'PAY'}
+DOMAIN = sys.argv[1] if len(sys.argv) > 1 else 'offers-and-billing'
+if DOMAIN not in DOMAINS:
+    sys.exit(f'unknown domain {DOMAIN}; expected one of {sorted(DOMAINS)}')
+PREFIX = f'PAR-{DOMAINS[DOMAIN]}-'
+MATRIX = f'docs/parity/{DOMAIN}.md'
 DEFECTS = 'docs/defect-findings.md'
-OUT = 'docs/parity/offers-and-billing.csv'
+OUT = f'docs/parity/{DOMAIN}.csv'
 
 
 def clean(value):
@@ -22,9 +30,9 @@ def main():
 
     defects = {}
     for match in re.finditer(r'^\| (DEF-\d+) \|.*\| ([^|]*) \|\s*$', defects_text, re.M):
-        for number in re.findall(r'PAR-OFF-(\d+)', match.group(2)):
+        for number in re.findall(re.escape(PREFIX) + r'(\d+)', match.group(2)):
             defects.setdefault(int(number), []).append(match.group(1))
-        for extra in re.findall(r'PAR-OFF-\d+((?:, \d{3})+)', match.group(2)):
+        for extra in re.findall(re.escape(PREFIX) + r'\d+((?:, \d{3})+)', match.group(2)):
             for number in re.findall(r'\d{3}', extra):
                 defects.setdefault(int(number), []).append(match.group(1))
 
@@ -35,20 +43,20 @@ def main():
         heading = re.match(r'^## Batch (\d+)', line)
         if heading:
             batch = int(heading.group(1))
-        row = re.match(r'^\| (PAR-OFF-\d+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|', line)
+        row = re.match(r'^\| (' + re.escape(PREFIX) + r'\d+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|', line)
         if row:
             index[row.group(1)] = [clean(part) for part in row.groups()[1:]]
             batch_of[row.group(1)] = batch
 
     rows = []
-    parts = re.split(r'^### (PAR-OFF-\d+) ', text, flags=re.M)
+    parts = re.split(r'^### (' + re.escape(PREFIX) + r'\d+) ', text, flags=re.M)
     for position in range(1, len(parts), 2):
         identifier, body = parts[position], parts[position + 1]
         title, verdict, confidence = index[identifier]
 
         def field(name):
-            found = re.search(r'^- \*\*' + name + r':\*\* (.*)$', body, re.M)
-            return clean(found.group(1)) if found else ''
+            found = re.search(r'^- \*\*' + name + r':\*\* (.*(?:\n  .*)*)', body, re.M)
+            return clean(' '.join(line.strip() for line in found.group(1).splitlines())) if found else ''
 
         number = int(identifier.split('-')[2])
         rows.append({
