@@ -2,6 +2,13 @@
 
 Each entry: what was decided, what was rejected and why. Newest first.
 
+## 2026-12-05 — Our work stays at business and functional requirements; building follows Vrio's AI framework (direction from Vrio)
+
+- **Direction (Drew Ronchetti, Vrio):** Claude makes no direct AWS writes, ever (enforced for all). Our output is business and functional requirements; development, unit tests, end-to-end tests and deploy are solved by Vrio's AI framework, used with their team. He will create the Vrio Billing project from their standards, and its `CLAUDE.md` guides the build, so requirements go into the framework from inception with nothing to port.
+- **Accepted (JB):** we write requirements per domain (business need, "the system must" statements, measured current behaviour, given / when / then acceptance criteria, coverage), plus an on-paper parity matrix of every scenario the old code supports.
+- **Kept as a requirement (JB):** proof of parity with the old system before any merchant moves. Their framework tests new code against its own spec and has nothing that compares against a legacy system, so how parity is proven, and who builds it, is raised with Drew.
+- **Rejected:** building our own scenario checker, translator and old-system run now (test tooling is the framework's job, and the old system cannot run without Vrio's developer access); dropping parity (leaves the biggest migration risk unproven); a homemade local or in-browser copy of the old system (Drew asked for time on local; a copy can disagree with theirs; the requirements do not depend on it).
+
 ## 2026-12-03 — Parity means the outcome, not the mechanism; every integration uses one defined process
 
 - **Decided (JB):** the old system is studied for what merchants get out of it, never for how it does it. Over the years integrations were built both ways (partners calling the old API, the old system pulling from partners through vendor-specific connectors), often before webhooks existed, and the result is inefficient and inconsistent. The rebuild fixes that rather than reproducing it.

@@ -1,15 +1,69 @@
 # Status and next step
 
-Updated 2026-12-04. Read this first in a new session, after `CLAUDE.md`.
+Updated 2026-12-05. Read this first in a new session, after `CLAUDE.md`.
 
 ## Where things stand
 
 - Planning is complete: `docs/plan/01`–`13`. Roadmap summary: https://claude.ai/artifact/CyjdP9TfyKW8TnB49iqbpj
 - Decisions: `docs/decisions.md` (standalone build, nothing copied from sublytics, TypeScript core, standalone catalog, vault-agnostic, Vrio Billing drives the attempt loop).
 - Step 1 (skeleton) and step 2 (local stack: Postgres 18.4 and DynamoDB Local in Docker, smoke test, integration job in CI) are done.
-- **Current work: the capability inventory** of the old Vrio CRM (`docs/inventory/`). Step 3 (money spec) is paused until the inventory shows what the old system does with money.
+- **Current work (from 2026-12-05): business and functional requirements, plus an on-paper parity matrix** (every scenario the old code supports, its old result traced from code, and whether the new design gives the same result). Architecture, test tooling, pipeline and deploy belong to Vrio's AI framework, not to us (Drew, 2026-12-05; `docs/decisions.md`).
 
-## Session handoff (2026-12-04) — read this one first
+## Session handoff (2026-12-05, afternoon) — read this one first
+
+**Uncommitted at the start of this handoff, committed with it:** `docs/plan/14-offer-model-proposal-v1.md` (now with §2.7 third pass, §2.8 one place per concept, §9 items 8 to 10; project copy `claude/14-offer-model-proposal-v1.md` matches), `docs/notes/sublytics-scriptgate-connection.md`, `docs/status.md`, `docs/decisions.md`.
+
+**Direction from Vrio (Drew, 2026-12-05), which changes what we produce:**
+- Claude does no direct AWS writes, ever (enforced for everyone). We never asked for any; the earlier "skeleton through his branch" idea is dropped until his walkthrough next week.
+- Keep our work at business and functional requirement level. Do not architect solutions: development, unit tests, end-to-end tests and deploy follow Vrio's AI framework. He will clone their standards to create the Vrio Billing project; its `CLAUDE.md` then guides the work. Goal: requirements go straight into their framework from inception, with nothing to port (unlike CommerceCloud).
+- Recorded in `docs/decisions.md` (2026-12-05 entry).
+
+**What that changed:**
+- **Dropped from our side:** the scenario-checker code in `tools/`, the scenario-to-old-settings translator, the fake-clock approach for the old system, pipeline and repo-shape work, AWS service choices. The core loop (Proposal v1 in `decisions.md`) is to be restated as functional flows, not architecture.
+- **Kept, as requirements:** capability catalogue, measured current behaviour, one place per concept (the rule, not our entity design), every UX action through the API, the merchant simulation ("run 12 months on this offer") as a product feature, scenarios as given / when / then acceptance criteria.
+- **Proof of parity kept (JB, firm):** written as a migration requirement (every acceptance scenario runs on old and new before any merchant moves; results match or each difference is justified as a fix or an intended change). Their framework tests new code against its own spec; nothing in `vrio-framework-and-standards` compares against a legacy system, so it is a gap to raise with Drew, not something already solved.
+- **Running the old system ourselves:** checked (`docker/localstack-entrypoint.sh`): the local stack needs a LocalStack Pro token, the real Vrio API key, and QA and partner parameters from Vrio's AWS. A stripped billing-only copy (no AWS, made-up data, fake gateways) is possible, roughly 2 to 4 days, but held: Drew asked for time on local, a homemade copy can disagree with theirs, and the requirements do not depend on it. Running PHP in the browser (WebAssembly) was raised by JB: same objections, more stubbing; not pursued.
+
+**Requirement format (agreed shape, walked with JB):** one document per domain; each requirement has business need, numbered "the system must" statements, measured current behaviour with code references, given / when / then acceptance criteria, and a "covers" line (capabilities, interaction rows, old fields). Example walked: FR-OFF-012 "A plan can end after a set phase" (adds a "plan completed" event, which the old system lacks).
+
+**Next, in order:**
+1. **On-paper parity matrix for offers and billing** (JB said go): scenario catalogue from the 40 capabilities, 39 interaction rows (§2.5 to §2.7) and 121 fields, combined where they interact; per scenario the old result traced from code (marked read from code or to confirm) and the new design's result; verdict match, intended change (with why) or design gap (fix the design). Record in the repo; also a sortable sheet for JB. Walk the first batch with JB before doing the rest.
+2. Doc 14 recast into the requirement format, fed by the matrix; add the parity requirement.
+3. Then payments and routing, subscription actions, notices and events, in the same way.
+4. For Drew's session next week (JB's list): how parity against Sublytics is proven and who builds it; a run of the 10 §9 items by their team or through their local setup; where our requirements docs go in the new project; whether our repo rules carry into their `CLAUDE.md`.
+
+**Still open for JB:** doc 14 §6 questions 1 to 7; core-concepts draft decisions; M8 money rules; import ownership.
+
+## Session handoff (2026-12-05, morning)
+
+**Committed already:** `62af1d4` (admin in Workspace via the public API; scope covers Vrio and sister services; 2026-12-04 handoff) and `3b98b4a` (Proposal v1 core loop; first version of the ScriptGate note).
+**Uncommitted (JB holding commits until verified):** `docs/plan/14-offer-model-proposal-v1.md` (also in the project as `claude/14-offer-model-proposal-v1.md`), `docs/notes/sublytics-scriptgate-connection.md` (account-wide block, JB's settled points), `docs/status.md`.
+
+**Access:** as on 2026-12-04, plus `~/Projects/scriptgate` (read only) and the "AWS Vrio Production" connector (its own account, role `Vrio-Claude-AIAgent-ProdRole`; only the identity check run).
+
+**Done since the 2026-12-04 handoff:**
+- Core loop recorded as **Proposal v1**, not a decision (JB: nothing is "decided" until tested). Measured fit: all 1,408 routable methods have a home (`_diag/process-fit/`).
+- Merchant-specific branches explained (`_diag/tenant-branches-explained.md`): mostly features trialled with one merchant; FlexPay is live (decline recovery for merchants on Recurly, Chargebee, Ordergroove, Sticky, Zuora); Quickbox is not live; the `admin` install is Vrio billing its own merchants (plan price, $0.015 per transaction and 0.08% of revenue on three plans, $3,500 minimum otherwise).
+- ScriptGate connection designed for Sublytics as an account-wide inbound payment block under Other Connections (`docs/notes/sublytics-scriptgate-connection.md`); JB: checkout continues if ScriptGate is unavailable; no per-campaign off switch, a possible exclusion list later. JB asked the Vrio team for development access to build and test it.
+- **Offer model Proposal v1** (doc 14): 40 capabilities from the code (not usage, JB 2026-12-05), the model (product, price, versioned offer with phases, schedule, fulfilment plan, policies, subscription, rules on events), all 121 offer and cycle form fields mapped, §2.5 and §2.6 interactions measured from code (final beats loop; final only on success; staff final versus reactivation; price override sets the first charge only, correcting doc 05; routing on the offer is dead code; recovered declines can move the billing day; renewal shipping adds cycle and campaign shipping), §9 seven items to prove on a running copy.
+
+**JB's direction (2026-12-05):**
+- 100% coverage of the old system's capabilities is the bar for stress-testing the new design.
+- **Differential testing:** one scenario format, run against the old system (local Docker) and the new (simulator, then Lambda); every difference classed as a new-system bug, an old-system defect with the measurement, or an intended change with its decision; a coverage checker fails while any capability, interaction row or field lacks a scenario; pairwise combinations; mutants for the harness.
+- **One place per concept:** shipping as one rate-rule component (conditions on product, quantity, weight, destination, phase, subtotal, channel), not cycle plus campaign plus flag; the same test for discounts, notices and prices.
+- Deploying into Vrio's environment should take little effort; the code moves without rewrites, the first deploy will need some parameter and permission fixes.
+
+**Waiting on others:**
+- Vrio team: developer AWS access for the local Sublytics Docker stack (it reads `/vrio/developer/localstack/auth/token` and other developer parameters through the mounted `~/.aws`); batch jobs then run locally without the production cron lock (`Batch.php` line 33).
+- Drew: said we don't need the framework (FAS) tools and asked what the skeleton and pipeline are. Reply drafted (skeleton = one Lambda, one unit test, one end-to-end test, parameterised template; Claude gets no new access; three questions on what his pipeline needs, which non-production environment, and constraints). **The repo reshape to the framework layout is on hold until he answers.**
+
+**Next, in order:**
+1. Third pass from code into doc 14: tax at schedule versus process time, pause, unpause and expiry dates, notice timing, gift claims, discounts with upsells; add the "one place per concept" principle and the shipping rate-rule sketch.
+2. Scenario format and coverage checker (every capability, interaction row and field gets a scenario ID marked "not run"), with a mutant.
+3. When the local stack is up: the old-system driver; run §9 and record the results in doc 14.
+4. When Drew answers: set up the repo to his pipeline's contract; the skeleton through his branch early.
+
+## Session handoff (2026-12-04)
 
 **Access:** as before, plus `~/vrio-workspace` connected read only. AWS: the "AWS Sublytics Production" connector (load the `aws-mcp` skill first; sessions last about an hour). It is the legacy Sublytics account only. Vrio Security (Drew) will not grant SSM values, Secrets Manager or EC2 access in it (PCI / SOC 2, least privilege); every further permission is one consolidated, justified list. Vrio Billing's future home is the Vrio environment, which holds every application except Sublytics; its setup is Drew's, and he has asked for no input on it.
 

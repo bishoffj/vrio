@@ -26,19 +26,21 @@ At checkout, Sublytics asks ScriptGate, server to server, about the shopper's de
 
 ## Design
 
-### Where it runs: a second hook, not the fraud connection
+### Where it runs: an account-wide inbound payment block (JB, 2026-12-04)
 
-Recommended: a new campaign setting `bot_connection_id` and a call to `check_bot_connection` in `process_order` immediately **before** `check_fraud_connection`.
+ScriptGate is not a campaign's fraud connection. It is one connection per account, listed under **Other** (connection type category 11, beside Webhook), that guards every inbound payment attempt on every campaign.
 
-- Rejected: making ScriptGate the campaign's fraud connection. A campaign has one, so a merchant would have to choose between ScriptGate and Kount, NoFraud or Whitepages; and the fraud hook skips PayPal, buy-now-pay-later and orders without a stored card, which is where bots also test.
-- Running first means a bot is refused before Sublytics pays for a Kount call or a 3D Secure authentication.
-- Retries and gateway cascades (`checkout_route_reattempt`) happen after this point in the same request, so the check runs once per attempt.
+- **Only one:** `Connection::doAdd` refuses a second one, the way it already refuses a second Google Drive connection (type 72, line 617).
+- **One insertion point covers checkout:** every new charge attempt reaches `Sublyticsbilling::process_order`, through `create_attempt_order` (`order/doAddProcess`, `order/doAuth`) or `attempt_charge` (`order/doProcess`, `order/doProcess3ds`, and through `config/routes.php` the PayPal, Afterpay and Sezzle completions). The guard is the first check in `process_order`, before fraud (`check_fraud_connection`, line 1103), 3D Secure and routing, so a refused attempt costs no Kount call, no authentication and no gateway call.
+- **Skipped:** captures (transaction type 7, `order/doCapture` at `Order.php` line 913), renewals and other batch charges (run from the command line, no shopper and no token), and test cards on production as the fraud check does.
+- **Card added without an order:** `Customer::doAddCard` (line 3566) authorises the card at a gateway, a second card-testing route; the same guard is called there.
+- Rejected: the campaign's fraud connection (one per campaign, so a merchant would lose Kount or NoFraud; and the fraud hook skips PayPal, buy-now-pay-later and orders without a stored card); a per-campaign setting like 3D Secure's `threeds_connection_id` (a block tool that can be left off a campaign is a gap bots find).
 
 ### The connector: `application/libraries/connection/Scriptgate.php`
 
 | Method | Does |
 |---|---|
-| `fields($connection)` | Site ID; secret key (password input); environment (test or live, from `test_mode`); verdicts to refuse (default `bot`, `agent`); flags to refuse (default `replayed`, `blocked`, `tampering`); require a token (default off while pages are being instrumented); on ScriptGate error or timeout: allow or refuse (default allow); timeout in milliseconds (default 800) |
+| `fields($connection)` | Publishable key (the key in ScriptGate's page tag; today the site ID `site_<env>_…`, planned `sg_pk_…`); secret key `sg_sk_<test|live>_…` (password input); environment (test or live, from `test_mode`); verdicts to refuse (default `bot`, `agent`); flags to refuse (default `replayed`, `blocked`, `tampering`); require a token (default off while pages are being instrumented); timeout in milliseconds (default 800) |
 | `checkout_pixel($connection, $session_id)` | ScriptGate's page script for the site, so the checkout page can obtain a device token |
 | `pre_check($connection, $order, $total, $items, $post_data)` | Reads `scriptgate_token` from the posted checkout. Calls verify with `attempt` = `order-<order_id>`. Returns the fraud-answer shape below. Never logs the token or the key |
 | `test($connection)` | Calls verify with a dummy token and expects 200 with `valid: false` (key and site are right) rather than 401 |
@@ -54,16 +56,16 @@ Answer mapping (returned to `process_order` and saved by `save_order_fraud`):
 | `valid: true`, verdict in the refuse list, or a flag in the refuse list | false | D | same |
 | `valid: true`, otherwise | true | A | — |
 | No token posted | "require a token" on: false, D; off: true, no call | | |
-| 401, 400, 503 or timeout | per the error setting (default true, R) | | |
+| 401, 400, 503 or timeout | true, R (checkout continues; flagged for review) | | |
 
 Stored: `fraud_transaction_id` = `device_session_id`; `fraud_score` = `score`; `fraud_response` = the answer without the token. New validation codes `scriptgate_refused` and `scriptgate_unavailable` so API callers can tell this refusal from a fraud score.
 
 ### Other changes in Sublytics
 
-1. Migration: insert `connection_type` (next free ID, class `scriptgate`, category 3, inactive until released); add `campaigns.bot_connection_id`.
-2. `Fields.php` (campaign): the `bot_connection_id` select, listing active ScriptGate connections.
-3. `Sublyticsbilling::process_order`: call `check_bot_connection` before `check_fraud_connection`; on refusal, write an order note and return the decline the way the fraud check does.
-4. `CartUtilv2`: also render the bot connection's `checkout_pixel` on Vrio checkout pages, and post the token as `scriptgate_token`.
+1. Migration: insert `connection_type` (next free ID, name ScriptGate, class `scriptgate`, category 11 Other, inactive until released). No campaign column.
+2. `Connection::doAdd`: refuse a second ScriptGate connection; a helper `get_scriptgate_connection()` (like `get_google_drive_connection()`) returns the account's active one.
+3. `Sublyticsbilling::process_order`: call `check_inbound_block` first; on refusal, write an order note and return the decline the way the fraud check does. Also called from `Customer::doAddCard` before the card is authorised.
+4. `CartUtilv2`: also render the ScriptGate connection's `checkout_pixel` on Vrio checkout pages, and post the token as `scriptgate_token`.
 5. Order fields: accept `scriptgate_token` on `order/doAddProcess`, `order/doProcess` and `order/doProcess3ds` (form field sets `order_place` and the process sets), never stored.
 6. `api.vrio.app`: add `scriptgate_token` to the request schemas of `POST /orders` and `POST /orders/{order_id}/process` and forward it (a change in `vrio-api`).
 7. Secret key: store it encrypted with the existing `Kms` library rather than in a plain `connection_api_key_*` column; this connector holds a key that can verify every token for the site.
@@ -72,7 +74,7 @@ Stored: `fraud_transaction_id` = `device_session_id`; `fraud_score` = `score`; `
 
 - Mapping: every row of the table above, against recorded ScriptGate answers. Mutant: treat `replayed` as allowed.
 - The token and key never appear in logs or `fraud_response`. Mutant: log the request body.
-- Timeout and 503 follow the error setting. Mutant: always allow.
+- Timeout and 503 let checkout continue and flag the order. Mutant: refuse on timeout.
 - Order of hooks: a refused bot check makes no fraud-connection call and no gateway call. Mutant: swap the two calls.
 - Retry versus replay end to end against ScriptGate's test environment: the same order retried within 10 minutes passes; the same token on a second order is refused.
 
@@ -82,6 +84,12 @@ Stored: `fraud_transaction_id` = `device_session_id`; `fraud_score` = `score`; `
 2. Refuse `replayed` only.
 3. Add `bot` and `agent`, then `blocked` and `tampering`, per merchant.
 4. "Require a token" per campaign once its pages are instrumented.
+
+### Settled with JB (2026-12-04)
+
+- **ScriptGate unavailable** (timeout, 503, network error): checkout continues. The attempt is allowed, logged and the order flagged for review (`fraud_status` R). Not a setting for now.
+- **Exclusions:** no per-campaign off switch. A future exclusion list on the ScriptGate connection itself (for example campaigns or sources it skips) is possible; not designed yet.
+- **Next step:** JB asks the Vrio team for development access to build and test it together, then the patch is written for their review.
 
 ### Open questions
 
