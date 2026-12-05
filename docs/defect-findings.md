@@ -41,7 +41,7 @@ All read from `sublytics` `0a3a5a6db` unless stated. Nothing here was exercised 
 | DEF-023 | Staff price edit checks the floor without quantity | wrong calculation | staff action | wrong money | read from code | Drew session | PAR-OFF-035 |
 | DEF-024 | Quantity discounts apply only to charges on step 1 | setting does not do what it says | merchant setting | wrong money | read from code; schema to confirm | held: verify first | PAR-OFF-038 |
 | DEF-025 | Renewal shipping not multiplied by quantity unless the campaign's recurring flag is on | wrong calculation | merchant setting | wrong money | to confirm | after confirm | PAR-OFF-041 |
-| DEF-026 | Staff price edit drops the dunning discount (assignment in place of a comparison) | wrong calculation | staff action | wrong money | read from code | held: verify first | PAR-OFF-045 |
+| DEF-026 | Staff price edit, or an order discount or shipping profile change, drops the dunning discount (assignment in place of a comparison) | wrong calculation | staff action | wrong money | read from code | held: verify first | PAR-OFF-045, PAR-ORD-015 |
 | DEF-027 | "No discounts" on an offer blocks discount codes only | setting does not do what it says | merchant setting | wrong money | read from code | Drew session | PAR-OFF-047 |
 | DEF-028 | Pause skips declined retries and moves through steps; a plan can complete while paused | action undone | customer action | wrong money · billing stops wrongly | read from code | held: verify first | PAR-OFF-050 |
 | DEF-029 | Paused customers cannot be unpaused once the offer stops allowing pause | setting breaks the engine | merchant setting | billing stops wrongly | read from code | Drew session | PAR-OFF-051 |
@@ -68,6 +68,18 @@ All read from `sublytics` `0a3a5a6db` unless stated. Nothing here was exercised 
 | DEF-050 | Child merchant retry skips stop codes and hard declines, uses up dunning step 1, and can loop hourly | silent dead setup | integration or gateway | billing continues wrongly | to confirm | Drew session | PAR-PAY-008 |
 | DEF-051 | An inactive dunning profile on an offer cancels at the first decline, with no decline notice | setting does not do what it says | merchant setting | billing stops wrongly | read from code | held: verify first | PAR-PAY-009 |
 | DEF-052 | Retry amount kept from the declined charge on one host, repriced from the offer step on others | inconsistent by provider or host | timer | wrong money | to confirm | held: verify first | PAR-PAY-010 |
+| DEF-053 | Order caps enforced differently by host: a stored count on some, no re-check after group fallback on most | inconsistent by provider or host | merchant setting | wrong record or status (cap passed) | read from code | Drew session | PAR-PAY-019 |
+| DEF-054 | Volume routing with a merchant that has no processing limit set | setting breaks the engine | merchant setting | to confirm | to confirm | Drew session | PAR-PAY-023 |
+| DEF-055 | Timeframe goal routing divides by zero when a merchant's goal is 0 | setting breaks the engine | merchant setting | to confirm | to confirm | Drew session | PAR-PAY-023 |
+| DEF-056 | A gateway error is saved as a decline, and most libraries send no stable idempotency key | setting breaks the engine | integration or gateway | wrong money (possible double charge); billing stops wrongly | to confirm | held: verify first | PAR-PAY-025 |
+| DEF-057 | Tax depends on which merchant account routing picks | wrong calculation | merchant setting | wrong money | read from code | held: verify first | PAR-PAY-038 |
+| DEF-058 | Sales, renewal and capture rules written into the code for named tenants | inconsistent by provider or host | merchant setting | wrong record or status | read from code | Drew session | PAR-PAY-046, PAR-PAY-050 |
+| DEF-059 | Staff retry of a declined subscription charge skips every pre-charge check and takes any merchant ID | action undone | staff action | wrong money | read from code | held: verify first | PAR-PAY-051 |
+| DEF-060 | Refund parts (price, discount, shipping, tax) rounded separately can differ from the refund | wrong calculation | staff action | wrong record or status | read from code | Drew session | PAR-PAY-048 |
+| DEF-061 | Charge responses hide gateway details from unpermitted API users only on four hosts | inconsistent by provider or host | integration or gateway | wrong record (exposure of gateway details) | read from code | Drew session | PAR-ORD-012 |
+| DEF-062 | Archiving a subscription stops its renewals; unarchiving charges the missed one at once | setting does not do what it says | staff action | billing stops wrongly | read from code | Drew session | PAR-ORD-034 |
+| DEF-063 | Gift cards and store credit can be edited or deleted after use, changing balances with no history | action undone | staff action | wrong money | read from code | held: verify first | PAR-ORD-054, PAR-ORD-057 |
+| DEF-064 | "Restrict quantities to the tiers" on a quantity discount is enforced only by the hosted cart | setting does not do what it says | integration or gateway | wrong money | read from code | Drew session | PAR-CAT-017 |
 
 ## DEF-001 Staff "final" lost when that charge declines and recovers
 - **Old:** staff mark a waiting charge final (`Transaction::doMarkFinal`, `controllers/Transaction.php` 2255), which sets the flag on that charge only. If it declines, the retry is created with the step's final flag (`Sublyticsbilling::_transaction_id` 4033); the line that carried the charge's own flag forward is commented out (4032). A recovered retry is therefore not final, and billing continues to the next step.
@@ -181,11 +193,12 @@ All read from `sublytics` `0a3a5a6db` unless stated. Nothing here was exercised 
 - **Old:** signup shipping is step shipping times quantity (`Sublyticsbilling.php` 2544). On renewals the multiplication happens only inside `_campaign_shipping`, which returns early when the campaign's recurring shipping flag is off (3405 to 3407) or the product type is reward, gift card or other (3396). *To confirm* on a running copy.
 - **Rebuild rule:** shipping rates are one table of rules applied the same way to every charge.
 
-## DEF-026 Staff price edit drops the dunning discount (assignment in place of a comparison)
+## DEF-026 Staff price edit, or an order discount or shipping profile change, drops the dunning discount (assignment in place of a comparison)
 - **Old:** `controllers/Transaction.php` 2038 passes `['success' => $transaction->transaction_attempt = 1]` to `calculate_discount`: an assignment, so the charge is treated as a success and the dunning discount (given only after a failure, `Sublyticsbilling.php` 7300) is dropped when staff edit a retry's price.
 - **Impact:** a customer offered a recovery discount loses it if staff touch the price.
 - **Rebuild rule:** a staff override records which discounts it keeps.
 - **Paste-ready draft (held until verified):** "Found in code review of sublytics 0a3a5a6db, not tested live: Transaction::editTransaction (controllers/Transaction.php line 2038) calls calculate_discount with ['success' => $transaction->transaction_attempt = 1], which assigns 1 rather than comparing, so the result is always treated as a success and any dunning cycle discount on the retry being edited is dropped."
+- **Also (found 2026-12-05, PAR-ORD-015):** `controllers/Order.php` 1329, in `apply_order_discount_address_update`, makes the same call for every waiting charge when staff change the order discount or shipping profile.
 
 ## DEF-027 "No discounts" on an offer blocks discount codes only
 - **Old:** `offer_discount_exclude` is checked only when a discount code is validated (`Sublyticsbilling::valid_discount_code` 5952 to 5956). Order, quantity, promotional and dunning discounts still apply; the field help says "no discount can be applied on this offer" (`Fields.php` 17607).
@@ -300,3 +313,58 @@ All read from `sublytics` `0a3a5a6db` unless stated. Nothing here was exercised 
 - **Old:** `schedule_transaction` keeps the declined charge's price for a retry only when `check_subdomain(['admin'])` (5639 to 5642); other hosts take `offer_cycle_price` again. *To confirm:* whether and when the two differ on other hosts (customer-specific price, offer edited since, quantity).
 - **Rebuild rule:** no behaviour depends on the host; a retry collects what the invoice owes.
 - **Paste-ready draft (held until verified):** "Found in code review of sublytics 0a3a5a6db, not tested live: Sublyticsbilling::schedule_transaction keeps the declined transaction's price for dunning retries only on the 'admin' subdomain (check_subdomain, around line 5640). Other hosts appear to re-read the offer cycle price, which may differ from what was declined."
+
+## DEF-053 Order caps enforced differently by host: a stored count on some, no re-check after group fallback on most
+- **Old:** `Routing::_check_cap` replaces the counted approved first charges with `route_merchant_cap_count` when set, but only on hosts `abs`, `local` and `demo` (953 to 960). After a merchant group falls back to the whole route, caps are checked again only on hosts `nefertiti`, `local`, `demo` and `crm` (467 to 470); on every other host the fallback list goes on uncapped.
+- **Rebuild rule:** no behaviour depends on the host; caps apply on every routing path.
+
+## DEF-054 Volume routing with a merchant that has no processing limit set
+- **Old:** `Routing::volume` (633 to 690) weights each merchant by its processing limit minus month-to-date revenue. The candidate query keeps merchants not enforcing a limit (`Route_m::get_route_merchants`), whose limit may be empty, giving a negative remainder. Negative weights can push the total to zero or below ("No volume remaining on payment router") or leave `_perc` (891) with no winner, which the caller then reads as a merchant. *To confirm:* the result on a running copy with one merchant without a limit.
+- **Rebuild rule:** every pick rule states its behaviour when an input is missing or zero; a route cannot be saved in a state its pick rule cannot handle.
+
+## DEF-055 Timeframe goal routing divides by zero when a merchant's goal is 0
+- **Old:** `Routing::zamcrm1` computes each merchant's percentage as approved first charges divided by its `route_timeframe_cap` (833); a goal left at 0 divides by zero as soon as that merchant has a charge in the timeframe. *To confirm:* PHP version in production (8 throws).
+- **Rebuild rule:** as DEF-054.
+
+## DEF-056 A gateway error is saved as a decline, and most libraries send no stable idempotency key
+- **Old:** `process` logs a `GATEWAY ERROR` result (4486 to 4489) and `_process_result` saves it as declined (5031); only 4 libraries return that code at all. The error then counts as a decline everywhere: checkout cascade passes, dunning attempts, kill codes (PAR-PAY-011), route auto-deactivation (PAR-PAY-012), and cancellation when the schedule runs out. Finix sends the transaction ID as its idempotency key; Flexfactor and Gr4vy send a new random key each call; ConvesioPay's library notes it is not idempotent. A charge that went through but timed out can be charged again by the next attempt. *To confirm:* how each library maps timeouts and connection errors.
+- **Impact:** an outage can cancel subscriptions and switch merchants off; a timeout can double charge.
+- **Rebuild rule:** an error is its own classification, never counted as a decline; every attempt carries a stable idempotency key and the provider is asked for the real outcome before another attempt.
+- **Paste-ready draft (held until verified):** "Found in code review of sublytics 0a3a5a6db, not tested live: Sublyticsbilling::process only logs a 'GATEWAY ERROR' result (around line 4486) and _process_result saves it with transaction_declined = 1, so gateway outages count as declines for dunning, route reattempts, merchant kill codes and route auto-deactivation. Only Finix sends a stable idempotency key (the transaction ID); Flexfactor and Gr4vy generate a new key per call, so a retry after a timeout is not protected against a double charge."
+
+## DEF-057 Tax depends on which merchant account routing picks
+- **Old:** the tax calculation (`Sublyticsbilling.php` 12345 to 12395) uses the merchant account's own rate whenever the shipping state equals the merchant's state, ahead of the campaign's tax profile (an outside tax connection, when present, comes first). The same order is taxed differently depending on the merchant account chosen, so a checkout cascade to another merchant account, a renewal moved to another merchant, or a routing change can change the customer's tax.
+- **Rebuild rule:** tax never depends on the merchant account (PAR-PAY-038).
+- **Paste-ready draft (held until verified):** "Found in code review of sublytics 0a3a5a6db, not tested live: the tax calculation in Sublyticsbilling (around lines 12345 to 12395) applies the merchant account's merchant_tax whenever the shipping state matches merchant_state, before the campaign tax profile. Tax on the same order therefore depends on which merchant account routing selects, including on reattempts and renewals moved to another merchant."
+
+## DEF-058 Sales, renewal and capture rules written into the code for named tenants
+- **Old:** `Sublyticsbilling::check_invalid_state` (1016 to 1066) holds 12 lists of US states and about 120 item IDs, applied only on hosts `hemper` and `demo` (1073); `MY_Form_validation::transaction_can_process` holds a "test rule" that stops a renewal before the previous charge or shipment date plus an offset, applied only on hosts `local`, `shakerspoon`, `demo` and `staging`. Capture on shipment (`Batch::auto_capture` 657 to 662) runs only on hosts `fp`, `everything420`, `ryanstore`, `crm` and `local`, and its campaign fields are shown only there (PAR-PAY-050). Changing any of these needs a code release; other tenants cannot use them.
+- **Rebuild rule:** no behaviour depends on the host; tenant rules are data (PAR-PAY-046).
+
+## DEF-059 Staff retry of a declined subscription charge skips every pre-charge check and takes any merchant ID
+- **Old:** `Sublyticsbilling::reprocess` (4242 to 4360), for a subscription charge, re-creates it with `schedule_transaction`, writes the posted `merchant_id` straight onto it (`edit_no_revision`) and calls `process` at once. `process` does not run `transaction_can_process`, so merchant active, processing limit, daily rebill limit, rebill BIN block and consent are not checked; the validation for the screen and API (`Fields::sale_reprocess`, `sale_can_reprocess`) checks the sale, not the merchant. *To confirm:* whether the screen offers only active merchants (the API takes any ID).
+- **Impact:** a charge can go to a merchant account that was switched off or is over its limit, or charge a customer whose renewal needed consent.
+- **Rebuild rule:** a staff retry runs the same checks as any attempt (PAR-PAY-051).
+- **Paste-ready draft (held until verified):** "Found in code review of sublytics 0a3a5a6db, not tested live: Sale::doReprocess -> Sublyticsbilling::reprocess, for a recurring charge, writes the posted merchant_id onto the new transaction without validation and calls process() directly, so transaction_can_process is never run: merchant active, processing limit, daily rebill limit, rebill BIN profile and consent-required checks are bypassed for staff retries."
+
+## DEF-060 Refund parts (price, discount, shipping, tax) rounded separately can differ from the refund
+- **Old:** `Sublyticsbilling::refund` (10067 to 10072) sets each part to the refund times that part's share, rounded to cents separately, and sets the total to the refund. Example: a charge of 3.00 made of 1.00 price, 1.00 shipping and 1.00 tax, refunded 1.00, records 0.33 + 0.33 + 0.33 = 0.99 of parts against a 1.00 refund.
+- **Rebuild rule:** amounts are split by one rule whose parts always sum exactly (largest remainder).
+
+## DEF-061 Charge responses hide gateway details from unpermitted API users only on four hosts
+- **Old:** `Order::redact_charge_response` removes gateway request and response texts, codes, AVS and CVV results and merchant details for API users whose merchant, shipment or transaction permission level is too low, but returns at once unless the host is `local`, `crm`, `lxcrm` or `srcrm`. On every other host those users receive them. Also on `malemd` only, an inactive posted merchant account is swapped for its fallback (`doAddProcess` 655 to 665). *To confirm:* what the stored gateway request text contains per library (security review if it holds credentials).
+- **Rebuild rule:** responses are filtered by the caller's permissions on every tenant; no behaviour depends on the host.
+
+## DEF-062 Archiving a subscription stops its renewals; unarchiving charges the missed one at once
+- **Old:** `Order_offer::doArchive` (988 onward) sets the subscription's status to Archive; the renewal run selects only status Active (`Transaction_m::get_scheduled` 574 onward), so no renewal is charged while archived. `doUnarchive` restores the last status, and the waiting renewal, whose date has passed, is charged at the next run. Archiving an order does not touch its subscriptions' billing, so the same word does two different things.
+- **Rebuild rule:** archiving never changes billing (PAR-ORD-034).
+
+## DEF-063 Gift cards and store credit can be edited or deleted after use, changing balances with no history
+- **Old:** a gift card's balance is its total less uses plus returns, recomputed each time (`Gift_card_m` 225 to 250). `Gift_card::doEdit` (371) lets staff change the total of a used card, so its balance changes after the fact; `doDelete` (495) checks only that the card exists and removes it. Store credit entries can be edited (`Order::doEditReward` 1604) or removed (`doDeleteReward` 1854, `delete_reward`). *To confirm:* what deleting a used gift card leaves in `orders_gift_card` and on orders.
+- **Impact:** a customer's balance can change, or disappear, with nothing recording why.
+- **Rebuild rule:** balances come from append-only ledger entries; corrections are new entries with a reason (PAR-ORD-054, 057).
+- **Paste-ready draft (held until verified):** "Found in code review of sublytics 0a3a5a6db, not tested live: gift card balances are recomputed from gift_card_total (Gift_card_m around lines 225 to 250), and Gift_card::doEdit lets staff change gift_card_total on a card that has been used; Gift_card::doDelete only checks that the card exists before deleting it. Store credit rows can be edited and deleted the same way (Order::doEditReward, doDeleteReward). Balances can change with no record of why."
+
+## DEF-064 "Restrict quantities to the tiers" on a quantity discount is enforced only by the hosted cart
+- **Old:** `quantity_discount_restrict` is read by the hosted cart (`CartUtil.php` 2737), the quantity options (`Options.php` 2669) and the Builder.io connection (`Builderio.php` 1051, 1063); nothing in the order API (`Sublyticsbilling::_validate_order_offers`) reads it, so an API caller can buy any quantity.
+- **Rebuild rule:** every policy shown on an offer or profile is enforced by the API (as DEF-043).

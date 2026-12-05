@@ -2,10 +2,23 @@
 
 Each entry: what was decided, what was rejected and why. Newest first.
 
+## 2026-12-05 — Catalogue coverage denominator (Claude)
+
+- **Decided (Claude):** the catalogue matrix (`docs/parity/catalogue.md`, rows PAR-CAT) must cover the live form fields of 50 forms (604 fields counted per form): items, products and options; discounts, codes, quantity discounts and promotional profiles; upsell, reward, tax and shipping profiles; the offer setup screens and date-rule forms not counted in offers and billing. Plus the discount application and quantity discount type values.
+- **Why:** the same counting rule as the other domains; doc 01's "Catalog & pricing" tables mapped to their forms.
+- **Rejected:** counting the offer, offer edit and offer cycle forms again (done in offers and billing); including campaign forms (they are the sales channel, reviewed with campaign settings); including the "category" form (it is analytics categories for reports, found when listing it; moved to reporting).
+
+## 2026-12-05 — Orders and subscription lifecycle coverage denominator (Claude)
+
+- **Decided (Claude):** the orders matrix (`docs/parity/orders-and-subscriptions.md`, rows PAR-ORD) must cover the live form fields of 89 forms (775 fields counted per form): placing an order, the order record, subscription actions, the transaction record and actions, gift cards, customer balance and the reward ledger. Behaviours already traced in offers or payments are cited, not traced again.
+- **Why:** the same counting rule as the other domains; most of these forms are where the behaviours already reviewed are triggered, so the count shows nothing a merchant can set or do was skipped.
+- **Rejected:** counting unique field names across forms (hides an action form whose fields repeat the record's); including shipment, reward profile and postback forms (they belong to fulfilment, catalogue and integrations, where they are counted).
+
 ## 2026-12-05 — Payments and routing coverage denominator (Claude; JB: the review is Claude's to run)
 
 - **Decided (Claude):** the payments and routing matrix must cover 215 live form fields (merchant, route, route merchant, dunning profile and step, merchant group, BIN profiles, rulesets, response codes, gateway, 3DS record), the 15 unique gateway library settings, the route pipeline's 5 override paths and 12 steps, the six outcome stages and every retry mechanism. Listed in `docs/parity/payments-and-routing.md`.
-- **Why:** the same rule as offers and billing: every setting a merchant can set, and every decision point the code takes, is traced to a row, so "covered" can be counted rather than claimed. Gateway library settings: *corrected the same day* — 14 of the 15 names are numbered slots whose meaning differs per gateway (125 distinct labels), so each label is classed as connector configuration (out, Vrio Vault) or business behaviour (counted, one row per behaviour), not counted by field name.
+- **Why:** the same rule as offers and billing: every setting a merchant can set, and every decision point the code takes, is traced to a row, so "covered" can be counted rather than claimed. Gateway library settings: *corrected the same day* — 14 of the 15 names are numbered slots whose meaning differs per gateway (139 labels as written, 125 ignoring case; 22 classed as business behaviour in batch 4), so each label is classed as connector configuration (out, Vrio Vault) or business behaviour (counted, one row per behaviour), not counted by field name.
+- **Corrected the same day (batch 6):** the ruleset form is out (customer segments for reports, alerts, counters and exports, not payment rules); it moves to the reporting domain. Payment form fields: 209.
 - **JB's part (2026-12-05):** the review method is Claude's call. JB answers business decisions (held until the review is done), supplies access through Drew, and says what merchants rely on where the code cannot.
 - **Rejected:** counting every gateway library field separately (332 fields; the credentials among them are not billing behaviour); counting the 15 field names once each (first version of this decision: the slots mean different things per gateway, so it would have hidden business settings); leaving out gateway library settings as Vrio Vault's (some, such as the $0 bypass, are business behaviour merchants set); including connection fields (integrations domain, judged by outcome under the 2026-12-03 decision).
 

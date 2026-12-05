@@ -1,7 +1,7 @@
 """Generate a parity matrix CSV from its matrix document.
 
-Domains: offers-and-billing (rows PAR-OFF-NNN, the default) and payments-and-routing
-(rows PAR-PAY-NNN). Pass the domain as the only argument.
+Domains: offers-and-billing (rows PAR-OFF-NNN, the default), payments-and-routing
+(rows PAR-PAY-NNN), orders-and-subscriptions (rows PAR-ORD-NNN) and catalogue (rows PAR-CAT-NNN). Pass the domain as the only argument.
 Rows come from each "### PAR-XXX-NNN" section; the verdict and confidence come from the
 batch index tables; defects come from the index in docs/defect-findings.md.
 Run from the repository root after each batch, before the domain's coverage tool.
@@ -10,7 +10,7 @@ import csv
 import re
 import sys
 
-DOMAINS = {'offers-and-billing': 'OFF', 'payments-and-routing': 'PAY'}
+DOMAINS = {'offers-and-billing': 'OFF', 'payments-and-routing': 'PAY', 'orders-and-subscriptions': 'ORD', 'catalogue': 'CAT'}
 DOMAIN = sys.argv[1] if len(sys.argv) > 1 else 'offers-and-billing'
 if DOMAIN not in DOMAINS:
     sys.exit(f'unknown domain {DOMAIN}; expected one of {sorted(DOMAINS)}')

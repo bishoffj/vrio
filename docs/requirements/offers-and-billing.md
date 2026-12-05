@@ -739,7 +739,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 ## Not in this document
 
 - **Mapping to outside billing platforms** (C39, PAR-OFF-087): integrations domain (doc 08).
-- **Routing at checkout, on renewals and per offer** (doc 14 §2.6; DEF-009, offer-level routing is dead code): payments and routing domain.
+- **Routing at checkout, on renewals and per offer** (doc 14 §2.6; DEF-009, corrected 2026-12-05: the offer's route choice is dead but its hidden route still drives a child merchant retry): `docs/requirements/payments-and-routing.md`.
 - **Dunning profile design** (beyond the links in FR-OFF-017 and FR-OFF-027): payments and routing domain.
 - **Exports and screens** (DEF-012 admin-only columns in exports; DEF-013 screens failing on load): permissions and Workspace screens, not this domain.
 - **Competitor additions** (proration, usage and tiered prices, build-a-box, test clocks, end-of-period cancel): listed separately after this domain is agreed.

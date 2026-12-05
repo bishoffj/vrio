@@ -4,244 +4,260 @@ override path,Merchant posted in the request,Merchant posted in the request,doc 
 override path,Campaign fixed merchant,Campaign fixed merchant,doc 02,PAR-PAY-001,covered,
 override path,Route posted in the request,Route posted in the request,doc 02,PAR-PAY-001,covered,
 override path,Campaign route,Campaign route,doc 02,PAR-PAY-001,covered,
-route step,1 Max attempts per order on the route,1 Max attempts per order on the route,doc 02,,not yet,batch 3: route pipeline
-route step,2 Customer merchant groups,2 Customer merchant groups,doc 02,,not yet,batch 3: route pipeline
-route step,3 Reattempt restriction,3 Reattempt restriction,doc 02,,not yet,batch 3: route pipeline
-route step,4 Route BIN block per merchant,4 Route BIN block per merchant,doc 02,,not yet,batch 3: route pipeline
-route step,5 Item routing,5 Item routing,doc 02,,not yet,batch 3: route pipeline
-route step,6 Caps,6 Caps,doc 02,,not yet,batch 3: route pipeline
-route step,7 Merchant group fallback,7 Merchant group fallback,doc 02,,not yet,batch 3: route pipeline
-route step,8 3DS rules,8 3DS rules,doc 02,,not yet,batch 3: route pipeline
-route step,9 BIN priority,9 BIN priority,doc 02,,not yet,batch 3: route pipeline
-route step,10 Priority,10 Priority,doc 02,,not yet,batch 3: route pipeline
-route step,11 Connection priority (outside routing service),11 Connection priority (outside routing service),doc 02,,not yet,batch 3: route pipeline
-route step,12 Pick by route type,12 Pick by route type,doc 02,,not yet,batch 3: route pipeline
-stage,Eligibility,Eligibility,doc 02,,not yet,batch 6: rulesets and BIN profiles
-stage,Route,Route,doc 02,"PAR-PAY-001, PAR-PAY-003",covered,
-stage,Execute,Execute,doc 02,,not yet,batch 4: execute and classify
-stage,Classify,Classify,doc 02,,not yet,batch 4: execute and classify
+route step,1 Max attempts per order on the route,1 Max attempts per order on the route,doc 02,PAR-PAY-014,covered,
+route step,2 Customer merchant groups,2 Customer merchant groups,doc 02,PAR-PAY-015,covered,
+route step,3 Reattempt restriction,3 Reattempt restriction,doc 02,PAR-PAY-016,covered,
+route step,4 Route BIN block per merchant,4 Route BIN block per merchant,doc 02,PAR-PAY-017,covered,
+route step,5 Item routing,5 Item routing,doc 02,PAR-PAY-018,covered,
+route step,6 Caps,6 Caps,doc 02,PAR-PAY-019,covered,
+route step,7 Merchant group fallback,7 Merchant group fallback,doc 02,PAR-PAY-015,covered,
+route step,8 3DS rules,8 3DS rules,doc 02,PAR-PAY-020,covered,
+route step,9 BIN priority,9 BIN priority,doc 02,PAR-PAY-017,covered,
+route step,10 Priority,10 Priority,doc 02,PAR-PAY-021,covered,
+route step,11 Connection priority (outside routing service),11 Connection priority (outside routing service),doc 02,PAR-PAY-022,covered,
+route step,12 Pick by route type,12 Pick by route type,doc 02,PAR-PAY-023,covered,
+stage,Eligibility,Eligibility,doc 02,"PAR-PAY-041, PAR-PAY-042, PAR-PAY-043, PAR-PAY-044, PAR-PAY-045, PAR-PAY-046, PAR-PAY-047",covered,
+stage,Route,Route,doc 02,"PAR-PAY-001, PAR-PAY-003, PAR-PAY-013",covered,
+stage,Execute,Execute,doc 02,"PAR-PAY-025, PAR-PAY-026, PAR-PAY-027, PAR-PAY-028, PAR-PAY-029, PAR-PAY-030",covered,
+stage,Classify,Classify,doc 02,"PAR-PAY-024, PAR-PAY-025",covered,
 stage,Decide,Decide,doc 02,"PAR-PAY-005, PAR-PAY-006, PAR-PAY-007, PAR-PAY-008, PAR-PAY-009",covered,
-stage,Side effects,Side effects,doc 02,,not yet,batch 7: staff payment actions and side effects
+stage,Side effects,Side effects,doc 02,"PAR-PAY-048, PAR-PAY-049, PAR-PAY-050, PAR-PAY-052, PAR-PAY-053, PAR-PAY-055, PAR-PAY-056",covered,
 retry mechanism,Checkout cascade,Checkout cascade,doc 02,PAR-PAY-005,covered,
 retry mechanism,Outside dunning service,Outside dunning service,doc 02,PAR-PAY-007,covered,
 retry mechanism,Child merchant,Child merchant,doc 02,PAR-PAY-008,covered,
 retry mechanism,Offer dunning profile,Offer dunning profile,doc 02,PAR-PAY-009,covered,
 retry mechanism,Kill response codes,Kill response codes,doc 02,PAR-PAY-011,covered,
 retry mechanism,Route auto-deactivation,Route auto-deactivation,doc 02,PAR-PAY-012,covered,
-retry mechanism,Fallback merchant at reactivation,Fallback merchant at reactivation,doc 02,,not yet,batch 7: staff payment actions and side effects
-retry mechanism,Staff retry of a declined charge,Staff retry of a declined charge,doc 02,,not yet,batch 7: staff payment actions and side effects
-field,merchant: bin_profile_id,bin_profile_id,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: created_by,created_by,merchant form,,not yet,batch 8 sweep
-field,merchant: currency_id,currency_id,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: currency_value,currency_value,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: date_created,date_created,merchant form,,not yet,batch 8 sweep
-field,merchant: date_modified,date_modified,merchant form,,not yet,batch 8 sweep
+retry mechanism,Fallback merchant at reactivation,Fallback merchant at reactivation,doc 02,PAR-PAY-037,covered,
+retry mechanism,Staff retry of a declined charge,Staff retry of a declined charge,doc 02,PAR-PAY-051,covered,
+gateway setting,Allow Non-3DS Fallback,Allow Non-3DS Fallback,gateway libraries,PAR-PAY-026,covered,
+gateway setting,Attempt 3D Secure,Attempt 3D Secure,gateway libraries,PAR-PAY-026,covered,
+gateway setting,Customer Vault Enabled,Customer Vault Enabled,gateway libraries,PAR-PAY-028,covered,
+gateway setting,Decline Status Requires Action,Decline Status Requires Action,gateway libraries,PAR-PAY-024,covered,
+gateway setting,Force 3DS for EEA cards,Force 3DS for EEA cards,gateway libraries,PAR-PAY-026,covered,
+gateway setting,Pass 3DS Exempt Flag,Pass 3DS Exempt Flag,gateway libraries,PAR-PAY-026,covered,
+gateway setting,Pass Additional Descriptor Data,Pass Additional Descriptor Data,gateway libraries,PAR-PAY-027,covered,
+gateway setting,Pass Additional Merchant Data,Pass Additional Merchant Data,gateway libraries,PAR-PAY-027,covered,
+gateway setting,Pass AllowDuplicateSignup,Pass AllowDuplicateSignup,gateway libraries,PAR-PAY-029,covered,
+gateway setting,Pass AllowNoCVV,Pass AllowNoCVV,gateway libraries,PAR-PAY-029,covered,
+gateway setting,Pass Merchant Descriptor,Pass Merchant Descriptor,gateway libraries,PAR-PAY-027,covered,
+gateway setting,Pass MOTO Channel,Pass MOTO Channel,gateway libraries,PAR-PAY-030,covered,
+gateway setting,Pass MOTO Payment Type,Pass MOTO Payment Type,gateway libraries,PAR-PAY-030,covered,
+gateway setting,Pass Stored Credentials (CIT/MIT) Data and Billing Method,Pass Stored Credentials (CIT/MIT) Data and Billing Method,gateway libraries,PAR-PAY-028,covered,
+gateway setting,Request 3DS Exemptions,Request 3DS Exemptions,gateway libraries,PAR-PAY-026,covered,
+gateway setting,Responder From,Responder From,gateway libraries,PAR-PAY-031,covered,
+gateway setting,Responder From Email,Responder From Email,gateway libraries,PAR-PAY-031,covered,
+gateway setting,Run Verificatiosn,Run Verificatiosn,gateway libraries,PAR-PAY-029,covered,
+gateway setting,Setup billing agreement,Setup billing agreement,gateway libraries,PAR-PAY-028,covered,
+gateway setting,Store cards in the ECRYPT vault,Store cards in the ECRYPT vault,gateway libraries,PAR-PAY-028,covered,
+gateway setting,Use installment as billing method,Use installment as billing method,gateway libraries,PAR-PAY-028,covered,
+gateway setting,Use vault,Use vault,gateway libraries,PAR-PAY-028,covered,
+field,merchant: bin_profile_id,bin_profile_id,merchant form,"PAR-PAY-017, PAR-PAY-036",covered,
+field,merchant: created_by,created_by,merchant form,PAR-PAY-059,covered,
+field,merchant: currency_id,currency_id,merchant form,PAR-PAY-034,covered,
+field,merchant: currency_value,currency_value,merchant form,PAR-PAY-034,covered,
+field,merchant: date_created,date_created,merchant form,PAR-PAY-059,covered,
+field,merchant: date_modified,date_modified,merchant form,PAR-PAY-059,covered,
 field,merchant: dunning_connection_id,dunning_connection_id,merchant form,PAR-PAY-007,covered,
-field,merchant: fallback_merchant_id,fallback_merchant_id,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: fee_type_id,fee_type_id,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: gateway_batch_time,gateway_batch_time,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: gateway_decline_fee,gateway_decline_fee,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: gateway_id,gateway_id,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: gateway_refund_fee,gateway_refund_fee,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: gateway_sale_fee,gateway_sale_fee,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: gateway_variable_1,gateway_variable_1,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: gateway_variable_10,gateway_variable_10,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: gateway_variable_11,gateway_variable_11,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: gateway_variable_12,gateway_variable_12,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: gateway_variable_13,gateway_variable_13,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: gateway_variable_14,gateway_variable_14,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: gateway_variable_15,gateway_variable_15,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: gateway_variable_2,gateway_variable_2,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: gateway_variable_3,gateway_variable_3,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: gateway_variable_4,gateway_variable_4,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: gateway_variable_5,gateway_variable_5,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: gateway_variable_6,gateway_variable_6,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: gateway_variable_7,gateway_variable_7,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: gateway_variable_8,gateway_variable_8,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: gateway_variable_9,gateway_variable_9,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: gateway_void_fee,gateway_void_fee,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_active,merchant_active,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_address,merchant_address,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_alert_fee,merchant_alert_fee,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_bypass_zero_auth,merchant_bypass_zero_auth,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_card_type,merchant_card_type,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_cb_fee,merchant_cb_fee,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_city,merchant_city,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_country,merchant_country,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_daily_rebills_limit,merchant_daily_rebills_limit,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_deposit_cb,merchant_deposit_cb,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_deposit_cb_fee,merchant_deposit_cb_fee,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_deposit_delay,merchant_deposit_delay,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_deposit_delay_bis_day,merchant_deposit_delay_bis_day,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_descriptor,merchant_descriptor,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_id,merchant_id,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_mcc_code,merchant_mcc_code,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_mid_id,merchant_mid_id,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_mtd_initial,merchant_mtd_initial,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_mtd_revenue,merchant_mtd_revenue,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_mtd_transactions,merchant_mtd_transactions,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_name,merchant_name,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_notes,merchant_notes,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_phone,merchant_phone,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_postal_code,merchant_postal_code,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_processing_inforce,merchant_processing_inforce,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_processing_limit,merchant_processing_limit,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_processing_perc,merchant_processing_perc,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_processor,merchant_processor,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_reserve_cap,merchant_reserve_cap,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_reserve_perc,merchant_reserve_perc,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_reserve_release_days,merchant_reserve_release_days,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_state,merchant_state,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_tax,merchant_tax,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchant_url,merchant_url,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: merchants_currency,merchants_currency,merchant form,,not yet,batch 5: merchant account settings
+field,merchant: fallback_merchant_id,fallback_merchant_id,merchant form,PAR-PAY-037,covered,
+field,merchant: fee_type_id,fee_type_id,merchant form,PAR-PAY-039,covered,
+field,merchant: gateway_batch_time,gateway_batch_time,merchant form,PAR-PAY-039,covered,
+field,merchant: gateway_decline_fee,gateway_decline_fee,merchant form,PAR-PAY-039,covered,
+field,merchant: gateway_id,gateway_id,merchant form,PAR-PAY-033,covered,
+field,merchant: gateway_refund_fee,gateway_refund_fee,merchant form,PAR-PAY-039,covered,
+field,merchant: gateway_sale_fee,gateway_sale_fee,merchant form,PAR-PAY-039,covered,
+field,merchant: gateway_variable_1,gateway_variable_1,merchant form,PAR-PAY-033,covered,
+field,merchant: gateway_variable_10,gateway_variable_10,merchant form,PAR-PAY-033,covered,
+field,merchant: gateway_variable_11,gateway_variable_11,merchant form,PAR-PAY-033,covered,
+field,merchant: gateway_variable_12,gateway_variable_12,merchant form,PAR-PAY-033,covered,
+field,merchant: gateway_variable_13,gateway_variable_13,merchant form,PAR-PAY-033,covered,
+field,merchant: gateway_variable_14,gateway_variable_14,merchant form,PAR-PAY-033,covered,
+field,merchant: gateway_variable_15,gateway_variable_15,merchant form,PAR-PAY-033,covered,
+field,merchant: gateway_variable_2,gateway_variable_2,merchant form,PAR-PAY-033,covered,
+field,merchant: gateway_variable_3,gateway_variable_3,merchant form,PAR-PAY-033,covered,
+field,merchant: gateway_variable_4,gateway_variable_4,merchant form,PAR-PAY-033,covered,
+field,merchant: gateway_variable_5,gateway_variable_5,merchant form,PAR-PAY-033,covered,
+field,merchant: gateway_variable_6,gateway_variable_6,merchant form,PAR-PAY-033,covered,
+field,merchant: gateway_variable_7,gateway_variable_7,merchant form,PAR-PAY-033,covered,
+field,merchant: gateway_variable_8,gateway_variable_8,merchant form,PAR-PAY-033,covered,
+field,merchant: gateway_variable_9,gateway_variable_9,merchant form,PAR-PAY-033,covered,
+field,merchant: gateway_void_fee,gateway_void_fee,merchant form,PAR-PAY-039,covered,
+field,merchant: merchant_active,merchant_active,merchant form,PAR-PAY-032,covered,
+field,merchant: merchant_address,merchant_address,merchant form,PAR-PAY-032,covered,
+field,merchant: merchant_alert_fee,merchant_alert_fee,merchant form,PAR-PAY-039,covered,
+field,merchant: merchant_bypass_zero_auth,merchant_bypass_zero_auth,merchant form,PAR-PAY-033,covered,
+field,merchant: merchant_card_type,merchant_card_type,merchant form,PAR-PAY-034,covered,
+field,merchant: merchant_cb_fee,merchant_cb_fee,merchant form,PAR-PAY-039,covered,
+field,merchant: merchant_city,merchant_city,merchant form,PAR-PAY-032,covered,
+field,merchant: merchant_country,merchant_country,merchant form,PAR-PAY-032,covered,
+field,merchant: merchant_daily_rebills_limit,merchant_daily_rebills_limit,merchant form,PAR-PAY-035,covered,
+field,merchant: merchant_deposit_cb,merchant_deposit_cb,merchant form,PAR-PAY-039,covered,
+field,merchant: merchant_deposit_cb_fee,merchant_deposit_cb_fee,merchant form,PAR-PAY-039,covered,
+field,merchant: merchant_deposit_delay,merchant_deposit_delay,merchant form,PAR-PAY-039,covered,
+field,merchant: merchant_deposit_delay_bis_day,merchant_deposit_delay_bis_day,merchant form,PAR-PAY-039,covered,
+field,merchant: merchant_descriptor,merchant_descriptor,merchant form,PAR-PAY-027,covered,
+field,merchant: merchant_id,merchant_id,merchant form,PAR-PAY-032,covered,
+field,merchant: merchant_mcc_code,merchant_mcc_code,merchant form,PAR-PAY-032,covered,
+field,merchant: merchant_mid_id,merchant_mid_id,merchant form,PAR-PAY-032,covered,
+field,merchant: merchant_mtd_initial,merchant_mtd_initial,merchant form,PAR-PAY-035,covered,
+field,merchant: merchant_mtd_revenue,merchant_mtd_revenue,merchant form,PAR-PAY-035,covered,
+field,merchant: merchant_mtd_transactions,merchant_mtd_transactions,merchant form,PAR-PAY-035,covered,
+field,merchant: merchant_name,merchant_name,merchant form,PAR-PAY-032,covered,
+field,merchant: merchant_notes,merchant_notes,merchant form,PAR-PAY-032,covered,
+field,merchant: merchant_phone,merchant_phone,merchant form,PAR-PAY-032,covered,
+field,merchant: merchant_postal_code,merchant_postal_code,merchant form,PAR-PAY-032,covered,
+field,merchant: merchant_processing_inforce,merchant_processing_inforce,merchant form,PAR-PAY-035,covered,
+field,merchant: merchant_processing_limit,merchant_processing_limit,merchant form,"PAR-PAY-023, PAR-PAY-035",covered,
+field,merchant: merchant_processing_perc,merchant_processing_perc,merchant form,PAR-PAY-039,covered,
+field,merchant: merchant_processor,merchant_processor,merchant form,PAR-PAY-032,covered,
+field,merchant: merchant_reserve_cap,merchant_reserve_cap,merchant form,PAR-PAY-039,covered,
+field,merchant: merchant_reserve_perc,merchant_reserve_perc,merchant form,PAR-PAY-039,covered,
+field,merchant: merchant_reserve_release_days,merchant_reserve_release_days,merchant form,PAR-PAY-039,covered,
+field,merchant: merchant_state,merchant_state,merchant form,PAR-PAY-032,covered,
+field,merchant: merchant_tax,merchant_tax,merchant form,PAR-PAY-038,covered,
+field,merchant: merchant_url,merchant_url,merchant form,PAR-PAY-032,covered,
+field,merchant: merchants_currency,merchants_currency,merchant form,PAR-PAY-034,covered,
 field,merchant: merchants_reponses_codes,merchants_reponses_codes,merchant form,PAR-PAY-011,covered,
 field,merchant: merchants_reponses_codes_users,merchants_reponses_codes_users,merchant form,PAR-PAY-011,covered,
-field,merchant: modified_by,modified_by,merchant form,,not yet,batch 8 sweep
-field,merchant: original_merchant_id,original_merchant_id,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: payment_method,payment_method,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: portal_password,portal_password,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: portal_type_id,portal_type_id,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: portal_username,portal_username,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: primary_merchant_category_id,primary_merchant_category_id,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: priority_bin_profile_id,priority_bin_profile_id,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: rebill_bin_profile_id,rebill_bin_profile_id,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: reserve_type_id,reserve_type_id,merchant form,,not yet,batch 5: merchant account settings
-field,merchant: secondary_merchant_category_id,secondary_merchant_category_id,merchant form,,not yet,batch 5: merchant account settings
-field,route: created_by,created_by,route form,,not yet,batch 8 sweep
-field,route: currency_id,currency_id,route form,,not yet,batch 3: route pipeline
-field,route: date_created,date_created,route form,,not yet,batch 8 sweep
-field,route: date_modified,date_modified,route form,,not yet,batch 8 sweep
+field,merchant: modified_by,modified_by,merchant form,PAR-PAY-059,covered,
+field,merchant: original_merchant_id,original_merchant_id,merchant form,PAR-PAY-032,covered,
+field,merchant: payment_method,payment_method,merchant form,PAR-PAY-034,covered,
+field,merchant: portal_password,portal_password,merchant form,PAR-PAY-040,covered,
+field,merchant: portal_type_id,portal_type_id,merchant form,PAR-PAY-040,covered,
+field,merchant: portal_username,portal_username,merchant form,PAR-PAY-040,covered,
+field,merchant: primary_merchant_category_id,primary_merchant_category_id,merchant form,PAR-PAY-032,covered,
+field,merchant: priority_bin_profile_id,priority_bin_profile_id,merchant form,"PAR-PAY-017, PAR-PAY-036",covered,
+field,merchant: rebill_bin_profile_id,rebill_bin_profile_id,merchant form,"PAR-PAY-017, PAR-PAY-036",covered,
+field,merchant: reserve_type_id,reserve_type_id,merchant form,PAR-PAY-039,covered,
+field,merchant: secondary_merchant_category_id,secondary_merchant_category_id,merchant form,PAR-PAY-032,covered,
+field,route: created_by,created_by,route form,PAR-PAY-059,covered,
+field,route: currency_id,currency_id,route form,PAR-PAY-058,covered,
+field,route: date_created,date_created,route form,PAR-PAY-059,covered,
+field,route: date_modified,date_modified,route form,PAR-PAY-059,covered,
 field,route: merchant_auto_active,merchant_auto_active,route form,PAR-PAY-012,covered,
 field,route: merchant_auto_active_count,merchant_auto_active_count,route form,PAR-PAY-012,covered,
-field,route: modified_by,modified_by,route form,,not yet,batch 8 sweep
-field,route: route_3ds_deprioritize,route_3ds_deprioritize,route form,,not yet,batch 3: route pipeline
-field,route: route_3ds_fallback_type_id,route_3ds_fallback_type_id,route form,,not yet,batch 3: route pipeline
-field,route: route_3ds_priority,route_3ds_priority,route form,,not yet,batch 3: route pipeline
-field,route: route_active,route_active,route form,,not yet,batch 3: route pipeline
+field,route: modified_by,modified_by,route form,PAR-PAY-059,covered,
+field,route: route_3ds_deprioritize,route_3ds_deprioritize,route form,PAR-PAY-020,covered,
+field,route: route_3ds_fallback_type_id,route_3ds_fallback_type_id,route form,PAR-PAY-020,covered,
+field,route: route_3ds_priority,route_3ds_priority,route form,PAR-PAY-020,covered,
+field,route: route_active,route_active,route form,PAR-PAY-013,covered,
 field,route: route_alert_methods,route_alert_methods,route form,PAR-PAY-012,covered,
 field,route: route_alert_users,route_alert_users,route form,PAR-PAY-012,covered,
-field,route: route_exclude_reattempt,route_exclude_reattempt,route form,,not yet,batch 3: route pipeline
-field,route: route_force_items,route_force_items,route form,,not yet,batch 3: route pipeline
-field,route: route_id,route_id,route form,,not yet,batch 3: route pipeline
-field,route: route_include_decline,route_include_decline,route form,,not yet,batch 3: route pipeline
-field,route: route_max_attempts,route_max_attempts,route form,,not yet,batch 3: route pipeline
-field,route: route_merchants,route_merchants,route form,,not yet,batch 3: route pipeline
-field,route: route_name,route_name,route form,,not yet,batch 3: route pipeline
-field,route: route_notes,route_notes,route form,,not yet,batch 3: route pipeline
+field,route: route_exclude_reattempt,route_exclude_reattempt,route form,PAR-PAY-023,covered,
+field,route: route_force_items,route_force_items,route form,PAR-PAY-018,covered,
+field,route: route_id,route_id,route form,PAR-PAY-058,covered,
+field,route: route_include_decline,route_include_decline,route form,PAR-PAY-023,covered,
+field,route: route_max_attempts,route_max_attempts,route form,PAR-PAY-014,covered,
+field,route: route_merchants,route_merchants,route form,PAR-PAY-013,covered,
+field,route: route_name,route_name,route form,PAR-PAY-058,covered,
+field,route: route_notes,route_notes,route form,PAR-PAY-058,covered,
 field,route: route_reattempt,route_reattempt,route form,PAR-PAY-005,covered,
 field,route: route_reattempt_max,route_reattempt_max,route form,PAR-PAY-005,covered,
 field,route: route_reattempt_merchant_id,route_reattempt_merchant_id,route form,PAR-PAY-005,covered,
-field,route: route_reattempt_restriction,route_reattempt_restriction,route form,,not yet,batch 3: route pipeline
-field,route: route_reattempt_restriction_route_only,route_reattempt_restriction_route_only,route form,,not yet,batch 3: route pipeline
-field,route: route_reattempt_restriction_type_id,route_reattempt_restriction_type_id,route form,,not yet,batch 3: route pipeline
-field,route: route_reattempt_restriction_used,route_reattempt_restriction_used,route form,,not yet,batch 3: route pipeline
+field,route: route_reattempt_restriction,route_reattempt_restriction,route form,PAR-PAY-016,covered,
+field,route: route_reattempt_restriction_route_only,route_reattempt_restriction_route_only,route form,PAR-PAY-016,covered,
+field,route: route_reattempt_restriction_type_id,route_reattempt_restriction_type_id,route form,PAR-PAY-016,covered,
+field,route: route_reattempt_restriction_used,route_reattempt_restriction_used,route form,PAR-PAY-016,covered,
 field,route: route_reattempt_single_merchant,route_reattempt_single_merchant,route form,PAR-PAY-005,covered,
-field,route: route_type_id,route_type_id,route form,,not yet,batch 3: route pipeline
-field,route: routing_connection_id,routing_connection_id,route form,PAR-PAY-005,covered,
-field,route: timeframe_id,timeframe_id,route form,,not yet,batch 3: route pipeline
-field,route merchant: available,available,route merchant form,,not yet,batch 3: route pipeline
-field,route merchant: created_by,created_by,route merchant form,,not yet,batch 8 sweep
-field,route merchant: current_count,current_count,route merchant form,,not yet,batch 3: route pipeline
-field,route merchant: current_intital,current_intital,route merchant form,,not yet,batch 3: route pipeline
-field,route merchant: current_volume,current_volume,route merchant form,,not yet,batch 3: route pipeline
-field,route merchant: date_created,date_created,route merchant form,,not yet,batch 8 sweep
-field,route merchant: date_modified,date_modified,route merchant form,,not yet,batch 8 sweep
-field,route merchant: limit_timeframe_id,limit_timeframe_id,route merchant form,,not yet,batch 3: route pipeline
-field,route merchant: merchant_cards,merchant_cards,route merchant form,,not yet,batch 3: route pipeline
-field,route merchant: merchant_id,merchant_id,route merchant form,,not yet,batch 3: route pipeline
-field,route merchant: merchant_limit,merchant_limit,route merchant form,,not yet,batch 3: route pipeline
-field,route merchant: merchant_limit_enable,merchant_limit_enable,route merchant form,,not yet,batch 3: route pipeline
-field,route merchant: merchant_limit_restrict,merchant_limit_restrict,route merchant form,,not yet,batch 3: route pipeline
-field,route merchant: merchant_priority,merchant_priority,route merchant form,,not yet,batch 3: route pipeline
-field,route merchant: merchant_priority_enable,merchant_priority_enable,route merchant form,,not yet,batch 3: route pipeline
-field,route merchant: merchant_priority_limit,merchant_priority_limit,route merchant form,,not yet,batch 3: route pipeline
-field,route merchant: merchant_priority_limit_restrict,merchant_priority_limit_restrict,route merchant form,,not yet,batch 3: route pipeline
-field,route merchant: merchant_weight,merchant_weight,route merchant form,,not yet,batch 3: route pipeline
-field,route merchant: modified_by,modified_by,route merchant form,,not yet,batch 8 sweep
-field,route merchant: monthly_cap,monthly_cap,route merchant form,,not yet,batch 3: route pipeline
-field,route merchant: priority_timeframe_id,priority_timeframe_id,route merchant form,,not yet,batch 3: route pipeline
-field,route merchant: route_id,route_id,route merchant form,,not yet,batch 3: route pipeline
-field,route merchant: route_merchant_active,route_merchant_active,route merchant form,,not yet,batch 3: route pipeline
-field,route merchant: route_merchant_id,route_merchant_id,route merchant form,,not yet,batch 3: route pipeline
-field,route merchant: route_merchants_items,route_merchants_items,route merchant form,,not yet,batch 3: route pipeline
-field,route merchant: route_timeframe_cap,route_timeframe_cap,route merchant form,,not yet,batch 3: route pipeline
-field,dunning step: created_by,created_by,dunning step form,,not yet,batch 8 sweep
-field,dunning step: date_created,date_created,dunning step form,,not yet,batch 8 sweep
-field,dunning step: date_modified,date_modified,dunning step form,,not yet,batch 8 sweep
+field,route: route_type_id,route_type_id,route form,PAR-PAY-023,covered,
+field,route: routing_connection_id,routing_connection_id,route form,"PAR-PAY-005, PAR-PAY-022",covered,
+field,route: timeframe_id,timeframe_id,route form,PAR-PAY-023,covered,
+field,route merchant: available,available,route merchant form,PAR-PAY-019,covered,
+field,route merchant: created_by,created_by,route merchant form,PAR-PAY-059,covered,
+field,route merchant: current_count,current_count,route merchant form,PAR-PAY-019,covered,
+field,route merchant: current_intital,current_intital,route merchant form,PAR-PAY-019,covered,
+field,route merchant: current_volume,current_volume,route merchant form,PAR-PAY-019,covered,
+field,route merchant: date_created,date_created,route merchant form,PAR-PAY-059,covered,
+field,route merchant: date_modified,date_modified,route merchant form,PAR-PAY-059,covered,
+field,route merchant: limit_timeframe_id,limit_timeframe_id,route merchant form,PAR-PAY-019,covered,
+field,route merchant: merchant_cards,merchant_cards,route merchant form,PAR-PAY-013,covered,
+field,route merchant: merchant_id,merchant_id,route merchant form,PAR-PAY-013,covered,
+field,route merchant: merchant_limit,merchant_limit,route merchant form,PAR-PAY-019,covered,
+field,route merchant: merchant_limit_enable,merchant_limit_enable,route merchant form,PAR-PAY-019,covered,
+field,route merchant: merchant_limit_restrict,merchant_limit_restrict,route merchant form,PAR-PAY-019,covered,
+field,route merchant: merchant_priority,merchant_priority,route merchant form,PAR-PAY-021,covered,
+field,route merchant: merchant_priority_enable,merchant_priority_enable,route merchant form,PAR-PAY-021,covered,
+field,route merchant: merchant_priority_limit,merchant_priority_limit,route merchant form,PAR-PAY-021,covered,
+field,route merchant: merchant_priority_limit_restrict,merchant_priority_limit_restrict,route merchant form,PAR-PAY-021,covered,
+field,route merchant: merchant_weight,merchant_weight,route merchant form,PAR-PAY-023,covered,
+field,route merchant: modified_by,modified_by,route merchant form,PAR-PAY-059,covered,
+field,route merchant: monthly_cap,monthly_cap,route merchant form,PAR-PAY-019,covered,
+field,route merchant: priority_timeframe_id,priority_timeframe_id,route merchant form,PAR-PAY-021,covered,
+field,route merchant: route_id,route_id,route merchant form,PAR-PAY-059,covered,
+field,route merchant: route_merchant_active,route_merchant_active,route merchant form,PAR-PAY-013,covered,
+field,route merchant: route_merchant_id,route_merchant_id,route merchant form,PAR-PAY-059,covered,
+field,route merchant: route_merchants_items,route_merchants_items,route merchant form,PAR-PAY-018,covered,
+field,route merchant: route_timeframe_cap,route_timeframe_cap,route merchant form,PAR-PAY-023,covered,
+field,dunning step: created_by,created_by,dunning step form,PAR-PAY-059,covered,
+field,dunning step: date_created,date_created,dunning step form,PAR-PAY-059,covered,
+field,dunning step: date_modified,date_modified,dunning step form,PAR-PAY-059,covered,
 field,dunning step: dunning_cycle_active,dunning_cycle_active,dunning step form,PAR-PAY-009,covered,
 field,dunning step: dunning_cycle_discount,dunning_cycle_discount,dunning step form,PAR-PAY-010,covered,
-field,dunning step: dunning_cycle_id,dunning_cycle_id,dunning step form,,not yet,batch 2 follow-up
+field,dunning step: dunning_cycle_id,dunning_cycle_id,dunning step form,PAR-PAY-057,covered,
 field,dunning step: dunning_cycle_length,dunning_cycle_length,dunning step form,PAR-PAY-009,covered,
 field,dunning step: dunning_cycle_merchant_sticky,dunning_cycle_merchant_sticky,dunning step form,PAR-PAY-009,covered,
 field,dunning step: dunning_cycle_trigger_hour,dunning_cycle_trigger_hour,dunning step form,PAR-PAY-009,covered,
 field,dunning step: dunning_cycle_trigger_type_id,dunning_cycle_trigger_type_id,dunning step form,PAR-PAY-009,covered,
 field,dunning step: dunning_cycle_weight,dunning_cycle_weight,dunning step form,PAR-PAY-009,covered,
-field,dunning step: dunning_id,dunning_id,dunning step form,,not yet,batch 2 follow-up
+field,dunning step: dunning_id,dunning_id,dunning step form,PAR-PAY-057,covered,
 field,dunning step: merchant_id,merchant_id,dunning step form,PAR-PAY-009,covered,
-field,dunning step: modified_by,modified_by,dunning step form,,not yet,batch 8 sweep
+field,dunning step: modified_by,modified_by,dunning step form,PAR-PAY-059,covered,
 field,dunning step: responder_id,responder_id,dunning step form,PAR-PAY-009,covered,
 field,dunning step: timeframe_frequency,timeframe_frequency,dunning step form,PAR-PAY-009,covered,
 field,dunning step: timeframe_id,timeframe_id,dunning step form,PAR-PAY-009,covered,
-field,dunning profile: created_by,created_by,dunning profile form,,not yet,batch 8 sweep
-field,dunning profile: date_created,date_created,dunning profile form,,not yet,batch 8 sweep
-field,dunning profile: date_modified,date_modified,dunning profile form,,not yet,batch 8 sweep
+field,dunning profile: created_by,created_by,dunning profile form,PAR-PAY-059,covered,
+field,dunning profile: date_created,date_created,dunning profile form,PAR-PAY-059,covered,
+field,dunning profile: date_modified,date_modified,dunning profile form,PAR-PAY-059,covered,
 field,dunning profile: dunning_active,dunning_active,dunning profile form,PAR-PAY-009,covered,
 field,dunning profile: dunning_cycles,dunning_cycles,dunning profile form,PAR-PAY-009,covered,
-field,dunning profile: dunning_discount_sticky,dunning_discount_sticky,dunning profile form,,not yet,batch 2 follow-up
-field,dunning profile: dunning_id,dunning_id,dunning profile form,,not yet,batch 2 follow-up
-field,dunning profile: dunning_name,dunning_name,dunning profile form,,not yet,batch 2 follow-up
-field,dunning profile: dunning_notes,dunning_notes,dunning profile form,,not yet,batch 2 follow-up
-field,dunning profile: dunning_original_attempt_date,dunning_original_attempt_date,dunning profile form,,not yet,batch 2 follow-up
+field,dunning profile: dunning_discount_sticky,dunning_discount_sticky,dunning profile form,PAR-PAY-057,covered,
+field,dunning profile: dunning_id,dunning_id,dunning profile form,PAR-PAY-057,covered,
+field,dunning profile: dunning_name,dunning_name,dunning profile form,PAR-PAY-057,covered,
+field,dunning profile: dunning_notes,dunning_notes,dunning profile form,PAR-PAY-057,covered,
+field,dunning profile: dunning_original_attempt_date,dunning_original_attempt_date,dunning profile form,PAR-PAY-057,covered,
 field,dunning profile: dunnings_codes,dunnings_codes,dunning profile form,PAR-PAY-009,covered,
-field,dunning profile: modified_by,modified_by,dunning profile form,,not yet,batch 8 sweep
-field,merchant group: created_by,created_by,merchant group form,,not yet,batch 8 sweep
-field,merchant group: date_created,date_created,merchant group form,,not yet,batch 8 sweep
-field,merchant group: date_modified,date_modified,merchant group form,,not yet,batch 8 sweep
-field,merchant group: merchant_group_enabled,merchant_group_enabled,merchant group form,,not yet,batch 3: route pipeline
-field,merchant group: merchant_group_fallback_type_id,merchant_group_fallback_type_id,merchant group form,,not yet,batch 3: route pipeline
-field,merchant group: merchant_group_id,merchant_group_id,merchant group form,,not yet,batch 3: route pipeline
-field,merchant group: merchant_group_name,merchant_group_name,merchant group form,,not yet,batch 3: route pipeline
-field,merchant group: merchant_group_notes,merchant_group_notes,merchant group form,,not yet,batch 3: route pipeline
-field,merchant group: merchant_id,merchant_id,merchant group form,,not yet,batch 3: route pipeline
-field,merchant group: modified_by,modified_by,merchant group form,,not yet,batch 8 sweep
-field,BIN profile entry: bin_profile_bin_id,bin_profile_bin_id,BIN profile entry form,,not yet,batch 6: rulesets and BIN profiles
-field,BIN profile entry: bin_profile_id,bin_profile_id,BIN profile entry form,,not yet,batch 6: rulesets and BIN profiles
-field,BIN profile entry: card_bin,card_bin,BIN profile entry form,,not yet,batch 6: rulesets and BIN profiles
-field,BIN profile entry: cc_bin_card_type,cc_bin_card_type,BIN profile entry form,,not yet,batch 6: rulesets and BIN profiles
-field,BIN profile entry: cc_bin_issuer,cc_bin_issuer,BIN profile entry form,,not yet,batch 6: rulesets and BIN profiles
-field,BIN profile entry: created_by,created_by,BIN profile entry form,,not yet,batch 8 sweep
-field,BIN profile entry: date_created,date_created,BIN profile entry form,,not yet,batch 8 sweep
-field,BIN profile entry: date_modified,date_modified,BIN profile entry form,,not yet,batch 8 sweep
-field,BIN profile entry: modified_by,modified_by,BIN profile entry form,,not yet,batch 8 sweep
-field,BIN profile: bin_profile_active,bin_profile_active,BIN profile form,,not yet,batch 6: rulesets and BIN profiles
-field,BIN profile: bin_profile_id,bin_profile_id,BIN profile form,,not yet,batch 6: rulesets and BIN profiles
-field,BIN profile: bin_profile_name,bin_profile_name,BIN profile form,,not yet,batch 6: rulesets and BIN profiles
-field,BIN profile: bin_profile_notes,bin_profile_notes,BIN profile form,,not yet,batch 6: rulesets and BIN profiles
-field,BIN profile: created_by,created_by,BIN profile form,,not yet,batch 8 sweep
-field,BIN profile: date_created,date_created,BIN profile form,,not yet,batch 8 sweep
-field,BIN profile: date_modified,date_modified,BIN profile form,,not yet,batch 8 sweep
-field,BIN profile: modified_by,modified_by,BIN profile form,,not yet,batch 8 sweep
-field,ruleset: created_by,created_by,ruleset form,,not yet,batch 8 sweep
-field,ruleset: date_created,date_created,ruleset form,,not yet,batch 8 sweep
-field,ruleset: date_modified,date_modified,ruleset form,,not yet,batch 8 sweep
-field,ruleset: modified_by,modified_by,ruleset form,,not yet,batch 8 sweep
-field,ruleset: name,name,ruleset form,,not yet,batch 6: rulesets and BIN profiles
-field,ruleset: ruleset_id,ruleset_id,ruleset form,,not yet,batch 6: rulesets and BIN profiles
-field,gateway response code: gateway_code,gateway_code,gateway response code form,,not yet,batch 4: execute and classify
-field,gateway response code: gateway_description,gateway_description,gateway response code form,,not yet,batch 4: execute and classify
-field,gateway response code: gateway_hard_decline,gateway_hard_decline,gateway response code form,PAR-PAY-005,covered,
-field,gateway response code: gateway_response_code_id,gateway_response_code_id,gateway response code form,,not yet,batch 4: execute and classify
-field,gateway: gateway_code_verified,gateway_code_verified,gateway form,,not yet,batch 4: execute and classify
-field,gateway: gateway_id,gateway_id,gateway form,,not yet,batch 4: execute and classify
-field,gateway: gateway_name,gateway_name,gateway form,,not yet,batch 4: execute and classify
-field,order 3DS record: 3ds_transaction_cycle,3ds_transaction_cycle,order 3DS record form,,not yet,batch 4: execute and classify
-field,order 3DS record: date_created,date_created,order 3DS record form,,not yet,batch 8 sweep
-field,order 3DS record: order_3ds_ds_transaction_id,order_3ds_ds_transaction_id,order 3DS record form,,not yet,batch 4: execute and classify
-field,order 3DS record: order_3ds_enrollment_status,order_3ds_enrollment_status,order 3DS record form,,not yet,batch 4: execute and classify
-field,order 3DS record: order_3ds_id,order_3ds_id,order 3DS record form,,not yet,batch 4: execute and classify
-field,order 3DS record: order_3ds_version,order_3ds_version,order 3DS record form,,not yet,batch 4: execute and classify
-field,order 3DS record: order_cardholder_auth,order_cardholder_auth,order 3DS record form,,not yet,batch 4: execute and classify
-field,order 3DS record: order_cavv,order_cavv,order 3DS record form,,not yet,batch 4: execute and classify
-field,order 3DS record: order_eci,order_eci,order 3DS record form,,not yet,batch 4: execute and classify
-field,order 3DS record: order_xid,order_xid,order 3DS record form,,not yet,batch 4: execute and classify
+field,dunning profile: modified_by,modified_by,dunning profile form,PAR-PAY-059,covered,
+field,merchant group: created_by,created_by,merchant group form,PAR-PAY-059,covered,
+field,merchant group: date_created,date_created,merchant group form,PAR-PAY-059,covered,
+field,merchant group: date_modified,date_modified,merchant group form,PAR-PAY-059,covered,
+field,merchant group: merchant_group_enabled,merchant_group_enabled,merchant group form,PAR-PAY-015,covered,
+field,merchant group: merchant_group_fallback_type_id,merchant_group_fallback_type_id,merchant group form,PAR-PAY-015,covered,
+field,merchant group: merchant_group_id,merchant_group_id,merchant group form,PAR-PAY-059,covered,
+field,merchant group: merchant_group_name,merchant_group_name,merchant group form,PAR-PAY-015,covered,
+field,merchant group: merchant_group_notes,merchant_group_notes,merchant group form,PAR-PAY-059,covered,
+field,merchant group: merchant_id,merchant_id,merchant group form,PAR-PAY-015,covered,
+field,merchant group: modified_by,modified_by,merchant group form,PAR-PAY-059,covered,
+field,BIN profile entry: bin_profile_bin_id,bin_profile_bin_id,BIN profile entry form,PAR-PAY-042,covered,
+field,BIN profile entry: bin_profile_id,bin_profile_id,BIN profile entry form,PAR-PAY-042,covered,
+field,BIN profile entry: card_bin,card_bin,BIN profile entry form,PAR-PAY-042,covered,
+field,BIN profile entry: cc_bin_card_type,cc_bin_card_type,BIN profile entry form,PAR-PAY-042,covered,
+field,BIN profile entry: cc_bin_issuer,cc_bin_issuer,BIN profile entry form,PAR-PAY-042,covered,
+field,BIN profile entry: created_by,created_by,BIN profile entry form,PAR-PAY-059,covered,
+field,BIN profile entry: date_created,date_created,BIN profile entry form,PAR-PAY-059,covered,
+field,BIN profile entry: date_modified,date_modified,BIN profile entry form,PAR-PAY-059,covered,
+field,BIN profile entry: modified_by,modified_by,BIN profile entry form,PAR-PAY-059,covered,
+field,BIN profile: bin_profile_active,bin_profile_active,BIN profile form,PAR-PAY-042,covered,
+field,BIN profile: bin_profile_id,bin_profile_id,BIN profile form,PAR-PAY-042,covered,
+field,BIN profile: bin_profile_name,bin_profile_name,BIN profile form,PAR-PAY-042,covered,
+field,BIN profile: bin_profile_notes,bin_profile_notes,BIN profile form,PAR-PAY-042,covered,
+field,BIN profile: created_by,created_by,BIN profile form,PAR-PAY-059,covered,
+field,BIN profile: date_created,date_created,BIN profile form,PAR-PAY-059,covered,
+field,BIN profile: date_modified,date_modified,BIN profile form,PAR-PAY-059,covered,
+field,BIN profile: modified_by,modified_by,BIN profile form,PAR-PAY-059,covered,
+field,gateway response code: gateway_code,gateway_code,gateway response code form,PAR-PAY-024,covered,
+field,gateway response code: gateway_description,gateway_description,gateway response code form,PAR-PAY-024,covered,
+field,gateway response code: gateway_hard_decline,gateway_hard_decline,gateway response code form,"PAR-PAY-005, PAR-PAY-024",covered,
+field,gateway response code: gateway_response_code_id,gateway_response_code_id,gateway response code form,PAR-PAY-024,covered,
+field,gateway: gateway_code_verified,gateway_code_verified,gateway form,PAR-PAY-024,covered,
+field,gateway: gateway_id,gateway_id,gateway form,PAR-PAY-024,covered,
+field,gateway: gateway_name,gateway_name,gateway form,PAR-PAY-024,covered,
+field,order 3DS record: 3ds_transaction_cycle,3ds_transaction_cycle,order 3DS record form,PAR-PAY-026,covered,
+field,order 3DS record: date_created,date_created,order 3DS record form,PAR-PAY-059,covered,
+field,order 3DS record: order_3ds_ds_transaction_id,order_3ds_ds_transaction_id,order 3DS record form,PAR-PAY-026,covered,
+field,order 3DS record: order_3ds_enrollment_status,order_3ds_enrollment_status,order 3DS record form,PAR-PAY-026,covered,
+field,order 3DS record: order_3ds_id,order_3ds_id,order 3DS record form,PAR-PAY-026,covered,
+field,order 3DS record: order_3ds_version,order_3ds_version,order 3DS record form,PAR-PAY-026,covered,
+field,order 3DS record: order_cardholder_auth,order_cardholder_auth,order 3DS record form,PAR-PAY-020,covered,
+field,order 3DS record: order_cavv,order_cavv,order 3DS record form,PAR-PAY-020,covered,
+field,order 3DS record: order_eci,order_eci,order 3DS record form,PAR-PAY-020,covered,
+field,order 3DS record: order_xid,order_xid,order 3DS record form,PAR-PAY-020,covered,

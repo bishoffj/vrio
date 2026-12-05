@@ -103,6 +103,36 @@ For contrast, `Bulk_update::doReprocess` and `doChangeMerchant` do call `permiss
 
 **Rebuild rule:** credentials only in headers, never in URLs; API keys are scoped and revocable; no user passwords on API calls.
 
+## 5. The routing API returns a gateway credential slot as "merchant_attempt_3ds" (found 2026-12-05)
+
+**Severity, provisional:** high where it applies (live payment credentials in an API response); scope to confirm.
+
+**Path (read from code, `sublytics` `0a3a5a6db`; not exercised):**
+1. `Route_m::get_route_merchants` (573 onward, select at 574) reads `merchants.gateway_variable_9 as merchant_attempt_3ds` for every candidate merchant. Line 546 (`get_offer_route_merchants`, dead) does the same.
+2. `gateway_variable_9` is a numbered slot whose meaning depends on the gateway library: "Attempt 3D Secure" on Agp, Axcess, Convesiopay, Link4pay, Nmi, Paysafe, Paysafev2 and Solvpath, but **Gr4vy: private key (PEM)**, **Payarc: bearer token**, **Revolv3: API static token**, Ccbill: backend merchant application ID, Braintree and Stripe: domain association file (`inventory/generated/fields.csv`). The libraries use the value directly as the credential (`Payarc.php` 122 `'Bearer ' . $merchant->gateway_variable_9`; `Revolv3.php` 136; `Gr4vy.php` 209), so it is stored usable, not as a reference.
+3. `Route::getMerchant` (`controllers/Route.php` 729 to 820; an API method, GET, line 19) returns the routed merchant object as `json_data.merchant` through `handle_response` with no field filtering; the documented response (`views/api/docs_new.php` around 31388 and 53277) lists `merchant_attempt_3ds`.
+4. Nothing in routing reads `merchant_attempt_3ds`; it is carried only into the response.
+
+**Effect:** an API caller who asks which merchant a campaign would route to receives, for a Gr4vy, Payarc or Revolv3 merchant, that merchant's live gateway credential.
+
+**To confirm:** which API users and permission levels may call `route/getMerchant` (the permission level check fails open for unlisted methods, finding 2, reported fixed in newer code); whether any production route holds a Gr4vy, Payarc or Revolv3 merchant; whether `get_object` for internal API keys (line 800) adds further gateway fields.
+
+**Rebuild rule:** no API response ever carries a payment credential; credentials live with the payment provider (Vrio Vault), and Vrio Billing holds references only. Numbered slots with per-provider meaning are not carried into the new model.
+
+**Relay:** held under the 2026-12-05 decision; raised with JB the same day because it may expose live credentials now.
+
+## 6. Processor portal passwords stored in plain text and included in merchant exports (found 2026-12-05)
+
+**Severity, provisional:** medium (staff access needed; credentials for processor portals).
+
+**Path (read from code, `sublytics` `0a3a5a6db`; not exercised):** the merchant form's "Processing Portal Password" (`portal_password`, `Fields.php` 35459 to 35475) is a plain text input showing the stored value, is offered as an index column (`merchants.portal_password`) and is listed for export (`'export' => 'merchants.portal_password'`). It is not marked admin-only. Nothing in billing reads it.
+
+**To confirm:** which roles can open the merchant screen and export merchants; how many merchants have it filled in; whether exports honour column permissions (DEF-012 says admin-only columns are exported for every user).
+
+**Rebuild rule:** Vrio Billing stores no third-party portal logins (PAR-PAY-040).
+
+**Relay:** held under the 2026-12-05 decision.
+
 ## Defects found alongside (not security findings)
 
 - **Exports include admin-only columns for every user** (`libraries/config/Export.php`, line 67: `if($f['admin_only'] || ...)`, no administrator check), while the Columns picker hides them from non-administrators. Measured contents: 448 live admin-only definitions with a column flag, almost all internal IDs and connection settings (for example "Custom domain"); no secrets found. Rebuild rule: exports, screens and the API share one permission model.
