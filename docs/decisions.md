@@ -2,6 +2,13 @@
 
 Each entry: what was decided, what was rejected and why. Newest first.
 
+## 2026-12-05 — Offers and billing decisions D1 to D18 held until the whole review is done (JB)
+
+- **Decided (JB):** D1 to D18 in `docs/requirements/offers-and-billing.md` are not answered now. The review continues (payments and routing next) and the list keeps growing; the decisions are taken once the entire view is in hand.
+- **Why:** a later domain may uncover another setting that depends on one of these answers; deciding with the whole picture gives the best solution. Measured case on the first day: D1 ($0 first charge) turned out to rest on a per gateway account setting (`merchant_bypass_zero_auth`, 42 of 64 gateway libraries) that the offers review had not seen, and it belongs as much to payments as to offers.
+- **Corrections still go in as found:** a measurement that changes a decision's "Today" column is written into the table, the parity row and the defect entry at once; only the answer waits.
+- **Rejected:** walking D1 to D18 one at a time now (answers could need reopening as payments, notices and integrations are reviewed); answering only the decisions that look self-contained (no way to know which are, until the rest is read).
+
 ## 2026-12-05 — Finish the whole review before sorting findings (JB)
 
 - **Decided (JB):** keep uncovering differences and gaps until the entire review is complete. Only then sort them: defects in the old system are the Vrio team's to judge and fix; the expected outcome is our north star for the new design; migration of the gap solutions comes after that.

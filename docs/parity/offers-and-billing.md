@@ -22,6 +22,7 @@
 **At batch 5 (2026-12-05):** capabilities 27 covered, 6 partly, 7 not yet; interaction rows 29 of 39; fields 65 of 199.
 **At batch 6 (2026-12-05):** capabilities 32 covered, 6 partly, 2 not yet; interaction rows 35 of 39 (the 3 routing rows move to the payments domain); fields 116 of 199.
 **At batch 7 (2026-12-05):** capabilities 40 of 40; interaction rows 36 of 39 (the 3 routing rows are in the payments domain); fields 199 of 199. "Covered" means traced in a matrix row, not proven: rows marked "to confirm" still need a run on the old system.
+**Re-run 2026-12-05 (after doc 14 gained C41 in 9803d44):** the tool had stopped at its "expected 40 capabilities" check, so the coverage file was last built at be09ba7. Now: capabilities 41 of 41 (C41 cancel covered by PAR-OFF-059); interaction rows 39 of 39 (the 3 routing rows covered by PAR-PAY-001 to 004 in `payments-and-routing.md`); fields 199 of 199. The tool now refuses an interaction row mapped to a parity row that does not exist (mutants: a renamed PAR-PAY row stops it; C41 dropped from PAR-OFF-059 shows C41 "not yet").
 
 **Not in this denominator yet, and where it goes:** dunning profiles, the `timeframes` table's own fields, campaign shipping profiles, quantity discount and discount code records. Each is added to the denominator when its batch starts (discount records when batch 3 is revisited, dunning with the payments domain); the subscription record joined at batch 4, so the totals will grow before they shrink.
 
@@ -133,7 +134,7 @@
 
 ### PAR-OFF-013 $0 charge: renewal versus signup
 - **Given** (a) a $0 renewal step; (b) a $0 first step (free trial) on a card. **When** each charge runs.
-- **Old:** (a) renewals at 0.00 set a bypass flag (4418 to 4421); a gateway library then returns success without calling the gateway, but only 43 of the 64 gateway libraries read that flag. The 21 that do not include Inovio, Maverick, Paysafenew, Qualpay, Unipay, Worldnet and Worldpay (plus non-card ones: Cash, Check, Test, Zero). (b) the first charge does not get the flag, so a card at signup goes to the gateway at $0, which works as a card check; with no gateway assigned, the $0 "Zero" gateway is used (4413). *To confirm:* what each of the 21 libraries does with a $0 renewal.
+- **Old:** (a) renewals at 0.00 set a bypass flag (4418 to 4421); a gateway library then returns success without calling the gateway, but only 43 of the 64 gateway libraries read that flag. The 21 that do not include Inovio, Maverick, Paysafenew, Qualpay, Unipay, Worldnet and Worldpay (plus non-card ones: Cash, Check, Test, Zero). (b) the first charge does not get the flag from the engine; it takes the gateway account's own "Bypass $0 transaction authorizations" setting (`merchant_bypass_zero_auth`, a form field on 42 of the 64 gateway libraries, default off; field help texts in `inventory/generated/fields.csv`). Off: the gateway checks the card, by a $0 authorisation or by a $1 authorisation voided at once, depending on the gateway (Axcess, Authorize.net, Bill1st, ConnectX and others use $1). On: success with no gateway call. With no gateway assigned, the $0 "Zero" gateway is used (4413). *Corrected 2026-12-05:* the first draft of this row missed the setting. *To confirm:* what each of the 21 libraries does with a $0 renewal.
 - **New:** "any $0 charge is recorded and advances without a payment attempt" (§2.1).
 - **Verdict:** design gap. Proposal v1 drops the card check at signup that a $0 trial relies on today. **Fix:** $0 renewals never attempt a payment; a $0 first charge on a new payment method runs a card verification through the payment provider (merchant setting, default on). Consistent across providers instead of per library: intended change for (a).
 - **Covers:** C7, C8; `offer_cycle_price`.
@@ -516,7 +517,7 @@
 - **Old:** immediate: waiting charges and their shipments are cancelled, status set to cancelled with the reason and who did it, the cancel notice, postback and event sent, and open attempts at an outside dunning service cancelled (`cancel_order_offer` 8947 to 9024). One gateway gets an extra step (9000 to 9004, gateway 18; *to confirm*). There is no "cancel at the end of the paid period".
 - **New:** doc 14's capability catalogue has no cancel capability, though the subscription record holds the cancel reason, date and user; Proposal v1 is silent on it.
 - **Verdict:** design gap. **Fix:** add C41 "Cancel (customer or staff), immediate, with reason" to the catalogue and requirements. Cancel at period end is a competitor addition, listed separately.
-- **Covers:** `cancel_type_id`, `cancel_type`, `cancel_by`, `date_cancel` (subscription record).
+- **Covers:** C41; `cancel_type_id`, `cancel_type`, `cancel_by`, `date_cancel` (subscription record).
 
 ## Batch 5: fulfilment and returns
 

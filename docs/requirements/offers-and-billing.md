@@ -16,11 +16,11 @@
 
 ## Decisions for JB
 
-Each row is settled once; the entries that depend on it follow the answer.
+Each row is settled once; the entries that depend on it follow the answer. **Held (JB, 2026-12-05):** none is answered until the whole review is done, because a later domain may change a row (`docs/decisions.md`). Measured corrections to "Today" go in as found.
 
 | # | Question | Today | Proposed | What the choice changes | Entries |
 |---|---|---|---|---|---|
-| D1 | A $0 first charge on a new card | goes to the gateway at $0, which works as a card check | $0 renewals never attempt a payment; a $0 first charge on a new payment method runs a card verification (merchant setting, default on) | whether free trials still validate the card | FR-OFF-006 |
+| D1 | A $0 first charge on a new card | per gateway account setting "Bypass $0 transaction authorizations" (`merchant_bypass_zero_auth`, on 42 of 64 gateway libraries, default off): off, the gateway checks the card ($0 authorisation, or $1 authorisation voided at once, by gateway); on, success with no gateway call. No gateway assigned: the "Zero" gateway (corrected 2026-12-05) | $0 renewals never attempt a payment; a $0 first charge on a new payment method runs a card verification (merchant setting, default on) | whether free trials still validate the card | FR-OFF-006 |
 | D2 | What "trial" means | a flag with no billing effect; only changes return handling | a trial is an ordinary phase; the trial-return rule lives on the return policy | whether "trial" is a phase type or a return rule | FR-OFF-008, 042 |
 | D3 | A schedule waiting on an event that never comes | billing stops for good, no alert | timeout after a stated number of days, then charge from the expected date or alert staff (merchant setting, default alert) | whether lost parcels stop revenue silently | FR-OFF-013 |
 | D4 | A next date that is already past | charged at the next run; catch-up possible | never schedule in the past; missed periods: charge once and continue (default) or skip them | how late or changed subscriptions catch up | FR-OFF-016 |
@@ -113,7 +113,7 @@ Each row is settled once; the entries that depend on it follow the answer.
 **The system must:**
 1. Record a $0 renewal as paid with no payment attempt, for every payment provider, and apply the phase rules (proposed D1).
 2. On a $0 first charge with a new payment method, run a card verification through the payment provider when the merchant setting is on (default on; proposed D1).
-**Today:** $0 renewals skip the gateway only on the 43 of 64 gateway libraries that read the bypass flag (`process` 4418 to 4421); a $0 first charge goes to the gateway (to confirm per gateway).
+**Today:** $0 renewals skip the gateway only on the 43 of 64 gateway libraries that read the bypass flag (`process` 4418 to 4421); a $0 first charge is checked by the gateway unless the gateway account's "Bypass $0 transaction authorizations" is on (42 of 64 libraries offer it, default off; the check is a $0 authorisation or a $1 authorisation voided at once, by gateway; to confirm per gateway).
 **Acceptance:**
 - Given a $0 renewal phase, when the charge is due, then it is recorded as paid, no payment attempt is made, and the next charge is scheduled.
 - Given a $0 final phase, when its charge is due, then the plan ends with no payment attempt.

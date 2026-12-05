@@ -14,6 +14,7 @@ import sys
 PLAN = 'docs/plan/14-offer-model-proposal-v1.md'
 FIELDS = 'docs/inventory/generated/fields.csv'
 MATRIX = 'docs/parity/offers-and-billing.csv'
+PAYMENTS_MATRIX = 'docs/parity/payments-and-routing.md'
 OUT = 'docs/parity/offers-and-billing-coverage.csv'
 
 BATCH_3 = 'batch 3 follow-up'
@@ -22,7 +23,6 @@ BATCH_5 = 'batch 5 follow-up'
 BATCH_6 = 'batch 6 follow-up'
 BATCH_7 = 'batch 7 sweep'
 FOLLOW_UP = 'batch 1 follow-up'
-PAYMENTS = 'payments and routing domain'
 
 CAPABILITY_BATCH = {
     **{n: FOLLOW_UP for n in [1, 2, 3, 4, 5, 6, 7, 8, 9]},
@@ -32,6 +32,7 @@ CAPABILITY_BATCH = {
     **{n: BATCH_5 for n in [16, 17, 32, 35]},
     **{n: BATCH_6 for n in [24, 31, 33, 34, 36, 37]},
     **{n: BATCH_7 for n in [38, 39, 40]},
+    41: BATCH_4,
 }
 
 # Interaction rows: (section, name) -> (parity rows that cover it, planned batch when not covered).
@@ -56,9 +57,9 @@ INTERACTION = {
     ('2.5', 'Completion status'): ('PAR-OFF-080', ''),
     ('2.6', 'Shipping on renewals'): ('PAR-OFF-041', ''),
     ('2.6', 'Shipping profile thresholds'): ('PAR-OFF-042', ''),
-    ('2.6', 'Routing at checkout'): ('', PAYMENTS),
-    ('2.6', 'Routing set on the offer'): ('', PAYMENTS),
-    ('2.6', 'Routing on renewals'): ('', PAYMENTS),
+    ('2.6', 'Routing at checkout'): ('PAR-PAY-001', ''),
+    ('2.6', 'Routing set on the offer'): ('PAR-PAY-002', ''),
+    ('2.6', 'Routing on renewals'): ('PAR-PAY-003, PAR-PAY-004', ''),
     ('2.6', 'Next date after a recovered decline'): ('PAR-OFF-022', ''),
     ('2.6', 'Recovered decline on a day-of-month plan'): ('PAR-OFF-023', ''),
     ('2.6', 'Staff "schedule from today"'): ('PAR-OFF-024', ''),
@@ -102,7 +103,7 @@ FIELD_CAPABILITY_EXTRA = {
 SUBSCRIPTION_FIELD_CAPABILITY = {
     'status_type_id': 'C19', 'date_pause': 'C19', 'date_unpause': 'C19',
     'date_expiration': 'C22', 'date_reactivate': 'C22',
-    'cancel_by': 'cancel', 'cancel_type': 'cancel', 'cancel_type_id': 'cancel', 'date_cancel': 'cancel',
+    'cancel_by': 'C41', 'cancel_type': 'C41', 'cancel_type_id': 'C41', 'date_cancel': 'C41',
     'order_offer_price': 'C28', 'order_offer_shipping': 'C28', 'order_offer_quantity': 'C21', 'item_id': 'C21',
     'discount_id': 'C29', 'charge_timeframe_id': 'C20', 'charge_timeframe_name': 'C20', 'is_recurring': 'C1',
     'fulfillment_delay_timeframe_id': 'C17', 'offer_cycle_multiple_shipments_count': 'C16',
@@ -157,8 +158,15 @@ def main():
     plan = open(PLAN).read()
     matrix = list(csv.DictReader(open(MATRIX)))
     capability_rows = capabilities(plan)
-    if len(capability_rows) != 40:
-        sys.exit(f'expected 40 capabilities, found {len(capability_rows)}')
+    if len(capability_rows) != 41:
+        sys.exit(f'expected 41 capabilities, found {len(capability_rows)}')
+
+    known_rows = {row['id'] for row in matrix}
+    known_rows |= set(re.findall(r'^### (PAR-PAY-\d+)', open(PAYMENTS_MATRIX).read(), re.M))
+    for by, _ in INTERACTION.values():
+        for row_id in filter(None, (part.strip() for part in by.split(','))):
+            if row_id not in known_rows:
+                sys.exit(f'interaction mapped to a row that does not exist: {row_id}')
 
     covering = collections.defaultdict(list)
     for row in matrix:
@@ -186,8 +194,6 @@ def main():
         by = rows_naming_subscription(name) if form == 'subscription' else rows_naming(name)
         if capability.startswith('C'):
             batch = CAPABILITY_BATCH[int(capability[1:])]
-        elif capability == 'cancel':
-            batch = BATCH_4
         else:
             batch = BATCH_7
         batch = FIELD_BATCH.get(name, batch)
