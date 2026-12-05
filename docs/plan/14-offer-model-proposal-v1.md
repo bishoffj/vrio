@@ -1,6 +1,6 @@
 # 14 — Offer model, Proposal v1
 
-**Status:** proposal, version 1 (2026-12-04). Not decided. Locked only when the full build specification is agreed and the scenario tests in §8 pass.
+**Status:** proposal, version 1 (2026-12-04), corrected 2026-12-05 from the parity matrix (`docs/parity/offers-and-billing.md`). Design rationale only: the requirements that go to Vrio's framework are `docs/requirements/offers-and-billing.md`. Not decided.
 **Basis:** what the old Vrio CRM *can* do, read from `sublytics` `0a3a5a6db` (form definitions in `libraries/config/Fields.php` via `docs/inventory/generated/fields.csv`, cycle logic in `Sublyticsbilling::schedule_transaction`, timeframes in `helpers/timeframe_helper.php`, subscription actions in `controllers/Order_offer.php`). How much each capability is used is deliberately not a factor here (JB, 2026-12-05); usage shapes the screens later, not the model.
 **Builds on:** doc 05 §3 (five layers), Proposal v1 core loop (`docs/decisions.md`), the money contract (M1 to M7 plus proposed M8).
 
@@ -12,38 +12,38 @@ Merchants configure billing in four places: the **campaign** (what is sold where
 
 | # | Capability | Where it lives today |
 |---|---|---|
-| C1 | One-time sale or recurring plan | `offer_type_id` (1 One Time Sale, 2 Recurring) |
+| C1 | One-time sale or recurring plan | `offer_type_id` (1 One Time Sale, 2 Recurring); the scheduler never reads it: a one-time sale is step 1 marked final (PAR-OFF-001, 002) |
 | C2 | Numbered billing steps, each with its own product, price and shipping price | `offers_cycle` rows by `offer_cycle_weight` |
 | C3 | If no step is marked final, the last step repeats | Implicit: the next step is the highest step number at or below the next charge number (`schedule_transaction`); the field help says "if not [final], the last cycle will repeat" |
 | C4 | Loop: after the last step, restart from step *k* | `offer_loop_cycles`, modulo arithmetic in `schedule_transaction` (the screen field is shown only on a few named hosts) |
 | C5 | Final step: stop billing and mark the subscription complete; staff can also mark any single charge final | `offer_cycle_final`, copied onto each charge as `transaction_final` (`_transaction_id`, line 4033); `Transaction::doMarkFinal`; `status_type_id` 3 |
 | C6 | Status set automatically when a step's charge succeeds | `offer_cycle_completion_status_type_id` (shown only on a few named hosts) |
-| C7 | Trial step | `offer_cycle_trial` |
-| C8 | $0 renewal steps skip the gateway and advance | `offer_cycle_price` description and code |
-| C9 | Authorise the first renewal at signup, capture it on schedule | `offer_cycle_auth_next_charge` |
+| C7 | Trial step | `offer_cycle_trial`; no billing effect: only changes return handling (PAR-OFF-014, 066) |
+| C8 | $0 renewal steps skip the gateway and advance | `offer_cycle_price` description and code; only on the 43 of 64 gateway libraries that read the bypass flag; a $0 first charge goes to the gateway (PAR-OFF-013) |
+| C9 | Authorise the first renewal at signup, capture it on schedule | `offer_cycle_auth_next_charge`; works only from step 1, always for step 2 (PAR-OFF-016) |
 | C10 | Next charge timing by number of days, or by a named date rule | `offer_cycle_length`, or `charge_timeframe_id` → `timeframes` |
 | C11 | Date rules as data: +/- days, weekday, day of month, quarter, year, with start and end | `timeframes` table, `set_timeframe` |
-| C12 | What starts the clock: scheduled charge time, completed charge time, or delivery | `offer_cycle_trigger_type_id` (delivery hidden in screens) |
+| C12 | What starts the clock: scheduled charge time, the day the charge ran ("completed charge time"), or delivery | `offer_cycle_trigger_type_id` (delivery hidden in screens) (PAR-OFF-018) |
 | C13 | Delivery-based billing: extra days after delivery allowed, up to a maximum | `offer_cycle_deliver_extend`, `_value` |
 | C14 | Hour of day for the charge | `offer_cycle_trigger_hour` |
 | C15 | Signup cutoff for a box (sign up by the cutoff and get this period's box) | `charge_ship_cutoff`, `shipping_cutoff_timeframe_next` |
 | C16 | Prepaid: several shipments per charge, at a count and interval or date rule | `offer_cycle_multiple_shipments`, `_count`, `_interval`, `shipping_timeframe_id` |
-| C17 | Fulfilment delay (hours or a date rule), quantity per shipment, quantity on the first shipment only | `fulfillment_delay`, `fulfillment_delay_timeframe_id`, `fulfillment_quantity`, `_initial_only` |
+| C17 | Fulfilment delay (hours or a date rule), quantity per shipment, quantity on the first shipment of each charge only | `fulfillment_delay`, `fulfillment_delay_timeframe_id`, `fulfillment_quantity`, `_initial_only` (PAR-OFF-063) |
 | C18 | Customer may skip a charge, or a shipment | `offer_cycle_skippable`, `offer_cycle_shipment_skippable` |
 | C19 | Customer may pause and unpause | `offer_pause`; `Order_offer::doPause`, `doUnpause` |
-| C20 | Customer may change frequency, from an allowed list, only on the last step | `offer_frequency_editable`, `offers_timeframes`; `doChangeFrequency` |
+| C20 | Customer may change frequency, from an allowed list; the help says last step only, but the check is commented out, so any step (PAR-OFF-025) | `offer_frequency_editable`, `offers_timeframes`; `doChangeFrequency` |
 | C21 | Swap offer or item; change quantity | `offers_swaps`, `items_swaps`; `doSwap`, `doSwapItem`, `doChangeQuantity` |
-| C22 | Expiry after a period; reminder two weeks before; reactivate | `expired_timeframe_id`, `doExpire`, `doReactivate` |
+| C22 | Expiry: a fixed term from the first successful charge; reminder two weeks before; reactivate | `expired_timeframe_id`, `doExpire`, `doReactivate` (PAR-OFF-054) |
 | C23 | Add a free shipment to the latest successful charge | `offer_add_shipment`, `doAddShipment` |
 | C24 | Gift subscriptions with claim flow | `offer_giftable`, three gift notices, `doEditGift`, `doResendGift` |
-| C25 | Eligibility: one per customer (optionally within N hours), one per card | `offer_one_per_customer`, `_period`, `offer_one_per_card` |
+| C25 | Eligibility: one per customer (optionally within N hours), one per card (by vault token; wallets not checked) | `offer_one_per_customer`, `_period`, `offer_one_per_card` (PAR-OFF-056, 057) |
 | C26 | Offer usable on every campaign | `offer_global` |
 | C27 | Price per item variation | `offers_cycle_variations_price` |
 | C28 | Subscription price at signup; per-charge price edits by staff | `orders_offer.order_offer_price` sets the first charge; `order_offer_price_override` then only switches off quantity and promotional discounts (`calculate_discount`); renewals are priced from the cycle (see §2.5). Staff edit a scheduled charge's amounts (`Transaction::editTransaction`) |
 | C29 | Discount stacking in a fixed order, with a price floor and a "percentages on the original total" switch | doc 05 §1.2; `offer_cycle_price_minimum`, `discount_calculation_total`; `offer_discount_exclude` |
-| C30 | Quantity discounts per step | `quantity_discount_id` |
+| C30 | Quantity discounts per step; in practice only charges on step 1 get them (PAR-OFF-038) | `quantity_discount_id` |
 | C31 | Rewards (flat or percentage to customer balance, with expiry); gift cards issued with limit and expiry | `offer_cycle_reward_*`, `offer_cycle_gift_card_*` |
-| C32 | Product types: product, item, reward, gift card, dynamic item, other (digital or charge only); item or bundle | `offer_cycle_product_type_id`, `item_id`, `product_id` |
+| C32 | Product types: product, item ("Custom" on Vrio screens), reward, gift card, dynamic item ("Shared"), other (digital or charge only); item or bundle | `offer_cycle_product_type_id`, `item_id`, `product_id` (PAR-OFF-068) |
 | C33 | Upsells before checkout, after purchase, and on renewals, with upsell parent price | `upsell_profile_id`, `post_upsell_profile_id`, `recurring_upsell_profile_id`, `offer_upsell`, `offer_upsell_parent_price` |
 | C34 | Dunning schedule per offer | `dunning_id` |
 | C35 | Return profile per step | `return_profile_id` |
@@ -51,7 +51,8 @@ Merchants configure billing in four places: the **campaign** (what is sold where
 | C37 | Postbacks: cancel, reactivate, expire on the offer; successful charge on the step | `offer_*_postback_url`, `transaction_postback_url` |
 | C38 | Store-front content: title, description, image, URL, terms, categories, code | `offer_title`, `offer_description`, `offer_image`, `offer_url`, `offer_terms`, categories, `offer_code` |
 | C39 | Mapping to an outside billing platform's offer | `connection_id`, `connection_offer_id` |
-| C40 | Revision history | `offers_revision`, `offers_cycle_revision` |
+| C40 | Revision history (history only: subscriptions read the live steps, so every edit reaches every subscriber, PAR-OFF-088) | `offers_revision`, `offers_cycle_revision` |
+| C41 | Cancel by customer or staff, immediate, with reason (added 2026-12-05, PAR-OFF-059) | `cancel_order_offer`; `cancel_type_id`, `cancel_by`, `date_cancel` on the subscription |
 
 ## 2. The proposed model
 
@@ -76,10 +77,10 @@ One idea: **what is sold, what it costs, when it is charged, what happens around
 | No step marked final: the last cycle repeats (C3, implicit) | Last phase: lasts "until changed" or a set number of charges — always shown in the screen, never implied |
 | Loop from step *k* (C4) | Last phase: "then go to phase *k*" |
 | Final cycle, complete (C5, C6) | Phase: lasts N charges, "then end with status *complete*" (or any status) |
-| Trial (C7) | Phase flagged trial: free or priced, with its own schedule |
-| $0 renewal advances without the gateway (C8) | Any $0 charge is recorded and advances without a payment attempt |
+| Trial (C7) | An ordinary phase with its own price and schedule; the old flag only changed return handling, which moves to the return policy (corrected 2026-12-05) |
+| $0 renewal advances without the gateway (C8) | A $0 renewal is recorded and advances without a payment attempt; a $0 first charge on a new card runs a card verification (decision D1 in the requirements) |
 | Auth first renewal (C9) | Phase option: authorise the next phase's first charge at the start; capture on schedule |
-| Editable frequency only on the last step (C20) | Policy: frequency changes allowed in phases the merchant chooses (default: the last) |
+| Editable frequency (C20; any step today, despite the help text) | Policy: frequency changes allowed in phases the merchant chooses (default: the last); lasts to the end of the phase unless set to persist (D5) |
 
 ### 2.2 Prices are worked out when the charge is made, in an order the merchant can see
 
@@ -110,17 +111,17 @@ The old system's behaviour comes from the order in which code checks things, not
 | Final and a decline | Final is acted on only after a successful charge; a declined final charge goes to dunning, completes if recovered, cancels if dunning runs out | `schedule_transaction` |
 | Final and $0 | A $0 final renewal completes without a gateway call | Field help on `offer_cycle_price` |
 | Final set by staff vs reactivation | Reactivation clears a staff-set final; it refuses when the cycle itself is final ("Cannot reactivate completed order offer because all cycles were billed") | `reactivate_order_offer` lines 9216 to 9227; `_transaction_id` line 3912 |
-| Final and "authorise first renewal" | The authorised renewal is built from step 2 with its final flag cleared, so a final step 2 may not end the subscription after capture (**to test**; possible defect) | `_check_offer_cycle_auth_next_charge` line 3455 |
+| Final and "authorise first renewal" | The authorisation is built from step 2 with its final flag cleared; the capture is built from the step at or below charge 3, so on a two-step offer it carries step 2's final flag, on three or more steps step 3's settings (to confirm; PAR-OFF-016) | `_check_offer_cycle_auth_next_charge` line 3455; `process` 5206 to 5218 |
 | Loop | From the last step, the next step number maps back into steps *k* to last by modulo | `schedule_transaction` |
-| Frequency change vs steps | Allowed only on the last step; once set, the subscription's frequency overrides every later step's frequency | Field help; `schedule_transaction` (order offer `charge_timeframe_id`) |
+| Frequency change vs steps | Allowed at any step (the last-step check is commented out; the help still says last step); once set, the subscription's frequency overrides every later step's timing (PAR-OFF-025) | `MY_Form_validation` 3855 to 3862; `schedule_transaction` 5581 to 5583 |
 | Signup price vs renewals | The subscription price sets the first charge only; renewals use the step price (or the variation's price) times quantity. The override flag switches off quantity and promotional discounts on renewals. This corrects doc 05 §1.2 step 1 | `_order_offers`, `_transaction_id`, `calculate_discount` |
 | Variation prices | A step's price is replaced by the price of the customer's chosen variation | `Offer_m::update_offer_cycles_price` |
 | Swap offer | The new offer continues at the same step number; the waiting charge is cancelled and a new one created from that step | `swap_order_offer` line 9533 |
-| Swap to an offer without that step number | Not handled by a fallback in the traced path (**to test**) | `swap_order_offer` |
-| Skip | Skipped charges count with completed ones when the next attempt and step are worked out (**to test**: whether a skip uses up a step) | `transaction_load_last_complete_or_skip` |
+| Swap to an offer without that step number | Refused, "Unable to swap offer"; no fallback (read from code, PAR-OFF-052) | `swap_order_offer` 9533, 9592 |
+| Skip | A skip is passed to the scheduler as a success and counts as a completed charge, so it uses up a step; skipping a final charge completes the plan (read from code, PAR-OFF-048, 049) | `skip` 4899 to 4949; `transaction_load_last_complete_or_skip` |
 | Skip a shipment on a prepaid step | Skips a cycle and reschedules the next charge | Field help on `offer_cycle_shipment_skippable` |
-| Dunning discount | A "sticky" dunning discount carries into the next step's charge when the retry succeeds | `schedule_transaction` |
-| Expiry | Charges stop until the subscription is reactivated | Field help on `expired_timeframe_id` |
+| Dunning discount | A "sticky" dunning discount carries into the next charge, which carries it again on success, apparently for every later charge (to confirm, PAR-OFF-039) | `schedule_transaction` 5671; `calculate_discount` 7249 |
+| Expiry | A fixed term from the first successful charge; the job expires up to two days early and also switches complete and paused subscriptions to expired (PAR-OFF-054) | `Order_offer_m::get_scheduled_expired` 550 to 553 |
 | Completion status | A step can set the subscription's status when its charge succeeds | `offer_cycle_completion_status_type_id` |
 
 **In the new model these become stated rules, evaluated in a fixed, documented order** after every charge outcome:
@@ -136,7 +137,7 @@ The old system's behaviour comes from the order in which code checks things, not
 | Link | What the old system does | Where |
 |---|---|---|
 | Shipping on renewals | Cycle shipping price times quantity, **plus** the campaign's shipping profile price when the campaign's "recurring" shipping flag is on; only for product types product, item and dynamic item | `_campaign_shipping` |
-| Shipping profile thresholds | The profile price is worked out on the discounted total, but with discounts calculated as for charge 1 even on renewals (**to test**; possible defect) | `_campaign_shipping` calls `calculate_discount(..., 1, ...)` |
+| Shipping profile thresholds | The profile price is worked out on the discounted total, with discounts calculated as for charge 1 even on renewals (read from code, PAR-OFF-042) | `_campaign_shipping` calls `calculate_discount(..., 1, ...)` (3415) |
 | Routing at checkout | Always by the campaign's route (`campaign_route_merchants`), narrowed by the items' allowed merchants, card type, payment method, BIN and caps | `_merchant`, `Routing.php` |
 | Routing set on the offer | Code for an offer-level route or merchant exists (`Routing::offer_route_merchants`, "merchant ID specified in offer") but nothing calls it; its callers are commented out. Dead path | `Routing.php` lines 75 to 85, 448, 464 |
 | Routing on renewals | The previous charge's merchant is reused ("Merchant ID passed from previous transaction") unless a dunning step or a routing connection chooses another | `Routing.php` line 154; `schedule_transaction` |
@@ -144,8 +145,8 @@ The old system's behaviour comes from the order in which code checks things, not
 | Recovered decline on a day-of-month plan | The customer's billing day is permanently moved to the day it recovered (`charge_timeframe_day_of_month` rewritten) | `set_from_date` |
 | Staff "schedule from today" | Counts the next date from today instead of the scheduled date; "completed charge" trigger always counts from today | `set_from_date` |
 | Charge hour options | Hour of the original order, hour of the last successful charge, N hours after, or a fixed hour; dunning has its own set of the same options | `schedule_transaction` |
-| Plan completed (final) | No notice slot for completion and no dedicated event; status set to complete (whether the general "order offer updated" event fires: **to test**) | `schedule_transaction` line 5414; `Push_event_m` |
-| Signup price override and upsells | The signup override is ignored for offers priced from their upsell parent (`offer_upsell_parent_price`) (**to test**: how the parent price flows to renewals) | `_order_offers` line 2532 |
+| Plan completed (final) | No notice slot and no event of any kind: the old path stores none, and the newer event detection does not map "complete" (read from code, PAR-OFF-073) | `schedule_transaction` line 5414; `Order_m::detect_order_offer_events` |
+| Signup price override and upsells | The signup override is ignored for offers priced from their upsell parent; the parent price applies to charge 1 only, renewals use the upsell's own step price (read from code, PAR-OFF-079) | `_order_offers` line 2532 |
 
 **In the new model:** shipping is one stated rule per phase (phase price, profile, or both, chosen by the merchant); routing can be set per offer or per phase as a real option, not dead code; the renewal merchant is a routing decision with "keep the last merchant" as a rule, not an accident; the next-date basis after a recovered decline and whether it moves the billing day are dunning-profile settings shown in the preview; completion is an event with its own notice and webhook.
 
@@ -155,12 +156,12 @@ The old system's behaviour comes from the order in which code checks things, not
 |---|---|---|
 | Tax timing | Tax is worked out again when the charge runs (`process` calls `recalculate_transaction_tax`; grouped charges call `apply_tax`) and committed to the tax connection after the result. Price and discounts were frozen when the charge was scheduled. So one charge mixes two timings: price at schedule time, tax at charge time | `process`, `process_group`, `_process_result` |
 | Customer balance timing | Flagged rewards and customer balance are applied when the charge runs, after tax | `process` (`auto_apply_transaction_reward`) |
-| Pause | Sets the status to paused; the `pause` batch job then **skips** each charge that comes due ("Skipped due to paused transaction"). The schedule keeps moving one period at a time while paused. If a skip uses up a step (§9 item 3), a paused subscription moves through phases and can reach final while paused (**to test**) | `pause_order_offer`; `Batch::pause` |
+| Pause | Sets the status to paused; the `pause` batch job then **skips** each charge that comes due, retries included, without checking "skippable". Skips use up steps, so a paused subscription moves through phases and can complete while paused; a declined renewal is forgiven (read from code, PAR-OFF-050) | `pause_order_offer`; `Batch::pause`; `Transaction_m::get_scheduled_pause` |
 | Unpause | Sets the status back to active; nothing is rescheduled: the next waiting charge (already moved forward by the skips) is the next charge | `unpause_order_offer` |
 | Expiry | Cancels the waiting charges and sets the status to expired; reactivation reschedules | `expire_order_offer`; `reactivate_order_offer` |
 | "Days before charge" notices | Sent by the `responder` batch job for waiting charges due within the configured days, on **active** subscriptions only (paused ones receive nothing), using the waiting charge's cycle settings and the "once per cycle" flag | `Responder_m::get_scheduled` |
 | Gift subscriptions | The subscription carries the recipient and a `gift_date` that schedules the gift notice | `_order_offers` |
-| Gift card balance across lines | Spread across the charge's lines in proportion, with the rounding remainder on the last line | `gift_claim` |
+| Gift card balance across lines | Spread across the charge's lines in proportion, with the rounding remainder on the last line | `apply_gift_cards` (corrected from `gift_claim`) |
 | Upsell priced from its parent | "Use the parent offer discounted base price for upsell if items match"; the price is then not treated as an override, so discounts still apply | `offer_upsell_parent_price` description; `CartUtilv2` line 1280 |
 | Cart-level flat discount across offers | Split evenly by the number of offers for most merchants; weighted by line value for four named hosts (a trial never made general). Two allocation rules for the same discount | `format_discounts` (`weighted_cart_discount` versus division) |
 
@@ -273,8 +274,10 @@ Nothing is dropped as a capability. Dropped as **mechanisms**: hidden screens pe
 3. **Discount order:** keep the old fixed order as the default with the option to reorder (proposed), or one order for everyone.
 4. **Shipping price on the phase and a shipping profile on the campaign** are both charged today. Keep that, or one rule wins?
 5. **Store-front content** (title, image, terms): on the offer (proposed, so any store can show it), or only in Webdra?
-6. **Skip:** does a skipped charge use up one of a phase's charges (a 6-charge plan still ends after 6 paid charges, or after 6 scheduled ones)? Proposed: a merchant setting, default "does not use one up".
-7. **Swap fallback:** when a customer swaps at phase 3 to an offer with fewer phases, start at its last phase (proposed), its first phase, or refuse the swap?
+6. **Skip:** does a skipped charge use up one of a phase's charges (a 6-charge plan still ends after 6 paid charges, or after 6 scheduled ones)? Today it does (PAR-OFF-048). Superseded by decision D8 in the requirements: a merchant setting, proposed default "uses one up".
+7. **Swap fallback:** when a customer swaps at phase 3 to an offer with fewer phases, start at its last phase, its first phase, or refuse the swap? Today it is refused (PAR-OFF-052). Superseded by decision D9: a merchant setting, proposed default "refuse".
+
+Questions 1 to 5 are decisions D15, D13, D16, D17 and D18 in `docs/requirements/offers-and-billing.md`.
 
 ## 7. Not in this proposal
 
@@ -312,3 +315,4 @@ Read from the code but not proven. Each becomes a scenario run on the old system
 9. Cart-level flat discount across two offers: even split versus weighted, and the rounding. (§2.7)
 10. Upsell priced from its parent: price and discounts on the upsell's first charge and renewals. (§2.7)
 
+**Answered from code on 2026-12-05 (parity matrix):** item 1 refined (PAR-OFF-016, still to confirm); item 2 refused, no fallback (052); item 3 yes, a skip uses up a step (048); item 4 yes, charge-1 discounts (042); item 5 no event at all (073); items 6 and 10 the parent price applies to charge 1 only, discounts still apply (079); item 7 yes when "original attempt date" is off (023); item 8 yes, and retries are skipped too (050); item 9 even split with a lost cent, weighted on four hosts (037). The remaining "to confirm" items are listed per row in the parity matrix; 24 rows in all.
