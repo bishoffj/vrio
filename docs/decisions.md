@@ -2,6 +2,13 @@
 
 Each entry: what was decided, what was rejected and why. Newest first.
 
+## 2026-12-07 — Principle 9: work follows change (JB)
+
+- **Decided (JB):** "I want the best in class approaches; if this is the new norm for engineering then we need to review against the processes we have." Every process, in Billing, rETL or any other service, does work in proportion to what changed, never in proportion to how much data exists or how often a clock ticks. Every requirement for a process carries the test "if nothing changed, nothing runs" (no reads of unchanged data, no writes, no outside calls). Moving a process to another service does not exempt it.
+- **Why:** measured on the Sublytics account (2026-12-07): 86% of billed database I/O is writes, 58% on one cluster, and its top writers are a marketing-list sync that recomputes whole segments up to every 5 minutes and logs every customer it touches (34.0M inserts, 18.5M deletes, 17.0M re-inserts in a week), and a catalog sync rewriting offers and steps (about 12M updates a week). Neither is necessary work; both scale with data size times run frequency.
+- **Rejected:** treating these as clean-up inside today's design (Vrio's api_logs rebuilds and revision wipes): it removes data after it is written but keeps the pattern that writes it. Moving them to rETL unchanged: the cost moves with them.
+- **Applies to:** the review of all 63 batch jobs and timed processes (`docs/plan/16-work-follows-change.md`); requirements FR-SEG-002 and its acceptance test are the first instance.
+
 ## 2026-12-07 — D15: "cycle" keeps its industry meaning; the engine and reporting stay separate (JB)
 
 - **Decided (JB):** a **cycle** is one billing cycle, numbered from signup, as Shopify, Chargebee and Recurly use the word; every attempt, payment, shipment and notice belongs to the cycle that caused it ("transaction 3 means billing cycle 3"), and each cycle keeps its outcome (charged, declined, skipped, paused). The offer's stages are **phases** (today's "offer cycle"). Each programme states whether what ships and what it costs follow the cycle (edition: skip cycle 2's peanuts, receive cycle 3's chocolate) or the customer's progress (sequence: skip, and the next box is still peanuts); default the cycle, as today. A phase states whether its length counts cycles or paid cycles (settles D8; default cycles). The engine owns billing, shipping, notices and pricing by cycle; reporting reads values stamped on each event (cycle, outcome, phase, paid cycles so far, renewals so far, cohort) and adds eligible-versus-billed cycles by cohort (FR-REP-012), without redefining why something happened. Counts are labelled "this cycle" or "total so far".

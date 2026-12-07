@@ -21,6 +21,8 @@
 
 Principle 8 was decided with D2 (2026-12-07): no setting's meaning depends on another setting; links between answers are facts the engine derives; no feature finds money by step number, charge number or flag.
 
+Principle 9 was decided 2026-12-07 (`docs/decisions.md`): work follows change; every process does work in proportion to what changed, and its requirements test that nothing runs when nothing changed. Applied to all batch jobs in `docs/plan/16-work-follows-change.md`.
+
 | # | Principle | Recommendation | Settles |
 |---|---|---|---|
 | 1 | Defaults copy today; change only where today is wrong (wrong money, billing stops or continues by accident, legal or compliance risk, or behaviour contradicting its own label) | yes | D8, D9, D13, D16, D17, P2, P12, O1, R1 |
