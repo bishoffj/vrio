@@ -24,7 +24,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 | P8 | Tax from a merchant account's rate | the routed merchant account's rate wins in its own state | removed; tax never depends on the merchant account; a rate is migrated only if the merchant confirms a registration | tax on existing orders after migration | FR-PAY-024 |
 | P9 | Rules hard-coded for named tenants | state-by-item sales limits (`hemper`), renewal not before last shipment (`shakerspoon`), capture on shipment (5 hosts) | item sales regions and capture policies for every tenant; the renewal-timing rule kept only if its tenant confirms it | what those tenants keep and others gain | FR-PAY-020, 027 |
 | P10 | Staff overriding a pre-charge check | staff retry skips every check silently | the same checks always run; overriding one is a separate permission, recorded | what support staff can force through | FR-PAY-028 |
-| P11 | Routing by the customer's merchant history | merchant groups ("pairing") and the reattempt restriction | routing rules may read the customer's previous merchant accounts and their attributes | whether those strategies carry over | FR-PAY-003 |
+| P11 | Routing by the customer's merchant history | merchant groups ("pairing") and the reattempt restriction | **Decided 2026-12-07 (JB):** routing conditions may read the merchant accounts' attributes (company or group, processor, acquirer, bank) and the customer's history (accounts charged or declined on), e.g. "same company, different acquirer"; an outside routing service (Card Insight, LTVx) is asked with a timeout, falling back to the configured route; pairing groups and the reattempt restriction become such conditions, not separate mechanisms | whether those strategies carry over | FR-PAY-003 |
 | P12 | What a cap counts | approved first charges only, per merchant account, all routes or one | the same by default; each cap states what it counts | whether renewals can fill a cap | FR-PAY-004 |
 | P13 | Buy now, pay later on renewing plans | refused for hard-coded methods when a step is not final | **Decided 2026-12-07 (JB accepted Claude's recommendation):** each payment method states whether it can be used for plans that renew; routing respects it | which plans can be sold with Afterpay, Klarna, Sezzle | FR-PAY-019 |
 
@@ -60,7 +60,8 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 ### FR-PAY-003 Routing rules may use the customer's merchant history
 **Business need:** merchants pair returning customers with merchant accounts they have not been charged on, or keep them off processors they have used.
 **The system must:**
-1. Offer the customer's previous merchant accounts (approved and declined) and their attributes (processor, bank, MCC) as inputs to routing rules (proposed P11).
+1. Offer the customer's previous merchant accounts (approved and declined) and the accounts' attributes (company or group, processor, acquirer, bank, MCC) as inputs to routing conditions (P11 decided), so a merchant can say, for example, "same company, different acquirer" after a decline.
+4. Ask an outside routing service, where one is set, with a timeout; on no answer or an error, use the configured route.
 2. Let a rule force or exclude merchant accounts on that basis, with a stated fallback (refuse, or the whole route).
 3. Apply one stated rule when a customer matches several groups.
 **Today:** merchant groups and the reattempt restriction; only the first group's fallback is read.
