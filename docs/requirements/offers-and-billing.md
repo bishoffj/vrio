@@ -34,7 +34,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 | D12 | One per card | compares vault tokens; wallets not checked | compare the payment provider's card fingerprint, wallets included (needs the Vrio Vault team) | whether the limit can be bypassed | FR-OFF-052 |
 | D13 | Grandfathering when an offer changes (doc 14 §6 Q2) | every edit reaches every subscriber at their next charge | existing subscriptions stay on their version (default); merchant may move them at next phase or now | whether price changes reach existing customers | FR-OFF-054 |
 | D14 | What retiring an offer blocks | blocks reactivation, swaps both ways, staff retries, codes; renewals continue | blocks new signups and swaps to it; never blocks servicing existing subscriptions | whether retiring strands existing customers | FR-OFF-055 |
-| D15 | Names on screen (doc 14 §6 Q1) | "offer" and "cycle" | keep "offer"; show "phase" with "cycle" as help text during migration | merchant familiarity | FR-OFF-002 |
+| D15 | Names on screen (doc 14 §6 Q1) | "offer" and "cycle" | **Decided 2026-12-07 (JB):** keep "cycle" in its industry meaning: one billing cycle, numbered from signup, which every attempt, payment, shipment and notice belongs to ("transaction 3 means billing cycle 3"); the offer's stages are "phases"; each programme states whether what ships and what it costs follow the cycle (edition) or the customer's progress (sequence), default the cycle (today); reporting reads values stamped on each event and never redefines the engine's concepts | merchant familiarity | FR-OFF-002, 062; FR-REP-012 |
 | D16 | Discount order (doc 14 §6 Q3) | fixed: promotional, order, dunning, quantity, code | the old order as default; merchant may reorder | whether merchants can change stacking | FR-OFF-023 |
 | D17 | Phase shipping and a campaign shipping profile both charged (doc 14 §6 Q4) | both added on renewals when a campaign flag is on | one shipping-rate table; migration builds rules that reproduce today's totals | whether shipping totals change at migration | FR-OFF-030 |
 | D18 | Store-front content on the offer (doc 14 §6 Q5) | on the offer | on the offer, so any store can show it | where content is edited | FR-OFF-057 |
@@ -753,6 +753,19 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 - Given a prepaid 3-pack paid once, when shipment 2 is returned, then one third of the charge is refundable.
 - Given a reship of a lost box, when the reship is returned, then the refund comes from the original charge, at most once.
 **Covers:** PAR-OFF-066, 067; PAR-FUL-014; DEF-036 (partial returns follow the returned items' share).
+
+### FR-OFF-062 Billing cycles, and what each programme follows
+**Business need:** every charge, shipment and notice can be explained by the billing cycle that caused it, and merchants run both edition programmes (box of the month) and sequence programmes (a series in order) without confusion.
+**The system must:**
+1. Number each subscription's billing cycles from signup (cycle 1, 2, 3 …), one per due date, whatever happens in it; every attempt, payment, shipment and notice records the cycle it belongs to.
+2. Keep each cycle's outcome: charged, declined, skipped, paused.
+3. Call the offer's stages "phases"; a phase states whether its length counts cycles or paid cycles (D8; default: cycles, as today).
+4. Let each programme state whether what ships and what it costs follow the cycle number (edition: skip cycle 2's box, receive cycle 3's) or the customer's progress (sequence: skip, and the next box is still step 2); default: the cycle, as today.
+5. Show "cycle" with its outcome on every screen, never a bare "charge N".
+**Today:** "cycle" names the offer's steps (`offer_cycle`) and a charge counter that includes skips (`transaction_cycle`). A skip counts as a completed charge and moves to the next step (FR-OFF-031), so skipping behaves as an edition programme; postponing the charge date instead keeps the step and behaves as a sequence, but the programme cannot state which it is, and a postponement is not recorded as a missed cycle.
+**Acceptance:**
+- Given a sequence programme (step 1 almonds, step 2 peanuts, step 3 chocolate), when a customer is charged in cycle 1, skips cycle 2 and is charged in cycle 3, then cycle 3 ships peanuts; given the same as an edition programme, cycle 3 ships chocolate.
+**Covers:** PAR-OFF-064; C25 (renaming), D8, D9, D15.
 
 ## Not in this document
 

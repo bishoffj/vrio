@@ -2,6 +2,12 @@
 
 Each entry: what was decided, what was rejected and why. Newest first.
 
+## 2026-12-07 — D15: "cycle" keeps its industry meaning; the engine and reporting stay separate (JB)
+
+- **Decided (JB):** a **cycle** is one billing cycle, numbered from signup, as Shopify, Chargebee and Recurly use the word; every attempt, payment, shipment and notice belongs to the cycle that caused it ("transaction 3 means billing cycle 3"), and each cycle keeps its outcome (charged, declined, skipped, paused). The offer's stages are **phases** (today's "offer cycle"). Each programme states whether what ships and what it costs follow the cycle (edition: skip cycle 2's peanuts, receive cycle 3's chocolate) or the customer's progress (sequence: skip, and the next box is still peanuts); default the cycle, as today. A phase states whether its length counts cycles or paid cycles (settles D8; default cycles). The engine owns billing, shipping, notices and pricing by cycle; reporting reads values stamped on each event (cycle, outcome, phase, paid cycles so far, renewals so far, cohort) and adds eligible-versus-billed cycles by cohort (FR-REP-012), without redefining why something happened. Counts are labelled "this cycle" or "total so far".
+- **Why:** the old system uses "cycle" for the offer's steps and for a charge counter that includes skips, so "charge 3" after a skip looks wrong to a business; and a skip always moves to the next step (edition behaviour); sequence behaviour is available only by postponing the charge date instead of skipping, which the programme cannot state.
+- **Rejected:** retiring "cycle" (it is the industry term, and means the billing opportunity); one ambiguous counter for both timing and paid count (today); defining reporting concepts inside the engine's configuration.
+
 ## 2026-12-07 — P11: routing conditions, and Billing as a caller of small functions (JB)
 
 - **Decided (JB):** routing is a set of **payment routing conditions** over facts: the merchant accounts' attributes (company or group, processor, acquirer, bank, MCC) and the customer's history (accounts charged or declined on). Example: "must be in group MVVV LLC; try a different acquirer than the one that declined", because the issuer-acquirer relationship matters. An outside routing service (Card Insight, LTVx) is asked where one is set, with a timeout, and the configured route is the fallback. Today's merchant groups ("pairing") and reattempt restriction become such conditions, not separate mechanisms; a customer matching several gets one stated outcome.

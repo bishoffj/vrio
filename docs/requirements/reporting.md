@@ -91,6 +91,17 @@
 - Given a weekly schedule on Monday at 08:00 with CSV, when Monday 08:00 passes, then each chosen user receives the view and a CSV limited to their scope.
 **Covers:** PAR-REP-011.
 
+## FR-REP-012 Eligible and billed cycles, by cohort
+**Business need:** compare cohorts fairly (January signups have had more chances to be billed than February ones) and see skips as missed opportunities.
+**The system must:**
+1. Stamp on every billing event the values reporting needs, at the moment it happens: cycle number, outcome, phase, paid cycles so far, renewals so far, signup cohort, offer and channel. Reporting reads them and never redefines the engine's concepts.
+2. Offer eligible cycles and billed cycles as metrics, by cohort, aligned by cycle number; a skip is an eligible cycle not billed; whether paused cycles are eligible is a report choice.
+3. Label every count as "this cycle" or "total so far".
+**Today:** none; charge counts include skips and are not labelled.
+**Acceptance:**
+- Given a January and a February cohort, when compared over their first 3 cycles, then each shows billed cycles per customer out of eligible cycles, with skips counted as eligible and not billed.
+**Covers:** PAR-REP-001; D15.
+
 ## FR-REP-010 Migration
 As FR-OFF-059 for these scenarios; stock reports carried as shipped metric sets (proposed R1); tenant views, segments, alerts, dashboards, cohorts and categories carried per tenant, with any SQL in them rewritten as metrics or dropped with a note to the tenant; export files not carried.
 **Covers:** all rows of the reporting matrix.

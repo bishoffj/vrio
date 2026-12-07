@@ -15,7 +15,7 @@
 | 7 | P11 Routing on the customer's merchant history | Allow as a rule input | Keeps a routing tool used today; one more input to test | **decided 2026-12-07**: payment routing conditions over merchant attributes and customer history; outside router with fallback (`docs/decisions.md`) |
 | 8 | P13 Buy now, pay later on renewing plans | Each payment method states whether it supports renewing plans | Stops renewals failing on methods that cannot recur | **decided 2026-12-07** (recommendation accepted) |
 | 9 | O5 Consent before a renewal | A consent policy per plan, with records | Covers Paysafe and auto-renewal laws; one more plan setting | **decided 2026-12-07** (recommendation accepted) |
-| 10 | D15 Names on screen | Keep "offer"; separate names for step, charge number, prepaid shipment and frequency in the API; "phase" on screen with "cycle" as help text during migration | The ambiguity that caused D8, D9 and some defects goes; merchants relearn one word | |
+| 10 | D15 Names on screen | Keep "offer"; separate names for step, charge number, prepaid shipment and frequency in the API; "phase" on screen with "cycle" as help text during migration | The ambiguity that caused D8, D9 and some defects goes; merchants relearn one word | **decided 2026-12-07**: cycle = billing cycle; phases are stages; edition or sequence per programme; reporting stamps values (`docs/decisions.md`) |
 
 ## The seven principles (after the ten)
 
