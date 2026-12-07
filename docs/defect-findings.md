@@ -16,7 +16,7 @@ All read from `sublytics` `0a3a5a6db` unless stated. Nothing here was exercised 
 
 | ID | Title | Type | Trigger | Impact | Confidence | Relay | Found in |
 |---|---|---|---|---|---|---|---|
-| DEF-001 | Staff "final" lost when that charge declines and recovers | action undone | staff action | billing continues wrongly | confirmed on a running copy (2026-12-07) | verified; ready to relay | PAR-OFF-010 |
+| DEF-001 | Staff "final" lost when that charge declines and recovers | action undone | staff action | billing continues wrongly | confirmed on a running copy (2026-12-07) | verified; ask Vrio why the 2024-10-11 fix was reverted before relaying | PAR-OFF-010 |
 | DEF-002 | Inactive step still bills on renewal | setting does not do what it says | merchant setting | billing continues wrongly | to confirm | held: verify first | PAR-OFF-015 |
 | DEF-003 | $0 renewal skip honoured by 43 of 64 gateway libraries | inconsistent by provider or host | integration or gateway | to confirm | to confirm | after confirm | PAR-OFF-013 |
 | DEF-004 | Loop start that no longer matches a step divides by zero | setting breaks the engine | merchant setting | billing stops wrongly | to confirm | Drew session | PAR-OFF-008 |
@@ -98,6 +98,7 @@ All read from `sublytics` `0a3a5a6db` unless stated. Nothing here was exercised 
 - **Impact:** a customer staff agreed to stop billing is charged again after a recovered decline.
 - **Rebuild rule:** "end after this charge" is a rule on the subscription, applied to whichever attempt succeeds, and shown on the subscription until it takes effect or is removed.
 - **Confirmed 2026-12-07** on the old system running locally (sublytics 0a3a5a6db, Vrio's Docker stack), by `tools/oldsys/par_off_010.py`: charge 2 of offer 20 marked final and declined; the retry was created with `transaction_final` 0, succeeded, and charge 3 ($10.00) was scheduled for 2027-01-07 with the subscription still Active. Control (charge 2 marked final, approved): the subscription completed with no charge 3. Record: `_diag/oldsys/par-off-010.json` (not committed).
+- **History:** the carry-forward was added as a fix on 2024-10-11 (`431d59034`, "bug fixes": the retry takes the declined charge's final flag) and reverted on 2024-12-27 (`5b3dbfdd8`, "fix"), with no reason recorded. The reverted line also applies to charges that are not retries (it reads whichever previous charge `_transaction_id` is given), so the revert may have fixed a side effect elsewhere. Ask Vrio why before treating this as a plain defect.
 - **Paste-ready draft (held until verified):** "Found in code review of sublytics 0a3a5a6db and reproduced on a local copy: if staff mark a scheduled charge final (Transaction::doMarkFinal) and that charge declines, the dunning retry is created from the offer cycle's final flag (Sublyticsbilling::_transaction_id line 4033; the carry-forward at 4032 is commented out). A recovered retry is not final, so the subscription keeps billing past the point staff ended it. Worth checking whether any subscriptions completed by staff were charged again after a retry."
 
 ## DEF-002 Inactive step still bills on renewal
