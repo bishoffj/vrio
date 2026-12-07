@@ -2,6 +2,12 @@
 
 Each entry: what was decided, what was rejected and why. Newest first.
 
+## 2026-12-07 — H1: blocking a customer, and what a chargeback does (JB)
+
+- **Decided (JB), option 2:** "blocked" has one meaning however it is set: no new orders. When staff block a customer they choose what happens to existing subscriptions: stop all future charges and shipments, or select which to stop. A chargeback (or dispute alert) stops the disputed subscription and does not block the customer by itself; it shows staff the customer's other subscriptions with the warning that a further dispute is likely, so they decide whether to block. Refunds, disputes and required notices continue for a blocked customer. Open: the default selection when blocking (proposed: all subscriptions selected, staff deselect to keep).
+- **Why (measured 2026-12-07, `tools/oldsys/par_cus_003.py`, and JB's manual test on customer 1313):** today the word "blacklist" is two controls with different effects. The customer edit checkbox (help text: "blocked from future orders") sets the flag and cancels nothing: both subscriptions kept renewing and billing, the pending shipment stayed scheduled, a refund went through. A chargeback sets the flag and cancels the disputed subscription; the customer's other subscription kept billing unless "cancel all customer orders" was ticked on the chargeback form. So whether a blacklisted customer is still charged depends on how they were blacklisted and on a checkbox (principle 8).
+- **Rejected:** option 1, every block (including the automatic one from a chargeback) stops everything: turns every dispute into a full cancellation with no staff judgement. Keeping today's split: the flag's effect stays dependent on the path that set it.
+
 ## 2026-12-07 — Principle 9: work follows change (JB)
 
 - **Decided (JB):** "I want the best in class approaches; if this is the new norm for engineering then we need to review against the processes we have." Every process, in Billing, rETL or any other service, does work in proportion to what changed, never in proportion to how much data exists or how often a clock ticks. Every requirement for a process carries the test "if nothing changed, nothing runs" (no reads of unchanged data, no writes, no outside calls). Moving a process to another service does not exempt it.

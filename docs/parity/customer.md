@@ -15,7 +15,7 @@
 |---|---|---|---|
 | PAR-CUS-001 | Who a customer is, and how the record changes | intended change | read from code |
 | PAR-CUS-002 | Marketing consent | design gap | read from code; to confirm (marketing connections) |
-| PAR-CUS-003 | Blacklist and fraud flags | design gap | read from code; to confirm (renewals meant to continue) |
+| PAR-CUS-003 | Blacklist and fraud flags | design gap | confirmed on a running copy; H1 decided |
 | PAR-CUS-004 | Notes and the change history | match | read from code |
 | PAR-CUS-005 | Deleting a customer, and erasure | design gap | read from code |
 | PAR-CUS-006 | Addresses on file | intended change | read from code |
@@ -42,6 +42,7 @@
 - **Given** a customer flagged blacklisted or fraud by staff, an import or an outside platform. **When** they place an order. **Then** the order is refused ("Customer is flagged as ...", `Sublyticsbilling.php` 336, 870; PAR-ORD-001). Nothing else reads the flags: renewals of their existing subscriptions continue (the renewal run joins customers without checking them, `Transaction_m::get_scheduled`; `transaction_for_process` selects `is_fraud` but nothing uses it), and the flag belongs to one customer record, so the same person with another email is not stopped. The one path that stops billing is recording a chargeback or alert on a charge: it cancels that subscription, cancels all the customer's recurring subscriptions only if "Cancel All Customer Orders" is ticked, then sets the blacklist flag (`Sublyticsbilling.php` 10405 to 10444, 10600 to 10637). Setting the flag by hand, by API or by import cancels nothing. *To confirm* whether continuing renewals is intended.
 - **New:** risk verdicts from ScriptGate (PAR-PAY-044); a tenant block list on email, phone, address and payment-method fingerprint; the effect on existing subscriptions is a stated choice (stop, or continue).
 - **Verdict:** design gap.
+- **Run 2026-12-07 on a running copy** (`tools/oldsys/par_cus_003.py`, two subscriptions per customer): (A) edit checkbox: flag set, both renewals billed, pending shipment untouched, refund allowed, new order refused; (B) chargeback: flag set, disputed subscription cancelled, other subscription billed; (C) chargeback with "cancel all": both cancelled. JB's manual chargeback on customer 1313 matched (B) for the disputed subscription. H1 decided (option 2, `docs/decisions.md`).
 - **Covers:** customer is_blacklist, is_fraud; customer_edit is_blacklist, is_fraud; create_customer_address is_blacklist, is_fraud.
 
 ### PAR-CUS-004 Notes and the change history

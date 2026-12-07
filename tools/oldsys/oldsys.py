@@ -69,13 +69,13 @@ def one(statement):
 
 
 def place_order(offer_id, item_id, card=APPROVE_CARD, campaign_id="1", connection_id="1",
-                shipping_profile_id="15", quantity="1", offer_extra=None):
+                shipping_profile_id="15", quantity="1", offer_extra=None, email=None):
     """order/doAddProcess with the body Vrio's own suite uses (helpers/bodyData/order.js)."""
     import time
     body = {
         "connection_id": connection_id, "campaign_id": campaign_id,
         "offers": [{"offer_id": offer_id, "item_id": item_id, "order_offer_quantity": quantity, **(offer_extra or {})}],
-        "email": f"parity+{int(time.time()*1000)}@vriostagingtestorder.com", "phone": "1234567890",
+        "email": email or f"parity+{int(time.time()*1000)}@vriostagingtestorder.com", "phone": "1234567890",
         "bill_fname": "John", "bill_lname": "Malone", "bill_organization": "ORG", "bill_country": "US",
         "bill_address1": "Address 1", "bill_city": "Denver", "bill_state": "FL", "bill_zipcode": "80014",
         "shipping_same": True, "shipping_profile_id": shipping_profile_id,

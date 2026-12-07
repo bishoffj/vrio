@@ -8,7 +8,7 @@
 
 | # | Question | Today | Proposed | What the choice changes | Entries |
 |---|---|---|---|---|---|
-| H1 | What blocking a customer does to their existing subscriptions | nothing: renewals continue | a tenant setting; default: renewals are held for review and the merchant is told | whether a blocked customer keeps being charged | FR-CUS-003 |
+| H1 | What blocking a customer does to their existing subscriptions | depends on the path: the edit checkbox cancels nothing; a chargeback cancels the disputed subscription only (measured 2026-12-07) | **decided 2026-12-07 (option 2):** blocking stops new orders and staff choose which subscriptions stop (all or selected); a chargeback stops the disputed subscription and prompts staff to decide on blocking; default selection open | whether a blocked customer keeps being charged | FR-CUS-003 |
 | H2 | Whether checkout may change an existing customer's profile | yes, with no sign-in | only when signed in or verified; otherwise the order keeps what was posted and the profile is unchanged | who can change a customer's details | FR-CUS-001 |
 | H3 | Privacy erasure | none; staff can only hard-delete | a recorded erasure that anonymises personal data and keeps the financial records the law requires, refused while anything is active | privacy compliance and record keeping | FR-CUS-005 |
 
@@ -30,9 +30,11 @@
 
 ## FR-CUS-003 Risk flags and the block list
 **Business need:** stop known bad actors without hurting good customers.
-**The system must:** take risk verdicts from ScriptGate; keep a tenant block list on email, phone, address and payment-method fingerprint; refuse new orders that match, with a reason code; apply the tenant's choice to existing subscriptions (proposed H1); record who set or cleared a flag and why.
-**Today:** two flags per customer record, checked only on new orders.
+**The system must:** take risk verdicts from ScriptGate; keep a tenant block list on email, phone, address and payment-method fingerprint; refuse new orders that match, with a reason code; when staff block a customer, stop the future charges and shipments of the subscriptions they select (all, or chosen ones; H1), while refunds, disputes and required notices continue; when a chargeback or dispute alert is recorded, stop that subscription and show staff the customer's other active subscriptions with a warning, without blocking the customer automatically; record who set or cleared a flag, why, and what was stopped.
+**Today:** two flags per customer record, checked only on new orders; the edit checkbox cancels nothing, a chargeback cancels only the disputed subscription unless "cancel all" is ticked (measured 2026-12-07).
 **Acceptance:**
+- Given a customer with two active subscriptions, when staff block them with both selected, then neither renews and their pending shipments are held; a refund on an earlier charge still succeeds.
+- Given a customer with two active subscriptions, when a chargeback is recorded on one, then that one stops, the other continues, the customer is not blocked, and staff see the other subscription flagged for review.
 - Given a blocked phone number, when a new customer with another email orders with that phone, then the order is refused with the block reason.
 **Covers:** PAR-CUS-003; PAR-PAY-044.
 
