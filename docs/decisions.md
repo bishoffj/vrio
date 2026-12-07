@@ -2,6 +2,12 @@
 
 Each entry: what was decided, what was rejected and why. Newest first.
 
+## 2026-12-07 — K1: stock comes from the merchant's source of record; the renewal applies the out-of-stock policy (JB)
+
+- **Decided (JB):** Vrio Billing is not an inventory system. Each item names its stock source (an rETL adapter for Shopify, WooCommerce, a warehouse or an ERP; a stock API; Billing's basic counter; or not tracked), which supplies facts only: available quantity, back-orderable or not. Before any payment on a renewal, the renewal applies the merchant's out-of-stock policy (process anyway; ship what is in stock; charge now and ship when back; or hold and retry until back, then skip or cancel), set per tenant with an item override. Payments never reads inventory. Default: hold, retry daily, skip after 30 days with a notice. Back-order is a capability the old system lacks and is part of the upgrade (FR-CAT-015; competitor ledger). Upcoming renewal demand is published so inventory systems can plan.
+- **Why:** the market splits it this way. Recharge leaves inventory in the store platform and reacts to it, retrying out-of-stock charges daily for up to 60 days; Ordergroove reads an in-stock flag from the product feed or a real-time stock API and holds the item back, cancelling after 30 days; Yotpo checks stock before the billing attempt and lets merchants process, part-ship or skip. No inventory system decides a charge; the subscription system decides from its facts. Today Vrio has an unlinked counter, renewals ignore it, and there is no back-order state.
+- **Rejected:** Billing as an inventory manager (duplicates the merchant's system and drifts from it); stock rules inside payment routing (tangles two concerns, as the trial flag did); charging by default when out of stock (charges for goods that cannot ship); no default (every merchant with stock would have to choose before migrating).
+
 ## 2026-12-07 — D10, D11, O3, O5, P6, P13 settled by the building blocks (JB accepted Claude's recommendations)
 
 - **Decided:** JB asked for guidance and accepted Claude's recommendations for the calls that the day's concepts (automations; the delivery-to-payment chain; plans, not mechanics) settle. Each may be revisited.

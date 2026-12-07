@@ -35,6 +35,8 @@ Third source for the ledger, beside the code extraction and the production answe
 | Shipment consolidation across subscriptions | Recharge | Not found | Config | Phase 2; needs the fulfillment decision first. |
 | Test clocks (simulate time to test renewals) | Stripe | No (batch jobs run on the real clock, measured) | Config | Phase 1. Cheap if timers take an injectable clock, and it is how we prove renewals in tests. |
 | Charge when the package is delivered, not on a date | None of the seven list it | Yes (`offer_cycle_trigger_type`: Time of Charge or Delivered Package) | Config | Parity. The old system is ahead here. |
+| Out-of-stock policy on renewals (process, part-ship, hold and retry, skip, back-order) and stock read from the store, feed or warehouse | Recharge, Ordergroove, Yotpo (added 2026-12-07) | Partly: a basic stock counter, checked at new orders only, not linked to any outside system; renewals ignore it; no back-order state (PAR-CAT-002) | Config | Upgrade: FR-CAT-015 (K1 decided 2026-12-07). |
+| Forecast of upcoming subscription demand for inventory planning | Ordergroove, Yotpo (added 2026-12-07) | Not found | Config | Upgrade: publish renewal demand by item and date (FR-CAT-015). |
 | Ask the customer to consent before a renewal charge | None of the seven list it | Yes (`offer_cycle_require_consent`, with consent, success and decline notices) | Config | Parity. Ahead of competitors; also a compliance tool for negative-option rules. |
 | Customer credit balance applied to charges | Stripe, Chargebee | Yes (`customers.customer_balance`, `Transaction/doApplyBalance`) | Config | Parity. |
 

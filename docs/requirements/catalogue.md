@@ -14,7 +14,7 @@ Held (JB, 2026-12-05).
 
 | # | Question | Today | Proposed | What the choice changes | Entries |
 |---|---|---|---|---|---|
-| K1 | Stock on renewals, and reservation | checked at new orders only, not reserved; renewals ignore stock | reserve at confirmation; the item states whether renewals are held or back-ordered when stock runs out | oversells and renewals of out-of-stock boxes | FR-CAT-002 |
+| K1 | Stock on renewals, and reservation | checked at new orders only, not reserved; renewals ignore stock and ship anyway (no back-order state); a basic stock counter with no link to Shopify, Woo, a warehouse or an ERP | **Decided 2026-12-07 (JB):** Billing is not an inventory system: stock facts (available, back-orderable) come from the merchant's source of record through rETL, with a basic counter as the fallback; the renewal applies the merchant's out-of-stock policy before any payment; Payments never reads inventory; default policy: hold and retry daily until back, then skip after 30 days with a notice | oversells and renewals of out-of-stock boxes | FR-CAT-002, 015 |
 | K2 | How "one per customer" on a discount code recognises a customer | by customer record | by a stated key: record, email, or card fingerprint (as D12 for offers) | whether codes can be reused under a new record | FR-CAT-004 |
 | K3 | Where referral programmes live | in the old CRM: links, referred discount, tiers, claims | a choice between Vrio Billing (rewards as ledger entries), Webdra or rETL | ownership of a growth feature | FR-CAT-008 |
 | K4 | An order outside every shipping tier | ships free | refused with the reason, or a stated fallback rate per profile | shipping revenue on large or heavy orders | FR-CAT-010 |
@@ -37,11 +37,26 @@ Held (JB, 2026-12-05).
 
 ### FR-CAT-002 Stock
 **Business need:** merchants must not sell what they do not have, and must know what happens to renewals when stock runs out.
-**The system must:** reserve stock when an order or renewal is confirmed and release it if the charge fails; apply the out-of-stock rule at checkout and, as the item states, to renewals (hold or back-order; proposed K1); count prepaid and bundle quantities per shipped unit; record every stock change with its cause; never move stock for test orders.
+**The system must:** take stock facts (available quantity; back-orderable or not) from the item's stock source (FR-CAT-015); where Billing's basic counter is the source, reserve stock when an order or renewal is confirmed and release it if the charge fails; apply the out-of-stock rule at checkout, and the out-of-stock policy to renewals (FR-CAT-015; K1 decided); count prepaid and bundle quantities per shipped unit; record every stock change with its cause; never move stock for test orders.
 **Today:** checked at new orders only, without reservation; renewals not checked; stock goes down on approval.
 **Acceptance:**
 - Given 1 left and two checkouts at the same moment with the block on, when both confirm, then one succeeds and one is refused "out of stock".
 **Covers:** PAR-CAT-002.
+
+### FR-CAT-015 Stock source and out-of-stock policy
+**Business need:** merchants keep stock where they already do (store platform, warehouse, ERP) and decide what happens to renewals when something runs out, without Billing becoming an inventory system.
+**The system must:**
+1. Let each item name its stock source: an rETL adapter (Shopify, WooCommerce, a warehouse or 3PL, an ERP), a stock API the merchant calls, Billing's basic counter, or "not tracked".
+2. Read from the source the facts only: available quantity and whether the item may be back-ordered. The source never decides a charge.
+3. Before any payment on a renewal, apply the merchant's out-of-stock policy, set once per tenant with an override per item, as merchant choices: process anyway; ship what is in stock and charge for that; charge now and ship when back (back-order, new: the old system has no back-order state); or hold and retry daily until back, then skip or cancel after a stated number of days, with notices. Default: hold, retry daily, skip after 30 days, tell the customer.
+4. Run the policy on the building blocks: a condition on the renewal automation, with the retry and the deadline as the automation's own; no separate mechanism.
+5. Keep inventory out of Payments: Payments receives an amount to collect, never stock facts.
+6. Publish upcoming renewal demand by item and date, as events and a report, so the merchant's inventory system can plan.
+**Today:** renewals ignore stock and ship anyway, taking the counter below zero; no back-order state; the counter is not linked to any outside system; the shipment's back-order date is written by nothing in the repository (PAR-FUL-016).
+**Acceptance:**
+- Given an item sourced from Shopify with 0 available and not back-orderable, under the default policy, when its renewal comes due, then no payment is attempted, the renewal is retried daily, and it is skipped with a notice to the customer on day 30 if stock has not returned.
+- Given the same item set to "charge now and ship when back", when its renewal comes due, then the charge is made and the shipment waits in a back-ordered state until stock is reported.
+**Covers:** PAR-CAT-002; PAR-FUL-016.
 
 ## 2. Discounts
 
