@@ -69,12 +69,12 @@ def one(statement):
 
 
 def place_order(offer_id, item_id, card=APPROVE_CARD, campaign_id="1", connection_id="1",
-                shipping_profile_id="15"):
+                shipping_profile_id="15", quantity="1", offer_extra=None):
     """order/doAddProcess with the body Vrio's own suite uses (helpers/bodyData/order.js)."""
     import time
     body = {
         "connection_id": connection_id, "campaign_id": campaign_id,
-        "offers": [{"offer_id": offer_id, "item_id": item_id, "order_offer_quantity": "1"}],
+        "offers": [{"offer_id": offer_id, "item_id": item_id, "order_offer_quantity": quantity, **(offer_extra or {})}],
         "email": f"parity+{int(time.time()*1000)}@vriostagingtestorder.com", "phone": "1234567890",
         "bill_fname": "John", "bill_lname": "Malone", "bill_organization": "ORG", "bill_country": "US",
         "bill_address1": "Address 1", "bill_city": "Denver", "bill_state": "FL", "bill_zipcode": "80014",
@@ -103,7 +103,7 @@ def add_card(customer_id, card):
 def charges(order_offer_id):
     return sql(
         "SELECT transaction_id, transaction_cycle AS cycle, transaction_attempt AS attempt, transaction_type_id AS type, "
-        "transaction_final AS final, transaction_declined AS declined, transaction_total AS total, customer_card_id AS card, "
+        "transaction_final AS final, transaction_declined AS declined, transaction_shipping AS shipping, transaction_total AS total, customer_card_id AS card, "
         "date_scheduled, date_complete, date_cancelled "
         f"FROM transactions WHERE order_offer_id={int(order_offer_id)} ORDER BY transaction_id")
 
@@ -124,3 +124,25 @@ def write_result(name, result):
     path = DIAG / f"{name}.json"
     path.write_text(json.dumps(result, indent=2, default=str))
     return path
+
+
+def order_id_of(order_offer_id):
+    return one(f"SELECT order_id FROM orders_offer WHERE order_offer_id={int(order_offer_id)}")["order_id"]
+
+
+def set_order_card(order_offer_id, customer_card_id):
+    """Renewals pay with the ORDER's card (Transaction_m::transaction_for_process 1982)."""
+    sql(f"UPDATE orders SET customer_card_id={int(customer_card_id)} WHERE order_id={order_id_of(order_offer_id)}")
+
+
+def order_card(order_offer_id):
+    return one(f"SELECT customer_card_id FROM orders WHERE order_id={order_id_of(order_offer_id)}")["customer_card_id"]
+
+
+SHIP_KEYS = ("shipment_id", "transaction_charge_id", "shipment_parent_id", "shipment_parent_type_id", "shipment_status_id",
+             "date_scheduled", "date_scheduled_original", "date_cancel", "date_skip")
+
+
+def shipments(order_offer_id):
+    rows = sql(f"SELECT * FROM shipments WHERE order_id={order_id_of(order_offer_id)} ORDER BY shipment_id")
+    return [{k: r.get(k) for k in SHIP_KEYS} for r in rows]

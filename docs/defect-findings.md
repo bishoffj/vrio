@@ -17,30 +17,30 @@ All read from `sublytics` `0a3a5a6db` unless stated. Nothing here was exercised 
 | ID | Title | Type | Trigger | Impact | Confidence | Relay | Found in |
 |---|---|---|---|---|---|---|---|
 | DEF-001 | Staff "final" lost when that charge declines and recovers | action undone | staff action | billing continues wrongly | confirmed on a running copy (2026-12-07) | verified; ask Vrio why the 2024-10-11 fix was reverted before relaying | PAR-OFF-010 |
-| DEF-002 | Inactive step still bills on renewal | setting does not do what it says | merchant setting | billing continues wrongly | to confirm | held: verify first | PAR-OFF-015 |
+| DEF-002 | Inactive step still bills on renewal | setting does not do what it says | merchant setting | billing continues wrongly | confirmed on a running copy (2026-12-07) | verified; ready to relay | PAR-OFF-015 |
 | DEF-003 | $0 renewal skip honoured by 43 of 64 gateway libraries | inconsistent by provider or host | integration or gateway | to confirm | to confirm | after confirm | PAR-OFF-013 |
 | DEF-004 | Loop start that no longer matches a step divides by zero | setting breaks the engine | merchant setting | billing stops wrongly | to confirm | Drew session | PAR-OFF-008 |
 | DEF-005 | "One Time Sale" offer renews if its step is not final | setting does not do what it says | merchant setting | billing continues wrongly | to confirm | Drew session | PAR-OFF-002 |
 | DEF-006 | Trial flag has no billing effect | setting does not do what it says | merchant setting | nothing visible (expectation only) | read from code | Drew session | PAR-OFF-014 |
-| DEF-007 | "Authorise first renewal" ignored outside step 1; capture takes the wrong step's settings | setting does not do what it says | merchant setting | wrong record or status | to confirm | Drew session | PAR-OFF-016 |
+| DEF-007 | "Authorise first renewal" ignored outside step 1; capture takes the wrong step's settings | setting does not do what it says | merchant setting | wrong record or status | confirmed on a running copy (2026-12-07) | verified; ready to relay | PAR-OFF-016 |
 | DEF-008 | Steps after a final step are unreachable, with no warning | silent dead setup | merchant setting | nothing visible | read from code | Drew session | PAR-OFF-005 |
 | DEF-009 | Offer-level routing: the route choice is dead, but the offer's hidden route still drives a decline retry to a "child merchant" | screen and data disagree | integration or gateway | to confirm | to confirm | Drew session | doc 14 §2.6, PAR-PAY-002 |
 | DEF-010 | Shipping thresholds on renewals use charge-1 discounts | wrong calculation | timer | wrong money | read from code | Drew session | doc 14 §2.6, PAR-OFF-042 |
 | DEF-011 | Cart-level flat discount split two different ways by host, and the even split loses the rounding cent | inconsistent by provider or host | merchant setting | wrong money (allocation) | read from code | Drew session | doc 14 §2.7, PAR-OFF-037 |
 | DEF-012 | Exports include admin-only columns for every user | screen and data disagree | staff action | wrong record (exposure of internal fields) | read from code | not yet relayed | `security-findings.md` (defects section) |
 | DEF-013 | Six screens fail with HTTP 500 on load | screen and data disagree | staff action | nothing saved; flow unusable | proven (live demo screens) | not yet relayed | `inventory/screens-capture.md` |
-| DEF-014 | Monthly plans started on the 29th to 31st move to an earlier day for good | wrong calculation | timer | billing day moves | read from code | held: verify first | PAR-OFF-019 |
-| DEF-015 | Quarter, year and next/previous-weekday rules count from today, not the charge date | wrong calculation | timer | wrong date | read from code | Drew session | PAR-OFF-020 |
+| DEF-014 | Monthly plans started on the 29th to 31st move to an earlier day for good | wrong calculation | timer | billing day moves | confirmed on a running copy (2026-12-07) | verified; ready to relay | PAR-OFF-019 |
+| DEF-015 | Quarter, year and next/previous-weekday rules count from today, not the charge date | wrong calculation | timer | wrong date | confirmed on a running copy (2026-12-07) | verified; ready to relay | PAR-OFF-020 |
 | DEF-016 | Staff date edit moves the billing day on one host only | inconsistent by provider or host | staff action | billing day moves | read from code | Drew session | PAR-OFF-024 |
 | DEF-017 | Frequency change allowed at any step; help says last step only | setting does not do what it says | customer action | wrong date | read from code | Drew session | PAR-OFF-025 |
 | DEF-018 | A next date in the past is only logged, then charged at the next run | wrong calculation | customer action · staff action · timer | wrong money (early or catch-up charges) | read from code | held: verify first | PAR-OFF-025, 026 |
 | DEF-019 | A step length of 0 days is accepted | setting breaks the engine | merchant setting | wrong money (repeat charges) | to confirm | after confirm | PAR-OFF-026 |
-| DEF-020 | Delivery-started billing stops for good if no delivery is recorded | silent dead setup | integration or gateway | billing stops wrongly | read from code | Drew session | PAR-OFF-027 |
+| DEF-020 | Delivery-started billing stops for good if no delivery is recorded | silent dead setup | integration or gateway | billing stops wrongly | confirmed on a running copy (2026-12-07) | verified; ready to relay | PAR-OFF-027 |
 | DEF-021 | A $0 step bills the variation's or item's price | setting does not do what it says | merchant setting | wrong money | read from code | held: verify first | PAR-OFF-031 |
 | DEF-022 | Promotional discount ignores the price floor and the percentage base | wrong calculation | merchant setting | wrong money | read from code | Drew session | PAR-OFF-034 |
 | DEF-023 | Staff price edit checks the floor without quantity | wrong calculation | staff action | wrong money | read from code | Drew session | PAR-OFF-035 |
 | DEF-024 | Quantity discounts apply only to charges on step 1 | setting does not do what it says | merchant setting | wrong money | read from code; schema to confirm | held: verify first | PAR-OFF-038 |
-| DEF-025 | Renewal shipping not multiplied by quantity unless the campaign's recurring flag is on | wrong calculation | merchant setting | wrong money | to confirm | after confirm | PAR-OFF-041 |
+| DEF-025 | Renewal shipping not multiplied by quantity unless the campaign's recurring flag is on | wrong calculation | merchant setting | wrong money | confirmed on a running copy (2026-12-07) | verified; ready to relay | PAR-OFF-041 |
 | DEF-026 | Staff price edit, or an order discount or shipping profile change, drops the dunning discount (assignment in place of a comparison) | wrong calculation | staff action | wrong money | read from code | held: verify first | PAR-OFF-045, PAR-ORD-015 |
 | DEF-027 | "No discounts" on an offer blocks discount codes only | setting does not do what it says | merchant setting | wrong money | read from code | Drew session | PAR-OFF-047 |
 | DEF-028 | Pause skips declined retries and moves through steps; a plan can complete while paused | action undone | customer action | wrong money · billing stops wrongly | read from code | held: verify first | PAR-OFF-050 |
@@ -55,10 +55,10 @@ All read from `sublytics` `0a3a5a6db` unless stated. Nothing here was exercised 
 | DEF-037 | "Days before charge" notices are skipped unless the job runs on the exact day | wrong calculation | timer | wrong record or status (notice not sent) | read from code | Drew session | PAR-OFF-070 |
 | DEF-038 | Postbacks put personal data in the URL and log it; 1-second timeout, no retry | screen and data disagree | integration or gateway | wrong record or status (data exposure, lost postbacks) | read from code | Drew session | PAR-OFF-072 |
 | DEF-039 | Newer subscription events fire on 15 hosts only, and never from batch jobs | inconsistent by provider or host | timer | wrong record or status (events missing) | read from code | Drew session | PAR-OFF-074 |
-| DEF-040 | Rewards earned on a charge are not reversed when it is refunded | wrong calculation | staff action | wrong money | to confirm | after confirm | PAR-OFF-075 |
+| DEF-040 | Rewards earned on a charge are not reversed when it is refunded | wrong calculation | staff action | wrong money | confirmed on a running copy (2026-12-07) | verified; ready to relay | PAR-OFF-075 |
 | DEF-041 | Gift card codes are built from the issue time plus six random digits | wrong calculation | timer | wrong money (guessable codes) | read from code | Drew session | PAR-OFF-076 |
 | DEF-042 | Upsell lists are not enforced by the API | setting does not do what it says | integration or gateway | wrong money | read from code | Drew session | PAR-OFF-078 |
-| DEF-043 | "Giftable" on an offer is not enforced by the API | setting does not do what it says | integration or gateway | wrong record or status | read from code | Drew session | PAR-OFF-077 |
+| DEF-043 | "Giftable" on an offer is not enforced by the API | setting does not do what it says | integration or gateway | wrong record or status | confirmed on a running copy (2026-12-07) | verified; ready to relay | PAR-OFF-077 |
 | DEF-044 | A subscription's projected dates, amounts and frequency ignore date rules, quantity, discounts and the next step | screen and data disagree | timer | wrong record or status (wrong figures shown) | read from the field definitions | Drew session | PAR-OFF-084 |
 | DEF-045 | Retiring an offer blocks staff from retrying its declined charges and from reactivating its subscriptions | setting does not do what it says | merchant setting | billing stops wrongly | read from code | Drew session | PAR-OFF-083 |
 | DEF-046 | A merchant named in the checkout request or fixed on the campaign is not checked for being active | setting does not do what it says | integration or gateway | to confirm | to confirm | Drew session | PAR-PAY-001 |
@@ -92,6 +92,7 @@ All read from `sublytics` `0a3a5a6db` unless stated. Nothing here was exercised 
 | DEF-074 | A batch job that stops part way leaves its lock set, and the job (renewals included) does not run again until staff clear it | setting breaks the engine | timer | billing continues or stops wrongly | read from code; to confirm (operations runbook) | held: verify first | PAR-TEN-008 |
 | DEF-075 | The inactive-card clean-up job reports cards deleted but deletes nothing | setting does not do what it says | timer | nothing visible (card data kept longer than stated) | read from code | held: verify first | cross-checks (batch jobs) |
 | DEF-076 | Deleting an item removes it outright, while offer steps, subscriptions and charges still use it | setting breaks the engine | staff action | wrong record or status | read from code; to confirm (what renewals and shipments then carry) | held: verify first | PAR-CAT-030 |
+| DEF-077 | Retiring an offer does not stop new signups through the API | setting does not do what it says | merchant setting | wrong record or status | confirmed on a running copy (2026-12-07) | verified; ready to relay | PAR-OFF-083 |
 
 ## DEF-001 Staff "final" lost when that charge declines and recovers
 - **Old:** staff mark a waiting charge final (`Transaction::doMarkFinal`, `controllers/Transaction.php` 2255), which sets the flag on that charge only. If it declines, the retry is created with the step's final flag (`Sublyticsbilling::_transaction_id` 4033); the line that carried the charge's own flag forward is commented out (4032). A recovered retry is therefore not final, and billing continues to the next step.
@@ -450,3 +451,9 @@ All read from `sublytics` `0a3a5a6db` unless stated. Nothing here was exercised 
 - **Old:** `Item::doDelete` deletes the `items` row (`Item_m::delete`) and its image with no check; the API endpoint `item/doDelete` validates no form. Offer steps and charges join items with left joins (`Offer_m` 271; `Transaction_m` 86, 394, 1397), so renewals of steps that named the item go on with no item name, SKU or weight.
 - **Impact:** renewals and shipments with no product; reports lose the item.
 - **Rebuild rule:** items in use are retired, never deleted (PAR-CAT-030).
+
+## DEF-077 Retiring an offer does not stop new signups through the API
+- **Old:** with `offers.offer_active` = 0, `order/doAddProcess` accepted a new order on that offer and charged it (run 2026-12-07, `tools/oldsys/par_off_083.py`). Renewals of existing subscriptions also continue (expected).
+- **Impact:** a merchant who retires an offer still gets new subscribers on it from any integration that posts orders.
+- **Rebuild rule:** a retired offer version refuses new signups and swaps to it; renewals, reactivation, swaps away and staff retries continue (PAR-OFF-083).
+- **Paste-ready draft (held until relayed):** "Reproduced on a local copy of sublytics 0a3a5a6db: with an offer set inactive (offer_active = 0), POST api/order/doAddProcess still creates and charges a new order on it. Inactive offers appear to be filtered only in the storefront."

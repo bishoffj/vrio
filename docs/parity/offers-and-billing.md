@@ -44,8 +44,8 @@
 | PAR-OFF-012 | Reactivate a one-time sale | match | read from code |
 | PAR-OFF-013 | $0 charge: renewal versus signup | **design gap** | to confirm (per gateway) |
 | PAR-OFF-014 | Step flagged trial | **design gap** | read from code (returns traced in 066) |
-| PAR-OFF-015 | Step marked inactive on a live offer | intended change | to confirm |
-| PAR-OFF-016 | Authorise the first renewal, with and without a final step 2 | intended change | to confirm (also: what the capture does when the hold has expired, about 5 to 7 days) |
+| PAR-OFF-015 | Step marked inactive on a live offer | intended change | confirmed on a running copy; signup reading corrected |
+| PAR-OFF-016 | Authorise the first renewal, with and without a final step 2 | intended change | confirmed on a running copy (expired hold not testable locally) |
 
 ### PAR-OFF-001 One-time sale charges once and completes
 - **Given** an offer created as "One Time Sale" with a price. **When** the first charge succeeds. **Then** no further charge; subscription status complete.
@@ -151,6 +151,7 @@
 - **Old:** the renewal step lookup filters only by offer and step number (`offer_cycle_load_last` 697), so the inactive step still bills. Only the signup item list filters inactive steps (2781). *To confirm:* which step signup bills when step 1 is inactive.
 - **New:** phase status exists only inside a draft version (§3.2); a live version's phases are fixed.
 - **Verdict:** intended change (the setting means what it says).
+- **Run 2026-12-07 on a running copy:** (a) confirmed: with step 2 inactive the renewal billed step 2's $15.00 (`tools/oldsys/par_off_015.py`). Reading corrected: with step 1 inactive, signup still billed step 1 ($20.00), then scheduled step 2; signup does not skip an inactive step.
 - **Covers:** C2, C40; `offer_cycle_active`.
 
 ### PAR-OFF-016 Authorise the first renewal, with and without a final step 2
@@ -158,6 +159,7 @@
 - **Old:** the flag is read only at signup and only on the signup step (1141, 3444 to 3466; `_process_transaction` 4208); it always authorises step 2's price, so (b) does nothing. The authorisation is built from step 2 with its final flag cleared (3455). The capture is created by the scheduler from the highest step at or below charge 3, keeping charge number 2 (5206 to 5218, 5649; `_transaction_id` captures take their parent's number). So in (c) a two-step offer's capture carries step 2's final flag and should complete; a three-step offer's capture carries step 3's settings under charge number 2. *To confirm;* refines doc 14 §9 item 1.
 - **New:** phase option "authorise the next phase's first charge at the start; capture on schedule" (§2.1).
 - **Verdict:** intended change: the option works on any phase, and the capture uses the phase it was authorised for.
+- **Run 2026-12-07 on a running copy:** signup authorised step 2's $15.00 (type 6) and created a capture (type 7) of $10.00, step 3's price, for charge 2; after it, charge 3 at $10.00. With step 2 final the records were identical and the subscription stayed active: the final is dropped (`par_off_016.py`). What a capture does once a real hold has expired cannot be tested with test cards.
 - **Covers:** C9; §2.5 "final and authorise first renewal"; `offer_cycle_auth_next_charge`.
 
 ## Batch 2: schedule and dates
@@ -166,15 +168,15 @@
 |---|---|---|---|
 | PAR-OFF-017 | Next charge by days, counted from the scheduled time | match | read from code |
 | PAR-OFF-018 | "Completed charge" trigger | match (label corrected) | read from code |
-| PAR-OFF-019 | Monthly plan started on the 29th to 31st | intended change | read from code; to confirm on a running copy |
-| PAR-OFF-020 | Quarter, year and some weekday rules count from today | intended change | read from code |
-| PAR-OFF-021 | Hour of day for the charge | match | to confirm (the "hours after" codes) |
+| PAR-OFF-019 | Monthly plan started on the 29th to 31st | intended change | confirmed (old date function called directly) |
+| PAR-OFF-020 | Quarter, year and some weekday rules count from today | intended change | confirmed (old date function called directly) |
+| PAR-OFF-021 | Hour of day for the charge | match | confirmed on a running copy; reading corrected |
 | PAR-OFF-022 | Recovered decline, dunning set to "original attempt date" | match | to confirm (which dunning step's setting is read) |
 | PAR-OFF-023 | Recovered decline on a monthly plan, without that setting | match (made explicit) | read from code |
 | PAR-OFF-024 | Staff "schedule from today", and staff editing a scheduled date | intended change | read from code |
 | PAR-OFF-025 | Customer changes frequency | **design gap** | read from code |
 | PAR-OFF-026 | Next date lands on or before today | **design gap** | read from code; job frequency to confirm |
-| PAR-OFF-027 | Delivery-started billing, with staff extension, and a shipment never delivered | **design gap** | to confirm (extension value) |
+| PAR-OFF-027 | Delivery-started billing, with staff extension, and a shipment never delivered | **design gap** | confirmed on a running copy |
 | PAR-OFF-028 | Signup cutoff for a box | match on intent | to confirm |
 
 ### PAR-OFF-017 Next charge by days, counted from the scheduled time
@@ -196,6 +198,7 @@
 - **Old:** (a) +1 month from 31 January overshoots into March, and the code pulls it back to the last day of February (`timeframe_helper.php` 127 to 131). The next charge then counts from 28 February with day of month 28, because the subscription's billing day is only stored after a recovered decline, "schedule from today" or a staff date edit on one host (5862, 5867; `controllers/Transaction.php` 2133), never at signup. So billing moves to the 28th from March on. (b) "day 31" of a month with fewer days overflows into the next month (`mktime`, 169): 31 February becomes 3 March. Day 99 is the "last day of the month" option.
 - **New:** the schedule's anchor day lives on the subscription from signup (§2 Schedule), and short months use the last day without moving the anchor. Needs stating in requirements.
 - **Verdict:** intended change (fixes DEF-014).
+- **Run 2026-12-07 on a running copy:** the old `set_timeframe` called unchanged with chosen dates (`par_off_019.py`): "+1 month" from 31 Jan gives 28 Feb; from 28 Feb with the day of month taken from that date (28) gives 28 Mar; with the billing day 31 stored it gives 31 Mar. "Day 31 of next month" from 15 Jan gives 3 Mar; "last day" (99) gives 28 Feb.
 - **Covers:** C10, C11; `charge_timeframe_id`, `timeframes`.
 
 ### PAR-OFF-020 Quarter, year and some weekday rules count from today
@@ -203,6 +206,7 @@
 - **Old:** these rules ignore the date passed in and use today (`quarter_date` 16 to 17; 151 to 152; 175). The "this, previous or next week" weekday kind does use the date, but compares a piece of text with a day number to decide whether to step back a week (145), so in practice only Sunday steps back. *To confirm* that reading.
 - **New:** one date-rule component that always works from the date it is given, with a preview (§2.3).
 - **Verdict:** intended change (fixes DEF-015).
+- **Run 2026-12-07 on a running copy:** "next quarter, day 1" from 15 May 2027 gave 1 Jan 2027 and "next year, day 1" from 1 Jun 2028 gave 1 Jan 2027 (both from today, 7 Dec 2026); "this week" Wednesday and Saturday from Wednesday 13 Jan stayed in that week, Sunday stepped back to 10 Jan (`par_off_019.py`).
 - **Covers:** C11.
 
 ### PAR-OFF-021 Hour of day for the charge
@@ -210,6 +214,7 @@
 - **Old:** `schedule_transaction` 5556 to 5596. The "hours after" options are stored as codes −3 to −7 and turned into hours with a subtraction that depends on whether the last charge was charge 1 (5563 to 5571). *To confirm* what each code yields.
 - **New:** schedule hour (§2 Schedule).
 - **Verdict:** match; requirements state each option in plain hours.
+- **Run 2026-12-07 on a running copy:** the hour option is read from the step just charged, not the step being scheduled: with the option only on step 1, charge 2 was at 10:00 for "10" and at 19:00 for "-4" (signup 16:20 plus 3). The "hours after" codes −3 to −7 added 2 to 6 hours to the hour of the charge before the one just billed; "-1" and "-2" gave the signup hour; 0 gave midnight (`par_off_021.py`).
 - **Covers:** C14; `offer_cycle_trigger_hour`.
 
 ### PAR-OFF-022 Recovered decline, dunning set to "original attempt date"
@@ -252,6 +257,7 @@
 - **Old:** the next charge is created with no date (5590) and the billing job skips undated charges (`Transaction_m::get_scheduled` 577). (a) On delivery the date becomes delivery + length, at the fixed hour only (`Ship.php` 1166 to 1175). (b) The staff extension value replaces the length rather than adding to it (1169); the date form limits it to delivery up to delivery + the step's maximum (`controllers/Transaction.php` 886 to 892). *To confirm* what the extension form stores. (c) The subscription never bills again and nothing alerts anyone.
 - **New:** "events start the clock" (§2.4); §8 test 6 says "plus up to 5 extra days". Silent on (c).
 - **Verdict:** design gap. **Fix:** a schedule waiting on an event has a timeout with a stated fallback (charge from the expected date, or alert staff), merchant setting; the extension is stated as "adds days". Relates to DEF-020.
+- **Run 2026-12-07 on a running copy:** the next charge was undated until delivery; delivered today with length 10 it was dated today + 10; a staff extension of 5 gave today + 5 (it replaces the length); never delivered, it stayed undated and unbilled. A charge date rule on the step takes priority over the delivery trigger (`par_off_027.py`).
 - **Covers:** C12, C13; `offer_cycle_deliver_extend`, `offer_cycle_deliver_extend_value`.
 
 ### PAR-OFF-028 Signup cutoff for a box
@@ -275,9 +281,9 @@
 | PAR-OFF-036 | Discount code across charges: one charge, recurring, final | match | read from code |
 | PAR-OFF-037 | Cart-level flat discount code across offers | intended change | read from code |
 | PAR-OFF-038 | Quantity discount on a multi-step offer | intended change | read from code; schema to confirm |
-| PAR-OFF-039 | Dunning discount, and "sticky" | **design gap** | to confirm (how long sticky lasts) |
+| PAR-OFF-039 | Dunning discount, and "sticky" | **design gap** | confirmed on a running copy |
 | PAR-OFF-040 | Subscription-level (order) discount | match | read from code |
-| PAR-OFF-041 | Renewal shipping: step shipping, profile, quantity | intended change | to confirm (quantity when the flag is off) |
+| PAR-OFF-041 | Renewal shipping: step shipping, profile, quantity | intended change | confirmed on a running copy |
 | PAR-OFF-042 | Shipping profile thresholds on renewals | intended change | read from code |
 | PAR-OFF-043 | Shipping-only discount code | match | read from code |
 | PAR-OFF-044 | When price, tax and customer balance are worked out | intended change | read from code |
@@ -360,6 +366,7 @@
 - **Old:** (a) the retry gets 20% off; dunning discounts are always percentages and only apply to renewals (7300). (b) with sticky on, the next charge carries the same discount (`schedule_transaction` 5671; `calculate_discount` 7249). That charge then records the dunning discount itself, so when it succeeds the condition holds again and the discount carries on to every later charge, not just one. *To confirm.* (c) no dunning discount on charge 1.
 - **New:** doc 14 §2.5 says the sticky discount "carries into the next step's charge"; Proposal v1 does not say for how long.
 - **Verdict:** design gap. **Fix:** the dunning profile states how many charges a recovery discount lasts (one, N, or for good); the quote shows its source.
+- **Run 2026-12-07 on a running copy:** with sticky on, 20% off was applied to the retry ($12.00) and to every later charge ($8.00, $4.00, $16.00); with sticky off, only the retry (`par_off_039.py`). Sticky lasts indefinitely.
 - **Covers:** C34; §2.5 "dunning discount".
 
 ### PAR-OFF-040 Subscription-level (order) discount
@@ -374,6 +381,7 @@
 - **Old:** (a) step shipping times quantity, 10.00, plus the profile's price (`_campaign_shipping` 3393 to 3437). (b) the function returns before multiplying (3405 to 3407), so the renewal carries 5.00 although the signup charged 10.00 (2544). (c) the function returns at once (3396), so the same applies. *To confirm* (b) and (c) on a running copy.
 - **New:** shipping rates, one table of rules (§2.8); doc 14 §6 question 4.
 - **Verdict:** intended change (fixes DEF-025).
+- **Run 2026-12-07 on a running copy:** quantity 2, step shipping 5.00: flag on, renewal 10.00; flag off, signup 10.00 and renewal 5.00; flag on with product type 3, renewal 5.00 (`par_off_041.py`).
 - **Covers:** C2; `offer_cycle_shipping_price`; §2.6 "shipping on renewals".
 
 ### PAR-OFF-042 Shipping profile thresholds on renewals
@@ -427,13 +435,13 @@
 | PAR-OFF-050 | Pause: what happens to charges that come due | intended change | read from code |
 | PAR-OFF-051 | Unpause, and an offer that no longer allows pause | intended change | read from code |
 | PAR-OFF-052 | Swap offer, and a target without that step number | intended change (default to settle) | read from code |
-| PAR-OFF-053 | Swap item and change quantity | intended change | read from code |
+| PAR-OFF-053 | Swap item and change quantity | intended change | confirmed on a running copy (delayed capture not tested) |
 | PAR-OFF-054 | Expiry and its reminder | intended change | read from code |
-| PAR-OFF-055 | Add a free shipment | match | to confirm (the reschedule option) |
+| PAR-OFF-055 | Add a free shipment | match | confirmed on a running copy |
 | PAR-OFF-056 | One per customer, within a period | match (identity to state) | read from code |
 | PAR-OFF-057 | One per card | **design gap** | read from code |
 | PAR-OFF-058 | Offer usable on every campaign | match | read from code |
-| PAR-OFF-059 | Customer or staff cancels | **design gap** | read from code |
+| PAR-OFF-059 | Customer or staff cancels | **design gap** | confirmed on a running copy |
 
 ### PAR-OFF-048 Customer skips a charge
 - **Given** a six-step plan; the customer skips charge 3. **When** the skip is made and charge 4 is created.
@@ -475,6 +483,7 @@
 - **Old:** both cancel the waiting charge and create a new one on the same date, with discounts worked out again as a success (so a retry's dunning discount is dropped, as in 052) (`swap_order_offer_item` 9601 to 9670; `change_order_offer_quantity` 9850 to 9900). A quantity change always creates a sale (9882), while swaps keep an authorisation when the merchant captures renewals later (9557, 9644). *To confirm* the effect on merchants using delayed capture.
 - **New:** subscription changes reprice the waiting charge through the same quote (§2.2).
 - **Verdict:** intended change (fixes DEF-030 and DEF-031).
+- **Run 2026-12-07 on a running copy:** quantity 1→2 cancelled the waiting charge and created a $30.00 sale on the same date; a swap from item 1 to item 3 did the same, priced from item 3. Swaps are refused unless the waiting charge's step has product type 5 (`MY_Form_validation::order_offer_can_swap_item` 3738) (`par_off_053.py`).
 - **Covers:** C21; `order_offer_quantity`, `item_id` (subscription record).
 
 ### PAR-OFF-054 Expiry and its reminder
@@ -489,6 +498,7 @@
 - **Old:** staff or the customer add one free shipment to the latest successful charge; refused when the offer does not allow it (`MY_Form_validation` 4099; `controllers/Order_offer.php` 1921; `RewardUtil::add_order_offer_shipments`). A "reschedule" option moves later dates; *to confirm* exactly which.
 - **New:** customer action policy (§2 Policies).
 - **Verdict:** match.
+- **Run 2026-12-07 on a running copy:** refused when the offer does not allow it; with "reschedule", the new free shipment is dated one cycle after the last shipment (the same day as the next charge) and no charge or other shipment moves; without it, the shipment is dated today (`par_off_055.py`).
 - **Covers:** C23; `offer_add_shipment`.
 
 ### PAR-OFF-056 One per customer, within a period
@@ -517,6 +527,7 @@
 - **Old:** immediate: waiting charges and their shipments are cancelled, status set to cancelled with the reason and who did it, the cancel notice, postback and event sent, and open attempts at an outside dunning service cancelled (`cancel_order_offer` 8947 to 9024). One gateway gets an extra step (9000 to 9004, gateway 18; *to confirm*). There is no "cancel at the end of the paid period".
 - **New:** doc 14's capability catalogue has no cancel capability, though the subscription record holds the cancel reason, date and user; Proposal v1 is silent on it.
 - **Verdict:** design gap. **Fix:** add C41 "Cancel (customer or staff), immediate, with reason" to the catalogue and requirements. Cancel at period end is a competitor addition, listed separately.
+- **Run 2026-12-07 on a running copy:** cancel was immediate, the waiting charge was cancelled and nothing was billed; the control order was billed by the same run (`par_off_059.py`).
 - **Covers:** C41; `cancel_type_id`, `cancel_type`, `cancel_by`, `date_cancel` (subscription record).
 
 ## Batch 5: fulfilment and returns
@@ -524,7 +535,7 @@
 | ID | Scenario | Verdict | Confidence |
 |---|---|---|---|
 | PAR-OFF-060 | When shipments are created, and for which product types | intended change | read from code |
-| PAR-OFF-061 | Prepaid: several shipments per charge | intended change | read from code; to confirm (two fulfilment connections) |
+| PAR-OFF-061 | Prepaid: several shipments per charge | intended change | partly run (two fulfilment connections not tested) |
 | PAR-OFF-062 | Fulfilment delay and the first-shipment cutoff | match | read from code; to confirm (delay in hours) |
 | PAR-OFF-063 | Fulfilment quantity, and "initial shipment only" | match (wording to state) | read from code |
 | PAR-OFF-064 | Which item ships: signup override, route item, retry | match | read from code |
@@ -545,6 +556,7 @@
 - **Old:** three shipments are created (`schedule` 8050 to 8213): the first on the charge date (or the cutoff date, 062), the others 30 days apart or by the shipping date rule using the subscription's billing day (`set_next_date_schedule` 8035 to 8045). Each shipment's quantity is the item's quantity times the subscription's quantity. The signup's override item ships on the first shipment only (8137). The next date is advanced inside the loop over fulfilment-connection groups (8151), so when one step's items go to two fulfilment connections, the second group's later shipments are pushed one extra interval each time. *To confirm.*
 - **New:** fulfilment plan: shipments per charge and their schedule (§2).
 - **Verdict:** intended change (fixes DEF-035).
+- **Run 2026-12-07 on a running copy:** count 3, interval 30: three shipments dated 7 Dec, 6 Jan and 5 Feb, while the next charge stayed a month out (7 Jan) under the offer's monthly charge rule; the charge schedule does not follow the prepaid count (`par_off_061.py`).
 - **Covers:** C16; `offer_cycle_multiple_shipments`, `offer_cycle_multiple_shipments_count`, `offer_cycle_multiple_shipments_interval`, `shipping_timeframe_id`.
 
 ### PAR-OFF-062 Fulfilment delay and the first-shipment cutoff
@@ -602,13 +614,13 @@
 |---|---|---|---|
 | PAR-OFF-069 | Notices when a charge succeeds | match | read from code |
 | PAR-OFF-070 | "Days before charge" notices | **design gap** | read from code |
-| PAR-OFF-071 | The other offer and step notices | match | to confirm (each notice's trigger and precedence) |
+| PAR-OFF-071 | The other offer and step notices | match | partly run (shipped precedence not tested) |
 | PAR-OFF-072 | Postbacks | intended change | read from code |
 | PAR-OFF-073 | Plan completed: notice and event | intended change | read from code |
 | PAR-OFF-074 | Subscription events: which fire, and where | intended change | read from code |
-| PAR-OFF-075 | Rewards to customer balance | match | read from code; to confirm (refunds) |
+| PAR-OFF-075 | Rewards to customer balance | match | confirmed on a running copy |
 | PAR-OFF-076 | Gift card product issued | match | read from code |
-| PAR-OFF-077 | Gift subscriptions and the claim | match | read from code; to confirm (the claim checkout) |
+| PAR-OFF-077 | Gift subscriptions and the claim | match | confirmed on a running copy (checkout claim not tested) |
 | PAR-OFF-078 | Upsell lists and profiles | intended change | read from code |
 | PAR-OFF-079 | Upsell priced from its parent | match | read from code |
 | PAR-OFF-080 | Step completion status | match | read from code |
@@ -632,6 +644,7 @@
 - **Old:** each is sent from the action it names: refund, void, cancel, reactivate, pause, unpause, expired (`Sublyticsbilling.php`), expiry reminder (`controllers/Batch.php`), shipped and return (`Ship.php`), RMA, decline (only when the offer has no dunning, 5507; later declines use the dunning step's own notice), gift (`Sublyticsbilling.php`, `CartUtil.php`). For "shipped", the step's notice is used, otherwise the offer's, and the campaign's can be sent as well (`Ship.php` 686 to 708).
 - **New:** notice rules on events (§2.8).
 - **Verdict:** match. *To confirm* each notice's exact trigger and the campaign-offer-step precedence for every event; listed here so every field is accounted for.
+- **Run 2026-12-07 on a running copy:** on offer 31, pause, unpause and cancel each queued the offer's configured notice (10, 11, 8) (`par_off_071.py`).
 - **Covers:** C36; `refund_responder_id`, `void_responder_id`, `cancel_responder_id`, `reactivate_responder_id`, `pause_responder_id`, `unpause_responder_id`, `expired_responder_id`, `expired_reminder_responder_id`, `shipped_responder_id`, `rma_responder_id`, `return_responder_id`, `decline_responder_id`, `gift_responder_id`, `fulfillment_responder_id`, `delivered_responder_id`.
 
 ### PAR-OFF-072 Postbacks
@@ -660,6 +673,7 @@
 - **Old:** (a) a flat reward is added to the customer's balance with its expiry (5256 to 5270). A percentage reward is added from the order's other lines for the same charge number, excluding shipping and the reward line (`calculate_rewards` 6203 onward; `Order_m::get_reward_total` 2761 to 2769). (b) no reversal found: the balance "decrease" entries are for spending balance (`apply_reward`, `release_transaction_reward`), not for refunds. *To confirm.*
 - **New:** reward rule on "charge succeeded", scoped to the phase (§3.2).
 - **Verdict:** match; requirements state what a refund does to an earned reward. Relates to DEF-040.
+- **Run 2026-12-07 on a running copy:** a flat $5.00 reward was added when charge 2 succeeded and was still there after charge 2 was fully refunded (`par_off_075.py`).
 - **Covers:** C31; `offer_cycle_reward_type_id`, `offer_cycle_reward_flat_rate`, `offer_cycle_reward_percentage`, `offer_cycle_reward_expiration`.
 
 ### PAR-OFF-076 Gift card product issued
@@ -674,6 +688,7 @@
 - **Old:** the gift details and date are stored on the subscription (`_order_offers` 2611 to 2621); "giftable" on the offer only controls whether the storefront offers gift options (`CartUtil.php` 361; `controllers/Util.php` 469), so the API accepts a gift on any offer. (a) the gift subscription does not ship while it has a gift date (8067). (b) claiming the gift card code adds the gift's shipments, free, to the recipient's active subscription and sends the claimed notices (`RewardUtil::claim_gift_card` 722 onward). (c) refused there ("has not be claimed separately"); a recurring gift is claimed through checkout with the code, which sends the claimed notices on charge 1 (069). *To confirm* the checkout claim end to end and when the gift date is cleared.
 - **New:** gifting policy (§2 Policies).
 - **Verdict:** match; requirements state that the giftable setting is enforced by the API (DEF-043).
+- **Run 2026-12-07 on a running copy:** with giftable off, the API accepted and charged a gift order; the gift subscription created no shipment while its gift date was in the future; the control order shipped (`par_off_077.py`).
 - **Covers:** C24; `offer_giftable`; `is_gift`, `gift_date`, `gift_email`, `gift_name` (subscription record).
 
 ### PAR-OFF-078 Upsell lists and profiles
@@ -703,7 +718,7 @@
 |---|---|---|---|
 | PAR-OFF-081 | A $0 final renewal | match | read from code; to confirm (per gateway) |
 | PAR-OFF-082 | Frequency date rules and the inline creator | match | read from code |
-| PAR-OFF-083 | Offer set inactive (retired) | **design gap** | read from code; to confirm (new signups) |
+| PAR-OFF-083 | Offer set inactive (retired) | **design gap** | confirmed on a running copy |
 | PAR-OFF-084 | Projections shown on a subscription | intended change | read from the field definitions |
 | PAR-OFF-085 | Prepaid, gift and upsell views on a subscription | match | read from the field definitions |
 | PAR-OFF-086 | Store-front content | match | read from code |
@@ -731,6 +746,7 @@
 - **Old:** (a) renewals continue: the scheduler never checks the offer's status. (b) refused (`MY_Form_validation` 3687). (c) refused both ways, and item swaps too (3720, 3757, 4406). (d) refused (5302). (e) refused (`valid_discount_code` 5947). *To confirm* whether new signups are refused.
 - **New:** offer version status draft, active, retired (§3.1); silent on what retiring blocks.
 - **Verdict:** design gap. **Fix:** requirements list what a retired version blocks (new signups, swaps to it) and what it never blocks (renewals, reactivation, swaps away, staff retries). Relates to DEF-045.
+- **Run 2026-12-07 on a running copy:** with the offer inactive, the existing subscription's renewal was billed, and a new signup through the API was accepted and charged (DEF-077) (`par_off_083.py`).
 - **Covers:** C40; `offer_active`.
 
 ### PAR-OFF-084 Projections shown on a subscription

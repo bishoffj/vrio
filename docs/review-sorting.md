@@ -28,17 +28,17 @@ Each has today's behaviour, a proposal and what the choice changes in its requir
 
 **tenant-settings** (`docs/requirements/tenant-settings.md`): T1 Refunding a charge that already has a chargeback or alert; T2 Tenants with "Always Store Discount" on.
 
-## 2. Defects (76), by impact
+## 2. Defects (77), by impact
 
 None relayed: all wait until verified (decision 2026-12-05); the Relay column in the defects file says when each goes. "To confirm" ones need a run on a copy of the old system.
 
 | Impact | Count | Read from code | To confirm | Defects |
 |---|---|---|---|---|
-| wrong money | 26 | 18 | 8 | DEF-010, DEF-011, DEF-018, DEF-019, DEF-021, DEF-022, DEF-023, DEF-024, DEF-025, DEF-026, DEF-027, DEF-028, DEF-030, DEF-040, DEF-041, DEF-042, DEF-049, DEF-052, DEF-056, DEF-057, DEF-059, DEF-063, DEF-064, DEF-065, DEF-067, DEF-072 |
+| wrong money | 26 | 20 | 6 | DEF-010, DEF-011, DEF-018, DEF-019, DEF-021, DEF-022, DEF-023, DEF-024, DEF-025, DEF-026, DEF-027, DEF-028, DEF-030, DEF-040, DEF-041, DEF-042, DEF-049, DEF-052, DEF-056, DEF-057, DEF-059, DEF-063, DEF-064, DEF-065, DEF-067, DEF-072 |
 | billing continues or stops wrongly | 3 | 1 | 2 | DEF-069, DEF-071, DEF-074 |
-| billing continues wrongly | 4 | 1 | 3 | DEF-001, DEF-002, DEF-005, DEF-050 |
+| billing continues wrongly | 4 | 2 | 2 | DEF-001, DEF-002, DEF-005, DEF-050 |
 | billing stops wrongly | 9 | 8 | 1 | DEF-004, DEF-020, DEF-029, DEF-032, DEF-045, DEF-047, DEF-048, DEF-051, DEF-062 |
-| wrong record or status | 16 | 13 | 3 | DEF-007, DEF-031, DEF-033, DEF-034, DEF-036, DEF-037, DEF-038, DEF-039, DEF-043, DEF-044, DEF-053, DEF-058, DEF-060, DEF-068, DEF-070, DEF-076 |
+| wrong record or status | 17 | 15 | 2 | DEF-007, DEF-031, DEF-033, DEF-034, DEF-036, DEF-037, DEF-038, DEF-039, DEF-043, DEF-044, DEF-053, DEF-058, DEF-060, DEF-068, DEF-070, DEF-076, DEF-077 |
 | nothing visible | 5 | 4 | 1 | DEF-006, DEF-008, DEF-066, DEF-073, DEF-075 |
 | impact to confirm | 5 | 0 | 5 | DEF-003, DEF-009, DEF-046, DEF-054, DEF-055 |
 | wrong record (exposure of internal fields) | 1 | 1 | 0 | DEF-012 |
@@ -61,7 +61,7 @@ Relayed so far: none.
 - 8. Legacy local passwords kept as salted SHA-1 (found 2026-12-05; provisional, to confirm): **held**
 - 9. Report index hints are written into SQL as posted (found 2026-12-05; provisional, to confirm): **held**
 
-## 4. To confirm with the Vrio team (Drew): 66 scenarios
+## 4. To confirm with the Vrio team (Drew): 53 scenarios
 
 Rows whose old behaviour was traced in code but has a branch or runtime detail unproven. The first run on a local copy of the old system should take these.
 
@@ -87,26 +87,13 @@ Rows whose old behaviour was traced in code but has a branch or runtime detail u
 | PAR-OFF-002 | "One time sale" offer whose single step is not final | to confirm |
 | PAR-OFF-008 | Loop start no longer a valid step | to confirm |
 | PAR-OFF-013 | $0 charge: renewal versus signup | per gateway |
-| PAR-OFF-015 | Step marked inactive on a live offer | to confirm |
-| PAR-OFF-016 | Authorise the first renewal, with and without a final step 2 | also: what the capture does when the hold has expired, about 5 to 7 days |
-| PAR-OFF-019 | Monthly plan started on the 29th to 31st | read from code; to confirm on a running copy |
-| PAR-OFF-021 | Hour of day for the charge | the "hours after" codes |
 | PAR-OFF-022 | Recovered decline, dunning set to "original attempt date" | which dunning step's setting is read |
 | PAR-OFF-026 | Next date lands on or before today | read from code; job frequency to confirm |
-| PAR-OFF-027 | Delivery-started billing, with staff extension, and a shipment never delivered | extension value |
 | PAR-OFF-028 | Signup cutoff for a box | to confirm |
 | PAR-OFF-031 | Item variation chosen, and a $0 step | read from code; to confirm with live offers |
 | PAR-OFF-038 | Quantity discount on a multi-step offer | read from code; schema to confirm |
-| PAR-OFF-039 | Dunning discount, and "sticky" | how long sticky lasts |
-| PAR-OFF-041 | Renewal shipping: step shipping, profile, quantity | quantity when the flag is off |
-| PAR-OFF-055 | Add a free shipment | the reschedule option |
-| PAR-OFF-061 | Prepaid: several shipments per charge | two fulfilment connections |
 | PAR-OFF-062 | Fulfilment delay and the first-shipment cutoff | delay in hours |
-| PAR-OFF-071 | The other offer and step notices | each notice's trigger and precedence |
-| PAR-OFF-075 | Rewards to customer balance | refunds |
-| PAR-OFF-077 | Gift subscriptions and the claim | the claim checkout |
 | PAR-OFF-081 | A $0 final renewal | per gateway |
-| PAR-OFF-083 | Offer set inactive (retired) | new signups |
 | PAR-OFF-087 | Mapping to an outside platform | to confirm |
 | PAR-ORD-006 | 3DS results and redirects passed with the order | `order_3ds_auth_cycle` unused |
 | PAR-ORD-010 | Shipping profile chosen for the order | read from the field definitions; to confirm |
