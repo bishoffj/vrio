@@ -6,7 +6,7 @@
 
 | # | Decision | Claude's recommendation | Consequence | JB |
 |---|---|---|---|---|
-| 1 | D2 What "trial" means | A trial is an ordinary phase (its own price and timing); the trial-return rule moves to the return policy | One model instead of a flag; outcomes unchanged; screens say "phase" with a trial label | waiting |
+| 1 | D2 What "trial" means | A trial is an ordinary phase (its own price and timing); the trial-return rule moves to the return policy | One model instead of a flag; outcomes unchanged; screens say "phase" with a trial label | **decided 2026-12-07**: as a preset, with the delivery-to-payment chain and principle 8 (`docs/decisions.md`) |
 | 2 | D10 Cancel at the end of the paid period | Add it beside immediate cancel | Market standard, fewer chargebacks; one more subscription state | |
 | 3 | D11 A missed "days before charge" notice | Send it late, until the charge runs | Meets negative-option reminder rules; occasionally a day late, never missing | |
 | 4 | K1 Stock on renewals | Reserve at confirmation; each item says hold or back-order when out | No overselling; needs accurate stock or renewals hold | |
@@ -18,6 +18,8 @@
 | 10 | D15 Names on screen | Keep "offer"; separate names for step, charge number, prepaid shipment and frequency in the API; "phase" on screen with "cycle" as help text during migration | The ambiguity that caused D8, D9 and some defects goes; merchants relearn one word | |
 
 ## The seven principles (after the ten)
+
+Principle 8 was decided with D2 (2026-12-07): no setting's meaning depends on another setting; links between answers are facts the engine derives; no feature finds money by step number, charge number or flag.
 
 | # | Principle | Recommendation | Settles |
 |---|---|---|---|

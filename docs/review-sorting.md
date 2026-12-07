@@ -88,7 +88,7 @@ Rows whose old behaviour was traced in code but has a branch or runtime detail u
 | PAR-OFF-008 | Loop start no longer a valid step | to confirm |
 | PAR-OFF-013 | $0 charge: renewal versus signup | per gateway |
 | PAR-OFF-015 | Step marked inactive on a live offer | to confirm |
-| PAR-OFF-016 | Authorise the first renewal, with and without a final step 2 | to confirm |
+| PAR-OFF-016 | Authorise the first renewal, with and without a final step 2 | also: what the capture does when the hold has expired, about 5 to 7 days |
 | PAR-OFF-019 | Monthly plan started on the 29th to 31st | read from code; to confirm on a running copy |
 | PAR-OFF-021 | Hour of day for the charge | the "hours after" codes |
 | PAR-OFF-022 | Recovered decline, dunning set to "original attempt date" | which dunning step's setting is read |

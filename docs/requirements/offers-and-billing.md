@@ -21,7 +21,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 | # | Question | Today | Proposed | What the choice changes | Entries |
 |---|---|---|---|---|---|
 | D1 | A $0 first charge on a new card | per gateway account setting "Bypass $0 transaction authorizations" (`merchant_bypass_zero_auth`, on 42 of 64 gateway libraries, default off): off, the gateway checks the card ($0 authorisation, or $1 authorisation voided at once, by gateway); on, success with no gateway call. No gateway assigned: the "Zero" gateway (corrected 2026-12-05) | $0 renewals never attempt a payment; a $0 first charge on a new payment method runs a card verification (merchant setting, default on) | whether free trials still validate the card | FR-OFF-006 |
-| D2 | What "trial" means | a flag with no billing effect; only changes return handling | a trial is an ordinary phase; the trial-return rule lives on the return policy | whether "trial" is a phase type or a return rule | FR-OFF-008, 042 |
+| D2 | What "trial" means | a flag with no billing effect; changes return handling and unlocks "Auth First Renewal" on screen | **Decided 2026-12-07 (JB):** a setup preset creating an introductory phase labelled "trial" (notices, reporting); funds holds are a collection-policy option on any phase; returns refund what was paid for the returned items through the delivery-to-payment chain | whether "trial" is a phase type or a return rule | FR-OFF-008, 042, 061 |
 | D3 | A schedule waiting on an event that never comes | billing stops for good, no alert | timeout after a stated number of days, then charge from the expected date or alert staff (merchant setting, default alert) | whether lost parcels stop revenue silently | FR-OFF-013 |
 | D4 | A next date that is already past | charged at the next run; catch-up possible | never schedule in the past; missed periods: charge once and continue (default) or skip them | how late or changed subscriptions catch up | FR-OFF-016 |
 | D5 | How long a customer's frequency change lasts | for every later step, including steps with their own timing | until the end of the current phase unless the merchant sets "persist" | whether later phases keep their designed timing | FR-OFF-019 |
@@ -134,9 +134,10 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 ### FR-OFF-008 A trial is an ordinary phase
 **Business need:** merchants run trials at a low or zero price before the main plan.
 **The system must:**
-1. Treat a trial as a phase with its own price and schedule; no separate billing behaviour (proposed D2).
-2. Keep today's trial-return rule on the return policy (FR-OFF-042).
-**Today:** the trial flag has no billing effect; it changes only return handling (`Ship::process_return` 825 to 855).
+1. Offer "Add trial period" as a setup preset that creates an introductory phase with its own price, length and collection policy, labelled "trial" (D2, decided).
+2. Use the label to require the disclosure at signup and a reminder before the first full-price charge, and for trial reporting; nothing in billing reads it.
+3. Offer "secure funds ahead of the charge" as a collection-policy option on any phase: capture the hold if the charge date is inside its validity window; otherwise void it after the funds check and charge on the date, optionally re-authorising a stated number of days before.
+**Today:** the trial flag has no billing effect; it changes return handling (`Ship::process_return` 825 to 855) and, on screen only, unlocks "Auth First Renewal" on step 1 (`Fields.php` 19779).
 **Acceptance:**
 - Given a 14-day phase at $4.95 followed by monthly $59.95, when the plan runs, then the dates and amounts follow the two phases' own settings.
 **Covers:** C7; PAR-OFF-014, 066; DEF-006.
@@ -528,7 +529,8 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 1. Let a return policy set, for authorised returns inside their window, after it, and without authorisation: refund a percentage and cancel, or cancel only.
 2. Limit refunds to what is left on the charge and on the subscription.
 3. State the rule for partial returns, and record what actually happened.
-4. Keep the trial rule: a return before the first full-price charge may cancel without refund; after it, return rules apply to that first full-price charge (D2).
+4. Refund what was paid for the returned items, found through the delivery-to-payment chain (FR-OFF-061); never by step number, charge number or a trial flag. A return before the customer has paid for the items refunds nothing.
+5. Let the policy end the plan when the first shipment is returned (today's "cancel on trial return", stated without trials).
 **Today:** as 1 and 2 (`Ship::process_return` 862 onward; `calculate_refund` 1220 onward); a partial return refunds nothing and cancels with the note "already refunded" (875, 888 to 893); the trial rule as 4 (825 to 855).
 **Acceptance:**
 - Given a policy "refund 80% and cancel" inside the window, when the whole shipment comes back, then 80% of the charge is refunded and the subscription cancelled.
@@ -735,6 +737,22 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 **Acceptance:**
 - Given a migrated subscription that skips a charge, when it reaches its last phase, then it ends after the same number of charges as it would have on the old system.
 **Covers:** PAR-OFF-002, 007, 025, 030, 048, 052, 080.
+
+### FR-OFF-061 Every delivery traces to what paid for it
+**Business need:** staff and the system can always say which payment paid for a shipment, so returns, refunds and reports are right for every offer shape.
+**The system must:**
+1. Record on every shipment line what it fulfils (product, quantity, period of the plan).
+2. Record every amount owed as an invoice line that names the deliveries it pays for, including deliveries paid later (a trial box payable at conversion) and one line covering several shipments (prepaid).
+3. Allocate every payment to invoice lines, including payments that recover a decline on a later attempt.
+4. Write these links when the charge is created and the shipment released; refuse, in the database, a shipment line or goods invoice line without them, and a refund larger than what was paid for the lines refunded.
+5. Show on a shipment what paid for it and what is refundable, and on a charge what it paid for.
+6. Never find money by step number, charge number or flag (principle 8).
+**Today:** a shipment points only to the charge that created it; returns of trial shipments are redirected to charge number 2 (`Order_m::eot_order_offer_transaction`).
+**Acceptance:**
+- Given a free trial box shipped on day 0 and a $59 charge on day 14 that recovered on its third attempt, when the box is returned on day 20 under "refund 100% within 30 days", then $59 is refunded from that charge.
+- Given a prepaid 3-pack paid once, when shipment 2 is returned, then one third of the charge is refundable.
+- Given a reship of a lost box, when the reship is returned, then the refund comes from the original charge, at most once.
+**Covers:** PAR-OFF-066, 067; PAR-FUL-014; DEF-036 (partial returns follow the returned items' share).
 
 ## Not in this document
 

@@ -45,7 +45,7 @@
 | PAR-OFF-013 | $0 charge: renewal versus signup | **design gap** | to confirm (per gateway) |
 | PAR-OFF-014 | Step flagged trial | **design gap** | read from code (returns traced in 066) |
 | PAR-OFF-015 | Step marked inactive on a live offer | intended change | to confirm |
-| PAR-OFF-016 | Authorise the first renewal, with and without a final step 2 | intended change | to confirm |
+| PAR-OFF-016 | Authorise the first renewal, with and without a final step 2 | intended change | to confirm (also: what the capture does when the hold has expired, about 5 to 7 days) |
 
 ### PAR-OFF-001 One-time sale charges once and completes
 - **Given** an offer created as "One Time Sale" with a price. **When** the first charge succeeds. **Then** no further charge; subscription status complete.
