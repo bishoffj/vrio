@@ -169,6 +169,14 @@ For contrast, `Bulk_update::doReprocess` and `doChangeMerchant` do call `permiss
 
 **Relay:** held under the 2026-12-05 decision; a question for the Drew session. If JB judges it urgent, it is a one-line addition to Vrio's own fix (pin the two index fields).
 
+## 10. Gateway request parameters written to the batch application log (found 2026-12-07; provisional, to confirm)
+
+**Seen:** CloudWatch log group `Prod-VRIO-Batch-ApplicationLogs` (us-east-2, Sublytics account) holds "NMI API - request params" lines whose JSON includes `username` and `password` fields for gateway accounts. No values were read (lines cut to 60–80 characters for classification). The account's log masking policy covers card data, bank account numbers, AWS secret keys and Vrio JWT keys, not gateway credentials.
+
+**Code:** the JSON path masks the password with X's before logging (`gateway/Nmi.php` 291 `mask_request_data`, 1281–1296) and leaves the username; the XML path logs the raw request (`Nmi.php` 370) with only `gateway_variable_5` in the mask list. Other gateway libraries log request parameters the same way (for example `Authorizenet.php` 187).
+
+**To confirm before relaying as a finding:** whether any logged `password` value is not all X's (check the value's shape without reading it), and what the XML path logs. If any is unmasked: rotate those credentials, stop logging request parameters, add gateway credential fields to the masking policy.
+
 ## Defects found alongside (not security findings)
 
 - **Exports include admin-only columns for every user** (`libraries/config/Export.php`, line 67: `if($f['admin_only'] || ...)`, no administrator check), while the Columns picker hides them from non-administrators. Measured contents: 448 live admin-only definitions with a column flag, almost all internal IDs and connection settings (for example "Custom domain"); no secrets found. Rebuild rule: exports, screens and the API share one permission model.

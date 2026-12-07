@@ -78,6 +78,35 @@ From `docs/inventory/generated/batch-jobs.csv` (entry points read; the work-sele
 
 **Kong's catalog sync** is not a batch job of its own but runs inside the connection syncs above (`init_connection` family): measured 7.0M `offers_cycle` and 4.9M `offers` updates a week, and an `offers` lookup by `connection_id, connection_offer_id` reading about 870K rows per call (probable missing index). Replacement: compare and write only fields that changed; key the lookup.
 
+## Measured, 2026-12-07 (Sublytics account, read-only)
+
+Source: `_diag/process-cost.md` (Performance Insights by statement, all seven writers, one week; CloudWatch page-load logs for run frequency; EventBridge rules). Load shares are reliable; Performance Insights **call and row counts are not** (it recorded roughly one call in 10,000 to 100,000), so no ranking here uses them.
+
+**How jobs start.** An EventBridge rule publishes to SNS (`vrio-jobs`, `vrio-jobs2`, `vrio-jobs-alert`), which calls `/trigger/sns`, which loads `/batch/<job>` once per merchant (107). Measured cadences: every minute (responder_event, init_backfill, init_etl, init_connection, init_cache_reports), every 3 minutes (check_export), every 5 minutes (marketing, partial_responder, cache_merchants, init_connection_push, init_event_push, init_sublytics_tracking, check_bulk_update, order_abandoned; init_event_push_type for 3 merchants), every 15 minutes (capture, auto_capture, ship, alert), hourly (process, pause, schedule, chargebacks). That is about **1,120,512 job page loads a day**, each opening a merchant database to look for work; most find none.
+
+**A second, unknown scheduler.** Capture, ship, alert, responder_event, process, pause, schedule, partial_responder, cache_merchants, init_event_push, track and delivery have **disabled** EventBridge rules but run on exactly those rules' schedules. The old cron file is commented out except two Appprocess lines; the calls arrive through a NAT gateway. What starts them is a question for Vrio.
+
+**Share of all database load, one week (top items):**
+
+| Item | Share | Kind | Replacement |
+|---|---:|---|---|
+| List totals on screens and API (whole-table counts, `Fields::get_count_all_v4`, `SQL_CALC_FOUND_ROWS`) | 11.5% | request path | cursor paging; no full counts, or a count kept up to date on change |
+| Shared lookups (small lookups repeated) | 8.8% | request path | fetch once per request in batches; cache slow-changing data |
+| Revision writes (77 `*_revision` tables) | 6.8% | request path and jobs | one append-only event history |
+| Generic record loaders (callers not separable) | 6.7% | everything | small functions with their own queries (P11) |
+| Offer option lists (`Campaign_m::load_offers`) | 6.3% | request path | a catalog read model updated on catalog change |
+| Batch::marketing | 6.2% | job | segments by event (FR-SEG-001 to 006) |
+| Connection sync in | 5.8% | job | webhooks or "changes since"; write only changes |
+| Batch::responder_event | 4.0% | job | outbox |
+| Batch::ship | 3.3% | job | outbox to fulfilment |
+| Event push | 2.5% | job | outbox |
+| Renewals (process, auto_capture) | 0.3% | job | per-charge timer |
+| Not attributed (below each writer's top 100) | 29.2% | | |
+
+Batch jobs together are about a quarter of load; **request paths are most of it**, so principle 9 applies to every screen and API call, not only timed jobs. Capture examined 11.7B rows in the week to find a few thousand due captures (rows examined are under-counted, so this is a floor).
+
+**Request paths added to the review:** list totals, shared lookups, revision writes, offer option lists, generic loaders. Each gets the same test: if nothing changed, a repeated request reads nothing new from the transactional database.
+
 ## Next
 
 1. **Measure, rank by cost.** For each process, its statements' share of database load, rows examined and rows written (Performance Insights statement statistics, read-only, in an AWS session), and how often it runs (`cron_activity`, needs Vrio). Result: this table sorted by measured cost.
