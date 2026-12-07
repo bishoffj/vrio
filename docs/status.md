@@ -9,7 +9,19 @@ Updated 2026-12-05. Read this first in a new session, after `CLAUDE.md`.
 - Step 1 (skeleton) and step 2 (local stack: Postgres 18.4 and DynamoDB Local in Docker, smoke test, integration job in CI) are done.
 - **Current work (from 2026-12-05): business and functional requirements, plus an on-paper parity matrix** (every scenario the old code supports, its old result traced from code, and whether the new design gives the same result). Architecture, test tooling, pipeline and deploy belong to Vrio's AI framework, not to us (Drew, 2026-12-05; `docs/decisions.md`).
 
-## Session handoff (2026-12-05, evening) — read this one first
+## Session handoff (2026-12-07) — read this one first
+
+**Where we are:** the review is complete on paper and committed (5cd9f63): 11 matrices (321 scenarios), requirements per domain, cross-checks (every form, batch job, state-changing endpoint and money action placed), 318 citations checked, `docs/review-sorting.md` (59 decisions, 76 defects, 9 security findings, 66 to confirm). Sheet of all of it: https://claude.ai/artifact/DsdA3jXzp6q5e5rED9o6Dc (a copy as of 5cd9f63; rebuilt by `_diag/build_review_xlsx.py` on request).
+
+**Next, in order:**
+1. **JB walks the ten product calls one at a time** (`docs/decision-walkthrough.md`), starting with D2 (what "trial" means); then the seven principles, which settle most of the other 49. Claude records each answer in `docs/decisions.md` and the requirements tables.
+2. **JB:** say whether security finding 4 was relayed with 1 to 3 (no relay status recorded).
+3. **From Vrio (Drew):** a local running copy of the old system (the 66 to-confirm scenarios and the to-confirm defects); read access to production data (what is in use: P5, P9, R1); the Vrio Billing project in their framework (where requirements go and building starts; comes with Drew's walkthrough); Vault answers on card fingerprints and network references (D12, K2, P6).
+4. **Claude, after the decisions:** update the requirements; write the Drew session run sheet; revise doc 11 with the refactor shape; after the runs, mark findings verified and relay in the sorting list's order.
+
+**To commit (JB):** `git add -A`, then commit.
+
+## Session handoff (2026-12-05, evening)
 
 **Update since this handoff (2026-12-05, afternoon run):**
 - Offers and billing requirements (step 2) drafted in 9803d44; D1 to D18 held until the whole review is done (JB, `docs/decisions.md`); D1's "Today" corrected from code.
