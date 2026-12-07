@@ -42,6 +42,34 @@ JB has no Vrio AWS access from his machine; attempts on 2026-12-02 hit his perso
 5. Monthly volumes: checkouts, renewals, API calls, report queries, active subscriptions, number of tenants.
 6. Firebolt invoice detail (engine hours vs storage); Glue cost.
 
+## 3a. Measured 2026-12-07 (read-only AWS access, Sublytics account 520103767978)
+
+The §1 total matches the account bill exactly ($16,827.23), so the baseline is the old CRM's own account.
+
+RDS by usage type, November 2026 ($10,942.77):
+
+| Part | Cost | Detail |
+|---|---|---|
+| Server hours | ~$6,087 | 12 always-on servers on 7 Aurora MySQL 8.0 clusters (ghidorah, gigan, godzilla, kong, master, mothra, rodan); mostly r5. No reserved servers. |
+| I/O | $2,161 | 10.8 billion operations a month, about 4,200 a second around the clock |
+| Backup | $1,669 | 35-day retention on all 7 clusters; 79,465 GB-months |
+| Storage | $874 | 8,743 GB-months |
+| RDS Proxy | $151 | |
+
+Load shape: 14-day average CPU is 6–35% per server, with peaks of 64–100%. Over the three days to 2026-12-07, rodan averaged over 50% CPU in 4 of 72 hours, mothra in 9, and godzilla and kong in none. Rodan's peaks fall around 14:00–19:00 UTC and mothra's around 19:00–03:00 UTC. The servers are sized for short peaks.
+
+Not measured: which SQL makes the load. Performance Insights needs `kms:Decrypt`, which the role denies by design. Hypothesis 1 in §2 (sweeps) is therefore consistent with the load shape but not proven.
+
+Vrio Production (309036586226), November 2026, $8,290.69, already runs serverless: DynamoDB $2,080, Lambda $390, API Gateway $292.
+
+### Options for Vrio before the rebuild (estimates; Vrio decides; nothing changed)
+
+1. Reserve the servers for 1 year and move r5 to Graviton: ~$2,000–2,500 a month. Size each server to its peaks first.
+2. Shorten backup retention from 35 days to 7–14: ~$800–1,200 a month. Check PCI and contract retention rules first.
+3. Aurora I/O-Optimized: rejected. Higher server (~30%) and storage prices would cost ~$750 a month more than the $2,161 of I/O they remove.
+
+Options 1 and 2 together come to about $3,000 a month (~18% of the account).
+
 ## 4. Target cost (estimate, likely off by a fair margin)
 
 For the same workload on the target architecture (docs 02–08):
