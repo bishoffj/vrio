@@ -1,0 +1,126 @@
+"""Drive the old system (Sublytics) running locally in Docker.
+
+Read-only on the code; writes only to the local stack's database and API.
+Uses the seeded legacy API user (id 2) and the offline test cards, which never
+reach a gateway (each gateway library fakes the response for them).
+"""
+import json
+import pathlib
+import ssl
+import subprocess
+import urllib.request
+
+BASE = "https://localhost/"
+API_USER_ID = "2"
+API_PASSWORD = "vriolegacyapi"
+MYSQL_CONTAINER = "sublytics-mysql-crm2"
+DIAG = pathlib.Path(__file__).resolve().parents[2] / "_diag" / "oldsys"
+
+APPROVE_CARD = "4111222233334444"
+DECLINE_CARD = "4111222233335555"
+
+_CTX = ssl.create_default_context()
+_CTX.check_hostname = False
+_CTX.verify_mode = ssl.CERT_NONE
+
+
+def _post(url, body):
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, context=_CTX, timeout=180) as r:
+            return r.status, r.read().decode()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode()
+
+
+def api(path, body):
+    """POST to the API with the legacy user's credentials; returns (status, parsed or raw)."""
+    status, text = _post(BASE + "api/" + path, {"user_id": API_USER_ID, "user_password": API_PASSWORD, **body})
+    try:
+        return status, json.loads(text)
+    except ValueError:
+        return status, text
+
+
+def batch(job):
+    """Run one batch job the way cron does (development passes the internal check)."""
+    status, text = _post(BASE + "batch/" + job, {})
+    return status
+
+
+def sql(statement):
+    """Run SQL in the local MySQL container; returns a list of dicts (empty for writes)."""
+    out = subprocess.run(
+        ["docker", "exec", MYSQL_CONTAINER, "mysql", "-uroot", "-proot", "vrio_crm", "-B", "-e", statement],
+        capture_output=True, text=True)
+    if out.returncode != 0:
+        raise RuntimeError(f"SQL failed: {out.stderr.strip()}\n{statement}")
+    lines = [l for l in out.stdout.splitlines() if l]
+    if not lines:
+        return []
+    head = lines[0].split("\t")
+    return [dict(zip(head, l.split("\t"))) for l in lines[1:]]
+
+
+def one(statement):
+    rows = sql(statement)
+    return rows[0] if rows else None
+
+
+def place_order(offer_id, item_id, card=APPROVE_CARD, campaign_id="1", connection_id="1",
+                shipping_profile_id="15"):
+    """order/doAddProcess with the body Vrio's own suite uses (helpers/bodyData/order.js)."""
+    import time
+    body = {
+        "connection_id": connection_id, "campaign_id": campaign_id,
+        "offers": [{"offer_id": offer_id, "item_id": item_id, "order_offer_quantity": "1"}],
+        "email": f"parity+{int(time.time()*1000)}@vriostagingtestorder.com", "phone": "1234567890",
+        "bill_fname": "John", "bill_lname": "Malone", "bill_organization": "ORG", "bill_country": "US",
+        "bill_address1": "Address 1", "bill_city": "Denver", "bill_state": "FL", "bill_zipcode": "80014",
+        "shipping_same": True, "shipping_profile_id": shipping_profile_id,
+        "payment_method_id": "1", "currency_id": "1", "card_type_id": "2", "card_number": card,
+        "card_cvv": "999", "card_exp_month": "12", "card_exp_year": "2029",
+    }
+    status, resp = api("order/doAddProcess", body)
+    try:
+        oo = resp["data"]["transaction"]["order"]["order_offers"][0]
+        return {"status": status, "order_offer_id": str(oo["id"]), "next_charge": str(oo["next_recurring_charge"])}
+    except (TypeError, KeyError, IndexError):
+        raise RuntimeError(f"order/doAddProcess failed ({status}): {str(resp)[:800]}")
+
+
+def add_card(customer_id, card):
+    status, resp = api("customer/doAddCard", {"customer_id": customer_id, "card_type_id": "2", "card_number": card,
+                                              "card_cvv": "999", "card_exp_month": "12", "card_exp_year": "2029"})
+    row = one(f"SELECT customer_card_id, card_last_4 FROM customers_card WHERE customer_id={int(customer_id)} "
+              f"ORDER BY customer_card_id DESC LIMIT 1")
+    if not row or row["card_last_4"] != card[-4:]:
+        raise RuntimeError(f"customer/doAddCard did not store the card ({status}): {str(resp)[:800]}")
+    return row["customer_card_id"]
+
+
+def charges(order_offer_id):
+    return sql(
+        "SELECT transaction_id, transaction_cycle AS cycle, transaction_attempt AS attempt, transaction_type_id AS type, "
+        "transaction_final AS final, transaction_declined AS declined, transaction_total AS total, customer_card_id AS card, "
+        "date_scheduled, date_complete, date_cancelled "
+        f"FROM transactions WHERE order_offer_id={int(order_offer_id)} ORDER BY transaction_id")
+
+
+def subscription(order_offer_id):
+    return one("SELECT oo.order_offer_id, oo.status_type_id, st.status_type_name, o.customer_id "
+               "FROM orders_offer oo JOIN orders o ON o.order_id=oo.order_id "
+               "LEFT JOIN status_type st ON st.status_type_id=oo.status_type_id "
+               f"WHERE oo.order_offer_id={int(order_offer_id)}")
+
+
+def make_due(transaction_id):
+    sql(f"UPDATE transactions SET date_scheduled = NOW() - INTERVAL 1 DAY WHERE transaction_id={int(transaction_id)}")
+
+
+def write_result(name, result):
+    DIAG.mkdir(parents=True, exist_ok=True)
+    path = DIAG / f"{name}.json"
+    path.write_text(json.dumps(result, indent=2, default=str))
+    return path

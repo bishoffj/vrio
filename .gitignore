@@ -8,3 +8,5 @@ _diag/
 .env
 .env.*
 .DS_Store
+
+__pycache__/

@@ -39,7 +39,7 @@
 | PAR-OFF-007 | Loop from step k | match; intended change in availability | read from code |
 | PAR-OFF-008 | Loop start no longer a valid step | intended change | to confirm |
 | PAR-OFF-009 | Final step declines: dunning, recovery, exhaustion | match | read from code |
-| PAR-OFF-010 | Staff marks one charge final, and that charge declines | intended change | read from code |
+| PAR-OFF-010 | Staff marks one charge final, and that charge declines | intended change | confirmed on a running copy |
 | PAR-OFF-011 | Reactivate after a staff final, and after a final step | match (new exceeds) | read from code |
 | PAR-OFF-012 | Reactivate a one-time sale | match | read from code |
 | PAR-OFF-013 | $0 charge: renewal versus signup | **design gap** | to confirm (per gateway) |
@@ -115,7 +115,7 @@
 - **Given** step 3 of 6 (not final); staff mark the waiting charge 3 final. **When** (a) it succeeds; (b) it declines and a retry recovers it. **Then** complete in both.
 - **Old:** (a) complete: staff final edits the charge's flag (`Transaction::doMarkFinal` 2255) and the scheduler reads the charge's flag. (b) the retry is created with the step's final flag, not the declined charge's (4033; the line that carried the charge's flag forward is commented out at 4032), so the staff final is lost and billing continues to step 4.
 - **New:** "end after this charge" is a rule on the subscription (§2.5 order step 2), so it survives retries.
-- **Verdict:** intended change (fixes a defect). *To confirm on a running copy;* add to doc 14 §9.
+- **Verdict:** intended change (fixes a defect). Confirmed on a running copy 2026-12-07 (`tools/oldsys/par_off_010.py`): (a) complete; (b) the retry had final 0, recovered, and charge 3 was scheduled; the subscription stayed active. Also seen: a renewal pays with the order's card (`Transaction_m::transaction_for_process` 1982), not the card stored on the charge.
 - **Covers:** C5; `transaction_final`.
 
 ### PAR-OFF-011 Reactivate after a staff final, and after a final step

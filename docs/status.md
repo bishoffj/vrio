@@ -9,6 +9,22 @@ Updated 2026-12-05. Read this first in a new session, after `CLAUDE.md`.
 - Step 1 (skeleton) and step 2 (local stack: Postgres 18.4 and DynamoDB Local in Docker, smoke test, integration job in CI) are done.
 - **Current work (from 2026-12-05): business and functional requirements, plus an on-paper parity matrix** (every scenario the old code supports, its old result traced from code, and whether the new design gives the same result). Architecture, test tooling, pipeline and deploy belong to Vrio's AI framework, not to us (Drew, 2026-12-05; `docs/decisions.md`).
 
+## Old system running locally (2026-12-07, afternoon) — read this first
+
+The old system (sublytics, JB's clone at `~/sublytics`, 0a3a5a6db) runs on JB's Mac in Vrio's Docker stack. How it was set up, so it can be rebuilt:
+
+1. Vrio developer keys (temporary, from the Vrio SSO portal's "Access keys") go in `~/.aws-vrio/credentials` under `[default]`. JB's own `~/.aws` is untouched (it holds his personal default and `scriptgate-prod`).
+2. `docker/docker-compose.override.yml` in the sublytics clone (excluded through `.git/info/exclude`) mounts `~/.aws-vrio` in place of `~/.aws` for the `web` and `localstack` services.
+3. PHP libraries: `docker run --rm -v "$PWD":/app -w /app composer:2 install --ignore-platform-reqs` in the clone. The start script never runs it; without `vendor/` the migrations fail and the web container restarts silently (`set -e`).
+4. Batch jobs: seed `/admin/cron/instance_id` = `i-0123456vriodev000` in LocalStack SSM (`docker exec sublytics-localstack-crm2 awslocal ssm put-parameter ...`). Locally ENVIRONMENT is `developer`, so `Batch.php` reads that parameter and silently does nothing without it. Then `POST https://localhost/batch/<job>`.
+5. Start in the background: `./local_development.sh start -d`; stop: `./local_development.sh stop`. Keys expire: refresh `~/.aws-vrio/credentials` and `./local_development.sh restart`.
+
+Fix requests sent to Vrio: run `composer install` on start, make a failed migration print its error, add it to the README, seed the cron instance id.
+
+**Driving it:** `tools/oldsys/oldsys.py` (API as legacy user 2, SQL through `docker exec`, batch jobs, offline test cards 4111222233334444 approve / …5555 decline / …6666 prepaid). Test-card orders are flagged test and skip stock updates, tax commit, merchant volume and the subscription-capacity check: scenarios touching those need a sandbox gateway card. The app and MySQL run on US Eastern time. A renewal pays with the order's card, not the charge's.
+
+**Results so far:** PAR-OFF-010 / DEF-001 confirmed (`tools/oldsys/par_off_010.py`, with a control). Next: the other ~19 locally runnable "to confirm" rows in offers and billing, one script each with a control, then payments and routing. Production-only questions sent to Vrio: one-time offers with a non-final step (002), $0 steps on items with variations (031), production PHP version (008), `quantity_discount` step column (038).
+
 ## Session handoff (2026-12-07) — read this one first
 
 **Where we are:** the review is complete on paper and committed (5cd9f63): 11 matrices (321 scenarios), requirements per domain, cross-checks (every form, batch job, state-changing endpoint and money action placed), 318 citations checked, `docs/review-sorting.md` (59 decisions, 76 defects, 9 security findings, 66 to confirm). Sheet of all of it: https://claude.ai/artifact/DsdA3jXzp6q5e5rED9o6Dc (a copy as of 5cd9f63; rebuilt by `_diag/build_review_xlsx.py` on request).
