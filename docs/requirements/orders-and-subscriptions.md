@@ -16,9 +16,9 @@ Held (JB, 2026-12-05): none is answered until the whole review is done.
 |---|---|---|---|---|---|
 | O1 | How a repeated checkout is recognised | same customer, campaign, cart token and offers within 12 hours reuses the unpaid order | the caller's cart or checkout key; the 12-hour match only as a fallback | attempt limits and conversion reports | FR-ORD-003 |
 | O2 | Who may supply the tax amount | any caller; it overrides every calculation | only keys with that permission; recorded with its source | storefronts that compute their own tax | FR-ORD-004 |
-| O3 | Adding to an authorised order | hosted checkout authorises, takes upsells, captures on a date | an order stays open for additions until a stated time; one capture, or a new authorisation for the difference | post-purchase upsells | FR-ORD-005 |
+| O3 | Adding to an authorised order | hosted checkout authorises, takes upsells, captures on a date | **Decided 2026-12-07 (JB accepted Claude's recommendation):** the capture automation waits until a stated time so additions can join the order; one capture if the hold covers them, otherwise a new authorisation for the difference | post-purchase upsells | FR-ORD-005 |
 | O4 | Archiving a subscription | stops renewals; unarchive charges the missed one | archiving never changes billing; archived subscriptions with waiting charges listed at migration | what staff expect "archive" to do | FR-ORD-009 |
-| O5 | Consent before a renewal | only Paysafe v2, Visa, first renewal | a consent policy per plan, with records kept | trials and regions that need consent | FR-ORD-013 |
+| O5 | Consent before a renewal | only Paysafe v2, Visa, first renewal | **Decided 2026-12-07 (JB accepted Claude's recommendation):** a consent step before the charge automation, required where the plan or the law needs it, with records kept | trials and regions that need consent | FR-ORD-013 |
 | O6 | Correcting gift cards and credit | totals editable and rows deletable after use | issued amounts fixed; corrections and write-offs as ledger entries; used cards closed, not deleted | balances and their history | FR-ORD-015, 016 |
 
 ## 1. Placing an order

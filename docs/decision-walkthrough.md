@@ -7,14 +7,14 @@
 | # | Decision | Claude's recommendation | Consequence | JB |
 |---|---|---|---|---|
 | 1 | D2 What "trial" means | A trial is an ordinary phase (its own price and timing); the trial-return rule moves to the return policy | One model instead of a flag; outcomes unchanged; screens say "phase" with a trial label | **decided 2026-12-07**: as a preset, with the delivery-to-payment chain and principle 8 (`docs/decisions.md`) |
-| 2 | D10 Cancel at the end of the paid period | Add it beside immediate cancel | Market standard, fewer chargebacks; one more subscription state | |
-| 3 | D11 A missed "days before charge" notice | Send it late, until the charge runs | Meets negative-option reminder rules; occasionally a day late, never missing | |
+| 2 | D10 Cancel at the end of the paid period | Add it beside immediate cancel | Market standard, fewer chargebacks; one more subscription state | **decided 2026-12-07** (recommendation accepted) |
+| 3 | D11 A missed "days before charge" notice | Send it late, until the charge runs | Meets negative-option reminder rules; occasionally a day late, never missing | **decided 2026-12-07** (recommendation accepted) |
 | 4 | K1 Stock on renewals | Reserve at confirmation; each item says hold or back-order when out | No overselling; needs accurate stock or renewals hold | |
-| 5 | O3 Adding to an authorised order | Open until a stated time; one capture, or a new authorisation for the difference | Keeps post-purchase upsells; a little more payment logic | |
-| 6 | P6 Merchant-initiated flags on renewals | Always, with the original network reference | Better approvals and network compliance; needs Vault to carry the reference | |
+| 5 | O3 Adding to an authorised order | Open until a stated time; one capture, or a new authorisation for the difference | Keeps post-purchase upsells; a little more payment logic | **decided 2026-12-07** (recommendation accepted) |
+| 6 | P6 Merchant-initiated flags on renewals | Always, with the original network reference | Better approvals and network compliance; needs Vault to carry the reference | **decided 2026-12-07** (recommendation accepted) |
 | 7 | P11 Routing on the customer's merchant history | Allow as a rule input | Keeps a routing tool used today; one more input to test | |
-| 8 | P13 Buy now, pay later on renewing plans | Each payment method states whether it supports renewing plans | Stops renewals failing on methods that cannot recur | |
-| 9 | O5 Consent before a renewal | A consent policy per plan, with records | Covers Paysafe and auto-renewal laws; one more plan setting | |
+| 8 | P13 Buy now, pay later on renewing plans | Each payment method states whether it supports renewing plans | Stops renewals failing on methods that cannot recur | **decided 2026-12-07** (recommendation accepted) |
+| 9 | O5 Consent before a renewal | A consent policy per plan, with records | Covers Paysafe and auto-renewal laws; one more plan setting | **decided 2026-12-07** (recommendation accepted) |
 | 10 | D15 Names on screen | Keep "offer"; separate names for step, charge number, prepaid shipment and frequency in the API; "phase" on screen with "cycle" as help text during migration | The ambiguity that caused D8, D9 and some defects goes; merchants relearn one word | |
 
 ## The seven principles (after the ten)
