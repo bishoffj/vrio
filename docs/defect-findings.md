@@ -97,6 +97,9 @@ All read from `sublytics` `0a3a5a6db` unless stated. Nothing here was exercised 
 | DEF-079 | Charges do not record their order-discount amount | wrong record or status | merchant setting | wrong record or status | confirmed on a running copy (2026-12-07) | verified; ready to relay | PAR-OFF-040 |
 | DEF-080 | Offer-level shipping-only codes do nothing on shipping-profile charges | setting does not do what it says | customer action | wrong money | confirmed on a running copy (2026-12-07) | verified; ready to relay | PAR-OFF-043 |
 | DEF-081 | "Not on the initial shipment" uses this month's date of the delay rule, not today | setting does not do what it says | merchant setting | wrong date | confirmed on a running copy (2026-12-07) | verified; ready to relay | PAR-OFF-062 |
+| DEF-082 | A provider prevention alert refunds everything left on the charge, not the alert's amount | wrong calculation | integration or gateway | wrong money | read from code; to confirm | after confirm | PAR-ORD-049 |
+| DEF-083 | An alert recorded with "no refund" counts as refunded | wrong record or status | staff action | wrong record or status | read from code; to confirm | after confirm | PAR-ORD-049 |
+| DEF-084 | Alerts from provider connections never stop the disputed charge's pending shipment | setting does not do what it says | integration or gateway | wrong money | read from code; to confirm | after confirm | PAR-ORD-049 |
 
 ## DEF-001 Staff "final" lost when that charge declines and recovers
 - **Old:** staff mark a waiting charge final (`Transaction::doMarkFinal`, `controllers/Transaction.php` 2255), which sets the flag on that charge only. If it declines, the retry is created with the step's final flag (`Sublyticsbilling::_transaction_id` 4033); the line that carried the charge's own flag forward is commented out (4032). A recovered retry is therefore not final, and billing continues to the next step.
@@ -502,3 +505,22 @@ All read from `sublytics` `0a3a5a6db` unless stated. Nothing here was exercised 
 - **Confirmed 2026-12-07** on a running copy, `tools/oldsys/par_off_062.py` (record `_diag/oldsys/par-off-062.json`, not committed): order on 2026-12-07; rule "15th of next month" with the box ticked: first shipment 2026-12-15, not today; rule "1st of next month" with the box ticked: first shipment 2026-12-01, six days before the order.
 - **Impact:** merchants who tick the box to ship the first box now still delay it for most of the month, or get shipments dated before the order, which skews fulfilment reports and cut-off handling.
 - **Rebuild rule:** a fulfilment plan states the first shipment's timing explicitly (now, or a stated rule), and no shipment is dated before its order.
+
+## DEF-082 A provider prevention alert refunds everything left on the charge, not the alert's amount
+- **Old:** the prevention-match handler of the alert connections (`libraries/connection/Midigator.php` 1242 onward; Optimalalerts 410 and Transactclear 1106 have the same handler) computes what is left on the charge (`max_refund_amount` = charge total less refunds so far) and passes it to `alert()` as the refund amount. The alert's own `amount` is not used. A partial dispute alert (for example 10.00 on a 50.00 charge) refunds 50.00; an alert on a partly refunded charge refunds the remainder.
+- **Impact:** over-refunds on partial alerts; the outcome reported to the provider ("issued full refund") does not match the dispute.
+- **Rebuild rule:** an alert refunds its own amount, capped at what is refundable; refunding the whole remainder is a stated merchant policy (FR-PAY-034).
+- **To confirm:** post a `prevention_match` webhook with an amount below the charge total to the local copy.
+
+## DEF-083 An alert recorded with "no refund" counts as refunded
+- **Old:** `Sublyticsbilling::alert` (10514) always writes an alert charge row (type 5) whose total is the alert amount and sets its completion date (10645), whether or not a refund was sent; `Transaction_m::get_refund_total` (2138) counts type 5 with refunds. The screen and API (`Transaction::doAlert` 1803, field `refund_transaction`) and the RDR handler (`Midigator.php` 1321, refund false) use the same path; so do alerts whose refund was skipped by the "Alert Management" setting or a merchant-named rule, and alerts whose refund and fallback void both failed.
+- **Correct for:** an RDR credit (Visa's acquirer returned the money) and a refund the merchant made outside Vrio. **Wrong for:** an Ethoca or CDRN alert the merchant chose not to refund (outcome NOT_REFUNDED, left to become a chargeback), a skipped refund and a failed one: no money moved, yet refund totals and the refundable balance say it did; a later chargeback on the same charge counts the same money again.
+- **Impact:** refund reports overstated; staff cannot refund what was never refunded; dispute losses double-counted.
+- **Rebuild rule:** an alert states its resolution (refund now through Vrio; refunded outside Vrio; network credit; not refunded); only money that moved reaches the ledger (FR-PAY-034).
+- **To confirm:** record an alert with refund off and check the refundable balance and refund report; then record a chargeback on the same charge.
+
+## DEF-084 Alerts from provider connections never stop the disputed charge's pending shipment
+- **Old:** `alert()` cancels the disputed subscription through `cancel_order_offer` (8947), which cancels shipments of unpaid charges only (8969 to 8973: `date_complete` empty). The disputed charge is paid, so its pending shipment stays. The screen and API path cancels it only when staff post `cancel_active_shipment` (`Transaction.php` 2897); the connection handlers (Midigator, Optimalalerts, Transactclear) never do.
+- **Impact:** goods ship after the issuer has reported fraud or a dispute and the merchant has refunded; Ethoca's guidance is to stop fulfilment as well as refund.
+- **Rebuild rule:** every alert stops pending fulfilment for the disputed charge unless the merchant's alert policy says otherwise (FR-PAY-034).
+- **To confirm:** post a `prevention_match` webhook for a charge with an unposted shipment to the local copy and check the shipment.

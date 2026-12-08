@@ -30,17 +30,17 @@ Each has today's behaviour, a proposal and what the choice changes in its requir
 
 **tenant-settings** (`docs/requirements/tenant-settings.md`): T1 Refunding a charge that already has a chargeback or alert; T2 Tenants with "Always Store Discount" on.
 
-## 2. Defects (81), by impact
+## 2. Defects (84), by impact
 
 None relayed: all wait until verified (decision 2026-12-05); the Relay column in the defects file says when each goes. "To confirm" ones need a run on a copy of the old system.
 
 | Impact | Count | Read from code | To confirm | Defects |
 |---|---|---|---|---|
-| wrong money | 28 | 24 | 4 | DEF-010, DEF-011, DEF-018, DEF-019, DEF-021, DEF-022, DEF-023, DEF-024, DEF-025, DEF-026, DEF-027, DEF-028, DEF-030, DEF-040, DEF-041, DEF-042, DEF-049, DEF-052, DEF-056, DEF-057, DEF-059, DEF-063, DEF-064, DEF-065, DEF-067, DEF-072, DEF-078, DEF-080 |
+| wrong money | 30 | 24 | 6 | DEF-010, DEF-011, DEF-018, DEF-019, DEF-021, DEF-022, DEF-023, DEF-024, DEF-025, DEF-026, DEF-027, DEF-028, DEF-030, DEF-040, DEF-041, DEF-042, DEF-049, DEF-052, DEF-056, DEF-057, DEF-059, DEF-063, DEF-064, DEF-065, DEF-067, DEF-072, DEF-078, DEF-080, DEF-082, DEF-084 |
 | billing continues or stops wrongly | 3 | 1 | 2 | DEF-069, DEF-071, DEF-074 |
 | billing continues wrongly | 4 | 3 | 1 | DEF-001, DEF-002, DEF-005, DEF-050 |
 | billing stops wrongly | 9 | 9 | 0 | DEF-004, DEF-020, DEF-029, DEF-032, DEF-045, DEF-047, DEF-048, DEF-051, DEF-062 |
-| wrong record or status | 18 | 16 | 2 | DEF-007, DEF-031, DEF-033, DEF-034, DEF-036, DEF-037, DEF-038, DEF-039, DEF-043, DEF-044, DEF-053, DEF-058, DEF-060, DEF-068, DEF-070, DEF-076, DEF-077, DEF-079 |
+| wrong record or status | 19 | 16 | 3 | DEF-007, DEF-031, DEF-033, DEF-034, DEF-036, DEF-037, DEF-038, DEF-039, DEF-043, DEF-044, DEF-053, DEF-058, DEF-060, DEF-068, DEF-070, DEF-076, DEF-077, DEF-079, DEF-083 |
 | nothing visible | 5 | 4 | 1 | DEF-006, DEF-008, DEF-066, DEF-073, DEF-075 |
 | impact to confirm | 5 | 0 | 5 | DEF-003, DEF-009, DEF-046, DEF-054, DEF-055 |
 | wrong record (exposure of internal fields) | 1 | 1 | 0 | DEF-012 |

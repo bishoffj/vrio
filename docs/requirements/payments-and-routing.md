@@ -352,6 +352,26 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 - Given a route with a BIN block on 411111, when it is tested with BIN 411111, then the blocked merchant is shown as excluded with the BIN rule as the reason.
 **Covers:** PAR-PAY-060.
 
+### FR-PAY-034 Disputes and pre-dispute alerts (Ethoca, CDRN, RDR)
+**Business need:** merchants avoid chargebacks by acting on network alerts within the providers' windows, and every alert, refund and credit is recorded as what actually happened, so money is never returned twice and reports are true.
+**The system must:**
+1. Keep one dispute record per network case, keyed by the provider's case ID and network, linking alert, inquiry, chargeback and outcome for the same charge; a second alert for the same charge (RDR and CDRN on one Visa dispute; an Ethoca alert after a refund) is recorded as a duplicate with no money action.
+2. Take every alert, from the screen, the API or a provider connection, with an explicit resolution: (a) refund now through Vrio: Billing asks Vrio Payments to refund; (b) refunded outside Vrio: recorded as an external refund with its reference and matched to the gateway refund in the Vrio Payments feed; (c) network credit: an RDR credit returned by the acquirer, recorded as money returned with no gateway call; (d) not refunded: a dispute record only, no money counted. A failed refund is recorded as failed, never as refunded.
+3. Refund the alert's own amount, capped at the refundable balance (captured less refunds, external refunds, network credits and lost chargebacks); refunding the whole remainder only where the merchant's alert policy says so.
+4. Refuse any later refund on a charge with a network credit or an open chargeback, unless overridden by permission (T1).
+5. Return the outcome the provider expects (Ethoca REFUNDED or NOT_REFUNDED; previously refunded; duplicate) within its window, as an automation with a deadline; alert staff when the deadline is missed. RDR needs no outcome.
+6. Stop pending fulfilment for the disputed charge and stop the disputed subscription (H1); never block the customer automatically.
+7. Hold the merchant's alert policy as configuration (refund automatically or review first; rules by amount and card brand); no merchant-named rules.
+8. Report alerts deflected by RDR, alerts resolved by refund, alerts not refunded and chargebacks separately, by network and merchant account, with alert fees.
+**Today:** one "alert" action with a refund yes/no flag; "no" counts as refunded whatever happened (DEF-083); provider prevention alerts refund the whole remainder (DEF-082) and never stop the pending shipment (DEF-084); every alert blacklists the customer; a merchant-named rule skips some refunds (DEF-058).
+**Acceptance:**
+- Given an RDR credit of 50.00 on a 50.00 charge, when staff try to refund it, then the refund is refused naming the network credit, and no gateway call is made for the RDR.
+- Given an Ethoca alert marked "not refunded", when recorded, then the refundable balance is unchanged, NOT_REFUNDED is returned to the provider, and a later chargeback of 50.00 is the only loss recorded.
+- Given an Ethoca alert for 10.00 on a 50.00 charge with "refund now", when processed, then 10.00 is refunded and REFUNDED is returned.
+- Given a CDRN alert on a charge already credited by RDR, when it arrives, then it is recorded as a duplicate and answered "previously refunded".
+- Given an alert on a charge with an unposted shipment, when processed, then the shipment does not post.
+**Covers:** PAR-ORD-049, PAR-TEN-004; DEF-082, DEF-083, DEF-084.
+
 ## 7. Migration
 
 ### FR-PAY-031 Proof of parity before any merchant moves
@@ -374,7 +394,7 @@ As FR-OFF-059, for this document's scenarios; coverage from `docs/parity/payment
 ## Not in this document
 
 - **Card storage, gateway connectors and credentials:** Vrio Vault (Vrio Payments).
-- **Disputes, alerts and refunds done elsewhere:** decided 2026-12-03 (one dispute record).
+- **Disputes and alerts:** now FR-PAY-034 (one dispute record, decided 2026-12-03; resolutions added 2026-12-08).
 - **Fraud scoring:** ScriptGate supplies a verdict.
 - **Rulesets** (customer segments): reporting domain.
 - **Fee and deposit reports:** reporting domain (FR-PAY-025 only states where the figures come from).
