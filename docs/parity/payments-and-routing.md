@@ -331,7 +331,7 @@ The "merchant" in the old system is a merchant account at a gateway (a MID), not
 | PAR-PAY-035 | Processing limit, month-to-date figures and daily rebill limit | intended change | read from code |
 | PAR-PAY-036 | BIN profiles on the merchant account | match | read from code |
 | PAR-PAY-037 | Fallback merchant when a subscription is reactivated | match | read from code |
-| PAR-PAY-038 | A tax rate set on the merchant account | design gap | read from code |
+| PAR-PAY-038 | A tax rate set on the merchant account | design gap | confirmed on a running copy |
 | PAR-PAY-039 | Fees, reserves, batch and deposit dates | intended change | read from code |
 | PAR-PAY-040 | The processor portal login kept on the merchant account | intended change | read from code |
 
@@ -382,6 +382,7 @@ The "merchant" in the old system is a merchant account at a gateway (a MID), not
 - **Old:** tax is worked out in this order (`Sublyticsbilling.php` 12345 to 12395): an outside tax connection on the campaign; else the merchant account's rate, when the shipping state is the merchant's state; else the campaign's tax profile. So the tax on the same order changes with the merchant account routing picks, and a checkout cascade or a renewal on another merchant can change it (DEF-057). A company setting adds shipping to the taxable amount.
 - **New:** tax belongs to the price calculation (doc 14, FR-OFF-020), not to routing.
 - **Verdict:** design gap: Proposal v1 does not say merchant account tax must go. **Fix:** tax depends on what is sold, to whom and where (and the seller's registrations), never on the merchant account; migration turns each merchant rate into a tax rule only if the merchant confirms it reflects a real registration.
+- **Run 2026-12-07 on a running copy** (`par_pricing_g7.py`): the account's 6% replaced the campaign profile's 10% on charge 1 and on the renewal (DEF-057).
 - **Covers:** merchant `merchant_tax`; DEF-057.
 
 ### PAR-PAY-039 Fees, reserves, batch and deposit dates

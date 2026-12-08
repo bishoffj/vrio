@@ -179,7 +179,7 @@
 | PAR-OFF-025 | Customer changes frequency | **design gap** | read from code |
 | PAR-OFF-026 | Next date lands on or before today | **design gap** | read from code; job frequency to confirm |
 | PAR-OFF-027 | Delivery-started billing, with staff extension, and a shipment never delivered | **design gap** | confirmed on a running copy |
-| PAR-OFF-028 | Signup cutoff for a box | match on intent | to confirm |
+| PAR-OFF-028 | Signup cutoff for a box | match on intent | confirmed on a running copy |
 
 ### PAR-OFF-017 Next charge by days, counted from the scheduled time
 - **Given** step length 30 days, trigger "scheduled charge time". **When** a charge scheduled for 1 March runs late on 3 March and succeeds. **Then** the next charge is 31 March.
@@ -268,6 +268,7 @@
 - **Old:** if the date being counted from is on or after the cutoff date, the next charge is worked out from the next charge-rule date instead, pushing it one period (`set_timeframe` 5776 to 5781). *To confirm* end to end with real cutoff rules, including `shipping_cutoff_timeframe_next`.
 - **New:** schedule cutoff rule (§2 Schedule).
 - **Verdict:** match on intent.
+- **Run 2026-12-07 on a running copy** (`par_off_028.py`; app date 2026-12-07 Eastern, taken from PHP's own signup date): charge rule "1st of next month" on both steps. No cutoff: charge 2 on 2027-01-01 (control). Cutoff tomorrow: 2027-01-01. Cutoff today: 2027-02-01. Cutoff yesterday: 2027-02-01. Cutoff yesterday with `shipping_cutoff_timeframe_next` on: 2027-02-01, so the flag does not change charge dates (it only reaches a log line in the timeframe helper; its effect is on the first shipment, PAR-OFF-062). The cutoff day itself counts as passed; a merchant who means "orders up to and including the 20th" must set the 21st.
 - **Covers:** C15; `charge_ship_cutoff`, `shipping_cutoff_timeframe_next`.
 
 ## Batch 3: prices and discounts
@@ -275,24 +276,24 @@
 | ID | Scenario | Verdict | Confidence |
 |---|---|---|---|
 | PAR-OFF-029 | Renewal price: step price times quantity | match | read from code |
-| PAR-OFF-030 | Signup price different from step 1 (price override) | **design gap** | read from code |
-| PAR-OFF-031 | Item variation chosen, and a $0 step | intended change | read from code; to confirm with live offers |
+| PAR-OFF-030 | Signup price different from step 1 (price override) | **design gap** | confirmed on a running copy |
+| PAR-OFF-031 | Item variation chosen, and a $0 step | intended change | confirmed on a running copy |
 | PAR-OFF-032 | Dynamic item price lookup | intended change | read from code |
-| PAR-OFF-033 | Discount order and the percentage basis switch | match | read from code |
-| PAR-OFF-034 | Promotional discount against the price floor | intended change | read from code |
+| PAR-OFF-033 | Discount order and the percentage basis switch | match | confirmed on a running copy |
+| PAR-OFF-034 | Promotional discount against the price floor | intended change | confirmed on a running copy |
 | PAR-OFF-035 | Price floor with quantity, and a staff price edit | intended change | read from code |
 | PAR-OFF-036 | Discount code across charges: one charge, recurring, final | match | read from code |
 | PAR-OFF-037 | Cart-level flat discount code across offers | intended change | read from code |
 | PAR-OFF-038 | Quantity discount on a multi-step offer | intended change | confirmed on a running copy |
 | PAR-OFF-039 | Dunning discount, and "sticky" | **design gap** | confirmed on a running copy |
-| PAR-OFF-040 | Subscription-level (order) discount | match | read from code |
+| PAR-OFF-040 | Order discount (every subscription on the order) | **design gap** | confirmed on a running copy |
 | PAR-OFF-041 | Renewal shipping: step shipping, profile, quantity | intended change | confirmed on a running copy |
-| PAR-OFF-042 | Shipping profile thresholds on renewals | intended change | read from code |
-| PAR-OFF-043 | Shipping-only discount code | match | read from code |
+| PAR-OFF-042 | Shipping profile thresholds on renewals | intended change | confirmed on a running copy |
+| PAR-OFF-043 | Shipping-only discount code | intended change | confirmed on a running copy |
 | PAR-OFF-044 | When price, tax and customer balance are worked out | intended change | read from code |
 | PAR-OFF-045 | Staff edit a scheduled charge's price | intended change | read from code |
 | PAR-OFF-046 | Gift card spread across a charge's lines | intended change | read from code |
-| PAR-OFF-047 | Offer set to "no discounts" | intended change | read from code |
+| PAR-OFF-047 | Offer set to "no discounts" | intended change | confirmed on a running copy |
 
 ### PAR-OFF-029 Renewal price: step price times quantity
 - **Given** a subscription with quantity 2 on a step priced 30.00. **When** a renewal is created. **Then** the line is 60.00 before discounts.
@@ -306,13 +307,15 @@
 - **Old:** a signup price that differs from step 1's (compared to two decimals, and ignored for offers priced from an upsell parent) marks the subscription as overridden (`_order_offers` 2532). Charge 1 uses 39.95; renewals use the step price again (029). The override flag stays on the subscription for good and switches off quantity discounts on every charge and the promotional discount on charge 1 (`calculate_discount` 7283, 7288). A signup shipping price overrides shipping for charge 1 only and is not multiplied by quantity (2544).
 - **New:** "start from the subscription's price for the phase (an override if there is one)" (§2.2). That implies the override lasts beyond charge 1, which the old system never does, and says nothing about which discounts it switches off.
 - **Verdict:** design gap. **Fix:** a customer price is an explicit record with a scope the caller states (this charge, this phase, or until changed); the discounts that still apply under it are stated per discount rule, not switched off silently. Default for migrated subscriptions: this charge only (today's outcome).
+- **Run 2026-12-07 on a running copy** (`par_pricing_g2.py`): override 30.00 against step 40.00 at quantity 3: charge 1 = 90.00 with no quantity or promotional discount and the subscription flagged; renewal at the step 2 price (45.00); override equal to the step price (40.00) not flagged; an upsell-parent-priced offer never flagged. Override shipping not run.
 - **Covers:** C28; §2.5 "signup price vs renewals"; `order_offer_price`, `order_offer_shipping` (subscription record).
 
 ### PAR-OFF-031 Item variation chosen, and a $0 step
 - **Given** an offer whose item has variations (size, flavour), the customer chose one. (a) Step priced 40.00 with a price set for that variation on the step. (b) Step priced 40.00, no price for that variation on the step. (c) Step priced 0.00 (a free step), no price for that variation on the step.
 - **Old:** the step's price is replaced by the step's price for that variation when one is set (`Offer_m::update_offer_cycle_price` 376 onward). Otherwise, **only when the step price is empty or zero**, it falls back to the variation's own price, then the item's price (398). So (a) bills the step-variation price, (b) bills 40.00, and (c) bills the variation's or item's price instead of 0.00, because a zero price is treated as "no price set". Applies on renewals, because the renewal step lookup passes the subscription (`schedule_transaction` 5649).
 - **New:** prices per product or variant, per currency and market (§2 Price), and "not set" is never zero (repository rule 3).
-- **Verdict:** intended change (fixes DEF-021). *To confirm:* whether any live offer has a $0 step on an item with variations.
+- **Verdict:** intended change (fixes DEF-021). Still for Vrio: whether any live offer has a $0 step on an item with variations (production data).
+- **Run 2026-12-07 on a running copy** (`par_off_031.py`): offer 20, both steps on item 6 (item 15.00), the customer chose Red / Small (variation 2.00). (a) step 40.00 with a step-variation price 30.00: 30.00 at signup and renewal (control); (b) step 40.00, none: 40.00 and 40.00; (c) step 0.00, none: **2.00 at signup and 2.00 on renewal**; (d) step 0.00 with a step-variation price of 0.00 typed in: 0.00 and 0.00. The step price column is `float` (a zero comes back as "0", which PHP treats as unset); the step-variation price column is `decimal(10,2)` (a zero comes back as "0.00", which PHP treats as set), so the workaround in (d) works only because of that type difference.
 - **Covers:** C27; `offers_cycle_variations_price`; §2.5 "variation prices".
 
 ### PAR-OFF-032 Dynamic item price lookup
@@ -327,6 +330,7 @@
 - **Old:** fixed order: promotional, order, dunning, quantity, discount code (`format_discounts` 7485 to 7600). (a) each percentage is taken from what is left after the ones before it: 10.00, 4.50, 17.10. (b) each from the original 100.00: 10.00, 5.00, 20.00. Each amount is rounded to cents as it is taken.
 - **New:** the merchant's order, default the old one; the basis switch kept (§2.2 step 2).
 - **Verdict:** match.
+- **Run 2026-12-07 on a running copy** (`par_pricing_g45a.py`, compared with a model of `format_discounts`): line 120.00 (3 × 40.00), promotional 5.00 per unit, quantity 10%, code 10%: basis off 15.00 + 12.00 + 10.80 = 37.80; basis on 15.00 + 12.00 + 12.00 = 39.00. The promotional amount did not lower the base in either.
 - **Covers:** C29; `discount_calculation_total`.
 
 ### PAR-OFF-034 Promotional discount against the price floor
@@ -334,6 +338,7 @@
 - **Old:** the promotional amount is taken whole, without checking the floor (7485 to 7493); later discounts are then limited by what room is left. A promotional amount larger than the room pushes the price under the floor, and the final check only stops the discount exceeding the whole line (7612). The promotional amount also never lowers the base that later percentages are taken from.
 - **New:** the floor applies to the total of all discounts (§2.2).
 - **Verdict:** intended change (fixes DEF-022).
+- **Run 2026-12-07 on a running copy** (`par_pricing_g45a.py`, compared with a model of `format_discounts`): floor 38.00 per unit (114.00 for 3): the promotional 15.00 was taken whole and the charge was 105.00, below the floor (DEF-022); floor 20.00 per unit: quantity discount cut from 60.00 to 45.00 and the code skipped, ending exactly on the floor (60.00).
 - **Covers:** C29; `offer_cycle_price_minimum`.
 
 ### PAR-OFF-035 Price floor with quantity, and a staff price edit
@@ -362,7 +367,7 @@
 - **Old:** the quantity discount is looked up for the charge's step **and** step number 1 (`check_offer_quantity_discount`, 5914), so it applies only to charges on step 1; a quantity discount on step 2 or later never applies. The quantity counted is the line's, or the cart's for that offer unless a company setting says otherwise (7281). Switched off by a signup price override (030).
 - **New:** discount rules scoped to a phase (§2.8).
 - **Verdict:** intended change (fixes DEF-024). *To confirm:* the live schema has no step number on the quantity discount table (the migration that creates it has none).
-- **Run 2026-12-07 on a running copy** (`par_off_038.py`): the seeded quantity discount attached to steps 1 and 2, quantity 3: signup (step 1) discounted, renewal (step 2) $45.00 with no discount. Quantity discount profiles have no recurring setting; the lookup requires step 1 (`check_offer_quantity_discount` 5912-5918). Also seen, to look into: the signup discount was $60.00 on $60.00 for a profile named "Buy 2 Get 1 Free" (flat 20.00), as if the flat amount is multiplied by quantity.
+- **Run 2026-12-07 on a running copy** (`par_off_038.py`): the seeded quantity discount attached to steps 1 and 2, quantity 3: signup (step 1) discounted, renewal (step 2) $45.00 with no discount. Quantity discount profiles have no recurring setting; the lookup requires step 1 (`check_offer_quantity_discount` 5912-5918). Also seen: the signup discount was $60.00 on $60.00 for a profile named "Buy 2 Get 1 Free" (flat 20.00). Explained from code 2026-12-07: a flat quantity discount is multiplied by the quantity (`format_discounts` 7537), so $20 × 3 units; whether merchants mean per unit or per line is open (`docs/parity/pricing-inputs.md` N1).
 - **Covers:** C30; `quantity_discount_id`.
 
 ### PAR-OFF-039 Dunning discount, and "sticky"
@@ -373,11 +378,12 @@
 - **Run 2026-12-07 on a running copy:** with sticky on, 20% off was applied to the retry ($12.00) and to every later charge ($8.00, $4.00, $16.00); with sticky off, only the retry (`par_off_039.py`). Sticky lasts indefinitely.
 - **Covers:** C34; §2.5 "dunning discount".
 
-### PAR-OFF-040 Subscription-level (order) discount
-- **Given** a 15% discount set on the customer's subscription. **Then** every charge takes 15% off, second in the fixed order, within the floor.
-- **Old:** `calculate_discount` 7259 to 7263; `format_discounts` 7495 to 7511.
+### PAR-OFF-040 Order discount (every subscription on the order)
+- **Given** a 15% discount set on the order. **Then** every charge of every subscription on that order takes 15% off, second in the fixed order, within the floor.
+- **Old:** stored on the order (`orders.order_discount`, set by the order update, `Sublyticsbilling.php` 482), read for each subscription's charges (`calculate_discount` 7259 to 7263; `format_discounts` 7495 to 7511). Corrected 2026-12-07: earlier rows called it subscription-level. The charge record does not store the order-discount part (DEF-079).
 - **New:** a discount rule scoped to one subscription, audited (§2.8).
-- **Verdict:** match.
+- **Verdict:** design gap: the old scope is the whole order. **Fix:** a discount rule states its scope (one subscription, every subscription on an order, or a customer); migrated order discounts keep the order scope.
+- **Run 2026-12-07 on a running copy** (`par_pricing_g45b.py`): 10% on the order with a 20% dunning discount and a recurring 10% code, quantity 3: the retry of charge 2 (line 45.00) took 15.84 (4.50 + 8.10 + 3.24) with the basis off and 18.00 with it on; charge 3 (line 30.00) 5.70, and 10.56 with sticky dunning; with a floor of 12.00 per unit the retry took 9.00 (dunning cut to 4.50, code skipped). All totals match a model of `format_discounts`; `order_discount_total` was empty on every charge.
 - **Covers:** C29.
 
 ### PAR-OFF-041 Renewal shipping: step shipping, profile, quantity
@@ -393,13 +399,15 @@
 - **Old:** the threshold is checked against the line after discounts worked out as for charge 1 (`calculate_discount(..., 1, ...)`, 3415), including the charge-1-only promotional discount, whatever the charge number.
 - **New:** shipping rates evaluated on the charge's own quote (§2.8).
 - **Verdict:** intended change (fixes DEF-010, now read from code).
+- **Run 2026-12-07 on a running copy** (`par_pricing_g6.py`): free from 45.00, otherwise 10.00, steps 50.00: renewal after a charge-1 promotional 10.00 paid 10.00; after a 100% one-time code, 10.00; a retry discounted to 40.00 by dunning shipped free (DEF-010 both ways).
 - **Covers:** §2.6 "shipping profile thresholds".
 
 ### PAR-OFF-043 Shipping-only discount code
 - **Given** a shipping-only discount code. **When** a charge with shipping is priced.
 - **Old:** it never touches the product price (7565). A percentage applies to the step's shipping, or, when cart-level, to the profile part; a flat amount is multiplied by quantity, or split across offers when cart-level; it never exceeds the shipping it applies to (`format_discount_shipping` 7637 onward).
 - **New:** a discount rule scoped to shipping.
-- **Verdict:** match.
+- **Verdict:** intended change (fixes DEF-080): the new rule applies to the shipping charged, whatever its source. Changed from "match" 2026-12-07 after the run.
+- **Run 2026-12-07 on a running copy** (`par_pricing_g6.py`): with profile shipping 10.00 and no step shipping, an offer-level flat 10.00 shipping code took nothing off (charge 1 and renewal 10.00); the cart-level one took the whole 10.00.
 - **Covers:** C29.
 
 ### PAR-OFF-044 When price, tax and customer balance are worked out
@@ -428,6 +436,7 @@
 - **Old:** (a) refused, "No discounts allowed on offer id" (`valid_discount_code` 5952 to 5956). (b) all still apply: `offer_discount_exclude` is read nowhere else, and `calculate_discount` and `format_discounts` never check it. The field help says no discount can be applied (`Fields.php` 17607).
 - **New:** "the price floor and offer exclusion apply" (§2.2 step 2), meaning every discount source.
 - **Verdict:** intended change (fixes DEF-027). Requirements state which discount sources an exclusion covers.
+- **Run 2026-12-07 on a running copy** (`par_pricing_g45a.py`, compared with a model of `format_discounts`): with "no discounts" on, the promotional 15.00 and quantity 60.00 discounts still applied (DEF-027); posting a code refused the whole order (`offer_discount_not_allowed`, "No discounts allowed on offer id 20") rather than ignoring the code; the refused order still left a new customer record.
 - **Covers:** C29; `offer_discount_exclude`.
 
 ## Batch 4: customer actions

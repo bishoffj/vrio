@@ -39,7 +39,7 @@ Staff "Place order" and the API both run `Order::doAddProcess` (`controllers/Ord
 | PAR-ORD-004 | Customer balance, gift cards and discount codes applied at checkout | match | read from code |
 | PAR-ORD-005 | Authorise now, add upsells, capture later | design gap | read from code |
 | PAR-ORD-006 | 3DS results and redirects passed with the order | match | read from code; to confirm (`order_3ds_auth_cycle` unused) |
-| PAR-ORD-007 | A tax amount supplied by the caller | design gap | read from code |
+| PAR-ORD-007 | A tax amount supplied by the caller | design gap | confirmed on a running copy |
 | PAR-ORD-008 | Test orders | match | read from code |
 | PAR-ORD-009 | Carts, cart links and the order total shown while placing | intended change | read from the field definitions |
 | PAR-ORD-010 | Shipping profile chosen for the order | match | read from the field definitions; to confirm |
@@ -89,6 +89,7 @@ Staff "Place order" and the API both run `Order::doAddProcess` (`controllers/Ord
 - **Given** a checkout posting a tax amount. **When** tax is worked out. **Then** the posted amount is used as is, ahead of any tax connection, merchant account rate or tax profile (`calculate_tax` 12337 to 12344); a negative amount becomes 0.
 - **New:** tax is part of the price calculation (FR-OFF-020, FR-PAY-024).
 - **Verdict:** design gap: a storefront that works out its own tax (Webdra) needs this, but today any caller can set any tax. **Fix:** a caller may supply tax only with that permission on its key; the amount is recorded as supplied, with its source, and shown in the price steps.
+- **Run 2026-12-07 on a running copy** (`par_pricing_g7.py`): `order_tax` 3.33 posted with a 10% profile in force: charge 1 tax 3.33; the renewal was taxed fresh from the profile (2.50), so the posted amount does not carry.
 - **Covers:** order_place order_tax; order_process order_tax.
 
 ### PAR-ORD-008 Test orders
