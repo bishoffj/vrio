@@ -281,7 +281,7 @@
 | PAR-OFF-032 | Dynamic item price lookup | intended change | read from code |
 | PAR-OFF-033 | Discount order and the percentage basis switch | match | confirmed on a running copy |
 | PAR-OFF-034 | Promotional discount against the price floor | intended change | confirmed on a running copy |
-| PAR-OFF-035 | Price floor with quantity, and a staff price edit | intended change | read from code |
+| PAR-OFF-035 | Price floor with quantity, and a staff price edit | intended change | confirmed on a running copy |
 | PAR-OFF-036 | Discount code across charges: one charge, recurring, final | match | read from code |
 | PAR-OFF-037 | Cart-level flat discount code across offers | intended change | read from code |
 | PAR-OFF-038 | Quantity discount on a multi-step offer | intended change | confirmed on a running copy |
@@ -346,6 +346,7 @@
 - **Old:** (a) the floor is the per-unit floor times quantity, 60.00 (7470), and each discount is cut to fit. (b) the edited price is compared with the per-unit floor without quantity (`controllers/Transaction.php` 2032), so 30.00 is accepted for three units against a 60.00 floor.
 - **New:** one floor rule applied to every price, including staff overrides.
 - **Verdict:** intended change (fixes DEF-023).
+- **Run 2026-12-07 on a running copy** (`par_pricing_g45a.py`, `par_pricing_h1.py`): (a) floor 20.00 per unit × 3 cut the discounts to end exactly on 60.00; (b) a staff edit to 30.00 against a floor of 12.00 per unit × 3 (36.00) was accepted; an edit to 10.00 was refused quoting the per-unit 12.00 (DEF-023).
 - **Covers:** C28, C29; `offer_cycle_price_minimum`.
 
 ### PAR-OFF-036 Discount code across charges: one charge, recurring, final
