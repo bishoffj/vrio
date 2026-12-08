@@ -68,7 +68,8 @@
 **Today:** card numbers pass through the CRM to be stored; the rest as stated.
 **Acceptance:**
 - Given a card used by a paused subscription, when the customer deletes it, then the request is refused with the reason.
-**Covers:** PAR-CUS-008; PAR-INT-009.
+- Given Vrio Vault removes a stored method under its retention rule, when Billing is told, then the method is shown as removed on the customer and no subscription is left charging it; a job that removes nothing does not report removals (today: the inactive-card job reports "Deleted N customer cards" and deletes nothing, DEF-075).
+**Covers:** PAR-CUS-008; PAR-INT-009; DEF-075.
 
 ## FR-CUS-008 Test payment methods
 **Business need:** merchants test without risk to live traffic or rules.

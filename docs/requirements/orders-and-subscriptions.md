@@ -156,7 +156,8 @@ Held (JB, 2026-12-05): none is answered until the whole review is done.
 **Today:** as stated; staff retry skips checks (DEF-059).
 **Acceptance:**
 - Given a returned check, when recorded, then what it paid is owed again and the merchant's decline policy runs.
-**Covers:** PAR-ORD-021, 046, 047, 048, 049, 050, 051; DEF-059.
+- Given a waiting charge for quantity 3, when staff change its item, then it is priced for 3 units through the one price calculation (FR-OFF-020; today: one unit, DEF-078).
+**Covers:** PAR-ORD-021, 046, 047, 048, 049, 050, 051; DEF-059, DEF-078.
 
 ## 4. Gift cards and customer balance
 

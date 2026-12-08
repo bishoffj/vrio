@@ -272,13 +272,15 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 **Business need:** a charge must reflect today's price, discounts and tax, and merchants and customers must see how it was reached.
 **The system must:**
 1. Price each charge when it is made: the phase price for the customer's market and currency (or the subscription's price override, FR-OFF-021) times quantity, then discounts in order (FR-OFF-023), then customer balance and gift cards, then tax for the address at charge time, then shipping (FR-OFF-030).
-2. Record the result as a quote on the charge, with every step and its source.
-3. Use the same calculation for the 12-month preview (FR-OFF-058).
+2. Record the result as a quote on the charge, with every step and its source; the recorded lines add up to the total (every discount line is recorded, including the order discount).
+3. Use the same calculation for the 12-month preview (FR-OFF-058), and for every action that changes a waiting charge (staff price or item change, swaps, quantity change): no action prices a charge another way.
 **Today:** price and discounts are fixed when the next charge is created; tax is recalculated and customer balance applied when it runs (`_transaction_id` 3939 to 3959; `process`: `recalculate_transaction_tax`, `auto_apply_transaction_reward`).
 **Acceptance:**
 - Given quantity 2 on a 30.00 phase, when a renewal is priced, then the line is 60.00 before discounts.
 - Given a renewal scheduled on 1 March, when the price and a discount change on 10 March and it runs on 1 April, then it uses the 1 April price and discount under the merchant's grandfathering choice (FR-OFF-054) (today: the 1 March price with the 1 April tax).
-**Covers:** C2, C28; PAR-OFF-029, 044.
+- Given quantity 3 on a waiting charge of 6.00 (3 × 2.00), when staff change its item to one priced 4.00, then the charge is 12.00 (today: 4.00, DEF-078).
+- Given a charge with an order discount, a dunning discount and a code, when it is recorded, then its discount lines add up to its total discount (today: the order-discount part is not recorded, DEF-079).
+**Covers:** C2, C28; PAR-OFF-029, 044; DEF-078, DEF-079.
 
 ### FR-OFF-021 Customer-specific prices have a stated scope
 **Business need:** sales and service teams give individual prices; everyone must know how long they last and which discounts still apply.
@@ -381,11 +383,13 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 2. Work thresholds out on the charge's own quote.
 3. Apply quantity the same way on every charge.
 4. At migration, build rules that reproduce each merchant's current totals.
-**Today:** renewals charge step shipping times quantity plus the campaign profile when a campaign flag is on; with the flag off, renewal shipping is not multiplied by quantity (to confirm); profile thresholds use charge-1 discounts on every charge (`_campaign_shipping` 3393 to 3437, 3415).
+5. Apply a shipping discount to the shipping charged, whatever its source (step or rate table), on every charge it covers.
+**Today (confirmed on a running copy 2026-12-07):** renewals charge step shipping times quantity plus the campaign profile when a campaign flag is on; with the flag off, renewal shipping is not multiplied by quantity (DEF-025); profile thresholds use charge-1 discounts on every charge, including step 1's quantity discount, and leave out sticky dunning (DEF-010); an order below the lowest tier ships free (DEF-065); an offer-level shipping code reduces only the step's own shipping, so it takes nothing off profile shipping, and nothing off any renewal when the campaign flag is off (DEF-080).
 **Acceptance:**
 - Given free shipping over 50.00, when a renewal's own quote is 49.00 after discounts, then shipping is charged.
 - Given quantity 2 and a per-item rate of 5.00, when any charge is priced, then shipping is 10.00.
-**Covers:** C2; PAR-OFF-041, 042; DEF-010, DEF-025.
+- Given profile shipping of 10.00 and an offer-level "10.00 off shipping" code, when the charge is priced, then shipping is 0.00 (today: 10.00, DEF-080).
+**Covers:** C2; PAR-OFF-041, 042, 043; DEF-010, DEF-025, DEF-065, DEF-080.
 
 ## 4. Customer and staff actions
 
@@ -515,13 +519,14 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 ### FR-OFF-041 Fulfilment delay and quantity rules
 **Business need:** merchants batch shipments on set days and send a larger first box.
 **The system must:**
-1. Delay shipments by a date rule, optionally not on the first shipment of the first charge.
+1. Delay shipments by a date rule or a number of hours; optionally not on the first shipment of the first charge, which then ships when the charge is made. No shipment is dated before its order.
 2. Schedule a recovered retry's shipments from the original attempt's date when a delay rule exists.
 3. Let a fulfilment quantity replace each item's quantity (still times the subscription's quantity), optionally on the first shipment of each charge only, stated as such.
-**Today:** as above (`schedule` 8109, 8155 to 8166; `get_cycle_connection_items` 8008 to 8014); a delay in hours is stored on each shipment (8144; to confirm where it applies).
+**Today (confirmed on a running copy 2026-12-07):** as above (`schedule` 8109, 8155 to 8166; `get_cycle_connection_items` 8008 to 8014); a delay in hours is added to each shipment's date when it is stored (`_shipment_id` 7869); "not on the first shipment" takes the delay rule's date in the current month instead of now, so the first shipment is delayed or dated before the order (DEF-081).
 **Acceptance:**
 - Given a fulfilment quantity of 3 "first shipment of each charge", quantity 2, three shipments per charge, when charges 1 and 2 ship, then each charge's first shipment has 6 units and the others the normal quantity.
-**Covers:** C15, C17; PAR-OFF-062, 063.
+- Given a delay rule "15th of next month" with "not on the first shipment", when a customer signs up on the 7th, then the first shipment is dated the 7th (today: the 15th; with "1st of next month", the 1st, before the order; DEF-081).
+**Covers:** C15, C17; PAR-OFF-062, 063; DEF-081.
 
 ### FR-OFF-042 Return policy
 **Business need:** returned goods lead to a refund, a cancellation or both, by the merchant's policy.
@@ -681,10 +686,11 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 **The system must:**
 1. Block new signups and swaps to a retired version (proposed D14).
 2. Never block renewals, reactivation, swaps away, staff retries or discounts on existing subscriptions.
-**Today:** renewals continue, but reactivation, swaps both ways, staff retries of declined charges and discount codes are refused (`MY_Form_validation` 3687, 3720, 3757, 4406, 5302; `valid_discount_code` 5947); whether new signups are refused to confirm.
+**Today:** renewals continue, but reactivation, swaps both ways, staff retries of declined charges and discount codes are refused (`MY_Form_validation` 3687, 3720, 3757, 4406, 5302; `valid_discount_code` 5947); new signups through the API are accepted and charged (DEF-077, confirmed on a running copy 2026-12-07).
 **Acceptance:**
 - Given a retired version, when staff retry a customer's declined charge, then it runs (today: refused).
-**Covers:** C40; PAR-OFF-083; DEF-045.
+- Given a retired version, when an integration posts a new order on it, then the order is refused with the reason (today: accepted and charged, DEF-077).
+**Covers:** C40; PAR-OFF-083; DEF-045, DEF-077.
 
 ### FR-OFF-056 Quick setup
 **Business need:** merchants create simple offers in one step.

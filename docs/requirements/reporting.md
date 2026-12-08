@@ -17,7 +17,8 @@
 **Today:** two engines chosen by heuristics and a tenant hard-code (DEF-058); report rows hold SQL fragments; index hints written into SQL as posted (security finding 9, provisional).
 **Acceptance:**
 - Given a saved view with a posted field holding SQL text, when it is saved and run, then the text is refused or treated as a literal value and no query changes.
-**Covers:** PAR-REP-001, 002; DEF-058.
+- Given a user with access, when they open the add screen for an alert, counter, report, schedule or dashboard widget, then it loads (today: six screens fail with HTTP 500, DEF-013).
+**Covers:** PAR-REP-001, 002; DEF-058.; DEF-013
 
 ## FR-REP-002 Saved segments
 **Business need:** reuse the same customer or transaction slice across reports, alerts and lists.
@@ -49,7 +50,7 @@
 **Today:** background exports to S3 deleted after 30 days; administrator-only columns included for every user.
 **Acceptance:**
 - Given a user who cannot see an administrator-only column on screen, when they export the view, then the file does not contain it.
-**Covers:** PAR-REP-006.
+**Covers:** PAR-REP-006; DEF-012.
 
 ## FR-REP-006 Saved analyses library
 **Business need:** staff find the right view quickly.
