@@ -20,7 +20,7 @@ All read from `sublytics` `0a3a5a6db` unless stated. Nothing here was exercised 
 | DEF-002 | Inactive step still bills on renewal | setting does not do what it says | merchant setting | billing continues wrongly | confirmed on a running copy (2026-12-07) | verified; ready to relay | PAR-OFF-015 |
 | DEF-003 | $0 renewal skip honoured by 43 of 64 gateway libraries | inconsistent by provider or host | integration or gateway | to confirm | to confirm | after confirm | PAR-OFF-013 |
 | DEF-004 | Loop start that no longer matches a step divides by zero | setting breaks the engine | merchant setting | billing stops wrongly | to confirm | Drew session | PAR-OFF-008 |
-| DEF-005 | "One Time Sale" offer renews if its step is not final | setting does not do what it says | merchant setting | billing continues wrongly | to confirm | Drew session | PAR-OFF-002 |
+| DEF-005 | "One Time Sale" offer renews if its step is not final | setting does not do what it says | integration or gateway | billing continues wrongly | read from code; not reachable from the screens (2026-12-07) | low: imports only | PAR-OFF-002 |
 | DEF-006 | Trial flag has no billing effect | setting does not do what it says | merchant setting | nothing visible (expectation only) | read from code | Drew session | PAR-OFF-014 |
 | DEF-007 | "Authorise first renewal" ignored outside step 1; capture takes the wrong step's settings | setting does not do what it says | merchant setting | wrong record or status | confirmed on a running copy (2026-12-07) | verified; ready to relay | PAR-OFF-016 |
 | DEF-008 | Steps after a final step are unreachable, with no warning | silent dead setup | merchant setting | nothing visible | read from code | Drew session | PAR-OFF-005 |
@@ -118,6 +118,7 @@ All read from `sublytics` `0a3a5a6db` unless stated. Nothing here was exercised 
 
 ## DEF-005 "One Time Sale" offer renews if its step is not final
 - **Old:** the add form makes a one-time sale by setting step 1 final (`controllers/Offer.php` 513). The scheduler never reads `offer_type_id`, so a one-time offer whose step is not final renews while screens and reports call it one-time. *To confirm:* whether the edit form allows it.
+- **Checked 2026-12-07 (code and JB on the screen):** not reachable from the screens. The add form sets final (`Offer.php` 513); the edit form sends final as a hidden field that is always true for a one-time offer (`Fields.php` 19329-19331; JB saw no Final option on a one-time offer); the type cannot be changed after creation (`Offer.php` 633). Only data written another way (platform imports, direct database changes, old records) can hold a non-final one-time step. Worth one production count at migration time.
 - **Rebuild rule:** the offer type is read from the phases, never stored separately.
 
 ## DEF-006 Trial flag has no billing effect

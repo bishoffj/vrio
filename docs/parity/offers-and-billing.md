@@ -31,7 +31,7 @@
 | ID | Scenario | Verdict | Confidence |
 |---|---|---|---|
 | PAR-OFF-001 | One-time sale charges once and completes | match | read from code |
-| PAR-OFF-002 | "One time sale" offer whose single step is not final | intended change | to confirm |
+| PAR-OFF-002 | "One time sale" offer whose single step is not final | intended change | not reachable from the screens; imports only |
 | PAR-OFF-003 | Recurring, no step final: last step repeats | match | read from code |
 | PAR-OFF-004 | Final on the last step | match | read from code |
 | PAR-OFF-005 | Final on a middle step | match (plus a warning) | read from code |
@@ -60,6 +60,7 @@
 - **Old:** nothing in the scheduler checks the type, so it renews every step length, on step 1's price, while screens and reports call it a one-time sale. *To confirm:* whether the edit form lets final be cleared on a one-time offer (`Fields.php` 14319 hides fields for one-time offers; not traced field by field).
 - **New:** the type is not stored; it is read from the phases, so label and behaviour cannot disagree.
 - **Verdict:** intended change (removes a contradiction). If production has any such offers, migration must decide which is true, the label or the behaviour.
+- **Checked 2026-12-07:** the screens cannot create it: add sets final (`Offer.php` 513), edit posts final as a hidden true (`Fields.php` 19329-19331; JB confirmed no Final option on a one-time offer), the type is fixed after creation (`Offer.php` 633). Only imports or direct data changes can; a production count at migration decides whether any exist.
 - **Covers:** C1, C3; `offer_type_id`, `offer_cycle_final`.
 
 ### PAR-OFF-003 Recurring, no step final: last step repeats
