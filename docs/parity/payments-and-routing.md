@@ -85,7 +85,7 @@ As `offers-and-billing.md`: **Old result** is what the code does, with *read fro
 | PAR-PAY-007 | Renewal decline with an outside dunning service on the merchant | design gap | read from code; to confirm (engaged recovery states) |
 | PAR-PAY-008 | Renewal decline with a child merchant | design gap | to confirm |
 | PAR-PAY-009 | Renewal decline on the offer's dunning profile | match | read from code |
-| PAR-PAY-010 | Amount of a retry | intended change | to confirm |
+| PAR-PAY-010 | Amount of a retry | intended change | confirmed on a running copy |
 | PAR-PAY-011 | A response code that switches the merchant off | intended change | read from code |
 | PAR-PAY-012 | Consecutive first-charge declines take a merchant out of a route | intended change | read from code |
 
@@ -134,6 +134,7 @@ As `offers-and-billing.md`: **Old result** is what the code does, with *read fro
 - **Old:** on the host `admin` only, the retry keeps the declined charge's price (`check_subdomain(['admin'])`, 5639 to 5642); everywhere else the price is taken again from the offer step (`offer_cycle_price`), plus the step's dunning discount. A FlexFactor retry keeps the declined price and shipping (5442 to 5445). *To confirm:* when the step price and the declined charge's price differ (a customer-specific price, an offer edited since, quantity), which amount other hosts retry.
 - **New:** a retry is another attempt on the same invoice (doc 02 §4 update, doc 05): it collects what is owed, less any discount the collection policy grants.
 - **Verdict:** intended change: one rule for every tenant. Fixes DEF-052.
+- **Run 2026-12-07 on a running copy** (`par_pay_010.py`): a staff price of 12.00 on the renewal was replaced by the step's 15.00 on the retry; an offer raised to 18.00 after scheduling made the retry 18.00 while the declined charge was 15.00 (DEF-052).
 - **Covers:** dunning step `dunning_cycle_discount`; DEF-052.
 
 ### PAR-PAY-011 A response code that switches the merchant off
