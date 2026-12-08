@@ -9,6 +9,12 @@ Updated 2026-12-05. Read this first in a new session, after `CLAUDE.md`.
 - Step 1 (skeleton) and step 2 (local stack: Postgres 18.4 and DynamoDB Local in Docker, smoke test, integration job in CI) are done.
 - **Current work (from 2026-12-05): business and functional requirements, plus an on-paper parity matrix** (every scenario the old code supports, its old result traced from code, and whether the new design gives the same result). Architecture, test tooling, pipeline and deploy belong to Vrio's AI framework, not to us (Drew, 2026-12-05; `docs/decisions.md`).
 
+## Competitor comparison (2026-12-08)
+
+- `docs/plan/18-competitor-comparison.md`: 35 capabilities scored against seven vendor groups; verdicts ahead 6 (AI configuration only if built), par 18, gap 8, deferred 2, dropped 1. Doc 17 §6 now points to it.
+- **Awaiting JB:** the eight gap proposals (§3.1 to 3.7 of doc 18). None is recorded as decided, and no requirement has changed; requirements follow once accepted.
+- **Next:** the 28 locally runnable "to confirm" scenarios (needs the old-system stack running).
+
 ## Morning 2026-12-08 — read this first
 
 - **Plan for outside audit:** `docs/plan/17-rebuild-plan-for-audit.md` (project copy `claude/17-rebuild-plan-for-audit.md`), shareable: no tenant names, infrastructure identifiers or security-finding details. **Version 2** folds in the first outside review (Appendix A lists each point: accepted, changed or corrected).

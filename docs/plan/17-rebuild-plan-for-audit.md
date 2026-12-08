@@ -271,7 +271,7 @@ The review of the old system found that its single "refund yes/no" flag, which p
 
 ## 6. At par or better: market comparison
 
-This table lists, for each settled decision where the market was checked, today's behaviour, the target and the reference. A systematic competitor comparison across all capabilities is **not yet done** (§14).
+This table lists, for each settled decision where the market was checked, today's behaviour, the target and the reference. The systematic comparison across all capabilities is in `docs/plan/18-competitor-comparison.md` (2026-12-08); its summary closes this section.
 
 | Capability | Old system today | Target | Market reference |
 |---|---|---|---|
@@ -293,7 +293,7 @@ This table lists, for each settled decision where the market was checked, today'
 
 Where Vrio is ahead today and must stay ahead: linked billing–shipping–messaging configuration on one offer, gateway routing and cascades across many merchant accounts, decline recovery services, and the payment-orchestration depth our merchants rely on.
 
-**The systematic comparison (open, §14)** will score Recharge, Chargebee, Recurly, Stripe Billing, Ordergroove, Skio, and Orb or Metronome for usage, on: dunning and retries, proration, grandfathering, multi-currency, tax, business terms, usage meters, gifting, pause/skip/swap, self-service portal, disputes and alerts, and webhook completeness. Any capability two competitors offer that Vrio drops needs a written "dropped because". Decline recovery is quantified (recovery rate, cascade lift) from production data, or it is not claimed as an advantage.
+**The systematic comparison (doc 18, 2026-12-08)** scores Recharge/Skio, Ordergroove, Chargebee, Recurly, Stripe Billing, Metronome/Orb and Sticky.io/Konnektive on 35 capabilities. Result: ahead on 6 (charge on delivery, consent before renewal, retry at a discount or on another merchant account, multi-account routing, 12-month preview; AI configuration if built), par or par once built as decided on 18, **gap on 8** (hosted portal with passwordless sign-in, multi-step cancel flows, backup payment method, account updater, model-driven retry timing, build-a-box, backup products when out of stock, merchant lifecycle flows), deferred 2 (business terms, usage billing) and dropped 1 (revenue recognition: merchants run finance in their own systems; Billing supplies the facts). Each gap has a proposal awaiting a decision. Decline recovery is quantified (recovery rate, cascade lift) from production data, or it is not claimed as an advantage.
 
 ---
 
@@ -496,7 +496,8 @@ Phases 5 and 6 should need no foundation change; that is the test that Phase 1 w
 
 - **Waiting on production data:** API calls by partner key (which endpoints and fields each partner uses, and how much list-query load is partner polling); which old features are actually used (a hidden "child merchant" retry, merchant-specific rules, stock reports, partner enrolments, "item of the month" rules); monthly volumes and the meaning of "transaction".
 - **Waiting on the Vault team:** card fingerprints (for "one per card" and "one per customer" limits) and network references on renewals.
-- **Not yet done:** a systematic competitor comparison across all capabilities (§6 covers only decisions where the market was checked); the bottom-up cost model; the parity harness design; requirements written into Vrio's framework format.
+- **Done 2026-12-08:** the systematic competitor comparison (doc 18; eight gaps with proposals awaiting decision).
+- **Not yet done:** the bottom-up cost model; the parity harness design; requirements written into Vrio's framework format.
 - **Estimates to check:** default event timeout (14 days after the expected date), consolidation window (6 hours, today's reach), latency target. The first two are to be decided from data (missed-delivery and missed-reminder harm; the consolidation hit rate, measurable in the old system's records), not kept as defaults.
 - **Defects to confirm:** the two live dispute defects in §5.5a and the other "to confirm" defects, on a running copy of the old system.
 - **Owners and dates (proposed, to be confirmed by JB and Vrio):** feature-use analysis and volume split: Vrio engineering with Claude; payment provider interface: Vrio Payments team; competitor comparison and parity harness design: Claude, for review by JB; cost model: Claude with Vrio's database team; one-time build estimate and framework-format requirements: Vrio engineering.
@@ -571,7 +572,7 @@ Phases 5 and 6 should need no foundation change; that is the test that Phase 1 w
 | Dispute and chargeback flow; credit order | Accepted; extended with Ethoca, CDRN and RDR at the owner's request | §5.4, §5.5a |
 | Tenant filter enforcement; erasure vs append-only; hot/cold boundary | Accepted; decided | §5.6 |
 | Idempotency scope, quote lifetime, webhook ordering | Accepted | §5.7 |
-| Systematic market comparison; quantify decline recovery | Accepted (open) | §6, §14 |
+| Systematic market comparison; quantify decline recovery | Accepted; comparison done (doc 18); decline recovery still to quantify from production data | §6, §14 |
 | PostgreSQL over DynamoDB | Recorded as the lean; Phase 0 decides | §7 |
 | Hybrid timers | Accepted as the candidate | §7 |
 | Latency budget detail | Accepted | §7 |
