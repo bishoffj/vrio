@@ -9,6 +9,16 @@ Updated 2026-12-05. Read this first in a new session, after `CLAUDE.md`.
 - Step 1 (skeleton) and step 2 (local stack: Postgres 18.4 and DynamoDB Local in Docker, smoke test, integration job in CI) are done.
 - **Current work (from 2026-12-05): business and functional requirements, plus an on-paper parity matrix** (every scenario the old code supports, its old result traced from code, and whether the new design gives the same result). Architecture, test tooling, pipeline and deploy belong to Vrio's AI framework, not to us (Drew, 2026-12-05; `docs/decisions.md`).
 
+## Evening 2026-12-07 — read this first
+
+- **Old-system runs** (`tools/oldsys/`, `python3 run_all.py [names]`): offers and billing 010, 015, 016, 019/020, 021, 027, 039, 041, 053, 055, 059, 061, 071, 075, 077, 083, 008, 038; customer 003. Confirmed: DEF-001 (held: ask why the 2024 fix was reverted), 002, 004 (critical, **relayed**), 007, 014, 015, 020, 024, 025, 040, 043; new DEF-077. Readings corrected: signup does not skip an inactive step 1; the charge-hour option comes from the step just charged. DEF-005 not reachable from the screens (imports only). PAR-OFF-022 resolved from code. Still to write: 031 ($0 step with variations; reachable), 028, 062. To look into: quantity discount "Buy 2 Get 1 Free" gave $60 off $60.
+- **Decisions:** H1 (option 2) after running both blacklist paths; principle 9 "work follows change".
+- **Cost:** doc 09 and the cost doc rewritten against Vrio's improved baseline (today ~$20.6K; Vrio's plan ~$17.4-17.9K; plus old-code fixes ~$16.0-16.5K; rebuild ~$2.5-4.7K, estimate). Measured: I/O 86% writes (marketing sync, catalog sync); load mostly request paths (list totals 11.5%, lookups 8.8%, revision writes 6.8%, offer lists 6.3%); about 1.12M job calls a day; Performance Insights call counts unreliable (`_diag/process-cost.md`).
+- **Doc 16** (`docs/plan/16-work-follows-change.md`): all 63 timed processes plus request paths against principle 9; the second scheduler (jump-server crontab curling `/trigger/sns/v3` for 12 jobs whose rules are disabled; SNS with 0 retries).
+- **Segments:** `docs/requirements/segments.md` (FR-SEG-001 to 006, S1 held) replaces marketing automations.
+- **Security:** finding 10 (gateway request params in batch log; provisional), finding 11 (internal secret in ALB rule; provisional; in the Vrio message). Message to Vrio drafted with questions: the jump-server crontab, the DEF-001 revert, performance_schema, logging check (JB sending).
+- **Next:** test 031; the remaining principles walkthrough; requirements and doc 11 revision; payments-and-routing "to confirm" rows on the local copy.
+
 ## Old system running locally (2026-12-07, afternoon) — read this first
 
 The old system (sublytics, JB's clone at `~/sublytics`, 0a3a5a6db) runs on JB's Mac in Vrio's Docker stack. How it was set up, so it can be rebuilt:
