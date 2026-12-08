@@ -122,13 +122,13 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 ### FR-PAY-008 Merchant account health
 **Business need:** a merchant account that is failing must stop taking traffic, and come back when it recovers.
 **The system must:**
-1. Open a merchant account's breaker on a configured kill code or on N consecutive declines in a window (window, N, whether renewals count and whether per route or per account are settings).
+1. Open a merchant account's breaker on a configured decline reason from the classification (FR-PAY-014; for example "merchant account closed" or "invalid merchant"; never a raw gateway code) or on N consecutive declines in a window (window, N, whether renewals count and whether per route or per account are settings).
 2. Alert the configured staff by email or text each time.
 3. Probe and close the breaker when the merchant chooses automatic recovery; otherwise staff reopen it.
 4. Never count a gateway error as a decline (FR-PAY-014).
 **Today:** a kill code switches the merchant account off for good; N consecutive first-charge declines within 7 days switch it off in that route.
 **Acceptance:**
-- Given a kill code configured, when a charge declines with it, then the account stops taking charges, staff are alerted, and charges due on it follow FR-PAY-006.
+- Given the reason "invalid merchant" configured as a breaker reason, when a charge declines with a code the classification maps to it, then the account stops taking charges, staff are alerted, and charges due on it follow FR-PAY-006.
 **Covers:** PAR-PAY-011, 012.
 
 ## 2. After a decline
@@ -136,11 +136,11 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 ### FR-PAY-009 One retry policy; at checkout, only the steps that run while the customer waits
 **Business need:** a declined charge is recovered the same way wherever it happens, with the merchant's own rules, and never retried where the card networks forbid it.
 **The system must:**
-1. Hold one retry policy per offer or sales channel (P4), used for every declined charge: an ordered list of steps, each stating when (now, in the same request; or after a delay and hour), where (the next routing candidate, a named merchant account, the same account, or the customer's next saved method, FR-PAY-035), how much (an optional discount), and when to stop (a hard decline, the policy's stop codes, a maximum number of attempts); or an outside service that answers the next attempt (FR-PAY-011 item 3).
+1. Hold one retry policy per offer or sales channel (P4), used for every declined charge: an ordered list of steps, each stating when (now, in the same request; or after a delay and hour), where (the next routing candidate, a named merchant account, the same account, or the customer's next saved method, FR-PAY-035), how much (an optional discount), and when to stop (the merchant's stop rules, written against the common decline reasons of the classification (FR-PAY-014), never raw gateway codes, and only stricter than the floor in item 5; a maximum number of attempts); or an outside service that answers the next attempt (FR-PAY-011 item 3). The policy is the decline resolution policy (FR-FND-016): its options are the steps and fallback (FR-PAY-035), its default is to cancel with the reason.
 2. Run it however the first merchant account was chosen: by a route, the channel's fixed account, or a name the caller or staff gave.
-3. At checkout (the customer is present and started the payment): run only the "now" steps, in the same request, skipping a candidate that cannot take the charge; stop on approval, a hard decline, a stop code, or no candidate left; then FR-PAY-010 decides what follows.
+3. At checkout (the customer is present and started the payment): run only the "now" steps, in the same request, skipping a candidate that cannot take the charge; stop on approval, a decline the floor or a stop rule forbids retrying, or no candidate left; then FR-PAY-010 decides what follows.
 4. On renewals: every step type (FR-PAY-011).
-5. Keep one attempt counter per charge across automatic, customer, staff and partner attempts, bulk ones included; refuse any attempt after a decline in a category the network forbids retrying (Visa Category 1), and any attempt beyond the network's limit per card in its window, from the decline categories owned by the Vrio Payments team (run sheet 3.4).
+5. Keep one attempt counter per charge across automatic, customer, staff and partner attempts, bulk ones included; refuse any attempt on the same payment method after a decline the network forbids retrying (Visa Category 1, Mastercard advice code 03), and any attempt beyond a retry budget per payment method, counted across checkout, renewals, customer, staff, partner and bulk attempts and kept under each network's limit in its window, from the classification owned by the Vrio Payments team (FR-PAY-014; run sheet 3.4). This floor cannot be loosened by any policy, stop rule, outside service or permission.
 6. Record each attempt with the step that ran it and why its merchant account was chosen.
 **Today:** four mechanisms in four places, added over four years: the offer's dunning profile (2018-08-08), an outside dunning service on the merchant account (2019-01-25), the child merchant retry on a route pair (2019-07-29) and the checkout reattempt on the route (2022-03-29, `72807d48e`). The checkout reattempt runs only when a route chose the merchant account (`Sublyticsbilling.php` 1153) and stops only on a hard decline; the child merchant skips stop codes and hard declines (DEF-050); staff bulk "retry declined sales" checks no decline code (`sale_can_reprocess`, `MY_Form_validation` 5326 to 5375), so Category 1 declines can be retried. No code comment gives a reason for the separation (read 2026-12-08, `docs/decisions.md`).
 **Acceptance:**
@@ -149,6 +149,9 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 - Given a channel with a fixed merchant account and a "now" step on a named fallback account, when a checkout declines soft, then the fallback is tried (today: no reattempt).
 - Given a Category 1 decline, when any retry is requested (automatic, by the customer, by staff, or in bulk), then it is refused with the reason and nothing is sent to the provider.
 - Given a card that has reached the network's attempt limit in its window, when another attempt is requested, then it is refused with the reason.
+- Given a Mastercard decline with advice code 03, when any retry on that card is requested within 30 days, then it is refused with the reason.
+- Given a merchant stop rule "lost or stolen: stop", when a renewal declines with a code the classification maps to lost or stolen, then the default method's retries end with reason "stop rule: lost or stolen".
+**Reporting:** recovery by decline reason, step, payment method and merchant account; retry spend against each network's budget.
 **Covers:** PAR-PAY-005.
 
 ### FR-PAY-010 A declined checkout ends, or waits for the bank's approval where the channel allows it
@@ -162,6 +165,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 6. End every pending order: approved, then the normal confirmation, with the subscription starting from the approval; declined at the deadline or by a decline that may not be retried, then the order is declined and the customer is emailed a link to pay another way.
 7. Report approvals recovered this way by decline code, issuer and merchant account.
 **Today:** a declined signup never enters dunning (`_process_transaction_new` 3619; `_process_result` 5189 to 5201). Merchants re-run declined first charges with the bulk "retry declined sales", which checks no decline code (`sale_can_reprocess`, `MY_Form_validation` 5326 to 5375); any "being reviewed" message is the merchant's own storefront (not found in the billing code read).
+**Resolution policy (FR-FND-016):** trigger: a checkout decline that asks for the bank's approval; options: step-up in the session, wait for an out-of-band approval, ask the customer by link; default: end the attempt.
 **Built as (FR-FND-003):** pending approval is an automation on the order: triggers: each scheduled time, or the customer's link; condition: the order is still pending and the attempt limits allow it; deadline: the end of the window, whose missed-deadline action declines the order and sends the notice; action: charge through the payment rules.
 **Acceptance:**
 - Given a declined checkout on a channel without pending approval, when the day passes, then no attempt is made on that order.
@@ -176,14 +180,17 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 1. Apply the retry policy of the offer or channel (FR-PAY-009; P4) to every declined renewal; every step type is allowed, and it may be a schedule of steps or an outside service.
 2. For a delayed step: its delay (days or a date rule), hour (order hour, last successful charge hour, 1 to 5 hours after the decline, a fixed hour, midnight), optional merchant account, sticky flag, discount and notice.
 3. For an outside service (a partner, FlexPay today, or a later in-house model): ask it for the next attempt, with Billing's recovery data for the charge available to it (decline code and category, issuer, attempt history, the hours and days of earlier attempts); its answer is a retry time or the end. No native model is promised (doc 18 §3.5).
-4. End the default method's retries when: no policy; no step left; a stop code of the policy; a hard decline of the provider (whether a service may override this is a setting). Then fall back to other methods where the plan has fallback on (FR-PAY-035); otherwise cancel. Record the real reason.
-5. Refuse to switch off a policy used by a live offer; changing it makes a new version.
+4. End the default method's retries when: no policy; no step left; a stop rule of the policy; a decline the floor forbids retrying on that method (FR-PAY-009 item 5; an outside service cannot override it). Then fall back at once to other methods where the plan has fallback on (FR-PAY-035): a hard decline on the default ends its retries early and starts fallback, which the networks allow because it is another credential; otherwise cancel. Record the real reason.
+5. Stop billing the subscription, with no fallback to another method, when the decline says the customer stopped the payment with their bank (Mastercard advice code 21; Visa revocation codes R0, R1, R3): end the agreement's collection, tell staff and the customer, and record the reason.
+6. Payment method expiring before the next charge (a resolution policy, FR-FND-016): options: wait for the account updater (Vrio Vault), ask the customer to update by link a stated number of days before; default: charge on the date and let the decline policy apply.
+7. Refuse to switch off a policy used by a live offer; changing it makes a new version.
 **Today:** the outside service is attached to the merchant account and replaces the offer's dunning; an inactive dunning profile cancels at the first decline with a misleading reason and no notice (DEF-051).
 **Built as (FR-FND-003):** each retry step is an automation: trigger: the decline plus the step's delay and hour, or an updated payment method (fires now); condition: the amount is still owed and the agreement is not cancelled or paused, re-checked in the charge's transaction; action: charge through the payment rules; after the last step: fallback where on (FR-PAY-035), otherwise cancel.
 **Acceptance:**
 - Given no declined charge with a step due, when time passes, then no charge or subscription is read.
 - Given a two-step schedule, fallback off, and a soft decline on each, when the second retry declines, then the subscription is cancelled with reason "retries exhausted" and the decline notice is sent.
-- Given fallback off and a stop code on the first decline, then it is cancelled with reason "stop code 05" (for example).
+- Given fallback off and a stop rule "lost or stolen: stop", when the first decline maps to lost or stolen, then it is cancelled with reason "stop rule: lost or stolen".
+- Given fallback on, a second saved card with consent, and a decline with Mastercard advice code 21 on the default, then no other card is tried, billing stops with reason "customer stopped payment with their bank", and staff are told.
 **Covers:** PAR-PAY-007, 009, 057; DEF-051; doc 18 §3.5.
 
 ### FR-PAY-012 No hidden retries
@@ -210,9 +217,11 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 **The system must:**
 1. Charge each subscription's default method (FR-CUS-007); try another method only under this requirement.
 2. Let each plan switch fallback on or off in its collection policy (default off); a change makes a new version.
-3. When the default method's retries end without payment (FR-PAY-011 item 4) and fallback is on, try the customer's other saved methods that are not removed or expired and have fallback consent recorded, in a stated order (the customer's order where set, otherwise most recently used first), each once, for the invoice's open amount less any discount the policy grants.
+3. When the default method's retries end without payment (FR-PAY-011 item 4) and fallback is on, try the customer's other saved methods that are not removed or expired and have fallback consent recorded, in a stated order (the customer's order where set, otherwise most recently used first; decided 2026-12-08), skipping a method with a decline the network forbids retrying or whose retry budget is used up (FR-PAY-009 item 5), each once, for the invoice's open amount less any discount the policy grants.
 4. Send each fallback attempt as merchant-initiated with that method's own network reference (FR-PAY-017), through the same eligibility and routing checks as any attempt (FR-PAY-001, FR-PAY-021); a method no merchant account accepts is skipped with the reason.
-5. When a fallback method pays: leave the subscription's default unchanged unless the customer or staff change it; record which method paid; tell the customer which method was charged.
+5. When a fallback method pays: leave the subscription's default unchanged unless the customer or staff change it; record which method paid; tell the customer which method was charged, that their usual method failed, with a signed link to update it (decided 2026-12-08).
+8. Never fall back when billing was stopped because the customer stopped the payment with their bank (FR-PAY-011 item 5).
+**Reporting:** plans with fallback on; recoveries by fallback, by position in the order and by method type; customers who update their default after the notice.
 6. When no eligible method is left, cancel with reason "retries and fallback exhausted", or "retries exhausted, no fallback method" when none was eligible.
 7. Record each fallback attempt on the invoice with the method, its place in the order and the result.
 **Today:** no fallback to another saved method (doc 18 §3.3).
@@ -228,7 +237,8 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 ### FR-PAY-014 Errors are not declines; every attempt is idempotent
 **Business need:** an outage must not cancel subscriptions or switch merchant accounts off, and a timeout must not charge twice.
 **The system must:**
-1. Classify each result as approved, pending, soft decline, hard decline or error, by a versioned table per provider.
+1. Classify each result as approved, pending, soft decline, hard decline or error, with a common decline reason (insufficient funds, lost or stolen, closed, expired, do not honour, card details wrong, try later, customer stopped payment, error), the network category or merchant advice code, and any retry-timing advice, from the versioned mapping per provider owned by the Vrio Payments team (Vault contract, doc 03 recommendation 1). A mislabelled code is corrected once in the mapping, with the evidence recorded; merchants report a suspect code and cannot override the mapping (decision 2026-12-08).
+4. Report recovery by raw provider code and by common reason (declined, later approved, where and after how many attempts), so a mislabel shows with numbers: a "hard" code that often recovers, a "soft" one that never does.
 2. Never count an error toward retries, cascades, kill codes or health windows.
 3. Send every attempt with a stable idempotency key (obligation and attempt number) and, after an error or timeout, ask the provider for the real outcome before another attempt.
 **Today:** errors are saved as declines; only Finix sends a stable key (DEF-056).
@@ -248,6 +258,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 ### FR-PAY-016 One 3DS policy
 **Business need:** merchants decide when to authenticate, which exemptions to request and whether to proceed without 3DS.
 **The system must:** hold a 3DS policy per sales channel with a merchant default (P7): attempt (always, by region, never), exemptions, and fallback without 3DS; pass it with each attempt; route by the 3DS result (FR-PAY-001); record what the provider could not honour. On a checkout decline that asks for authentication (Visa 1A, for example), or where the issuer offers decoupled authentication (the cardholder approves in their banking app) within the wait the merchant allows, step up in the session and retry once (FR-PAY-010).
+**Resolution policy (FR-FND-016):** the step-up is the first option of the bank-approval policy (FR-PAY-010).
 **Today:** five per-gateway settings; routing reads the gateway's 3DS flag.
 **Acceptance:**
 - Given "attempt for EEA cards", when an EEA card checks out, then 3DS is requested; for a US card it is not.

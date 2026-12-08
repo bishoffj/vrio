@@ -72,6 +72,25 @@ Each requirement states the rule, what the old system does instead, and acceptan
 
 ---
 
+## FR-FND-016 Resolution policies
+**Business need:** when something stops an agreement, charge or shipment going ahead normally (out of stock, a decline, a bank approval, a price change, an expiring card, an undeliverable shipment, a missing box selection, a cancel request), the merchant decides what happens from a set of options, in order, with a default, and the customer can be asked, with or without a storefront partner; built once, not once per feature (resolution policies, decision 2026-12-08; `docs/notes/resolution-policies.md`).
+**The system must:**
+1. Hold a resolution policy per trigger: the trigger and its subject; an ordered list of options, each an action (FR-FND-001) with an optional condition (FR-FND-002) and marked applied automatically or offered to the customer; a deadline; and a default for when the deadline passes. Set once per tenant, overridden per plan and, where the trigger allows, per item; versioned; with a dry run over recorded history (FR-FND-002 item 4).
+2. Offer each trigger only its own options; never accept an option that loosens the fixed floor: the network retry rules (FR-PAY-009 item 5), no charge above what the customer agreed without their recorded choice, no release of goods not paid for (FR-FND-005), a direct cancel no policy can hide (FR-OFF-037).
+3. Offer options to the customer by a notice with signed, expiring one-click links, one per option, bound to the customer and the choice (FR-NOT-003), and through the public API for a storefront partner (Webdra or another), with the same actions either way; record the customer's choice with what they agreed to (item, price, date).
+4. Take suggested alternatives (where a trigger offers them) from a suggestions source built as a small function with a timeout and a fallback (FR-FND-007): a connected provider first (Webdra or another), then built-in rules over catalogue data (same product in another variant, same tag, same category, a list the merchant names); check each alternative against stock before offering it; show it at its own price unless the merchant marks the option "at the original price".
+5. Record every firing: trigger, options tried or offered, the customer's answer or the missed deadline, the outcome and who or what decided it (FR-FND-003 item 5).
+6. Report, for every trigger: how often it fired by plan, item, payment method and merchant account; which option resolved it, automatically or by the customer's choice, and how long it took; revenue kept against revenue lost.
+**Triggers:** out of stock (FR-CAT-015); charge declined (FR-PAY-009, 011, 035); payment needs the bank's approval (FR-PAY-010, 016); price or offer change for existing subscribers (FR-OFF-054); payment method expiring before the next charge (FR-PAY-011); shipment cannot be delivered (FR-FUL-005); box selection missing at the cutoff (FR-OFF-063); cancel requested (FR-OFF-037: Billing supplies the actions, the save flow is Webdra's).
+**Today:** each of these is its own mechanism or missing: four retry mechanisms, stop codes and kill codes as raw gateway codes per tenant, no back-order or substitution, no customer choice by link.
+**Built as (FR-FND-003):** a resolution policy compiles to automations on its subject: the trigger fires the first option; an offered option waits for the customer's link or the deadline; each later option and the default are the missed-deadline actions, each re-checking the subject's state in its own transaction.
+**Acceptance:**
+- Given an out-of-stock policy "offer alternatives, then back-order after 3 days", when an item runs out before a renewal, then the customer is sent the in-stock alternatives with links; if they choose one, its line is charged at the price shown and recorded with their choice; if they do not answer in 3 days, the renewal is charged and the shipment waits as back-ordered.
+- Given a merchant trying to add "retry" after a Visa Category 1 decline to a decline policy, when they save, then it is refused naming the network rule.
+- Given no Webdra connection, when a policy offers options to the customer, then the customer receives the notice with links and the choice works the same way.
+- Given a connected suggestions provider that times out, when alternatives are needed, then the built-in rules supply them and the fallback is recorded.
+**Covers:** doc 18 §3.7; decision 2026-12-08 (resolution policies).
+
 ## 2. Money
 
 ## FR-FND-005 Every delivery traces to what paid for it

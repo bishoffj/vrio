@@ -495,6 +495,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 **To check before Webdra designs the cancel flow:** state auto-renewal limits on save attempts (California's current rule).
 **Today:** immediate; reason, user and date recorded; notice, postback and event sent; outside dunning attempts cancelled (`cancel_order_offer` 8947 to 9024); one gateway gets an extra step (8999 to 9004; to confirm). Not in doc 14's catalogue.
 **Built as (FR-FND-003):** cancel at the end of the paid period is an automation: trigger: the end of the paid period; condition: the cancellation is still requested; action: end. Immediate cancel is an action.
+**Resolution policy (FR-FND-016):** trigger: a cancel request; Billing supplies the actions a save flow may offer (pause, skip, swap, discount, frequency change) and the save flow itself is Webdra's; default: cancel; the direct cancel is part of the floor and no policy can hide it.
 **Acceptance:**
 - Given an active subscription, when the customer cancels, then waiting charges and shipments are cancelled, the reason is stored and one cancellation event is emitted.
 - Given a plan with a cancel flow in Webdra, when the customer calls cancel directly through the API, then the subscription is cancelled with no other step required.
@@ -701,6 +702,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 2. Keep existing subscriptions on their version by default; let the merchant move them at their next phase or now (D13).
 3. Keep full history of every version and who changed what.
 **Today:** every edit reaches every existing subscription at its next charge creation; revisions are history only (`Offer_m::revision` 233 to 238, `revision_cycle` 791 to 796; `offer_cycle_load_last` 697).
+**Resolution policy (FR-FND-016):** trigger: a price or offer change reaching existing subscribers; options: keep their version, move at the next phase with notice, ask for consent before moving; default: keep (D13).
 **Acceptance:**
 - Given 500 subscriptions on version 1, when the merchant raises phase 2's price as version 2 with "keep", then their charges stay at the old price and new signups get the new one.
 **Covers:** C40; PAR-OFF-088.
@@ -813,6 +815,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 9. Send notices as automations on the shipment: selection reminder (opens the selection window), box confirmed at the lock, choose again, held, substituted (with the price charged), item changed by the merchant.
 **Today:** no build-a-box (doc 18 §3.6); fixed-day boxes use the signup cutoff (FR-OFF-015) and the fulfilment delay rule (FR-OFF-041).
 **Built as (FR-FND-003):** the lock is an automation on the shipment: trigger: the cut-off; action: lock and price. A held box is an automation with a deadline whose missed-deadline action is the box's fallback.
+**Resolution policy (FR-FND-016):** trigger: no selection at the cutoff; options: use the last selection, use the box's default selection, hold and ask the customer; default: the box's default selection.
 **Acceptance:**
 - Given a 6000 box with chosen items priced 2500, 2000 and 2000, when it is invoiced, then the lines are 2308, 1846 and 1846, and returning the second refunds 1846.
 - Given policy "repeat the last selection" and a customer who did nothing, when the cut-off passes, then the previous selection is re-checked and used.

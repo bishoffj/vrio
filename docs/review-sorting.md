@@ -56,7 +56,7 @@ Relays wait until a defect is verified (decision 2026-12-05); the Relay column i
 | wrong record (exposure of gateway details) | 1 | 0 | 1 | 0 | DEF-061 |
 | none | 1 | 0 | 1 | 0 | DEF-083 |
 
-Relayed so far: DEF-001, DEF-004, DEF-050, DEF-054, DEF-059, DEF-063, DEF-067, DEF-072, DEF-074, DEF-076, DEF-084, DEF-085, DEF-086, DEF-087.
+Relayed so far: DEF-001, DEF-004, DEF-050, DEF-054, DEF-059, DEF-063, DEF-067, DEF-072, DEF-074, DEF-076, DEF-084, DEF-085, DEF-086, DEF-087, DEF-088.
 
 ## 3. Security findings (14)
 
