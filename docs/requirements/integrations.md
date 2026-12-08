@@ -61,6 +61,15 @@ As decided 2026-12-03: one disputes contract; one dispute record per transaction
 **The system must:** need no "core billing connection" row (the old type 18 gate on renewals and pushes disappears); file exports belong to reporting.
 **Covers:** PAR-INT-015.
 
+## FR-INT-011 Partners integrate through the public API
+**Business need:** many partners (dispute and alert services such as Chargeblast, analytics, fulfilment and marketing tools) integrate with Vrio by calling its public API with credentials the merchant gives them. They must keep working, act only within what the merchant allowed, and not load the system by polling.
+**The system must:** issue API credentials per merchant per partner, scoped to the actions the partner needs (for example read charges, record alerts, refund); attribute every action to the partner and the key; rate-limit per key; push changes as signed webhooks so partners need not poll; version the API by date with a published changelog; keep an equivalent for every endpoint and field partners call today, measured from the old system's API logs by partner key (not guessed).
+**Today:** partners use legacy API users; which endpoints each partner calls, and how much of the list-query load (11.5% of database load) is partner polling, is not yet measured.
+**Acceptance:**
+- Given a partner key scoped to "record alerts", when it calls refund directly, then the call is refused naming the missing scope.
+- Given a partner that read a charge yesterday, when the charge is refunded, then the partner receives a signed webhook without polling.
+**Covers:** PAR-INT-003 (the API side of disputes and alerts).
+
 ## FR-INT-010 Migration
 As FR-OFF-059 for these outcomes: per merchant, list each active connection, its group, and its new owner; nothing is switched off until its replacement has carried the same outcome on that merchant's data.
 **Covers:** all rows of the integrations matrix.

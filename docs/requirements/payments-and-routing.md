@@ -352,25 +352,46 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 - Given a route with a BIN block on 411111, when it is tested with BIN 411111, then the blocked merchant is shown as excluded with the BIN rule as the reason.
 **Covers:** PAR-PAY-060.
 
-### FR-PAY-034 Disputes and pre-dispute alerts (Ethoca, CDRN, RDR)
-**Business need:** merchants avoid chargebacks by acting on network alerts within the providers' windows, and every alert, refund and credit is recorded as what actually happened, so money is never returned twice and reports are true.
+### FR-PAY-034 Disputes and pre-dispute alerts (Ethoca, CDRN, RDR): the partner contract
+**Business need:** merchants avoid chargebacks by acting on network alerts within the providers' windows. Most do it through partners (for example Chargeblast) that call Vrio's public API with credentials the merchant gives them. Every alert, refund and credit must be recorded as what actually happened, so money is never returned twice, and the API must give partners what the networks need to match and resolve each case.
 **The system must:**
-1. Keep one dispute record per network case, keyed by the provider's case ID and network, linking alert, inquiry, chargeback and outcome for the same charge; a second alert for the same charge (RDR and CDRN on one Visa dispute; an Ethoca alert after a refund) is recorded as a duplicate with no money action.
-2. Take every alert, from the screen, the API or a provider connection, with an explicit resolution: (a) refund now through Vrio: Billing asks Vrio Payments to refund; (b) refunded outside Vrio: recorded as an external refund with its reference and matched to the gateway refund in the Vrio Payments feed; (c) network credit: an RDR credit returned by the acquirer, recorded as money returned with no gateway call; (d) not refunded: a dispute record only, no money counted. A failed refund is recorded as failed, never as refunded.
-3. Refund the alert's own amount, capped at the refundable balance (captured less refunds, external refunds, network credits and lost chargebacks); refunding the whole remainder only where the merchant's alert policy says so.
-4. Refuse any later refund on a charge with a network credit or an open chargeback, unless overridden by permission (T1).
-5. Return the outcome the provider expects (Ethoca REFUNDED or NOT_REFUNDED; previously refunded; duplicate) within its window, as an automation with a deadline; alert staff when the deadline is missed. RDR needs no outcome.
+1. Keep one dispute record per network case, keyed by provider and the provider's case ID, linking alert, inquiry, chargeback, pre-arbitration and outcome for the same charge; the alert action is idempotent on provider and case ID (partners retry); a second alert for the same charge (RDR and CDRN on one Visa dispute; an alert after a refund) is recorded as a duplicate with no money action.
+2. Take every alert, from the screen, the API or any partner, with an explicit resolution instead of a refund flag: (a) refund now through Vrio: Billing asks Vrio Payments to refund; (b) refunded outside Vrio: an external refund with its reference, matched to the gateway refund in the Vrio Payments feed; (c) network credit: an RDR credit returned by the acquirer, no gateway call; (d) not refunded: dispute record only, no money counted; (e) cancel only (alert type Cancel): stop the subscription, no refund. A failed refund is recorded as failed, never as refunded. Fraud reports (TC40, TC15, SAFE) are recorded as risk signals for ScriptGate and the block list, with no money action.
+3. Refund the alert's own amount, capped at the refundable balance (captured less refunds, external refunds, network credits and lost chargebacks); the whole remainder only where the merchant's alert policy says so.
+4. Refuse any later refund on a charge with a network credit, an open chargeback or a deflected chargeback (Visa CE3.0 or First Party Trust blocked it), unless overridden by permission (T1).
+5. Answer every alert action with an outcome a partner can pass straight to the provider (refunded, partially refunded, already refunded, already a chargeback, duplicate, not found, cancellation processed, escalate to chargeback), and report the fee-credit eligibility the providers define (already refunded, already a chargeback, not found, cancelled).
 6. Stop pending fulfilment for the disputed charge and stop the disputed subscription (H1); never block the customer automatically.
-7. Hold the merchant's alert policy as configuration (refund automatically or review first; rules by amount and card brand); no merchant-named rules.
-8. Report alerts deflected by RDR, alerts resolved by refund, alerts not refunded and chargebacks separately, by network and merchant account, with alert fees.
-**Today:** one "alert" action with a refund yes/no flag; "no" counts as refunded whatever happened (DEF-083); provider prevention alerts refund the whole remainder (DEF-082) and never stop the pending shipment (DEF-084); every alert blacklists the customer; a merchant-named rule skips some refunds (DEF-058).
+7. Let partners find a charge the way networks describe it, by indexed lookup per tenant (no list scans): ARN; auth code + last 4 + amount + date; BIN + last 4 + amount + date; descriptor; network transaction ID.
+8. Expose per charge the fields in the table below, and push charges, refunds, alerts and disputes as signed webhooks so partners need not poll.
+9. Hold the merchant's alert policy as configuration (refund automatically or review first; rules by amount, card brand, fraud or not fraud; partial-refund handling); no merchant-named rules.
+10. Optionally, when Vrio enrols with a provider as a platform, answer RDR decision requests itself: within 1.5 seconds; match by ARN or the fallback key; dedupe repeat cases on the same payment; "Declined" when fully refunded, "Resolved" when not refunded, the merchant's policy when partly refunded (default "Resolved", over-credit recorded); record the network credit at once after "Resolved".
+11. Report alerts deflected by RDR, alerts refunded, alerts not refunded, deflections and chargebacks separately, by network and merchant account, with alert fees and fee credits; RDR-resolved disputes do not count toward the chargeback ratio that feeds routing health.
+
+**Fields partners need per charge** (from the providers' published APIs; measured against the old code 2026-12-08):
+
+| Purpose | Field | Source | Old system |
+|---|---|---|---|
+| Match | ARN | Vrio Payments, often after settlement | not stored (only typed in on a chargeback) |
+| Match | Auth code | Vrio Payments | stored |
+| Match | Network transaction ID | Vrio Payments | not stored (also needed for merchant-initiated renewals, P6) |
+| Match | Card BIN and last 4 | payment method metadata | on the customer card, not on the charge |
+| Match | Descriptor | merchant account | stored |
+| Match | Amount (minor units), currency, transaction date | Billing | stored |
+| Deflection and receipts | Customer IP, email, phone, billing and shipping address, line items, merchant contact phone and policy links | checkout, catalogue, merchant settings | mostly stored; not exposed together per charge |
+| State | Dispute kind (inquiry, chargeback, pre-arbitration, second chargeback), status, reason, response deadline | partner or Vrio Payments | chargeback rows with code, reference and case ID only |
+
+Amounts from partners are normalised to integer minor units (one provider documents disputes in cents and alerts in dollars).
+
+**Today:** one "alert" action with a refund yes/no flag, used by partners through the API; "no" counts as refunded whatever happened (DEF-083); the closed Midigator connection refunded the whole remainder (DEF-082); connection handlers never stop the pending shipment (DEF-084); every alert blacklists the customer; a merchant-named rule skips some refunds (DEF-058); no ARN or network transaction ID on charges.
 **Acceptance:**
-- Given an RDR credit of 50.00 on a 50.00 charge, when staff try to refund it, then the refund is refused naming the network credit, and no gateway call is made for the RDR.
-- Given an Ethoca alert marked "not refunded", when recorded, then the refundable balance is unchanged, NOT_REFUNDED is returned to the provider, and a later chargeback of 50.00 is the only loss recorded.
-- Given an Ethoca alert for 10.00 on a 50.00 charge with "refund now", when processed, then 10.00 is refunded and REFUNDED is returned.
-- Given a CDRN alert on a charge already credited by RDR, when it arrives, then it is recorded as a duplicate and answered "previously refunded".
+- Given an RDR credit of 50.00 recorded by a partner on a 50.00 charge, when staff try to refund it, then the refund is refused naming the network credit, and no gateway call is made for the RDR.
+- Given an Ethoca alert recorded "not refunded", when recorded, then the refundable balance is unchanged, the outcome is "escalate to chargeback", and a later chargeback of 50.00 is the only loss recorded.
+- Given an Ethoca alert for 10.00 on a 50.00 charge with "refund now", when processed, then 10.00 is refunded and the outcome is "partially refunded".
+- Given the same alert posted twice with one provider case ID, when the second arrives, then nothing new happens and the first outcome is returned.
+- Given a partner holding an ARN, when it looks the charge up, then the charge is returned without a list scan.
 - Given an alert on a charge with an unposted shipment, when processed, then the shipment does not post.
-**Covers:** PAR-ORD-049, PAR-TEN-004; DEF-082, DEF-083, DEF-084.
+- Given an RDR decision request for a fully refunded charge (optional capability), when answered, then the answer is "Declined" within 1.5 seconds.
+**Covers:** PAR-ORD-049, PAR-TEN-004, PAR-INT-003; DEF-082, DEF-083, DEF-084.
 
 ## 7. Migration
 

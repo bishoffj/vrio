@@ -47,7 +47,7 @@
 
 ### PAR-INT-003 Disputes and alerts
 - **Given** a merchant using one of 6 connections. **When** it runs. **Then** each reports chargebacks, inquiries and alerts on transactions (`doChargeback`, `doAlert`), some resolving alerts by refund, with a "cancel all" flag set by the caller.
-- **New:** owned by Vrio Billing disputes contract (decisions 2026-12-03); rETL adapter where a vendor cannot send it.
+- **New:** owned by Vrio Billing disputes contract (decisions 2026-12-03; FR-PAY-034). Alert providers integrate as clients of the public API (for example Chargeblast, which already does so through the old API with merchant-issued credentials; FR-INT-011); rETL adapter only where a vendor cannot call the API. Midigator is not carried: the business has closed (JB, 2026-12-08).
 - **Verdict:** intended change, decided 2026-12-03.
 - **Covers:** libraries Cb911, Cbdefense, Chargebackdotcom, Midigator, Optimalalerts, Transactclear.
 

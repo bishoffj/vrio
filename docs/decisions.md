@@ -2,6 +2,12 @@
 
 Each entry: what was decided, what was rejected and why. Newest first.
 
+## 2026-12-08 — Partners integrate through the public API; alert providers are API clients (JB; Claude)
+
+- **Fact (JB):** Chargeblast, a Vrio partner, integrates by calling Vrio's API with credentials the merchant creates and gives it; "many partners use our API to integrate to us". Its published API (alerts, RDR, deflections, disputes, enrollment) was shared as guidance for the fields and actions Billing must support. Midigator has closed down as a business.
+- **Decided (Claude, on JB's go):** alert and dispute providers are clients of the public API; Billing builds no provider-specific adapters. FR-PAY-034 is the partner contract (explicit resolutions, idempotent per provider case, outcomes a partner passes straight to the provider, indexed lookup by network identifiers, signed webhooks, the per-charge field table). FR-INT-011 covers partners in general (scoped credentials per merchant per partner, attribution, rate limits, dated versions, and an equivalent for every endpoint partners call today, measured from API logs). The RDR decision endpoint is optional, for the case where Vrio enrols with a provider as a platform. ARN and network transaction ID are added to the payment-provider interface frozen in Phase 0. Midigator is not carried.
+- **Rejected:** a Chargeblast adapter in rETL (Claude's proposal earlier the same day: partners already integrate through the API, and adapters would duplicate it per provider); Billing uploading orders to each alert provider (the partner reads them through the API); keeping the refund yes/no flag (DEF-083).
+
 ## 2026-12-08 — Outside review of the rebuild plan, and disputes with Ethoca and RDR (Claude, delegated by JB; JB on disputes)
 
 - **Context:** JB had the rebuild plan (`docs/plan/17-rebuild-plan-for-audit.md`) reviewed outside; the review is folded into version 2 of that document, with an appendix of what was accepted, changed or corrected. The product calls it raised are decided here.

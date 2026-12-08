@@ -18,7 +18,7 @@ Vrio's current billing system ("the old system") is a PHP application that has g
 
 - **It costs about $20,600 a month to run** (measured, November 2026), 53% of it the database. Vrio's own optimisation plan brings that to about $17,400–17,900; fixing the worst patterns in the old code could reach about $16,000–16,500 (estimates). The rebuild targets **about $2,500–4,700** for the same workload (estimate).
 - **The cost is structural, not tuning.** 86% of billed database I/O is writes, driven mostly by two sync processes that recompute and rewrite unchanged data on a clock (measured). Per-merchant databases, per-merchant job fan-out (about 1.12 million job page loads a day) and revision tables make cost grow with the number of merchants and the years of history.
-- **Behaviour is hard to predict.** A full review found 84 defects (30 that move the wrong money, 16 where billing stops or continues wrongly) and 12 security findings. Many come from the same root causes: settings whose meaning depends on other settings, the same "do this when that happens" logic built many times, and behaviour coded for named merchants.
+- **Behaviour is hard to predict.** A full review found 84 defects (30 that move the wrong money, 16 where billing stops or continues wrongly) and 14 security findings. Many come from the same root causes: settings whose meaning depends on other settings, the same "do this when that happens" logic built many times, and behaviour coded for named merchants.
 
 The plan is a **redesign around the outcomes the old system produces, not a port of its code.** Nothing is copied from the old system. Every one of its 320 documented behaviours is placed in a parity matrix with a verdict: *same result*, *intended change* (with the reason), or *design gap* (fixed in the design). Before any merchant moves, the same scenarios run on old and new, and every difference must be explained.
 
@@ -87,7 +87,7 @@ The review covered 11 domains: offers and billing; payments and routing; orders 
 | Admin form fields traced or listed out with a reason | about 3,300 across 352 forms, every form placed |
 | Code citations checked automatically against the source | 318 (0 failed) |
 | Defects | 84 (30 wrong money; 16 billing stops or continues wrongly; 19 wrong record or status; the rest dates, visibility or to confirm); 19 still "to confirm" |
-| Security findings | 12 (reported to Vrio's security team) |
+| Security findings | 14 (12 reported to Vrio's security team; 2 new and provisional) |
 | Product decisions | 60, all settled (§4) |
 | Behaviours confirmed by running the old system locally | dozens of scenario runs and 62 of 78 pricing combinations |
 
@@ -122,7 +122,7 @@ The rebuild is **Vrio Billing**: offers, agreements (subscriptions and one-time 
 **Build ownership:** architecture, tests, pipelines and deployment follow Vrio's engineering framework (serverless, strict TypeScript, shared PCI and SOC 2 gates). This plan states requirements, design shape and constraints; §7 lists the technology candidates we hand to that framework.
 
 **Contracts fixed early:**
-- **Payment provider interface, frozen in Phase 0:** token format, card fingerprints, network transaction references on renewals and retries, decline-code categories (owned by the Vrio Payments team), refunds, and the feed of gateway refunds Billing did not start. Routing, caps, merchant-initiated flags, dunning and dispute handling depend on it.
+- **Payment provider interface, frozen in Phase 0:** token format, card fingerprints, network transaction references on renewals and retries, per-charge network identifiers (ARN, auth code, network transaction ID, card BIN and last 4, descriptor; dispute partners match on them, and the old system stores neither the ARN nor the network transaction ID), decline-code categories (owned by the Vrio Payments team), refunds, and the feed of gateway refunds Billing did not start. Routing, caps, merchant-initiated flags, dunning and dispute handling depend on it.
 - **Checkout error contract:** Billing owns one named-reason error set (quote expired, amount changed, out of stock, duplicate checkout key, refused by rule); the storefront owns how each is shown.
 - **rETL isolation:** Billing writes events to its outbox; each subscriber, rETL included, reads from its own queue with retries and a dead-letter list. A slow or failing subscriber never blocks the outbox or another subscriber. rETL's own delivery and ordering guarantees are specified in its product.
 
@@ -227,7 +227,7 @@ Parts are modules with strict data ownership inside a small number of deployable
 
 ### 5.5a Disputes, pre-dispute alerts and refunds
 
-Merchants use network alert products to stop chargebacks. They work differently, and the design records each as what actually happened:
+Merchants use network alert products to stop chargebacks, mostly through partners (for example Chargeblast) that call Vrio's public API with credentials the merchant gives them. The API is therefore the partner contract: it takes each alert with an explicit resolution, is idempotent per provider case, returns an outcome the partner can pass straight to the provider, lets partners look a charge up by its network identifiers, and pushes changes as signed webhooks so partners need not poll. Partner credentials are scoped per merchant and partner, and every action is attributed. The products work differently, and the design records each as what actually happened:
 - **Ethoca alerts** (Mastercard, some others) and **Verifi CDRN:** the merchant refunds through the gateway (or stops settlement) and returns an outcome (refunded or not refunded) within the window, roughly 24–72 hours. Not refunding is a legitimate choice that lets the dispute become a chargeback.
 - **Verifi RDR** (Visa): the acquirer credits the cardholder automatically under rules the merchant set with Verifi. No refund is sent through the gateway, and sending one would return the money twice.
 
@@ -241,7 +241,7 @@ Merchants use network alert products to stop chargebacks. They work differently,
 7. An open dispute holds the disputed allocation and stops the charge's retries; a won dispute releases it; a lost one writes a reversal entry.
 8. The merchant's alert policy (refund automatically or review first; rules by amount and card brand) is configuration. Reporting separates alerts deflected by RDR, alerts refunded, alerts not refunded and chargebacks, by network and merchant account, with alert fees; RDR-resolved disputes do not count toward the chargeback ratio that feeds routing health.
 
-The review of the old system found that its single "refund yes/no" flag records "no" as refunded whatever happened, that provider alerts refund the whole remainder rather than the alert's amount, and that alerts from provider connections do not stop the disputed charge's pending shipment (all three read from code, to be confirmed on a running copy).
+The review of the old system found that its single "refund yes/no" flag, which partners use through the API, records "no" as refunded whatever happened, and that alerts arriving through alert connections do not stop the disputed charge's pending shipment (both read from code, to be confirmed on a running copy). The per-charge network identifiers partners match on are listed in §3.
 
 ### 5.6 Data rules
 
@@ -286,7 +286,7 @@ This table lists, for each settled decision where the market was checked, today'
 | Billing cycles | "Cycle" means both an offer step and a charge counter that includes skips | Cycle = billing cycle from signup; phases are stages | Shopify, Chargebee, Recurly usage |
 | Grandfathering | Every edit reaches every subscriber at the next charge | Subscribers stay on their version unless moved | Versioned prices are standard (Stripe, Chargebee) |
 | Referral programmes | Built into the billing system | Dedicated referral apps; Billing issues the rewards | Referral apps (e.g. ReferralCandy, Friendbuy) exceed the old tiers and claims |
-| Pre-dispute alerts (Ethoca, CDRN, RDR) | One refund yes/no flag; "no" counts as refunded; provider alerts refund the whole remainder | Explicit resolutions mapped to each product's outcomes; RDR recorded as a network credit; duplicates answered once (§5.5a) | Ethoca's outcome API (refunded / not refunded); Verifi RDR credits through the acquirer |
+| Pre-dispute alerts (Ethoca, CDRN, RDR) | One refund yes/no flag, used by partners through the API; "no" counts as refunded; no ARN or network transaction ID on charges | Explicit resolutions mapped to each product's outcomes; RDR recorded as a network credit; duplicates answered once (§5.5a) | Ethoca's outcome API (refunded / not refunded); Verifi RDR credits through the acquirer |
 | Plan changes mid-cycle | Applied at the next charge | Next cycle by default; prorated "apply now" option; downgrade credit | Stripe Billing prorates by default; subscription apps commonly apply at next charge |
 | Back-order, B2B invoicing on terms, usage billing | Not available | Same money model; configuration, not a rebuild | Chargebee, Recurly, Stripe Billing, Orb, Metronome |
 | AI-assisted configuration | Not available | §10 | Emerging; we expect to be ahead here |
@@ -383,7 +383,7 @@ Every test that guards correctness carries a deliberately broken version of the 
 - Required notices (renewal reminders, trial disclosures, consent before a renewal where the plan or law requires it) are guaranteed and recorded, including the terms version accepted per order.
 - **Compliance basis:** the FTC's 2024 "click to cancel" amendments to the Negative Option Rule were vacated by the US Court of Appeals for the Eighth Circuit on 8 July 2025. The requirements therefore follow the federal Restore Online Shoppers' Confidence Act and the strictest state automatic-renewal laws: an immutable consent record (time, session details, and a hash of the exact disclosure shown), and online cancellation wherever signup was online, as easy as signup.
 - Privacy erasure as a recorded action that anonymises personal data and keeps the financial records the law requires.
-- The 12 security findings in the old system were reported to Vrio's security team; the requirements are being checked so that each has a matching rule (not yet verified finding by finding).
+- The old system's security findings (12 reported to Vrio's security team, 2 newer ones provisional) are being checked so that each has a matching rule (not yet verified finding by finding).
 
 ---
 
@@ -494,11 +494,11 @@ Phases 5 and 6 should need no foundation change; that is the test that Phase 1 w
 
 ## 14. Open items
 
-- **Waiting on production data:** which old features are actually used (a hidden "child merchant" retry, merchant-specific rules, stock reports, partner enrolments, "item of the month" rules); monthly volumes and the meaning of "transaction".
+- **Waiting on production data:** API calls by partner key (which endpoints and fields each partner uses, and how much list-query load is partner polling); which old features are actually used (a hidden "child merchant" retry, merchant-specific rules, stock reports, partner enrolments, "item of the month" rules); monthly volumes and the meaning of "transaction".
 - **Waiting on the Vault team:** card fingerprints (for "one per card" and "one per customer" limits) and network references on renewals.
 - **Not yet done:** a systematic competitor comparison across all capabilities (§6 covers only decisions where the market was checked); the bottom-up cost model; the parity harness design; requirements written into Vrio's framework format.
 - **Estimates to check:** default event timeout (14 days after the expected date), consolidation window (6 hours, today's reach), latency target. The first two are to be decided from data (missed-delivery and missed-reminder harm; the consolidation hit rate, measurable in the old system's records), not kept as defaults.
-- **Defects to confirm:** the three dispute defects in §5.5a and the other 16 "to confirm" defects, on a running copy of the old system.
+- **Defects to confirm:** the two live dispute defects in §5.5a and the other "to confirm" defects, on a running copy of the old system.
 - **Owners and dates (proposed, to be confirmed by JB and Vrio):** feature-use analysis and volume split: Vrio engineering with Claude; payment provider interface: Vrio Payments team; competitor comparison and parity harness design: Claude, for review by JB; cost model: Claude with Vrio's database team; one-time build estimate and framework-format requirements: Vrio engineering.
 
 ---

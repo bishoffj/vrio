@@ -201,5 +201,29 @@ For contrast, `Bulk_update::doReprocess` and `doChangeMerchant` do call `permiss
 
 **If confirmed:** enforce the check for every tenant (or record why it is held back); confirm `post_data` never carries card data.
 
+## 13. Alert webhooks are not authenticated, so they can be forged to trigger refunds (found 2026-12-08; provisional, to confirm)
+
+**Relay:** held until JB says (finding provisional; the local run confirms it on the local copy only).
+
+**Code (sublytics 0a3a5a6db):** `/webhook/prevention_match/<connection id>` and `/webhook/rdr_match/<connection id>` are public routes (`controllers/Webhook.php` 218, 246). `process()` stores the payload for any existing connection. Vrio's 2026-10-28/29 hardening added type, route-binding and signature checks, all in observe mode (`ENFORCE_ALLOWED_TYPES`, `ENFORCE_SIGNATURE_HEADER`, `ENFORCE_ROUTE_BINDING`, `ENFORCE_TYPE_ROUTES` all `false`, lines 9 to 18). The stored payload is processed at the next `chargebacks` batch run, by connection:
+- **Optimalalerts** (Card Insight's alerts connection, `cardinsight.tech`; separate from Card Insight as an outside router): `process_webhooks` (459) requires only an `event_guid`; its fetch of the prevention from the provider is commented out (`process_prevention_match` 410), so a body with an order ID and an amount refunds that amount (the whole charge if no amount is sent), cancels the subscription and blacklists the customer.
+- **Midigator** (closed as a business, JB 2026-12-08): checks only that the body's `crm_account_guid` equals the connection's "CRM GUID" (1387), an identifier in every payload; its signature check is header shape only, with no key.
+- **Transactclear:** verifies by fetching the prevention from the provider with stored credentials, but takes the order to refund from the webhook body (1106).
+Vrio's allow-list in `process()` names only Midigator as consuming alert webhooks, so enforcing it would reject Optimalalerts and Transactclear webhooks.
+
+**Confirmed locally 2026-12-08** (`tools/oldsys/par_dis_alerts.py`, cases C and D): Optimalalerts `prevention_match` webhooks posted with no GUID, signature or credentials were stored (status 200) and processed by the `chargebacks` job into alerts that refunded 50.00 and cancelled the subscription. Local copy only; production enforcement not checked.
+
+**Not checked:** which of these connections are active in production (production read); whether newer code than 0a3a5a6db enforces anything (finding 2 was fixed in newer code).
+
+**If confirmed:** deactivate remaining Midigator connections and remove unused alert routes; verify every alert webhook with a key before storing it, and enforce the checks; rebuild rule: partners call the authenticated public API with scoped credentials (FR-INT-011), inbound alerts are idempotent per case (FR-PAY-034).
+
+## 14. A webhook route's API key is written in the code (found 2026-12-08; provisional)
+
+**Relay:** held until JB says.
+
+**Code (sublytics 0a3a5a6db):** `controllers/Webhook.php` `curexa_shipped` compares `?api_key=` with a literal key in the controller. This is the route Vrio's hardening relies on as authenticated for that connection type (`process()` "own authenticated route"). Finding 1 covered keys in the repository's history; this one is in the current files, readable by anyone with the repository, and the same for every tenant.
+
+**If confirmed:** move the key to a per-connection secret (or the parameter store), rotate it, and add the file to the secret scanner (finding 1, step 4).
+
 
 - **Exports include admin-only columns for every user** (`libraries/config/Export.php`, line 67: `if($f['admin_only'] || ...)`, no administrator check), while the Columns picker hides them from non-administrators. Measured contents: 448 live admin-only definitions with a column flag, almost all internal IDs and connection settings (for example "Custom domain"); no secrets found. Rebuild rule: exports, screens and the API share one permission model.
