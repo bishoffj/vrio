@@ -3,6 +3,7 @@
 **Status:** draft 1, 2026-12-05. From `docs/parity/tenant-settings.md` (8 scenarios), found by the forms cross-check. Decisions held until the whole review is done.
 **Scope:** the settings on the tenant record that change billing, tax, refunds and reporting, and the job locks kept there. The tenant itself, users and permissions are Workspace's (doc 10).
 **For:** Vrio's AI framework. Business and functional requirements only.
+**Cross-cutting rules:** `foundations.md` (FR-FND-001 to 015: actions, rules, automations, the delivery-to-payment chain, money, small functions, events, one public API, tenancy, principles 3, 4, 6, 8 and 9) applies here and is not repeated.
 
 ## Decisions for JB
 
@@ -47,7 +48,9 @@
 **Business need:** renewals, capture, shipping and notices run on time, and a failed run is noticed and recovered without someone editing data.
 **The system must:** run each job on a scheduler with a lease that expires, steps that are safe to repeat, and an alarm when a run is missed or fails; show each tenant's job state to operations, not as editable tenant settings.
 **Today:** "running" flags on the tenant record that stay set after a crash (DEF-074).
+**Built as (FR-FND-003):** due work is found by its due time, never by scanning tenants (FR-FND-003, FR-FND-015); the few maintenance tasks that remain run on a scheduler with an expiring lease, steps safe to repeat, and an alarm when a run is missed or fails.
 **Acceptance:**
+- Given a maintenance task with nothing to do, when it runs, then it reads only its own due-work index and writes nothing.
 - Given a renewal run that dies half way, when the next run is due, then it starts, finishes the remaining renewals without charging any twice, and an alarm records the failure.
 **Covers:** PAR-TEN-008; DEF-074.
 

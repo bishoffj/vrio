@@ -3,6 +3,7 @@
 **Status:** draft 1, 2026-12-05. From `docs/parity/notices-and-events.md` (6 scenarios) and the notice and event rows of offers and billing. Decisions held until the whole review is done.
 **Scope:** notice templates and rules, sending and its record, links in notices, abandoned-checkout messages, outbound events and webhooks.
 **For:** Vrio's AI framework. Business and functional requirements only.
+**Cross-cutting rules:** `foundations.md` (FR-FND-001 to 015: actions, rules, automations, the delivery-to-payment chain, money, small functions, events, one public API, tenancy, principles 3, 4, 6, 8 and 9) applies here and is not repeated.
 
 ## Decisions for JB
 
@@ -23,7 +24,9 @@
 **Business need:** merchants and support must see what a customer was sent and whether it arrived.
 **The system must:** queue each notice with its time, send it, and record template, order, subscription, charge, message and the scheduled, sent, delivered and read times from the provider; let staff resend or send by hand; keep transactional and marketing sending apart.
 **Today:** as stated.
+**Built as (FR-FND-003):** each notice rule is an automation: trigger: its event or time; condition: the subject is still in the state the rule names, re-checked when it fires; deadline: required notices fire late until the event they announce has happened (FR-OFF-044); action: send.
 **Acceptance:**
+- Given no notice due, when time passes, then no subject is read and nothing is sent.
 - Given a sent receipt, when the provider reports delivery, then the log shows the delivered time.
 **Covers:** PAR-NOT-003.
 

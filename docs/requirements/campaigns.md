@@ -3,6 +3,7 @@
 **Status:** draft 1, 2026-12-05. From `docs/parity/campaigns.md` (12 scenarios). Decisions held until the whole review is done.
 **Scope:** the settings on a campaign that billing reads. In the new design a campaign is a **sales channel**; its storefront (look, content, scripts, analytics, hosted checkout behaviour) is Webdra's.
 **For:** Vrio's AI framework. Business and functional requirements only.
+**Cross-cutting rules:** `foundations.md` (FR-FND-001 to 015: actions, rules, automations, the delivery-to-payment chain, money, small functions, events, one public API, tenancy, principles 3, 4, 6, 8 and 9) applies here and is not repeated.
 
 ## Decisions for JB
 

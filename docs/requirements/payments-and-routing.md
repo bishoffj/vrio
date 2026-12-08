@@ -3,6 +3,7 @@
 **Status:** draft 1, 2026-12-05. Written from the parity matrix (`docs/parity/payments-and-routing.md`, 59 scenarios traced from `sublytics` `0a3a5a6db`) and doc 02 §4 (target design). Not agreed: every "proposed" answer waits for JB (decisions table), and all decisions are held until the whole review is done (decisions 2026-12-05).
 **Scope:** how Vrio Billing decides which merchant account a charge goes to, what may be charged, what a result means, what happens after a decline, the merchant account settings that drive these, and the staff actions on payments. Card data, gateway connectors and their credentials belong to the payment provider (Vrio Vault); Vrio Billing sends it requests and reads results.
 **For:** Vrio's AI framework (decisions 2026-12-05). These are business and functional requirements; they do not choose a design or technology.
+**Cross-cutting rules:** `foundations.md` (FR-FND-001 to 015: actions, rules, automations, the delivery-to-payment chain, money, small functions, events, one public API, tenancy, principles 3, 4, 6, 8 and 9) applies here and is not repeated.
 
 ## How to read an entry
 
@@ -101,6 +102,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 3. Apply the policy: hold (default, P3), move by a named fallback rule, or re-route; state a hold limit and what follows it.
 4. Treat a merchant account switched off by a kill code the same way.
 **Today:** renewals on an inactive merchant account are never selected or counted (DEF-047); capped ones slip daily with only a batch count (DEF-048); a kill code switches the account off with no follow-up.
+**Built as (FR-FND-003):** a held charge is an automation: trigger: a merchant account able to take it becomes available (event) or the hold limit is reached (deadline); action: charge, or the policy's fallback.
 **Acceptance:**
 - Given 40 renewals due on a merchant account that is switched off, when the run happens, then 40 subscriptions show "held: merchant account inactive" and one alert names the account and the count.
 **Covers:** PAR-PAY-004, 011, 037, 047; DEF-047, DEF-048.
@@ -159,7 +161,9 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 4. End with cancellation when: no policy; no step left; a stop code of the policy; a hard decline of the provider (whether a service may override this is a setting). Record the real reason.
 5. Refuse to switch off a policy used by a live offer; changing it makes a new version.
 **Today:** the outside service is attached to the merchant account and replaces the offer's dunning; an inactive dunning profile cancels at the first decline with a misleading reason and no notice (DEF-051).
+**Built as (FR-FND-003):** each retry step is an automation: trigger: the decline plus the step's delay and hour, or an updated payment method (fires now); condition: the amount is still owed and the agreement is not cancelled or paused, re-checked in the charge's transaction; action: charge through the payment rules; after the last step: cancel.
 **Acceptance:**
+- Given no declined charge with a step due, when time passes, then no charge or subscription is read.
 - Given a two-step schedule and a soft decline on each, when the second retry declines, then the subscription is cancelled with reason "retries exhausted" and the decline notice is sent.
 - Given a stop code on the first decline, then it is cancelled with reason "stop code 05" (for example).
 **Covers:** PAR-PAY-007, 009, 057; DEF-051.
@@ -178,6 +182,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 **Business need:** a retry must charge the amount that was due, less any recovery discount the policy grants.
 **The system must:** charge a retry the invoice's open amount, less the policy's discount, on every tenant.
 **Today:** the `admin` host keeps the declined amount; others re-read the offer step price (DEF-052, to confirm when they differ).
+**Built as (FR-FND-003):** the retry's amount is read when the automation fires: the invoice's open amount less the policy's discount.
 **Acceptance:**
 - Given a declined renewal of 39.00 on a customer-specific price, when the retry runs, then it charges 39.00 (less any recovery discount).
 **Covers:** PAR-PAY-010; DEF-052.
@@ -316,6 +321,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 **Business need:** merchants who authorise first must capture reliably.
 **The system must:** offer every tenant a capture policy per channel (immediately, on a date, on a fulfilment event) for first charges and renewals; retry and alert a failed capture; track each authorisation's expiry and act before it lapses.
 **Today:** staff capture; a capture date whose failure clears the date; capture on shipment only on five hosts (DEF-058).
+**Built as (FR-FND-003):** trigger: the channel's capture policy (immediately, a date, or a fulfilment event); deadline: before the authorisation expires; missed-deadline action: re-authorise, capture anyway, or release and notify; a failed capture retries and alerts.
 **Acceptance:**
 - Given "capture on shipment", when the shipment gets tracking, then the authorisation is captured; if the capture fails, then it is retried and staff alerted.
 **Covers:** PAR-PAY-050; DEF-058.

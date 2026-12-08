@@ -3,6 +3,7 @@
 **Status:** draft 1, 2026-12-05. From `docs/parity/fulfilment.md` (16 scenarios) and the fulfilment rows of offers and billing (PAR-OFF-055, 060 to 067). Decisions held until the whole review is done.
 **Scope:** the shipment record, releasing goods from a charge, routing to a fulfilment connection, posting, tracking, delivery, changes before release, cancel, reship and returns. Each 3PL and carrier integration is rETL's (doc 10); this document states what Vrio Billing asks of it and records.
 **For:** Vrio's AI framework. Business and functional requirements only.
+**Cross-cutting rules:** `foundations.md` (FR-FND-001 to 015: actions, rules, automations, the delivery-to-payment chain, money, small functions, events, one public API, tenancy, principles 3, 4, 6, 8 and 9) applies here and is not repeated.
 
 ## Decisions for JB
 
@@ -23,8 +24,9 @@
 
 ## FR-FUL-002 Release from a charge, and routing
 **Business need:** goods go out only for what has been paid for, from the right warehouse.
-**The system must:** create shipments from a charge by the release rule (FR-OFF on release: product type, prepaid count and interval, delay, quantity, item); choose the fulfilment connection by the tenant's routing table (country and region, then country, then the step's default), ignoring inactive tables; record the route chosen and why.
+**The system must:** create shipments from a charge by the release rule (FR-OFF on release: product type, prepaid count and interval, delay, quantity, item); choose the fulfilment connection by the tenant's routing table (country and region, then country, then the phase's default), ignoring inactive tables; record the route chosen and why.
 **Today:** as stated (PAR-OFF-060 to 064; campaign router).
+**Built as (FR-FND-003):** trigger: the charge succeeded (or was authorised, where the merchant ships before capture); action: release, writing shipment lines linked to the invoice lines they fulfil (FR-FND-005).
 **Acceptance:**
 - Given a router with a record for US and one for US-CA, when a California customer is charged, then the US-CA connection is chosen.
 **Covers:** PAR-FUL-002, 003.
@@ -33,7 +35,9 @@
 **Business need:** released shipments reach the warehouse once, combined where it saves cost, never ahead of the payment they depend on.
 **The system must:** post a shipment only when it is due and its charge is complete, not declined and not skipped; group shipments to the same customer and address (F1): a released shipment waits up to the tenant's window (default 6 hours, today's reach) for other paid shipments there, then all post as one; a later shipment joins early only if the payment it depends on is secured; identical orders are not merged but shown to staff; items from different warehouses or out of stock are not merged; grouping is off when the merchant's fulfilment platform consolidates; send the corrected address when one exists; record the fulfilment id or the failure reason from rETL; let staff mark an error and repost; keep request and response logs in rETL with retention, not on the shipment.
 **Today:** grouping reaches 6 hours ahead; one tenant has its own grouping rule (DEF-058); full request and response texts stored on the shipment.
+**Built as (FR-FND-003):** trigger: a shipment released; condition: the payment it depends on is secured; deadline: the tenant's grouping window, when the group posts; action: post through rETL.
 **Acceptance:**
+- Given no shipment released, when the window period passes, then nothing is read or posted.
 - Given a paid order released at 09:00 and a second paid order to the same address at 11:00, with a 6-hour window, when the window closes at 15:00, then both post as one shipment.
 - Given a shipment to the same address whose payment is not yet secured, when the group posts, then that shipment is not in it.
 - Given two orders with the same items and total to one address inside the window, when the group posts, then they are not merged and staff are shown both.
@@ -49,7 +53,7 @@
 
 ## FR-FUL-005 Changes before release
 **Business need:** staff and customers can fix or adjust a shipment until it leaves.
-**The system must:** while a shipment is not released, allow: changing the address (and after release, a request to the 3PL through rETL with its answer recorded); moving the date, posting now, or charging now and posting; skip and unskip (skipping the charge when it has not happened, moving later prepaid shipments; staff override of the step's skippable setting recorded, F4); adding, changing, removing or swapping items from the step's allowed list. A refund for a removed item is that item's share through the refund rules, and the change and the refund succeed or fail together.
+**The system must:** while a shipment is not released, allow: changing the address (and after release, a request to the 3PL through rETL with its answer recorded); moving the date, posting now, or charging now and posting; skip and unskip (skipping the charge when it has not happened, moving later prepaid shipments; staff override of the phase's skippable setting recorded, F4); adding, changing, removing or swapping items from the phase's allowed list. A refund for a removed item is that item's share through the refund rules, and the change and the refund succeed or fail together.
 **Today:** after release only an event is raised for an address change (PAR-FUL-007, to confirm); swaps take any item at no price change; removing an item with refund refunds the whole charge, and deletes the item even if the refund fails (DEF-067).
 **Acceptance:**
 - Given a charge of 60.00 for three items, when staff remove one item worth 20.00 with refund, then 20.00 is refunded and the item is removed only if the refund succeeds.

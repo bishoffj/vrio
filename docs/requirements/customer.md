@@ -3,6 +3,7 @@
 **Status:** draft 1, 2026-12-05. From `docs/parity/customer.md` (11 scenarios) and the customer rows of orders (PAR-ORD-001 to 004, 008, 053 to 057). Decisions held until the whole review is done.
 **Scope:** the customer record, consent, risk flags, history, deletion and erasure, addresses, payment methods on file (references and metadata; card data is Vrio Vault's), test payment methods and customer sign-in.
 **For:** Vrio's AI framework. Business and functional requirements only.
+**Cross-cutting rules:** `foundations.md` (FR-FND-001 to 015: actions, rules, automations, the delivery-to-payment chain, money, small functions, events, one public API, tenancy, principles 3, 4, 6, 8 and 9) applies here and is not repeated.
 
 ## Decisions for JB
 

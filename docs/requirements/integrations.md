@@ -3,6 +3,7 @@
 **Status:** draft 1, 2026-12-05. From `docs/parity/integrations.md` (18 scenarios: 15 outcome groups covering 115 connection libraries, plus connection records, data pushes and postbacks). Decisions held until the whole review is done.
 **Rule:** the defined process of 2026-12-03: facts and requests come in through one published contract per kind of thing; Vrio Billing publishes versioned, signed events; vendor-specific adapters live in rETL; money moves only through Vrio Payments.
 **For:** Vrio's AI framework. Business and functional requirements only.
+**Cross-cutting rules:** `foundations.md` (FR-FND-001 to 015: actions, rules, automations, the delivery-to-payment chain, money, small functions, events, one public API, tenancy, principles 3, 4, 6, 8 and 9) applies here and is not repeated.
 
 ## Decisions for JB
 

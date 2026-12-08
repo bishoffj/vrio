@@ -3,6 +3,7 @@
 **Status:** draft 1, 2026-12-05. Written from the parity matrix (`docs/parity/catalogue.md`, 29 scenarios traced from `sublytics` `0a3a5a6db`) and doc 05. Not agreed: every "proposed" answer waits for JB, and all decisions are held until the whole review is done (decisions 2026-12-05).
 **Scope:** items, products, options and variations, stock, discount codes, quantity discounts, promotions, upsell, reward, tax and shipping profiles, offer setup screens and date rules. Offer and phase behaviour is in `offers-and-billing.md`.
 **For:** Vrio's AI framework (decisions 2026-12-05). Business and functional requirements only.
+**Cross-cutting rules:** `foundations.md` (FR-FND-001 to 015: actions, rules, automations, the delivery-to-payment chain, money, small functions, events, one public API, tenancy, principles 3, 4, 6, 8 and 9) applies here and is not repeated.
 
 ## How to read an entry
 
@@ -53,7 +54,9 @@ Held (JB, 2026-12-05).
 5. Keep inventory out of Payments: Payments receives an amount to collect, never stock facts.
 6. Publish upcoming renewal demand by item and date, as events and a report, so the merchant's inventory system can plan.
 **Today:** renewals ignore stock and ship anyway, taking the counter below zero; no back-order state; the counter is not linked to any outside system; the shipment's back-order date is written by nothing in the repository (PAR-FUL-016).
+**Built as (FR-FND-003):** before a renewal's charge, the out-of-stock policy runs as a rule over facts from the stock source; a hold is an automation on the renewal that re-checks stock daily, with a 30-day deadline whose missed-deadline action skips the charge with a notice.
 **Acceptance:**
+- Given no renewal due for an item, when a day passes, then its stock source is not read.
 - Given an item sourced from Shopify with 0 available and not back-orderable, under the default policy, when its renewal comes due, then no payment is attempted, the renewal is retried daily, and it is skipped with a notice to the customer on day 30 if stock has not returned.
 - Given the same item set to "charge now and ship when back", when its renewal comes due, then the charge is made and the shipment waits in a back-ordered state until stock is reported.
 **Covers:** PAR-CAT-002; PAR-FUL-016.
@@ -150,7 +153,7 @@ Held (JB, 2026-12-05).
 **The system must:** retire an item in use (no new sales, existing subscriptions keep it or are moved by a stated rule); refuse to delete an item or category while anything uses it; record who retired or deleted what.
 **Today:** items and categories are deleted outright (DEF-076).
 **Acceptance:**
-- Given an item on an active subscription's next step, when staff delete it, then the request is refused and they are offered retirement.
+- Given an item on an active subscription's next phase, when staff delete it, then the request is refused and they are offered retirement.
 **Covers:** PAR-CAT-030; DEF-076.
 
 ## 5. Migration

@@ -3,6 +3,7 @@
 **Status:** draft 1, 2026-12-07. Replaces the old "marketing automations" (cohort to email-list sync).
 **Scope:** customer segments (saved rules over customer facts) and keeping a list in an outside marketing tool in step with a segment.
 **For:** Vrio's AI framework. Business and functional requirements only.
+**Cross-cutting rules:** `foundations.md` (FR-FND-001 to 015: actions, rules, automations, the delivery-to-payment chain, money, small functions, events, one public API, tenancy, principles 3, 4, 6, 8 and 9) applies here and is not repeated.
 
 ## Why this is being redesigned
 
@@ -36,6 +37,7 @@ Work grows with segment size x runs (288 runs a day at "every 5 minutes"), not w
 ## FR-SEG-003 Relative dates use one timer per customer
 **Business need:** segments such as "ordered in the last 30 days" stay correct as time passes.
 **The system must:** when a customer enters a segment with a relative date condition, set one timer for the moment the condition stops holding; a newer qualifying event moves the timer; the timer re-checks the condition when it fires (automation rule) before removing the customer.
+**Built as (FR-FND-003):** as stated: one timer per customer and condition, re-checking the condition when it fires.
 **Acceptance:** given a customer who ordered on 1 March and a segment "ordered in the last 30 days", then they leave on 31 March, and a second order on 20 March moves that to 19 April.
 
 ## FR-SEG-004 Full evaluation only when a segment is created or changed
@@ -50,6 +52,7 @@ Work grows with segment size x runs (288 runs a day at "every 5 minutes"), not w
 **Business need:** the marketing tool's list matches the segment.
 **The system must:** send the tool only entered and left changes, in batches, with retries and the tool's rate limits; never fetch the tool's whole list on every change; reconcile against the tool's list on the reconciliation schedule (FR-SEG-004); show the merchant the last sync, the pending changes and any failures. Where the tool builds its own segments from customer events and properties (for example Klaviyo), offer to send those instead of a list.
 **Today:** every run fetches and compares whole lists; no frequency setting is needed in the new design.
+**Built as (FR-FND-003):** trigger: a membership change; action: add it to the tool's next batch, sent within the tool's rate limits with retries.
 
 ## Every Customers-search filter and what changes it
 

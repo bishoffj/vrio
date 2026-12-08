@@ -3,6 +3,7 @@
 **Status:** draft 1, 2026-12-05. Written from the parity matrix (`docs/parity/orders-and-subscriptions.md`, 57 scenarios traced from `sublytics` `0a3a5a6db`) and docs 04 and 05. Not agreed: every "proposed" answer waits for JB (decisions table), and all decisions are held until the whole review is done (decisions 2026-12-05).
 **Scope:** placing an order (staff and API), the order and its edits, the forms behind subscription actions, the charge record and staff charge actions, gift cards, customer balance and the credit ledger. Subscription behaviour itself is in `offers-and-billing.md`; payment decisions are in `payments-and-routing.md`.
 **For:** Vrio's AI framework (decisions 2026-12-05). Business and functional requirements; no design or technology choices.
+**Cross-cutting rules:** `foundations.md` (FR-FND-001 to 015: actions, rules, automations, the delivery-to-payment chain, money, small functions, events, one public API, tenancy, principles 3, 4, 6, 8 and 9) applies here and is not repeated.
 
 ## How to read an entry
 
@@ -65,6 +66,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done.
 **Business need:** hosted checkouts take post-purchase upsells on the same payment.
 **The system must:** keep an authorised order open for additions until a stated time (O3); price additions into the same order; capture once within the authorisation's validity, or take a new authorisation for the difference; follow the channel's capture policy (FR-PAY-027).
 **Today:** authorisation, capture date from the abandoned-order delay, capture job.
+**Built as (FR-FND-003):** trigger: the order is authorised; deadline: the stated time for additions, and before the authorisation expires; action: capture once, or take a new authorisation for the difference (FR-PAY-027).
 **Acceptance:**
 - Given an authorised 30.00 order and an accepted 15.00 upsell, when the capture time comes, then 45.00 is captured, or 30.00 captured and 15.00 charged if the provider cannot capture more than authorised.
 **Covers:** PAR-ORD-005.

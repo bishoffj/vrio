@@ -3,6 +3,7 @@
 **Status:** draft 1, 2026-12-05. From `docs/parity/reporting.md` (11 scenarios) and doc 06 (target architecture). Decisions held until the whole review is done.
 **Scope:** metrics and reports, saved rule groups, threshold alerts, dashboards, exports, saved analyses, cohorts sent to marketing tools, grouping categories and data scope. How the analytics store is built is doc 06's; this document states what merchants must be able to do.
 **For:** Vrio's AI framework. Business and functional requirements only.
+**Cross-cutting rules:** `foundations.md` (FR-FND-001 to 015: actions, rules, automations, the delivery-to-payment chain, money, small functions, events, one public API, tenancy, principles 3, 4, 6, 8 and 9) applies here and is not repeated.
 
 ## Decisions for JB
 
@@ -62,9 +63,11 @@
 
 ## FR-REP-007 Cohorts sent to marketing tools
 **Business need:** reach a slice of customers in the merchant's marketing tool, kept up to date.
-**The system must:** publish a segment's members, added and removed, on a schedule, as events to rETL, each with the customer's consent per channel (FR-CUS-002), so no tool adds someone who has not agreed.
+**The system must:** publish a segment's members as they are added and removed (FR-SEG-002), as events to rETL, each with the customer's consent per channel (FR-CUS-002), so no tool adds someone who has not agreed.
 **Today:** lists pushed through marketing connections whatever the customer's opt-in.
+**Built as (FR-FND-003):** trigger: a segment membership change (FR-SEG-002); action: publish the change to rETL with the customer's consent per channel.
 **Acceptance:**
+- Given no membership change, when a day passes, then nothing is published.
 - Given a cohort of 100 customers, 10 of whom have not consented to email, when it syncs to an email tool, then the 10 are sent without email consent marked and the tool's list adds only 90.
 **Covers:** PAR-REP-008; DEF-066.
 
@@ -88,7 +91,9 @@
 **Business need:** managers get the numbers they watch without logging in.
 **The system must:** send a saved view to chosen users by chosen channels daily, weekly or monthly at an hour, optionally with a CSV or a file saved to a storage destination through rETL, with each user's data scope applied.
 **Today:** as stated.
+**Built as (FR-FND-003):** trigger: the delivery's time; action: run the saved view on the reporting store with each recipient's data scope and send it.
 **Acceptance:**
+- Given a scheduled delivery, when it runs, then no query reaches the transactional database.
 - Given a weekly schedule on Monday at 08:00 with CSV, when Monday 08:00 passes, then each chosen user receives the view and a CSV limited to their scope.
 **Covers:** PAR-REP-011.
 

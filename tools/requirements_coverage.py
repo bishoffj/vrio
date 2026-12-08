@@ -48,6 +48,19 @@ def targets():
     return defects, rows - set(MOVED)
 
 
+MARKER = re.compile(r"\bproposed [A-Z]\d+\b")
+
+
+def proposed_markers(files):
+    """Leftover '(proposed X)' markers: a decision that is settled must not still read as proposed."""
+    found = []
+    for f in files:
+        for n, line in enumerate(pathlib.Path(f).read_text().splitlines(), 1):
+            for m in MARKER.finditer(line):
+                found.append(f"{pathlib.Path(f).name}:{n}: {m.group(0)}")
+    return found
+
+
 def uncovered(text, defects, rows):
     covered = named(text)
     return sorted(defects - covered), sorted(rows - covered)
@@ -68,10 +81,16 @@ def main():
             print(f"SELF-TEST FAILED: removing {victim} from the Covers lines was not caught; not reporting")
             return 2
 
+    if MARKER.search("x (proposed D99) y") is None or MARKER.search("x (D99) y") is not None:
+        print("SELF-TEST FAILED: the proposed-marker check does not tell a marker from a settled reference; not reporting")
+        return 2
+    markers = proposed_markers(files)
+
     print(f"{len(defects)} defects, {len(rows)} parity rows ({len(MOVED)} moved), {len(files)} requirement documents")
     print(f"uncovered defects: {missing_defects or 'none'}")
     print(f"uncovered parity rows: {missing_rows or 'none'}")
-    return 1 if missing_defects or missing_rows else 0
+    print(f"leftover proposed markers: {markers or 'none'}")
+    return 1 if missing_defects or missing_rows or markers else 0
 
 
 if __name__ == "__main__":

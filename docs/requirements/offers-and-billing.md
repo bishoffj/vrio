@@ -3,6 +3,7 @@
 **Status:** draft 1, 2026-12-05. Written from the parity matrix (`docs/parity/offers-and-billing.md`, 90 scenarios traced from `sublytics` `0a3a5a6db`) and doc 14 (Proposal v1). Not agreed: every "proposed" answer below waits for JB (decisions table).
 **Scope:** what a merchant configures to sell and bill a plan: phases, schedules, prices and discounts, customer and staff actions, fulfilment and returns, notices and events, rewards and gifting, eligibility, offer versions, and the migration rules for this domain. Payments, routing and dunning profiles are a separate domain; they appear here only where an offer links to them.
 **For:** Vrio's AI framework (decisions 2026-12-05). These are business and functional requirements; they do not choose a design or technology.
+**Cross-cutting rules:** `foundations.md` (FR-FND-001 to 015: actions, rules, automations, the delivery-to-payment chain, money, small functions, events, one public API, tenancy, principles 3, 4, 6, 8 and 9) applies here and is not repeated.
 
 ## How to read an entry
 
@@ -55,7 +56,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 **Covers:** C1; PAR-OFF-001, 002, 012, 089; DEF-005.
 
 ### FR-OFF-002 Phases in order, with every phase's length stated
-**Business need:** ramp pricing and fixed programmes need several steps with their own product, price and timing, and merchants must see what happens after the last one.
+**Business need:** ramp pricing and fixed programmes need several phases with their own product, price and timing, and merchants must see what happens after the last one.
 **The system must:**
 1. Let a phase set its products, prices, schedule, fulfilment plan and length: a number of charges, or "until changed".
 2. Show the last phase's length on screen; "repeat the last phase" is never implied.
@@ -88,6 +89,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 5. Warn when a version has phases after an ending phase that can never run.
 6. Emit a "plan completed" event usable by notices and webhooks (FR-OFF-046).
 **Today:** final completes after a successful charge, checked before the loop (`schedule_transaction` 5414, 5652); retries carry the final flag (4033); completion status per step exists on five hosts (5103 to 5110; `Fields.php` 19349); no completion event or notice exists (`Order_m` 2458 to 2470).
+**Built as (FR-FND-003):** trigger: the ending phase's charge succeeded (or was skipped where the skip uses it up); action: end the plan with the phase's status; retries exhausted end it by cancellation (FR-PAY-011).
 **Acceptance:**
 - Given six phases with phase 6 ending, when charge 6 succeeds, then the subscription is complete and nothing is scheduled.
 - Given phase 3 ending and phases 4 to 6 defined, when the version is saved, then a warning names phases 4 to 6.
@@ -103,6 +105,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 2. Apply it to whichever attempt succeeds, including a recovered retry.
 3. Let reactivation clear a staff end (FR-OFF-036).
 **Today:** staff mark one charge final (`Transaction::doMarkFinal` 2255); a retry after a decline is built from the step's flag, so the staff end is lost and billing continues (`_transaction_id` 4032 to 4033).
+**Built as (FR-FND-003):** trigger: the subscription's next successful attempt, a recovered retry included; condition: the staff end is still set; action: end.
 **Acceptance:**
 - Given a staff end on a subscription at phase 3 of 6, when the next charge succeeds, then the plan ends.
 - Given the same, when the next charge declines and a retry recovers it, then the plan ends (today: it continues to phase 4).
@@ -126,6 +129,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 1. Let any phase authorise the next phase's first charge when the phase starts, and capture it on schedule.
 2. Capture with the settings of the phase it was authorised for.
 **Today:** works only from step 1, always for step 2's price (`_check_offer_cycle_auth_next_charge` 3444 to 3466); the capture is built from the step at or below charge 3, so a three-step offer's capture carries step 3's settings (5206 to 5218; to confirm).
+**Built as (FR-FND-003):** trigger: the phase starts; action: authorise the next phase's first charge; a capture automation follows with trigger: the charge date, deadline: before the authorisation expires, missed-deadline action: the phase's collection policy (re-authorise, or void and charge on the date).
 **Acceptance:**
 - Given phase 2 set to authorise phase 3's first charge, when phase 2 starts, then an authorisation for phase 3's price is made and captured on phase 3's date.
 - Given a two-phase plan with phase 2 ending and phase 1 authorising phase 2, when the capture succeeds, then the plan ends.
@@ -138,6 +142,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 2. Use the label to require the disclosure at signup and a reminder before the first full-price charge, and for trial reporting; nothing in billing reads it.
 3. Offer "secure funds ahead of the charge" as a collection-policy option on any phase: capture the hold if the charge date is inside its validity window; otherwise void it after the funds check and charge on the date, optionally re-authorising a stated number of days before.
 **Today:** the trial flag has no billing effect; it changes return handling (`Ship::process_return` 825 to 855) and, on screen only, unlocks "Auth First Renewal" on step 1 (`Fields.php` 19779).
+**Built as (FR-FND-003):** the trial reminder is a notice automation: trigger: N days before the first full-price charge; deadline: that charge; action: send (late, until the charge runs, if its time was missed).
 **Acceptance:**
 - Given a 14-day phase at $4.95 followed by monthly $59.95, when the plan runs, then the dates and amounts follow the two phases' own settings.
 **Covers:** C7; PAR-OFF-014, 066; DEF-006.
@@ -161,7 +166,9 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 2. Count each next date from the scheduled date of the charge before it, not from when it ran.
 3. Store the subscription's anchor day at signup; in a short month use the month's last day without moving the anchor.
 **Today:** counts from the scheduled date (`set_from_date` 5834); the billing day is not stored at signup, so a subscription started on the 29th to 31st moves to the 28th from March on (`timeframe_helper.php` 127 to 131); "day 31" rules overflow into the next month (169).
+**Built as (FR-FND-003):** the renewal is an automation per subscription: trigger: the next charge time from the anchor; condition: the agreement is active and not paused, its state and version re-checked in the charge's transaction; action: charge at the price of the subscription's version, then set the next trigger.
 **Acceptance:**
+- Given no subscription due in the next hour, when the hour passes, then no subscription is read.
 - Given 30-day charges, when a charge scheduled for 1 March runs on 3 March, then the next is 31 March.
 - Given monthly charges from 31 January, when they run, then dates are 28 February, 31 March, 30 April, 31 May (today: 28 February, 28 March, 28 April).
 **Covers:** C10, C11; PAR-OFF-017, 019; DEF-014.
@@ -186,6 +193,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 2. Label the second option "the day the charge ran".
 3. State quick-setup defaults on screen (FR-OFF-056).
 **Today:** three triggers; "completed charge time" counts from the day the code runs (`set_from_date` 5834); quick setup defaults to it (`controllers/Offer.php` 544 to 545); delivery hidden on screens.
+**Built as (FR-FND-003):** the renewal automation's trigger is one of: the scheduled time, the time the previous charge ran, a delivery event, or a named outside event.
 **Acceptance:**
 - Given "the day the charge ran", when the charge scheduled for 1 March runs on 3 March, then the next date counts from 3 March.
 **Covers:** C12; PAR-OFF-017, 018, 089.
@@ -197,6 +205,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 2. When it passes, alert staff (default) or charge from the expected date (merchant setting; D3). Default timeout: 14 days after the expected event date (an estimate, to check against delivery data).
 3. Let staff grant extra days, which are added to the phase length, up to the phase's maximum.
 **Today:** the next charge has no date until delivery and the billing job skips undated charges (`schedule_transaction` 5590; `Transaction_m::get_scheduled` 577); the staff extension replaces the length (`Ship.php` 1169; to confirm).
+**Built as (FR-FND-003):** an event-started renewal carries the timeout as its deadline; missed-deadline action: alert staff (default) or charge from the expected date.
 **Acceptance:**
 - Given 30 days after delivery, when delivery is recorded on 10 March, then the next charge is 9 April.
 - Given the same with 5 extra days granted, then it is 14 April.
@@ -383,7 +392,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 2. Work thresholds out on the charge's own quote.
 3. Apply quantity the same way on every charge.
 4. At migration, build rules that reproduce each merchant's current totals.
-5. Apply a shipping discount to the shipping charged, whatever its source (step or rate table), on every charge it covers.
+5. Apply a shipping discount to the shipping charged, whatever its source (phase or rate table), on every charge it covers.
 **Today (confirmed on a running copy 2026-12-07):** renewals charge step shipping times quantity plus the campaign profile when a campaign flag is on; with the flag off, renewal shipping is not multiplied by quantity (DEF-025); profile thresholds use charge-1 discounts on every charge, including step 1's quantity discount, and leave out sticky dunning (DEF-010); an order below the lowest tier ships free (DEF-065); an offer-level shipping code reduces only the step's own shipping, so it takes nothing off profile shipping, and nothing off any renewal when the campaign flag is off (DEF-080).
 **Acceptance:**
 - Given free shipping over 50.00, when a renewal's own quote is 49.00 after discounts, then shipping is charged.
@@ -397,7 +406,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 **Business need:** customers skip a month instead of cancelling.
 **The system must:**
 1. Allow a skip only where the phase allows it, on a dated charge.
-2. Count a skip toward the phase's length or not, by merchant setting; default "uses one up" (D8).
+2. Let each phase state whether its length counts cycles or paid cycles; default cycles, so a skip uses one up, as today (D8, settled with D15).
 3. Count the next date from the skipped charge's date.
 4. End the plan when the skipped charge is the last of an ending phase and the skip uses it up (FR-OFF-004).
 **Today:** skips are allowed on skippable, dated steps (`MY_Form_validation::transaction_can_skip` 4445 to 4467) and count as completed charges, so they use up a step; skipping a final charge completes the plan (`skip` 4899 to 4949; `schedule_transaction` 5414).
@@ -413,8 +422,9 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 2. Not advance phases or use up charges while paused, unless the merchant's skip rule says paused periods count.
 3. Keep an unpaid charge owed through a pause; a pause never forgives a decline.
 4. Let a paused subscription resume even if the offer no longer allows new pauses.
-5. Reschedule the next charge on resume from the resume date or the original schedule (merchant setting).
+5. Reschedule the next charge on resume from the resume date or keep the original schedule (merchant setting; default the original schedule, as today: unpausing reschedules nothing).
 **Today:** pause skips every renewal that comes due, including retries, without checking "skippable"; the plan moves through steps and can complete while paused (`controllers/Batch.php` 278 to 343; `get_scheduled_pause` 721 to 735). Unpause reschedules nothing and requires the offer to still allow pause (`MY_Form_validation` 4011).
+**Built as (FR-FND-003):** trigger: the resume date; condition: the subscription is still paused; action: resume and set the next charge's trigger.
 **Acceptance:**
 - Given a subscription paused at phase 2 with a declined renewal waiting a retry, when the retry date passes, then the amount stays owed (today: forgiven).
 - Given a pause across where phase 6 would end the plan, when the customer resumes, then they are still on phase 2.
@@ -451,6 +461,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 3. Apply expiry only to the states the merchant's policy names; a completed plan stays complete.
 4. Send the reminder as a notice rule (FR-OFF-043).
 **Today:** fixed term from first activation (`process` 5081 to 5089); the job expires anything due before the day after tomorrow, so up to two days early, and switches complete and paused subscriptions to expired (`Order_offer_m::get_scheduled_expired` 550 to 553); reminder 14 days before, active only.
+**Built as (FR-FND-003):** trigger: the expiry date in the merchant's time zone; condition: the subscription is in a state the policy names; action: end with status expired. The reminder is a notice automation (FR-OFF-043).
 **Acceptance:**
 - Given an expiry date of 10 June, when the job runs on 8 June, then nothing expires (today: it does).
 - Given a completed plan with an expiry date, when the date passes, then it stays complete.
@@ -475,8 +486,9 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 1. Cancel immediately with a reason and who did it, cancelling waiting charges and shipments and any open outside dunning attempts.
 2. Record whether the cancellation followed a decline ("passive") or a request ("active").
 3. Emit a cancellation event and the cancel notice.
-4. List "cancel at the end of the paid period" as an addition, not a parity item (D10).
+4. Offer cancel at the end of the paid period beside immediate cancel (D10, decided 2026-12-07); the merchant chooses which customers get it in self-service; staff can do either.
 **Today:** immediate; reason, user and date recorded; notice, postback and event sent; outside dunning attempts cancelled (`cancel_order_offer` 8947 to 9024); one gateway gets an extra step (8999 to 9004; to confirm). Not in doc 14's catalogue.
+**Built as (FR-FND-003):** cancel at the end of the paid period is an automation: trigger: the end of the paid period; condition: the cancellation is still requested; action: end. Immediate cancel is an action.
 **Acceptance:**
 - Given an active subscription, when the customer cancels, then waiting charges and shipments are cancelled, the reason is stored and one cancellation event is emitted.
 **Covers:** C41 (new); PAR-OFF-059.
@@ -498,9 +510,10 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 1. Release shipments on a successful charge, or on an authorisation where the merchant chooses to ship before capture, stated per merchant.
 2. Decide shipping per item: non-shippable items are left out without stopping the rest.
 3. Ship the signup's override item or the item's substitute on the first charge, and the swapped item on a recovered retry.
-4. Ship only product types that ship (products, items, dynamic items); gift card steps issue gift cards (FR-OFF-048).
+4. Ship only product types that ship (products, items, dynamic items); gift card phases issue gift cards (FR-OFF-048).
 5. Not ship a gift subscription until it is due to the recipient (FR-OFF-049).
 **Today:** ships on success, and on authorisation under automatic capture (`set_shipment_types` 7930 to 7938); on Vrio one non-shippable item drops its whole warehouse group (`get_cycle_connection_items` 8018 to 8026); item substitutions as above (7984 to 8001).
+**Built as (FR-FND-003):** as FR-FUL-002: trigger: the charge succeeded, or was authorised where the merchant ships before capture; action: release.
 **Acceptance:**
 - Given a bundle of a shippable item and a digital item, when charged, then the shippable item ships (today on Vrio: nothing from that group ships).
 **Covers:** C32; PAR-OFF-060, 064, 068; DEF-034.
@@ -523,6 +536,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 2. Schedule a recovered retry's shipments from the original attempt's date when a delay rule exists.
 3. Let a fulfilment quantity replace each item's quantity (still times the subscription's quantity), optionally on the first shipment of each charge only, stated as such.
 **Today (confirmed on a running copy 2026-12-07):** as above (`schedule` 8109, 8155 to 8166; `get_cycle_connection_items` 8008 to 8014); a delay in hours is added to each shipment's date when it is stored (`_shipment_id` 7869); "not on the first shipment" takes the delay rule's date in the current month instead of now, so the first shipment is delayed or dated before the order (DEF-081).
+**Built as (FR-FND-003):** a delayed shipment is a release automation: trigger: the delay rule's time; condition: the payment it depends on is secured; action: release.
 **Acceptance:**
 - Given a fulfilment quantity of 3 "first shipment of each charge", quantity 2, three shipments per charge, when charges 1 and 2 ship, then each charge's first shipment has 6 units and the others the normal quantity.
 - Given a delay rule "15th of next month" with "not on the first shipment", when a customer signs up on the 7th, then the first shipment is dated the 7th (today: the 15th; with "1st of next month", the 1st, before the order; DEF-081).
@@ -552,6 +566,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 3. Let a phase's charge notice skip the first charge.
 4. Not send charge notices for authorisations until capture.
 **Today:** 16 notice fields on the offer and 5 on the step, plus campaign notices; on a successful charge the step notices and, on charge 1, the offer's initial-charge or gift-claim notices fire, so a signup can send three (`_process_result` 5313 to 5355); shipped uses step, then offer, with the campaign's possibly as well (`Ship.php` 686 to 708); a campaign order notice is commented out (5367 to 5370); precedence for other events to confirm.
+**Built as (FR-FND-003):** each notice rule is an automation on an event, scoped to an account, channel, offer or phase; action: send (FR-NOT-002).
 **Acceptance:**
 - Given a phase charge notice set to skip charge 1 and an offer first-charge notice, when charge 1 succeeds, then only the first-charge notice is sent; when charge 2 succeeds, then the phase charge notice is sent.
 **Covers:** C36; PAR-OFF-069, 071.
@@ -563,6 +578,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 2. Send it once per charge, or once per phase when set.
 3. State whether paused subscriptions receive it.
 **Today:** sent only when the charge is exactly N days away on the day the job runs; first attempts on active subscriptions only (`Responder_m::get_scheduled` 453 onward).
+**Built as (FR-FND-003):** trigger: N days before the charge; deadline: the charge runs; a trigger whose time has passed fires at the first chance before the deadline.
 **Acceptance:**
 - Given a 5-day notice, when the job does not run on the 5th day before and runs on the 4th, then the notice is sent on the 4th (today: never).
 - Given a charge moved to 3 days away, when the job runs, then the notice is sent.
@@ -768,11 +784,11 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 1. Number each subscription's billing cycles from signup (cycle 1, 2, 3 …), one per due date, whatever happens in it; every attempt, payment, shipment and notice records the cycle it belongs to.
 2. Keep each cycle's outcome: charged, declined, skipped, paused.
 3. Call the offer's stages "phases"; a phase states whether its length counts cycles or paid cycles (D8; default: cycles, as today).
-4. Let each programme state whether what ships and what it costs follow the cycle number (edition: skip cycle 2's box, receive cycle 3's) or the customer's progress (sequence: skip, and the next box is still step 2); default: the cycle, as today.
+4. Let each programme state whether what ships and what it costs follow the cycle number (edition: skip cycle 2's box, receive cycle 3's) or the customer's progress (sequence: skip, and the next box is still phase 2); default: the cycle, as today.
 5. Show "cycle" with its outcome on every screen, never a bare "charge N".
 **Today:** "cycle" names the offer's steps (`offer_cycle`) and a charge counter that includes skips (`transaction_cycle`). A skip counts as a completed charge and moves to the next step (FR-OFF-031), so skipping behaves as an edition programme; postponing the charge date instead keeps the step and behaves as a sequence, but the programme cannot state which it is, and a postponement is not recorded as a missed cycle.
 **Acceptance:**
-- Given a sequence programme (step 1 almonds, step 2 peanuts, step 3 chocolate), when a customer is charged in cycle 1, skips cycle 2 and is charged in cycle 3, then cycle 3 ships peanuts; given the same as an edition programme, cycle 3 ships chocolate.
+- Given a sequence programme (phase 1 almonds, phase 2 peanuts, phase 3 chocolate), when a customer is charged in cycle 1, skips cycle 2 and is charged in cycle 3, then cycle 3 ships peanuts; given the same as an edition programme, cycle 3 ships chocolate.
 **Covers:** PAR-OFF-064; C25 (renaming), D8, D9, D15.
 
 ## Not in this document
