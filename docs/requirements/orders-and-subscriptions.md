@@ -45,10 +45,11 @@ Held (JB, 2026-12-05): none is answered until the whole review is done.
 
 ### FR-ORD-003 A repeated checkout is the same order
 **Business need:** a customer who retries after a decline must not create duplicate orders, and attempts must be counted on one order.
-**The system must:** treat a checkout with the same caller key as another attempt on the same order (O1); without a key, match the same customer, channel, cart and lines within 12 hours.
-**Today:** the 12-hour match only.
+**The system must:** treat a checkout with the same caller key as another attempt on the same order (O1); without a key, match the same customer, channel, cart and lines within 12 hours. A retry by the customer, by staff taking a payment, or by a partner is such an attempt, with the same or a new payment method: it passes the retry policy's counter and network limits (FR-PAY-009 item 5), is checked again by ScriptGate, and is refused beyond the merchant's cap per order and per card within a window (card testing); the caller gets a reason it can show the customer.
+**Today:** the 12-hour match only. "Max attempts per order" caps attempts on an order's first charge, and "reattempt restrictions" cover manual reattempts over the API, but both sit on the route and apply only to routed orders (`Routing.php` 276, 334, 1324 to 1339).
 **Acceptance:**
 - Given a declined checkout with key K, when it is resubmitted with K and a new card, then the same order gets a second attempt.
+- Given a cap of 3 attempts per order, when a fourth is submitted, then it is refused with the reason and nothing is sent to the provider.
 **Covers:** PAR-ORD-003.
 
 ### FR-ORD-004 Credits, gift cards, codes and supplied tax at checkout
@@ -181,10 +182,11 @@ Held (JB, 2026-12-05): none is answered until the whole review is done.
 
 ### FR-ORD-018 Bulk actions
 **Business need:** staff act on many orders, subscriptions or customers at once without new risks.
-**The system must:** run a bulk action as the same API action per item, with the same checks, permissions and events, recording each item's result; offer no bulk hard delete (orders and customers are closed or erased, FR-CUS-005); move an order to another customer by copying its address and payment method reference, never reassigning a record other orders use.
+**The system must:** run a bulk action as the same API action per item, with the same checks, permissions and events, recording each item's result; offer no bulk hard delete (orders and customers are closed or erased, FR-CUS-005); offer, for boxes (FR-OFF-063): send held boxes anyway with the last or the default selection, skip held boxes or move them to the next period, swap one item for another in the chosen subscriptions' upcoming and standing selections with notice to customers, and include signups made after the signup cutoff in the current period (FR-OFF-015); where a swap would break a box's rules, refuse it for that subscription with the reason and leave its selection unchanged; move an order to another customer by copying its address and payment method reference, never reassigning a record other orders use.
 **Today:** bulk delete removes order rows (DEF-071) and customers (DEF-069) with no checks; bulk reactivate calls the function directly (to confirm); moving an order reassigns shared address and card records.
 **Acceptance:**
 - Given 50 subscriptions selected for bulk cancel, 3 of which cannot be cancelled, when it runs, then 47 are cancelled, 3 are refused with the single-action reason, and each has an event.
+- Given a bulk swap of item X for item Y on a box allowing one of each, when a subscriber already has Y, then that subscriber's swap is refused with the reason, their selection is unchanged and the box is not held.
 **Covers:** PAR-ORD-058; DEF-069, 071.
 
 ## 5. Migration

@@ -49,7 +49,7 @@ Held (JB, 2026-12-05).
 **The system must:**
 1. Let each item name its stock source: an rETL adapter (Shopify, WooCommerce, a warehouse or 3PL, an ERP), a stock API the merchant calls, Billing's basic counter, or "not tracked".
 2. Read from the source the facts only: available quantity and whether the item may be back-ordered. The source never decides a charge.
-3. Before any payment on a renewal, apply the merchant's out-of-stock policy, set once per tenant with an override per item, as merchant choices: process anyway; ship what is in stock and charge for that; charge now and ship when back (back-order, new: the old system has no back-order state); or hold and retry daily until back, then skip or cancel after a stated number of days, with notices; or substitute (new, doc 18 §3.7): ship a backup product the merchant names for the item, or one from a recommendation function the merchant connects (with a stated timeout; on timeout or no in-stock answer, the named backup, otherwise the policy's next choice), at a price the merchant states (the original item's or the substitute's), with the customer's consent where the plan requires it (without it, the policy's next choice), recording on the cycle the original item, the substitute, where it came from and the consent. Default: hold, retry daily, skip after 30 days, tell the customer.
+3. Before any payment on a renewal, apply the merchant's out-of-stock policy, set once per tenant with an override per item, as merchant choices: process anyway; ship what is in stock and charge for that; charge now and ship when back (back-order, new: the old system has no back-order state); or hold and retry daily until back, then skip or cancel after a stated number of days, with notices; or substitute (new, doc 18 §3.7): ship a backup product the merchant names for the item, or one from a recommendation function the merchant connects (with a stated timeout; on timeout or no in-stock answer, the named backup, otherwise the policy's next choice), charged at no more than the original item's price unless the customer agreed to the higher price, with the customer's consent where the plan requires it (without it, the policy's next choice), recording on the cycle the original item, the substitute, where it came from and the consent. Default: hold, retry daily, skip after 30 days, tell the customer.
 4. Run the policy on the building blocks: a condition on the renewal automation, with the retry and the deadline as the automation's own; no separate mechanism.
 5. Keep inventory out of Payments: Payments receives an amount to collect, never stock facts.
 6. Publish upcoming renewal demand by item and date, as events and a report, so the merchant's inventory system can plan.
@@ -61,7 +61,22 @@ Held (JB, 2026-12-05).
 - Given the same item set to "charge now and ship when back", when its renewal comes due, then the charge is made and the shipment waits in a back-ordered state until stock is reported.
 - Given the item set to "substitute" with a named backup in stock, no consent required and the original item's price, when its renewal comes due, then the backup ships at the original price and the cycle records the original item, the backup and "named backup".
 - Given a recommendation function that times out, when a substitute is needed, then the named backup is used and the timeout is recorded.
+- Given a substitute priced above the original item and no consent to the higher price, when it ships, then its line is charged at the original item's price.
 **Covers:** PAR-CAT-002; PAR-FUL-016; doc 18 §3.7 (new).
+
+### FR-CAT-016 Box definitions
+**Business need:** merchants sell boxes their customers fill (build-a-box), in the shapes the market offers, without the money losing track of what was paid for each item (doc 19).
+**The system must:**
+1. Hold a versioned box definition sold through an offer phase like any product, with: its shape (preset; choose a number of items at a fixed price; priced by its contents; sectioned); its pool of items and variations, or catalogue categories read when a selection is made, one pool per section for sectioned boxes; minimum and maximum item counts per box and per section, a maximum per item, and a minimum value for boxes priced by their contents; sizes, each with its count and its price per currency; pricing (fixed per size, or the sum of the chosen items' prices less a discount tier by count or by amount, under the fixed order of money); an optional surcharge per item per currency in fixed-price and sectioned boxes; an optional default selection; the missed cut-off policy, the cut-off rule and the held-box deadline (FR-OFF-063).
+2. Make every change a new version; subscribers stay on theirs unless the merchant moves them, with notice (FR-OFF-054). Removing or archiving an item, directly or through its category, lists the subscriptions whose next or standing selection holds it.
+3. Refuse to save a version whose limits cannot be met from its pool; whose sizes lack a price in a currency the offer sells in; whose default selection breaks its rules; whose policy is "send the default selection" without a valid default; or that is priced by its contents and sold on a prepaid plan of more than one shipment. Refuse to archive or retire an item in a box's default selection until the default is changed.
+**Today:** fixed bundles only (FR-CAT-001); no build-a-box (doc 18 §3.6).
+**Acceptance:**
+- Given a box needing 6 items from a pool of 4, when it is saved, then it is refused with the reason.
+- Given a box with policy "send the default selection" and no default, when it is saved, then it is refused.
+- Given a box priced by its contents, when an offer sells it on a 3-shipment prepaid plan, then the offer version is refused.
+- Given a product added to a category that supplies a box's pool, when a customer next selects, then it can be chosen and the box's version is unchanged.
+**Covers:** doc 18 §3.6 (new); doc 19 §4.
 
 ## 2. Discounts
 

@@ -133,31 +133,48 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 
 ## 2. After a decline
 
-### FR-PAY-009 Checkout cascade
-**Business need:** a declined checkout can still be approved on another merchant account while the customer waits.
+### FR-PAY-009 One retry policy; at checkout, only the steps that run while the customer waits
+**Business need:** a declined charge is recovered the same way wherever it happens, with the merchant's own rules, and never retried where the card networks forbid it.
 **The system must:**
-1. Retry on the next candidate (or one named fallback) up to the route's maximum, in the same request, skipping a fallback that cannot take the charge.
-2. Stop on approval, a hard decline, or no candidate left.
-3. Record each attempt and why its merchant account was chosen.
-**Today:** as stated, only for route-chosen merchant accounts.
+1. Hold one retry policy per offer or sales channel (P4), used for every declined charge: an ordered list of steps, each stating when (now, in the same request; or after a delay and hour), where (the next routing candidate, a named merchant account, the same account, or the customer's next saved method, FR-PAY-035), how much (an optional discount), and when to stop (a hard decline, the policy's stop codes, a maximum number of attempts); or an outside service that answers the next attempt (FR-PAY-011 item 3).
+2. Run it however the first merchant account was chosen: by a route, the channel's fixed account, or a name the caller or staff gave.
+3. At checkout (the customer is present and started the payment): run only the "now" steps, in the same request, skipping a candidate that cannot take the charge; stop on approval, a hard decline, a stop code, or no candidate left; then FR-PAY-010 decides what follows.
+4. On renewals: every step type (FR-PAY-011).
+5. Keep one attempt counter per charge across automatic, customer, staff and partner attempts, bulk ones included; refuse any attempt after a decline in a category the network forbids retrying (Visa Category 1), and any attempt beyond the network's limit per card in its window, from the decline categories owned by the Vrio Payments team (run sheet 3.4).
+6. Record each attempt with the step that ran it and why its merchant account was chosen.
+**Today:** four mechanisms in four places, added over four years: the offer's dunning profile (2018-08-08), an outside dunning service on the merchant account (2019-01-25), the child merchant retry on a route pair (2019-07-29) and the checkout reattempt on the route (2022-03-29, `72807d48e`). The checkout reattempt runs only when a route chose the merchant account (`Sublyticsbilling.php` 1153) and stops only on a hard decline; the child merchant skips stop codes and hard declines (DEF-050); staff bulk "retry declined sales" checks no decline code (`sale_can_reprocess`, `MY_Form_validation` 5326 to 5375), so Category 1 declines can be retried. No code comment gives a reason for the separation (read 2026-12-08, `docs/decisions.md`).
 **Acceptance:**
-- Given a route with two retries and three candidates, when the first declines soft and the second approves, then two attempts are recorded and the order is approved.
+- Given a policy with two "now" steps and three candidates, when the first declines soft and the second approves, then two attempts are recorded, each with its step and reason, and the order is approved.
 - Given a hard decline on the first, then no retry is made.
+- Given a channel with a fixed merchant account and a "now" step on a named fallback account, when a checkout declines soft, then the fallback is tried (today: no reattempt).
+- Given a Category 1 decline, when any retry is requested (automatic, by the customer, by staff, or in bulk), then it is refused with the reason and nothing is sent to the provider.
+- Given a card that has reached the network's attempt limit in its window, when another attempt is requested, then it is refused with the reason.
 **Covers:** PAR-PAY-005.
 
-### FR-PAY-010 A declined checkout has no deferred retry
-**Business need:** a customer who is declined at checkout is told so and may try again; nothing is charged later without them.
-**The system must:** end a declined first charge (after any cascade) with no scheduled retry.
-**Today:** as stated.
+### FR-PAY-010 A declined checkout ends, or waits for the bank's approval where the channel allows it
+**Business need:** a customer who is declined at checkout is told so and may try again, and nothing is charged later without them; but many declines are the bank asking the cardholder to approve by text or in their banking app, and the next attempt then succeeds.
+**The system must:**
+1. Where the decline asks for authentication, or the issuer offers decoupled authentication within the time the merchant allows, step up with 3-D Secure in the session first (FR-PAY-016).
+2. Otherwise, after the policy's "now" steps (FR-PAY-009), end the declined first charge with no deferred retry, unless the sales channel has **pending approval** on and the decline is in a category that may be retried.
+3. Under pending approval, put the order in "payment pending": neither approved nor declined; nothing ships, no subscription or trial starts, no approval notice is sent. Return a named result so the page can say the payment is being confirmed and an email will follow.
+4. Retry on a schedule (merchant setting; default 15 minutes, 1 hour and 4 hours, ending at 24 hours: estimates) and at once when the customer uses the signed link in the "confirming your payment" email ("I've approved it with my bank", FR-NOT-003).
+5. Make each retry an attempt on the same order (FR-ORD-003), on the same counter and under the same network limits (FR-PAY-009 item 5), checked again by ScriptGate. How such a retry is flagged to the network, and whether the token from checkout may be kept for it, are fixed in the payment provider interface (run sheet 3.10) before the option can be switched on.
+6. End every pending order: approved, then the normal confirmation, with the subscription starting from the approval; declined at the deadline or by a decline that may not be retried, then the order is declined and the customer is emailed a link to pay another way.
+7. Report approvals recovered this way by decline code, issuer and merchant account.
+**Today:** a declined signup never enters dunning (`_process_transaction_new` 3619; `_process_result` 5189 to 5201). Merchants re-run declined first charges with the bulk "retry declined sales", which checks no decline code (`sale_can_reprocess`, `MY_Form_validation` 5326 to 5375); any "being reviewed" message is the merchant's own storefront (not found in the billing code read).
+**Built as (FR-FND-003):** pending approval is an automation on the order: triggers: each scheduled time, or the customer's link; condition: the order is still pending and the attempt limits allow it; deadline: the end of the window, whose missed-deadline action declines the order and sends the notice; action: charge through the payment rules.
 **Acceptance:**
-- Given a declined checkout, when the day passes, then no attempt is made on that order.
+- Given a declined checkout on a channel without pending approval, when the day passes, then no attempt is made on that order.
+- Given pending approval on and a "do not honor" decline, when the customer approves at their bank and uses the link 10 minutes later, then one attempt runs at once on the same order; on approval the order is approved and the subscription starts that day.
+- Given pending approval on and a Category 1 decline, then the order is declined at once with no pending state.
+- Given a pending order still declined when the window ends, then it is declined, the customer is emailed, and nothing ships.
 **Covers:** PAR-PAY-006.
 
-### FR-PAY-011 Collection policy for renewals
+### FR-PAY-011 The retry policy on renewals
 **Business need:** merchants recover declined renewals by a schedule or an outside service, and need to know why a subscription ended.
 **The system must:**
-1. Attach a collection policy to the offer or channel (P4): either a schedule of retry steps or an outside service.
-2. For a schedule: each step's delay (days or a date rule), hour (order hour, last successful charge hour, 1 to 5 hours after the decline, a fixed hour, midnight), optional merchant account, sticky flag, discount and notice.
+1. Apply the retry policy of the offer or channel (FR-PAY-009; P4) to every declined renewal; every step type is allowed, and it may be a schedule of steps or an outside service.
+2. For a delayed step: its delay (days or a date rule), hour (order hour, last successful charge hour, 1 to 5 hours after the decline, a fixed hour, midnight), optional merchant account, sticky flag, discount and notice.
 3. For an outside service (a partner, FlexPay today, or a later in-house model): ask it for the next attempt, with Billing's recovery data for the charge available to it (decline code and category, issuer, attempt history, the hours and days of earlier attempts); its answer is a retry time or the end. No native model is promised (doc 18 §3.5).
 4. End the default method's retries when: no policy; no step left; a stop code of the policy; a hard decline of the provider (whether a service may override this is a setting). Then fall back to other methods where the plan has fallback on (FR-PAY-035); otherwise cancel. Record the real reason.
 5. Refuse to switch off a policy used by a live offer; changing it makes a new version.
@@ -230,10 +247,11 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 
 ### FR-PAY-016 One 3DS policy
 **Business need:** merchants decide when to authenticate, which exemptions to request and whether to proceed without 3DS.
-**The system must:** hold a 3DS policy per sales channel with a merchant default (P7): attempt (always, by region, never), exemptions, and fallback without 3DS; pass it with each attempt; route by the 3DS result (FR-PAY-001); record what the provider could not honour.
+**The system must:** hold a 3DS policy per sales channel with a merchant default (P7): attempt (always, by region, never), exemptions, and fallback without 3DS; pass it with each attempt; route by the 3DS result (FR-PAY-001); record what the provider could not honour. On a checkout decline that asks for authentication (Visa 1A, for example), or where the issuer offers decoupled authentication (the cardholder approves in their banking app) within the wait the merchant allows, step up in the session and retry once (FR-PAY-010).
 **Today:** five per-gateway settings; routing reads the gateway's 3DS flag.
 **Acceptance:**
 - Given "attempt for EEA cards", when an EEA card checks out, then 3DS is requested; for a US card it is not.
+- Given a checkout declined with "additional authentication required", when the policy allows step-up, then 3DS runs in the session and one retry follows on success.
 **Covers:** PAR-PAY-020, 026.
 
 ### FR-PAY-017 Renewals are merchant-initiated

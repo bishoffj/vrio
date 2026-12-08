@@ -110,12 +110,14 @@ As FR-ORD for placing orders and the balance and gift card ledger.
 2. Hold a self-service policy per plan, versioned, stating which actions customers may take and their limits (for example skips in a row, the offers a swap may go to, the discounts a save may grant); refuse an action the policy does not allow, with the reason. No policy can remove cancel (FR-OFF-037).
 3. Hold no page or flow: Webdra's portal and its cancel-flow funnels (downsell pages as nodes) call these actions like any other client.
 4. Record on every action who took it (customer, staff, link), the client it came from, and the flow and step when the client sends them.
+5. For boxes (FR-OFF-063): return the box rules of the subscription's version with each pool item's price, surcharge and availability; check a selection and quote it; save it for the next shipment or as a standing selection for every future shipment; let the payer forward a signed link (FR-NOT-003) that allows only the selection action, so a gift recipient chooses without an account.
 **Today:** the old system has a customer API (doc 18 §1: partly offered); the rebuild design named no portal owner and no cancel flows (doc 18 §3.1, §3.2).
 **Acceptance:**
 - Given a plan whose policy allows two skips in a row, when a customer asks for a third, then it is refused with the reason and nothing changes.
 - Given an expired one-click link, when it is used, then nothing changes and the customer is told the link has expired.
 - Given an action taken from a Webdra cancel-flow step, when it is recorded, then the record names the client, the flow and the step.
-**Covers:** doc 18 §3.1, §3.2 (new).
+- Given a forwarded gift selection link, when the recipient uses it to change payment details, then it is refused; when they save a valid selection, it is saved.
+**Covers:** doc 18 §3.1, §3.2 (new); doc 19 §10.
 
 ## FR-CUS-011 Migration
 As FR-OFF-059 for these scenarios; customers carried per tenant with their source IDs; consent carried as one historical event dated at migration with its source marked "legacy flag"; addresses carried as first versions; payment methods carried as Vault references; local password hashes not carried.

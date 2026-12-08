@@ -108,6 +108,14 @@
 - Given a January and a February cohort, when compared over their first 3 cycles, then each shows billed cycles per customer out of eligible cycles, with skips counted as eligible and not billed.
 **Covers:** PAR-REP-001; D15.
 
+## FR-REP-013 Box measures
+**Business need:** merchants selling build-a-box see what customers choose and how the box performs (doc 19 §12).
+**The system must:** report selections per item and shipment (upcoming demand); swaps in and out per item; the share of customers who chose, kept a standing selection, repeated or were held; held boxes and how they ended; average box value by size and tier; surcharge revenue; substitution rate; returns per item; all from values stamped on each event (FR-REP-012).
+**Today:** no build-a-box.
+**Acceptance:**
+- Given 100 boxes locked in a period, 60 chosen, 30 repeated and 10 held, when the period's box report runs, then it shows 60%, 30% and 10%.
+**Covers:** doc 19 §12 (new).
+
 ## FR-REP-010 Migration
 As FR-OFF-059 for these scenarios; stock reports carried as shipped metric sets (R1); tenant views, segments, alerts, dashboards, cohorts and categories carried per tenant, with any SQL in them rewritten as metrics or dropped with a note to the tenant; export files not carried.
 **Covers:** all rows of the reporting matrix.

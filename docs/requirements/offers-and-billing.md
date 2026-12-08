@@ -224,10 +224,13 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 ### FR-OFF-015 Signup cutoff for a box
 **Business need:** monthly boxes ship on a fixed day; signups after the cutoff start next period.
 **The system must:**
-1. Let a schedule have a cutoff rule; a signup on or after the cutoff starts the next period, for both the first charge and the first shipment.
+1. Let a schedule have a cutoff rule, stated as the last day signups are accepted for this period, inclusive, in the merchant's time zone; a signup after it starts the next period, for both the first charge and the first shipment.
+2. At migration, move each stored cutoff back one day, so every merchant's outcomes stay the same (today the cutoff day itself counts as passed, PAR-OFF-028).
+3. Let staff with the permission include signups made after the cutoff in the current period, singly or in bulk (FR-ORD-018): charged now, shipped with this period, recorded.
 **Today:** the next date moves one period when the count date is on or after the cutoff (`set_timeframe` 5776 to 5781); the first shipment moves too (`schedule` 8094 to 8105); to confirm end to end.
 **Acceptance:**
-- Given a cutoff on the 20th of a monthly box, when a customer signs up on the 19th, then this period's box ships; on the 21st, then next period's.
+- Given a cutoff on the 20th of a monthly box, when a customer signs up on the 20th, then this period's box ships; on the 21st, then next period's.
+- Given a stored cutoff of the 21st at migration, when it is carried, then it reads the 20th and a signup on the 20th still gets this period's box.
 **Covers:** C15; PAR-OFF-028, 062.
 
 ### FR-OFF-016 A next date is never in the past
@@ -796,10 +799,34 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 - Given a sequence programme (phase 1 almonds, phase 2 peanuts, phase 3 chocolate), when a customer is charged in cycle 1, skips cycle 2 and is charged in cycle 3, then cycle 3 ships peanuts; given the same as an edition programme, cycle 3 ships chocolate.
 **Covers:** PAR-OFF-064; C25 (renaming), D8, D9, D15.
 
+### FR-OFF-063 Box selection per shipment
+**Business need:** customers choose what goes in each box before it ships, merchants decide what happens when they do not, and every chosen item is charged, shipped, taxed and refunded as itself (doc 19).
+**The system must:**
+1. Hold one selection per box per shipment (several per cycle on prepaid plans), checked against the box rules of the subscription's version (FR-CAT-016) and priced with a quote; refuse an invalid selection with the reason.
+2. Open the next selection when the previous one locks, pre-filled with the customer's standing selection if they saved one, otherwise by the box's policy; take the selection made at checkout as the first shipment's, never replaced by a policy.
+3. Lock at the selection cut-off, a date rule from the shared engine (FR-OFF-011): a fixed day in the period, inclusive, in the merchant's time zone; or a set time before each subscriber's charge (default 48 hours, an estimate). A change after the lock applies to the next shipment, and the customer is told so.
+4. At the lock, use in order: this shipment's own selection, the standing selection, then the merchant's policy: repeat the last selection (default), send the default selection, or hold for staff. A held box charges nothing and has a deadline (default 48 hours after the lock), whose missed-deadline action sends the default selection or skips the shipment with a notice. Never charge an empty box.
+5. At the lock, run each chosen item's out-of-stock policy (FR-CAT-015), then check the box against its rules again; a box that no longer meets them is held. Before the lock, tell the customer an item ran out only inside the selection window (from the reminder to the cut-off).
+6. Charge a box priced by its contents after the lock. Write one invoice line per chosen item, linked to its shipment line (FR-FND-005): a fixed price split across the items in proportion to their own prices by largest remainder (equally when every item is priced 0), surcharges added to their item's line; a box priced by its contents at each item's price less the tier discount.
+7. On prepaid plans, write one invoice line per shipment at the charge (the price split across shipments by largest remainder) and split each into item lines that add up to it at that shipment's lock, moving no money.
+8. Keep the locked selection tied to its invoice while the retry policy runs; a retry never rebuilds it. Reserve stock only where Billing's basic counter is the item's stock source (K1), and release it when the invoice closes unpaid.
+9. Send notices as automations on the shipment: selection reminder (opens the selection window), box confirmed at the lock, choose again, held, substituted (with the price charged), item changed by the merchant.
+**Today:** no build-a-box (doc 18 §3.6); fixed-day boxes use the signup cutoff (FR-OFF-015) and the fulfilment delay rule (FR-OFF-041).
+**Built as (FR-FND-003):** the lock is an automation on the shipment: trigger: the cut-off; action: lock and price. A held box is an automation with a deadline whose missed-deadline action is the box's fallback.
+**Acceptance:**
+- Given a 6000 box with chosen items priced 2500, 2000 and 2000, when it is invoiced, then the lines are 2308, 1846 and 1846, and returning the second refunds 1846.
+- Given policy "repeat the last selection" and a customer who did nothing, when the cut-off passes, then the previous selection is re-checked and used.
+- Given policy "hold for staff" and no selection, when the cut-off passes, then nothing is charged, and 48 hours later the fallback runs if staff did nothing.
+- Given a customer who checked out on the 19th with a selection, when the box locks on the 20th, then their checkout selection is used.
+- Given a box charge declined after the lock, when the retry policy retries it, then the same selection and invoice lines are charged.
+- Given a stock dip on day 2 of a 30-day cycle that has recovered by the reminder, then no "choose again" notice is sent.
+- Given a 3-shipment prepaid fixed-price box of 9000, when charged, then three lines of 3000 are written, and each is split into item lines summing to 3000 at its own lock.
+**Covers:** doc 18 §3.6 (new); doc 19 §5 to §8, §11, §13.
+
 ## Not in this document
 
 - **Mapping to outside billing platforms** (C39, PAR-OFF-087): integrations domain (doc 08).
 - **Routing at checkout, on renewals and per offer** (doc 14 §2.6; DEF-009, corrected 2026-12-05: the offer's route choice is dead but its hidden route still drives a child merchant retry): `docs/requirements/payments-and-routing.md`.
 - **Dunning profile design** (beyond the links in FR-OFF-017 and FR-OFF-027): payments and routing domain.
 - **Exports and screens** (DEF-012 admin-only columns in exports; DEF-013 screens failing on load): permissions and Workspace screens, not this domain.
-- **Competitor additions** (proration, usage and tiered prices, build-a-box, test clocks, end-of-period cancel): listed separately after this domain is agreed.
+- **Competitor additions** (proration, usage and tiered prices, test clocks, end-of-period cancel): listed separately after this domain is agreed. Build-a-box is FR-OFF-063 and FR-CAT-016 (doc 19).
