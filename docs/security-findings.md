@@ -193,7 +193,7 @@ For contrast, `Bulk_update::doReprocess` and `doChangeMerchant` do call `permiss
 
 ## 12. Charge-response permission check runs on four hosts only (found 2026-12-07; provisional, to confirm)
 
-**Status (2026-12-07):** message given to JB for relay the same evening (rollout intent, restricted API users in production, what `post_data` can hold).
+**Status (2026-12-07):** message given to JB for relay the same evening (rollout intent, restricted API users in production, what `post_data` can hold). Relayed by JB 2026-12-07. JB: the goal was to notify Vrio; no answer is awaited. Notified; remains provisional on our side (not run against production).
 
 **Code:** `controllers/Order.php` `redact_charge_response` (744 onward, added in a5d8406d2 on 2026-06-09, "check permissions on with remove objects from orders response") removes gateway and money fields from API charge responses for API users whose merchant or transaction permission level is below 2: `gateway_request_text`, `gateway_response_text`, `gateway_auth_code`, `gateway_response_cvv`, `gateway_response_avs`, `processor_response_text`, `merchant_descriptor`, `merchant_id`, `post_data`, `reattempt_data` and the transaction amounts. It returns at once unless the host is `local`, `crm`, `lxcrm` or `srcrm` (747). On every other tenant a restricted API user receives those fields.
 

@@ -64,7 +64,7 @@ Relayed so far: DEF-001, DEF-004.
 - 9. Report index hints are written into SQL as posted (found 2026-12-05; provisional, to confirm): **held**
 - 10. Gateway request parameters written to the batch application log (found 2026-12-07; provisional, to confirm): **relayed**
 - 11. The internal request secret is held in a load balancer rule, readable with AWS read-only access (found 2026-12-07; provisional, values not compared): **relayed**
-- 12. Charge-response permission check runs on four hosts only (found 2026-12-07; provisional, to confirm): **status not stated**
+- 12. Charge-response permission check runs on four hosts only (found 2026-12-07; provisional, to confirm): **relayed**
 
 ## 4. To confirm with the Vrio team (Drew): 44 scenarios
 
