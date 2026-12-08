@@ -8,8 +8,8 @@
 
 | # | Question | Today | Proposed | What the choice changes | Entries |
 |---|---|---|---|---|---|
-| R1 | Which stock reports carry over | every stock report and stock dashboard carried by default | carry those used in the last 90 days (doc 06 open question 3, measured from request logs); the rest on request | migration effort and what merchants find on day one | FR-REP-001, 010 |
-| R2 | How long exports are kept | 30 days, fixed | a tenant setting, default 30 days | storage and what staff can re-download | FR-REP-005 |
+| R1 | Which stock reports carry over | every stock report and stock dashboard carried by default | **Decided 2026-12-07 (Claude, delegated by JB; principle 7):** carry those used in the last 90 days (doc 06 open question 3, measured from request logs); the rest on request; Waits for the request-log measurement | migration effort and what merchants find on day one | FR-REP-001, 010 |
+| R2 | How long exports are kept | 30 days, fixed | **Decided 2026-12-07 (Claude, delegated by JB; principle 2):** a tenant setting, default 30 days | storage and what staff can re-download | FR-REP-005 |
 
 ## FR-REP-001 Metrics and reports
 **Business need:** merchants see revenue, subscriptions, churn, declines, shipments and costs, grouped and filtered as they need, with numbers they can trust.
@@ -46,7 +46,7 @@
 
 ## FR-REP-005 Exports
 **Business need:** take data out for finance and other tools.
-**The system must:** export any view in the background with exactly the columns the user may see on screen; keep the file for the tenant's retention (proposed R2); record who exported what.
+**The system must:** export any view in the background with exactly the columns the user may see on screen; keep the file for the tenant's retention (R2); record who exported what.
 **Today:** background exports to S3 deleted after 30 days; administrator-only columns included for every user.
 **Acceptance:**
 - Given a user who cannot see an administrator-only column on screen, when they export the view, then the file does not contain it.
@@ -104,5 +104,5 @@
 **Covers:** PAR-REP-001; D15.
 
 ## FR-REP-010 Migration
-As FR-OFF-059 for these scenarios; stock reports carried as shipped metric sets (proposed R1); tenant views, segments, alerts, dashboards, cohorts and categories carried per tenant, with any SQL in them rewritten as metrics or dropped with a note to the tenant; export files not carried.
+As FR-OFF-059 for these scenarios; stock reports carried as shipped metric sets (R1); tenant views, segments, alerts, dashboards, cohorts and categories carried per tenant, with any SQL in them rewritten as metrics or dropped with a note to the tenant; export files not carried.
 **Covers:** all rows of the reporting matrix.

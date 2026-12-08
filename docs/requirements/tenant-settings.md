@@ -8,8 +8,8 @@
 
 | # | Question | Today | Proposed | What the choice changes | Entries |
 |---|---|---|---|---|---|
-| T1 | Refunding a charge that already has a chargeback or alert | depends on a tenant switch: skipped silently with a note, or allowed | refused with the reason; a user with the refund-override permission can still refund, recorded | double losses on disputed charges, and staff knowing what happened | FR-TEN-003 |
-| T2 | Tenants with "Always Store Discount" on | codes work on any offer | at migration, list each such tenant's codes with the offers they were used on; the tenant confirms where each code is valid | revenue on those tenants after the move | FR-TEN-002, 007 |
+| T1 | Refunding a charge that already has a chargeback or alert | depends on a tenant switch: skipped silently with a note, or allowed | **Decided 2026-12-07 (Claude, delegated by JB; principle 3):** refused with the reason; a user with the refund-override permission can still refund, recorded | double losses on disputed charges, and staff knowing what happened | FR-TEN-003 |
+| T2 | Tenants with "Always Store Discount" on | codes work on any offer | **Decided 2026-12-07 (Claude, delegated by JB; principles 2 and 7):** at migration, list each such tenant's codes with the offers they were used on; the tenant confirms where each code is valid | revenue on those tenants after the move | FR-TEN-002, 007 |
 
 ## FR-TEN-001 Tenant keys
 **Business need:** every record belongs to exactly one merchant organisation.
@@ -29,7 +29,7 @@
 
 ## FR-TEN-003 Refunds and disputes
 **Business need:** merchants do not refund money a bank has already taken back, and staff see why.
-**The system must:** refuse a refund on a charge with an open chargeback or a processed alert, with the reason, unless overridden by permission (proposed T1); record one alert per provider case.
+**The system must:** refuse a refund on a charge with an open chargeback or a processed alert, with the reason, unless overridden by permission (T1); record one alert per provider case.
 **Today:** a tenant switch decides; when on, the refund is skipped with only a note.
 **Acceptance:**
 - Given a charge with a chargeback, when staff refund it without the override, then the refund is refused with "charge disputed".
@@ -56,5 +56,5 @@
 **Covers:** PAR-TEN-007; DEF-073.
 
 ## FR-TEN-007 Migration
-As FR-OFF-059 for these scenarios; each tenant's switches mapped to the discount, tax profile, metric and refund rules above, with the list for "Always Store Discount" (proposed T2).
+As FR-OFF-059 for these scenarios; each tenant's switches mapped to the discount, tax profile, metric and refund rules above, with the list for "Always Store Discount" (T2).
 **Covers:** all rows of the tenant settings matrix.

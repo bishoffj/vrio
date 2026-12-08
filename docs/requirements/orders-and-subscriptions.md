@@ -14,12 +14,12 @@ Held (JB, 2026-12-05): none is answered until the whole review is done.
 
 | # | Question | Today | Proposed | What the choice changes | Entries |
 |---|---|---|---|---|---|
-| O1 | How a repeated checkout is recognised | same customer, campaign, cart token and offers within 12 hours reuses the unpaid order | the caller's cart or checkout key; the 12-hour match only as a fallback | attempt limits and conversion reports | FR-ORD-003 |
-| O2 | Who may supply the tax amount | any caller; it overrides every calculation | only keys with that permission; recorded with its source | storefronts that compute their own tax | FR-ORD-004 |
+| O1 | How a repeated checkout is recognised | same customer, campaign, cart token and offers within 12 hours reuses the unpaid order | **Decided 2026-12-07 (JB, principle 1 with principle 3, today is wrong):** the caller's cart or checkout key; the 12-hour match only as a fallback, and a reused order is reported to the caller, never silent | attempt limits and conversion reports | FR-ORD-003 |
+| O2 | Who may supply the tax amount | any caller; it overrides every calculation | **Decided 2026-12-07 (Claude, delegated by JB; principle 3):** only keys with that permission; recorded with its source | storefronts that compute their own tax | FR-ORD-004 |
 | O3 | Adding to an authorised order | hosted checkout authorises, takes upsells, captures on a date | **Decided 2026-12-07 (JB accepted Claude's recommendation):** the capture automation waits until a stated time so additions can join the order; one capture if the hold covers them, otherwise a new authorisation for the difference | post-purchase upsells | FR-ORD-005 |
-| O4 | Archiving a subscription | stops renewals; unarchive charges the missed one | archiving never changes billing; archived subscriptions with waiting charges listed at migration | what staff expect "archive" to do | FR-ORD-009 |
+| O4 | Archiving a subscription | stops renewals; unarchive charges the missed one | **Decided 2026-12-07 (Claude, delegated by JB; principle 4):** archiving never changes billing; archived subscriptions with waiting charges listed at migration | what staff expect "archive" to do | FR-ORD-009 |
 | O5 | Consent before a renewal | only Paysafe v2, Visa, first renewal | **Decided 2026-12-07 (JB accepted Claude's recommendation):** a consent step before the charge automation, required where the plan or the law needs it, with records kept | trials and regions that need consent | FR-ORD-013 |
-| O6 | Correcting gift cards and credit | totals editable and rows deletable after use | issued amounts fixed; corrections and write-offs as ledger entries; used cards closed, not deleted | balances and their history | FR-ORD-015, 016 |
+| O6 | Correcting gift cards and credit | totals editable and rows deletable after use | **Decided 2026-12-07 (Claude, delegated by JB; principle 4):** issued amounts fixed; corrections and write-offs as ledger entries; used cards closed, not deleted | balances and their history | FR-ORD-015, 016 |
 
 ## 1. Placing an order
 
@@ -44,7 +44,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done.
 
 ### FR-ORD-003 A repeated checkout is the same order
 **Business need:** a customer who retries after a decline must not create duplicate orders, and attempts must be counted on one order.
-**The system must:** treat a checkout with the same caller key as another attempt on the same order (proposed O1); without a key, match the same customer, channel, cart and lines within 12 hours.
+**The system must:** treat a checkout with the same caller key as another attempt on the same order (O1); without a key, match the same customer, channel, cart and lines within 12 hours.
 **Today:** the 12-hour match only.
 **Acceptance:**
 - Given a declined checkout with key K, when it is resubmitted with K and a new card, then the same order gets a second attempt.
@@ -55,7 +55,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done.
 **The system must:**
 1. Validate customer balance and each gift card before the order is created, refusing with the reason.
 2. Apply them, and discount codes, in the price calculation (FR-OFF-020, 023 to 025).
-3. Accept a supplied tax amount only from a key with that permission (proposed O2), record it as supplied and show it in the price steps.
+3. Accept a supplied tax amount only from a key with that permission (O2), record it as supplied and show it in the price steps.
 **Today:** balances and cards validated first; any caller may supply tax, which overrides every calculation.
 **Acceptance:**
 - Given a key without the permission, when it sends a tax amount, then the request is refused.
@@ -63,7 +63,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done.
 
 ### FR-ORD-005 Authorise, add, capture
 **Business need:** hosted checkouts take post-purchase upsells on the same payment.
-**The system must:** keep an authorised order open for additions until a stated time (proposed O3); price additions into the same order; capture once within the authorisation's validity, or take a new authorisation for the difference; follow the channel's capture policy (FR-PAY-027).
+**The system must:** keep an authorised order open for additions until a stated time (O3); price additions into the same order; capture once within the authorisation's validity, or take a new authorisation for the difference; follow the channel's capture policy (FR-PAY-027).
 **Today:** authorisation, capture date from the abandoned-order delay, capture job.
 **Acceptance:**
 - Given an authorised 30.00 order and an accepted 15.00 upsell, when the capture time comes, then 45.00 is captured, or 30.00 captured and 15.00 charged if the provider cannot capture more than authorised.
@@ -104,7 +104,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done.
 1. Keep the order's links, dates (created, authorised, ordered, capture due, captured), initial total and test flag; create the customer's portal login at the first approved charge.
 2. Let staff and callers change contact details, addresses, card, order discount, shipping profile and capture date, before and after the order is placed; a change that affects price reprices waiting charges by the same calculation, keeping their recovery discounts (DEF-026).
 3. Record marketing consent with source and time, changeable later.
-4. Archive and unarchive orders and subscriptions as a view state only; archiving never changes billing (proposed O4).
+4. Archive and unarchive orders and subscriptions as a view state only; archiving never changes billing (O4).
 5. Keep notes and a revision for every change.
 **Today:** as stated, except: repricing drops recovery discounts (DEF-026); archiving a subscription stops its renewals (DEF-062).
 **Acceptance:**
@@ -144,7 +144,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done.
 1. Split what is owed (invoice, with lines and price steps) from what was tried (attempts with the provider's answer).
 2. Hold amounts in integer minor units with currency; conversions in reporting with the rate.
 3. Join customer, card, shipment, dispute and outside platform details in reporting, not copy them onto charges; keep forecasts in reporting.
-4. Ask consent before a renewal where the plan's consent policy requires it (proposed O5), hold the renewal until given, and keep consent records.
+4. Ask consent before a renewal where the plan's consent policy requires it (O5), hold the renewal until given, and keep consent records.
 **Today:** one transaction row holds both, with decimal amounts, US-dollar copies, copied columns and forecast odds; consent only for Paysafe v2.
 **Acceptance:**
 - Given a renewal needing consent, when consent is not given within the stated time, then the plan's rule applies (cancel or skip) and the record shows why.
@@ -163,7 +163,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done.
 
 ### FR-ORD-015 Gift cards
 **Business need:** customers buy and spend stored value.
-**The system must:** issue a card with a fixed amount, expiry and active flag; compute its balance from ledger entries (uses, returns, corrections); refuse use when inactive, expired or short; let staff close a card or add a correcting entry with a reason, never change its issued amount or delete it once used (proposed O6); support claim for gift subscriptions.
+**The system must:** issue a card with a fixed amount, expiry and active flag; compute its balance from ledger entries (uses, returns, corrections); refuse use when inactive, expired or short; let staff close a card or add a correcting entry with a reason, never change its issued amount or delete it once used (O6); support claim for gift subscriptions.
 **Today:** total editable and card deletable after use (DEF-063).
 **Acceptance:**
 - Given a used 50.00 card with 20.00 left, when staff correct it, then a correcting entry is added and the history shows both.

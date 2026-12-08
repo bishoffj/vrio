@@ -15,10 +15,10 @@ Held (JB, 2026-12-05).
 | # | Question | Today | Proposed | What the choice changes | Entries |
 |---|---|---|---|---|---|
 | K1 | Stock on renewals, and reservation | checked at new orders only, not reserved; renewals ignore stock and ship anyway (no back-order state); a basic stock counter with no link to Shopify, Woo, a warehouse or an ERP | **Decided 2026-12-07 (JB):** Billing is not an inventory system: stock facts (available, back-orderable) come from the merchant's source of record through rETL, with a basic counter as the fallback; the renewal applies the merchant's out-of-stock policy before any payment; Payments never reads inventory; default policy: hold and retry daily until back, then skip after 30 days with a notice | oversells and renewals of out-of-stock boxes | FR-CAT-002, 015 |
-| K2 | How "one per customer" on a discount code recognises a customer | by customer record | by a stated key: record, email, or card fingerprint (as D12 for offers) | whether codes can be reused under a new record | FR-CAT-004 |
-| K3 | Where referral programmes live | in the old CRM: links, referred discount, tiers, claims | a choice between Vrio Billing (rewards as ledger entries), Webdra or rETL | ownership of a growth feature | FR-CAT-008 |
-| K4 | An order outside every shipping tier | ships free | refused with the reason, or a stated fallback rate per profile | shipping revenue on large or heavy orders | FR-CAT-010 |
-| K5 | Monthly linked items | stored, read by nothing in billing, shown on five hosts | carried as a fulfilment rule only for merchants who confirm they use it | "item of the month" boxes | FR-CAT-001 |
+| K2 | How "one per customer" on a discount code recognises a customer | by customer record | **Decided 2026-12-07 (Claude, delegated by JB; principle 6):** by a stated key: record, email, or card fingerprint (as D12 for offers); Until Vrio Vault supplies fingerprints, the customer record is the key (today) | whether codes can be reused under a new record | FR-CAT-004 |
+| K3 | Where referral programmes live | in the old CRM: links, referred discount, tiers, claims | **Decided 2026-12-07 (Claude, delegated by JB; principle 5):** the programme (links, tracking, tiers, claims) lives outside Billing, in the merchant's referral app or Webdra through rETL; Billing supplies the money parts: discount codes, credit as ledger entries and free-item orders by API with a reason and referral reference, and events carrying that reference for first approved orders, refunds and chargebacks so rewards can be earned and reversed | ownership of a growth feature | FR-CAT-008 |
+| K4 | An order outside every shipping tier | ships free | **Decided 2026-12-07 (Claude, delegated by JB; principles 2 and 3):** refused with the reason, or a stated fallback rate per profile; Default with no fallback: refused. Before a tenant migrates, each profile with gaps gets a fallback rate the merchant confirms | shipping revenue on large or heavy orders | FR-CAT-010 |
+| K5 | Monthly linked items | stored, read by nothing in billing, shown on five hosts | **Decided 2026-12-07 (Claude, delegated by JB; principle 7):** carried as a fulfilment rule only for merchants who confirm they use it; Waits for the production read and merchant confirmation | "item of the month" boxes | FR-CAT-001 |
 
 ## 1. Items and products
 
@@ -29,7 +29,7 @@ Held (JB, 2026-12-05).
 2. Hold options, values and variations, each variation with its own SKU, UPC, price, list price, cost, weight, stock and image.
 3. Hold products as bundles of items with quantities, a tax code and an active flag; a bundle's stock and cost come from its items.
 4. Hold swap choices per item, and cost history with effective dates for reports.
-5. Keep store content (descriptions, media, categories, tags, slugs) for Webdra; keep perishable and turnaround time as fulfilment attributes; carry monthly linked items only as a fulfilment rule where confirmed (proposed K5).
+5. Keep store content (descriptions, media, categories, tags, slugs) for Webdra; keep perishable and turnaround time as fulfilment attributes; carry monthly linked items only as a fulfilment rule where confirmed (K5).
 **Today:** as stated; monthly links are read by nothing in billing.
 **Acceptance:**
 - Given a variation with its own price on an offer, when it is chosen, then that price applies.
@@ -70,7 +70,7 @@ Held (JB, 2026-12-05).
 
 ### FR-CAT-004 When a code is valid
 **Business need:** limits on a code must hold.
-**The system must:** refuse a code, with a reason code, when the offer excludes discounts, the code is inactive, expired, not valid for the offer or item, at its usage limit, or already used by this customer (recognised as stated, proposed K2); count uses with a reservation at confirmation.
+**The system must:** refuse a code, with a reason code, when the offer excludes discounts, the code is inactive, expired, not valid for the offer or item, at its usage limit, or already used by this customer (recognised as stated, K2); count uses with a reservation at confirmation.
 **Today:** usage counted without reservation; "one per customer" by customer record only.
 **Acceptance:**
 - Given a code with one use left and two checkouts at the same moment, when both confirm, then one gets the discount.
@@ -104,10 +104,11 @@ Held (JB, 2026-12-05).
 
 ### FR-CAT-008 Referral programmes
 **Business need:** merchants grow by rewarding customers who refer others.
-**The system must:** wherever it lives (proposed K3): give the referred customer the programme's discount; earn the referrer one action per referred customer's first approved order, never their own; reverse it on refund or chargeback within a stated window; reward tiers (free order, item, discount code, free shipment) by threshold, with claims and notices; restart after the last tier unless "one per customer"; record every reward as a ledger entry or order with a reason.
+**The system must (K3):** leave the programme (links, tracking, tiers, claims) to the merchant's referral app or Webdra through rETL; issue its rewards through Billing's own parts: discount codes, credit as ledger entries and free-item orders, by API with a reason and the referral reference; publish first approved orders, refunds and chargebacks with that reference so rewards can be earned and reversed. The programme must still: give the referred customer the programme's discount; earn the referrer one action per referred customer's first approved order, never their own; reverse it on refund or chargeback within a stated window; reward tiers (free order, item, discount code, free shipment) by threshold, with claims and notices; restart after the last tier unless "one per customer"; record every reward as a ledger entry or order with a reason.
 **Today:** as stated, except reversal on refund (to confirm) and whether renewals add actions (to confirm).
 **Acceptance:**
-- Given a referrer at 2 of 3 and a referred order refunded within the window, when the refund completes, then the count returns to 2.
+- Given a referred customer's first approved order, when it is approved, then an event carrying the referral reference is published.
+- Given a referral credit issued by API and the referred order refunded within the window, when the programme reverses it, then a reversing ledger entry with the reason is recorded.
 **Covers:** PAR-CAT-020, 021.
 
 ### FR-CAT-009 Tax rates
@@ -120,7 +121,7 @@ Held (JB, 2026-12-05).
 
 ### FR-CAT-010 Shipping rates
 **Business need:** shipping must be charged for every order the merchant ships.
-**The system must:** hold shipping rate tables by order total or weight (minimum, range, price), countries, carrier and code, or an outside rating service; refuse, or use the profile's stated fallback, when no tier matches (proposed K4); accept a caller-supplied shipping price only with permission; no tenant-specific pricing code.
+**The system must:** hold shipping rate tables by order total or weight (minimum, range, price), countries, carrier and code, or an outside rating service; refuse, or use the profile's stated fallback, when no tier matches (K4); accept a caller-supplied shipping price only with permission; no tenant-specific pricing code.
 **Today:** no tier means free shipping (DEF-065); any caller can post a shipping price; one tenant has its own branch (DEF-058).
 **Acceptance:**
 - Given tiers up to 100.00 and a 150.00 order with no fallback, when priced, then it is refused naming the shipping profile.

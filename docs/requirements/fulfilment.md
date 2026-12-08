@@ -8,14 +8,14 @@
 
 | # | Question | Today | Proposed | What the choice changes | Entries |
 |---|---|---|---|---|---|
-| F1 | Grouping shipments to one address | shipments due up to 6 hours later are posted with the first, so some go out early; one tenant has its own rule | group only shipments already due when posting; the window is a tenant setting | whether goods can leave before their date | FR-FUL-003 |
-| F2 | Staff setting a status, tracking or date directly | allowed, with no event or notice | removed; staff use the actions, plus a "correct shipment" action with a reason that raises an event | whether downstream systems and customers hear of every change | FR-FUL-001 |
-| F3 | Which pool sends fulfilment and shipped notices | the marketing pool | transactional | whether customers who left marketing still get shipping updates | FR-FUL-004 |
-| F4 | Staff skip ignoring the step's "skippable" setting | allowed | allowed as a recorded override | whether staff can skip what customers cannot | FR-FUL-005 |
+| F1 | Grouping shipments to one address | shipments due up to 6 hours later are posted with the first, so some go out early; one tenant has its own rule | **Decided 2026-12-07 (Claude, delegated by JB; principles 1 and 2):** a released shipment waits up to the tenant's window (default 6 hours, today's reach) for other paid shipments to the same customer and address, then all post as one; a later shipment joins early only if its payment is secured; identical orders are not merged but shown to staff; different warehouses or out-of-stock items are not merged; off when the merchant's fulfilment platform consolidates | whether goods can leave before their date | FR-FUL-003 |
+| F2 | Staff setting a status, tracking or date directly | allowed, with no event or notice | **Decided 2026-12-07 (Claude, delegated by JB; principles 3 and 4):** removed; staff use the actions, plus a "correct shipment" action with a reason that raises an event | whether downstream systems and customers hear of every change | FR-FUL-001 |
+| F3 | Which pool sends fulfilment and shipped notices | the marketing pool | **Decided 2026-12-07 (Claude, delegated by JB; principle 5, compliance):** transactional | whether customers who left marketing still get shipping updates | FR-FUL-004 |
+| F4 | Staff skip ignoring the step's "skippable" setting | allowed | **Decided 2026-12-07 (Claude, delegated by JB; principle 3):** allowed as a recorded override | whether staff can skip what customers cannot | FR-FUL-005 |
 
 ## FR-FUL-001 One shipment state machine with its history
 **Business need:** merchants, support and other systems must know where every shipment is, and every change must be told once.
-**The system must:** hold each shipment's state (pending release, released, shipped, delivered, cancelled, skipped, error, held for address, returned) and change it only through the actions in this document, each recording who, when and why and raising one event; keep the dates of each transition as history; correct a shipment only through a "correct shipment" action with a reason (proposed F2).
+**The system must:** hold each shipment's state (pending release, released, shipped, delivered, cancelled, skipped, error, held for address, returned) and change it only through the actions in this document, each recording who, when and why and raising one event; keep the dates of each transition as history; correct a shipment only through a "correct shipment" action with a reason (F2).
 **Today:** ten statuses, jobs select by dates; "Bad Address" is never set; staff can set status, tracking and dates with no event or notice (PAR-FUL-015).
 **Acceptance:**
 - Given a shipment marked shipped by staff, when it is saved, then a shipped event is raised and the shipped notice rule runs.
@@ -30,16 +30,18 @@
 **Covers:** PAR-FUL-002, 003.
 
 ## FR-FUL-003 Posting through rETL
-**Business need:** released shipments reach the warehouse once, combined where it saves cost, never early.
-**The system must:** post a shipment only when it is due and its charge is complete, not declined and not skipped; group shipments to the same address only within the tenant's window and only when already due (proposed F1); send the corrected address when one exists; record the fulfilment id or the failure reason from rETL; let staff mark an error and repost; keep request and response logs in rETL with retention, not on the shipment.
+**Business need:** released shipments reach the warehouse once, combined where it saves cost, never ahead of the payment they depend on.
+**The system must:** post a shipment only when it is due and its charge is complete, not declined and not skipped; group shipments to the same customer and address (F1): a released shipment waits up to the tenant's window (default 6 hours, today's reach) for other paid shipments there, then all post as one; a later shipment joins early only if the payment it depends on is secured; identical orders are not merged but shown to staff; items from different warehouses or out of stock are not merged; grouping is off when the merchant's fulfilment platform consolidates; send the corrected address when one exists; record the fulfilment id or the failure reason from rETL; let staff mark an error and repost; keep request and response logs in rETL with retention, not on the shipment.
 **Today:** grouping reaches 6 hours ahead; one tenant has its own grouping rule (DEF-058); full request and response texts stored on the shipment.
 **Acceptance:**
-- Given two shipments to one address due at 09:00 and 13:00, when posting runs at 09:05, then only the 09:00 shipment is posted.
+- Given a paid order released at 09:00 and a second paid order to the same address at 11:00, with a 6-hour window, when the window closes at 15:00, then both post as one shipment.
+- Given a shipment to the same address whose payment is not yet secured, when the group posts, then that shipment is not in it.
+- Given two orders with the same items and total to one address inside the window, when the group posts, then they are not merged and staff are shown both.
 **Covers:** PAR-FUL-004, 011; DEF-058.
 
 ## FR-FUL-004 Tracking, shipped and delivered
 **Business need:** customers and merchants know when goods ship and arrive.
-**The system must:** accept tracking and delivery from rETL or staff; validate the tracking number; apply it to grouped shipments unless staff choose otherwise; raise shipped and delivered events; send the shipped notice by the most specific rule through the transactional pool (proposed F3); record scan and delivery dates and the 3PL's backorder, allocation and cutoff detail as events; compute transit days in reporting with a tenant calendar.
+**The system must:** accept tracking and delivery from rETL or staff; validate the tracking number; apply it to grouped shipments unless staff choose otherwise; raise shipped and delivered events; send the shipped notice by the most specific rule through the transactional pool (F3); record scan and delivery dates and the 3PL's backorder, allocation and cutoff detail as events; compute transit days in reporting with a tenant calendar.
 **Today:** as stated, except notices go through the marketing pool; business transit days are wrong (DEF-068); backorder, allocation and cutoff dates are written by something outside the repository (PAR-FUL-016, to confirm); capture on shipment on 4 hosts (DEF-058).
 **Acceptance:**
 - Given a customer who unsubscribed from marketing, when their order ships, then they get the shipped notice.
@@ -47,7 +49,7 @@
 
 ## FR-FUL-005 Changes before release
 **Business need:** staff and customers can fix or adjust a shipment until it leaves.
-**The system must:** while a shipment is not released, allow: changing the address (and after release, a request to the 3PL through rETL with its answer recorded); moving the date, posting now, or charging now and posting; skip and unskip (skipping the charge when it has not happened, moving later prepaid shipments; staff override of the step's skippable setting recorded, proposed F4); adding, changing, removing or swapping items from the step's allowed list. A refund for a removed item is that item's share through the refund rules, and the change and the refund succeed or fail together.
+**The system must:** while a shipment is not released, allow: changing the address (and after release, a request to the 3PL through rETL with its answer recorded); moving the date, posting now, or charging now and posting; skip and unskip (skipping the charge when it has not happened, moving later prepaid shipments; staff override of the step's skippable setting recorded, F4); adding, changing, removing or swapping items from the step's allowed list. A refund for a removed item is that item's share through the refund rules, and the change and the refund succeed or fail together.
 **Today:** after release only an event is raised for an address change (PAR-FUL-007, to confirm); swaps take any item at no price change; removing an item with refund refunds the whole charge, and deletes the item even if the refund fails (DEF-067).
 **Acceptance:**
 - Given a charge of 60.00 for three items, when staff remove one item worth 20.00 with refund, then 20.00 is refunded and the item is removed only if the refund succeeds.

@@ -8,13 +8,13 @@
 
 | # | Question | Today | Proposed | What the choice changes | Entries |
 |---|---|---|---|---|---|
-| H1 | What blocking a customer does to their existing subscriptions | depends on the path: the edit checkbox cancels nothing; a chargeback cancels the disputed subscription only (measured 2026-12-07) | **decided 2026-12-07 (option 2):** blocking stops new orders and staff choose which subscriptions stop (all or selected); a chargeback stops the disputed subscription and prompts staff to decide on blocking; default selection open | whether a blocked customer keeps being charged | FR-CUS-003 |
-| H2 | Whether checkout may change an existing customer's profile | yes, with no sign-in | only when signed in or verified; otherwise the order keeps what was posted and the profile is unchanged | who can change a customer's details | FR-CUS-001 |
-| H3 | Privacy erasure | none; staff can only hard-delete | a recorded erasure that anonymises personal data and keeps the financial records the law requires, refused while anything is active | privacy compliance and record keeping | FR-CUS-005 |
+| H1 | What blocking a customer does to their existing subscriptions | depends on the path: the edit checkbox cancels nothing; a chargeback cancels the disputed subscription only (measured 2026-12-07) | **decided 2026-12-07 (option 2):** blocking stops new orders and staff choose which subscriptions stop (all or selected); a chargeback stops the disputed subscription and prompts staff to decide on blocking; default selection: all subscriptions selected, staff deselect to keep (Claude, delegated by JB, 2026-12-07) | whether a blocked customer keeps being charged | FR-CUS-003 |
+| H2 | Whether checkout may change an existing customer's profile | yes, with no sign-in | **Decided 2026-12-07 (Claude, delegated by JB; principle 6):** only when signed in or verified; otherwise the order keeps what was posted and the profile is unchanged | who can change a customer's details | FR-CUS-001 |
+| H3 | Privacy erasure | none; staff can only hard-delete | **Decided 2026-12-07 (Claude, delegated by JB; principle 4):** a recorded erasure that anonymises personal data and keeps the financial records the law requires, refused while anything is active | privacy compliance and record keeping | FR-CUS-005 |
 
 ## FR-CUS-001 The customer record
 **Business need:** one trusted record per customer that staff, notices and reports rely on.
-**The system must:** hold a customer per tenant identified by email (verified), with name, phone, birthday, gender, pronoun and the source platform's ID when imported; refuse a second customer with the same email; attach checkout orders to the existing customer, changing profile fields only when signed in or verified (proposed H2); keep the campaign, offer and tracking values per order; change the sign-in email and the customer email together or not at all.
+**The system must:** hold a customer per tenant identified by email (verified), with name, phone, birthday, gender, pronoun and the source platform's ID when imported; refuse a second customer with the same email; attach checkout orders to the existing customer, changing profile fields only when signed in or verified (H2); keep the campaign, offer and tracking values per order; change the sign-in email and the customer email together or not at all.
 **Today:** profile, opt-in and attribution overwritten by any checkout with the email (DEF-070); customer saved even if the sign-in change fails.
 **Acceptance:**
 - Given customer jane@example.com named "Jane Doe", when an order is placed with that email and the name "J. Smith" without signing in, then the customer is still "Jane Doe" and the order records the posted name.
@@ -48,7 +48,7 @@
 
 ## FR-CUS-005 Deletion and erasure
 **Business need:** customers can ask to be forgotten; no one is charged after they are removed.
-**The system must:** refuse deleting a customer with an active, paused or pending subscription or an open balance; provide erasure (proposed H3) that anonymises personal data and keeps the financial records the law requires, recorded with who asked and when.
+**The system must:** refuse deleting a customer with an active, paused or pending subscription or an open balance; provide erasure (H3) that anonymises personal data and keeps the financial records the law requires, recorded with who asked and when.
 **Today:** hard delete with no check; renewals continue (DEF-069).
 **Acceptance:**
 - Given a customer with an active subscription, when staff delete them, then the request is refused with the reason.

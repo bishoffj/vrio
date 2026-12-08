@@ -25,13 +25,13 @@ Principle 9 was decided 2026-12-07 (`docs/decisions.md`): work follows change; e
 
 | # | Principle | Recommendation | Settles |
 |---|---|---|---|
-| 1 | Defaults copy today; change only where today is wrong (wrong money, billing stops or continues by accident, legal or compliance risk, or behaviour contradicting its own label) | yes | D8, D9, D13, D16, D17, P2, P12, O1, R1 |
-| 2 | Merchants configure business choices, never correctness | yes | D1, D3, D4, D5, D7, F1, H1, K4, P3, P7, R2; P8, T2 |
-| 3 | Nothing silent: hold or refuse with a reason; bypassing a check is a recorded permission | yes | P1, P3, P10, O2, T1, H1, D3, N2, K4, F2, F4 |
-| 4 | The past is fixed; changes apply forward | yes | O4, O6, D13, D14, F2, H3, C1, O5, D6, D7 |
-| 5 | Billing owns money and obligations; channels belong to Webdra and rETL | yes | K3, N1, I1, I2, I3, D18, P4, F3 |
-| 6 | "Same customer" or "same card" means a verified key | yes | D12, K2, O1, H2 |
-| 7 | Carry only what is in use (measured, or confirmed by the merchant) | yes | P5, P9, K5, R1, T2, I2 |
+| 1 | Defaults copy today; change only where today is wrong (wrong money, billing stops or continues by accident, legal or compliance risk, or behaviour contradicting its own label) | yes | **decided 2026-12-07** (`docs/decisions.md`): D9, D16, D17, P2, P12 keep today's default; D13 and O1 change it because today is wrong; D8 already settled by D15; R1 moved to principle 7 |
+| 2 | Merchants configure business choices, never correctness | yes | **decided 2026-12-07** (Claude, delegated by JB; `docs/decisions.md`): D1, D3, D4, D5, D7, F1, H1, K4, P3, P7, R2; P8, T2 |
+| 3 | Nothing silent: hold or refuse with a reason; bypassing a check is a recorded permission | yes | **decided 2026-12-07** (Claude, delegated by JB; `docs/decisions.md`): P1, P3, P10, O2, T1, H1, D3, N2, K4, F2, F4 |
+| 4 | The past is fixed; changes apply forward | yes | **decided 2026-12-07** (Claude, delegated by JB; `docs/decisions.md`): O4, O6, D13, D14, F2, H3, C1, O5, D6, D7 |
+| 5 | Billing owns money and obligations; channels belong to Webdra and rETL | yes | **decided 2026-12-07** (Claude, delegated by JB; `docs/decisions.md`): K3, N1, I1, I2, I3, D18, P4, F3 |
+| 6 | "Same customer" or "same card" means a verified key | yes | **decided 2026-12-07** (Claude, delegated by JB; `docs/decisions.md`): D12, K2, O1, H2 |
+| 7 | Carry only what is in use (measured, or confirmed by the merchant) | yes | **decided 2026-12-07** (Claude, delegated by JB; `docs/decisions.md`): P5, P9, K5, R1, T2, I2 |
 
 **Where strict principles change earlier proposals:** H1 (hold renewals of a blocked customer: kept as a deliberate exception to principle 1, compliance); F1 (keep today's 6-hour grouping window as the default, merchants may narrow it); F3 (shipping notices transactional: compliance); D17 already consistent.
 

@@ -8,9 +8,9 @@
 
 | # | Question | Today | Proposed | What the choice changes | Entries |
 |---|---|---|---|---|---|
-| I1 | Outside billing platforms (24 connections) | live sync and imports per platform | one import contract in Vrio Billing for subscriptions, customers and orders; live sync only through rETL adapters for platforms merchants still run; the rest used once, for migration | which platforms stay connected after migration | FR-INT-002 |
-| I2 | Partner enrolment (memberships, benefits, apps; 9 connections) | enrolled on purchase from push events | carried as rETL adapters from order events, only for partners merchants confirm | which partners stay supported | FR-INT-007 |
-| I3 | Postback URLs on offers and orders | called on charge, cancel, reactivate | turned into webhook subscriptions at migration, with a notice period before old-style calls stop | partners that read postbacks | FR-INT-008 |
+| I1 | Outside billing platforms (24 connections) | live sync and imports per platform | **Decided 2026-12-07 (Claude, delegated by JB; principle 5):** one import contract in Vrio Billing for subscriptions, customers and orders; live sync only through rETL adapters for platforms merchants still run; the rest used once, for migration | which platforms stay connected after migration | FR-INT-002 |
+| I2 | Partner enrolment (memberships, benefits, apps; 9 connections) | enrolled on purchase from push events | **Decided 2026-12-07 (Claude, delegated by JB; principles 5 and 7):** carried as rETL adapters from order events, only for partners merchants confirm; Which partners: waits for merchant confirmation | which partners stay supported | FR-INT-007 |
+| I3 | Postback URLs on offers and orders | called on charge, cancel, reactivate | **Decided 2026-12-07 (Claude, delegated by JB; principle 5):** turned into webhook subscriptions at migration, with a notice period before old-style calls stop | partners that read postbacks | FR-INT-008 |
 
 ## FR-INT-001 One contract in, events out, adapters outside
 **Business need:** merchants keep the outcomes their integrations give them, without vendor-specific code inside billing.
@@ -22,7 +22,7 @@
 
 ## FR-INT-002 Outside billing platforms and imports
 **Business need:** merchants bring subscriptions from other platforms, and some keep running both for a while.
-**The system must:** offer one import contract (customers, payment method references, subscriptions with their phase and next date, orders, history) with a quiet mode (no charges, notices or webhooks) and a dry run; map outside products to offers per channel (PAR-OFF-087); keep the outside platform's status beside the local one while synced (proposed I1).
+**The system must:** offer one import contract (customers, payment method references, subscriptions with their phase and next date, orders, history) with a quiet mode (no charges, notices or webhooks) and a dry run; map outside products to offers per channel (PAR-OFF-087); keep the outside platform's status beside the local one while synced (I1).
 **Today:** 24 platform connections, backfills by date range, offer maps per campaign.
 **Acceptance:**
 - Given an import of 1,000 subscriptions in quiet mode, when it completes, then no charge, notice or webhook was sent, and each subscription's next date matches the source.
@@ -50,11 +50,11 @@ As decided 2026-12-03: one disputes contract; one dispute record per transaction
 
 ## FR-INT-007 Partner enrolment on purchase
 **Business need:** some merchants enrol buyers in partner programmes.
-**The system must:** publish the order events those enrolments need; adapters in rETL only for partners merchants confirm (proposed I2).
+**The system must:** publish the order events those enrolments need; adapters in rETL only for partners merchants confirm (I2).
 **Covers:** PAR-INT-012.
 
 ## FR-INT-008 Postbacks become webhooks
-**The system must:** replace per-offer and per-order postback URLs with webhook subscriptions to the same events; log every call (proposed I3).
+**The system must:** replace per-offer and per-order postback URLs with webhook subscriptions to the same events; log every call (I3).
 **Covers:** PAR-INT-018.
 
 ## FR-INT-009 The old core connection and exports

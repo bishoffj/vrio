@@ -8,7 +8,7 @@
 
 | # | Question | Today | Proposed | What the choice changes | Entries |
 |---|---|---|---|---|---|
-| C1 | Recording accepted terms | the hosted checkout requires terms; nothing records which version was accepted | Billing records terms version and time per order and agreement; orders on channels that require terms are refused without it | dispute evidence and consent records | FR-CMP-004 |
+| C1 | Recording accepted terms | the hosted checkout requires terms; nothing records which version was accepted | **Decided 2026-12-07 (Claude, delegated by JB; principle 4):** Billing records terms version and time per order and agreement; orders on channels that require terms are refused without it | dispute evidence and consent records | FR-CMP-004 |
 
 ## FR-CMP-001 A sales channel holds the billing settings of its orders
 **Business need:** merchants sell through several storefronts and partners, each with its own payment, shipping and service setup.
@@ -37,7 +37,7 @@
 
 ## FR-CMP-004 Accepted terms are recorded
 **Business need:** merchants must show what a customer agreed to, especially for renewals.
-**The system must:** record which terms (and version) a customer accepted, for which offers, and when; refuse an order on a channel that requires terms without that record (proposed C1).
+**The system must:** record which terms (and version) a customer accepted, for which offers, and when; refuse an order on a channel that requires terms without that record (C1).
 **Today:** enforced only by the hosted checkout; nothing recorded.
 **Acceptance:**
 - Given a channel requiring terms for recurring offers, when an API order for a recurring offer arrives without accepted terms, then it is refused.

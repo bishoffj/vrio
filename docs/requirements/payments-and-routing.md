@@ -14,18 +14,18 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 
 | # | Question | Today | Proposed | What the choice changes | Entries |
 |---|---|---|---|---|---|
-| P1 | May an API caller name the merchant account or route for a checkout | any caller may post `merchant_id` or `route_id`; a named merchant skips the active check | only keys with that permission; a named merchant passes every check; migrated keys that use it keep it | partners and storefronts that pin a merchant account | FR-PAY-002 |
-| P2 | Which merchant account a renewal goes to | the previous charge's, fixed when the renewal is created; routing never re-runs | keep the last merchant account as the default rule; re-run routing only when it cannot take the charge | whether renewals spread across merchant accounts | FR-PAY-005 |
-| P3 | A due renewal no merchant account can take | held silently, retried each run, never moved | held with a reason, shown and alerted; the policy may name a fallback; default hold | revenue and visibility when a merchant account is switched off or full | FR-PAY-006 |
-| P4 | Who chooses an outside retry service (FlexPay, FlexFactor) | the merchant account it is attached to; replaces the offer's dunning | the collection policy of the offer or channel; migration attaches it to the offers billed on that merchant account | whether moving a renewal changes its retry policy | FR-PAY-011 |
-| P5 | The hidden "child merchant" retry | live where old data has it; no screen | dropped unless the production read shows use, then a stated retry step | a hidden retry merchants may rely on | FR-PAY-012 |
+| P1 | May an API caller name the merchant account or route for a checkout | any caller may post `merchant_id` or `route_id`; a named merchant skips the active check | **Decided 2026-12-07 (Claude, delegated by JB; principle 3):** only keys with that permission; a named merchant passes every check; migrated keys that use it keep it | partners and storefronts that pin a merchant account | FR-PAY-002 |
+| P2 | Which merchant account a renewal goes to | the previous charge's, fixed when the renewal is created; routing never re-runs | **Decided 2026-12-07 (JB, principle 1):** the last merchant account is the default rule; routing re-runs only when it cannot take the charge | whether renewals spread across merchant accounts | FR-PAY-005 |
+| P3 | A due renewal no merchant account can take | held silently, retried each run, never moved | **Decided 2026-12-07 (Claude, delegated by JB; principles 2 and 3):** held with a reason, shown and alerted; the policy may name a fallback; default hold | revenue and visibility when a merchant account is switched off or full | FR-PAY-006 |
+| P4 | Who chooses an outside retry service (FlexPay, FlexFactor) | the merchant account it is attached to; replaces the offer's dunning | **Decided 2026-12-07 (Claude, delegated by JB; principle 5):** the collection policy of the offer or channel; migration attaches it to the offers billed on that merchant account | whether moving a renewal changes its retry policy | FR-PAY-011 |
+| P5 | The hidden "child merchant" retry | live where old data has it; no screen | **Decided 2026-12-07 (Claude, delegated by JB; principle 7):** dropped unless the production read shows use, then a stated retry step; Waits for the production read | a hidden retry merchants may rely on | FR-PAY-012 |
 | P6 | Merchant-initiated flags on renewals | sent only on 5 gateways when a box is ticked | **Decided 2026-12-07 (JB accepted Claude's recommendation):** every renewal and retry is sent as merchant-initiated with the original network reference (needs Vault to carry it) | approval rates and network compliance at migration | FR-PAY-017 |
-| P7 | Where the 3DS policy is set | per gateway setting, five different settings | per sales channel, with a merchant default | how merchants control authentication | FR-PAY-016 |
-| P8 | Tax from a merchant account's rate | the routed merchant account's rate wins in its own state | removed; tax never depends on the merchant account; a rate is migrated only if the merchant confirms a registration | tax on existing orders after migration | FR-PAY-024 |
-| P9 | Rules hard-coded for named tenants | state-by-item sales limits (`hemper`), renewal not before last shipment (`shakerspoon`), capture on shipment (5 hosts) | item sales regions and capture policies for every tenant; the renewal-timing rule kept only if its tenant confirms it | what those tenants keep and others gain | FR-PAY-020, 027 |
-| P10 | Staff overriding a pre-charge check | staff retry skips every check silently | the same checks always run; overriding one is a separate permission, recorded | what support staff can force through | FR-PAY-028 |
+| P7 | Where the 3DS policy is set | per gateway setting, five different settings | **Decided 2026-12-07 (Claude, delegated by JB; principle 2):** per sales channel, with a merchant default | how merchants control authentication | FR-PAY-016 |
+| P8 | Tax from a merchant account's rate | the routed merchant account's rate wins in its own state | **Decided 2026-12-07 (Claude, delegated by JB; principle 2):** removed; tax never depends on the merchant account; a rate is migrated only if the merchant confirms a registration | tax on existing orders after migration | FR-PAY-024 |
+| P9 | Rules hard-coded for named tenants | state-by-item sales limits (`hemper`), renewal not before last shipment (`shakerspoon`), capture on shipment (5 hosts) | **Decided 2026-12-07 (Claude, delegated by JB; principles 2 and 8):** item sales regions and capture policies for every tenant; "renew only after the previous shipment has shipped" offered to every tenant as an automation condition, off by default, switched on at migration for the tenant that has it today | what those tenants keep and others gain | FR-PAY-020, 027 |
+| P10 | Staff overriding a pre-charge check | staff retry skips every check silently | **Decided 2026-12-07 (Claude, delegated by JB; principle 3):** the same checks always run; overriding one is a separate permission, recorded | what support staff can force through | FR-PAY-028 |
 | P11 | Routing by the customer's merchant history | merchant groups ("pairing") and the reattempt restriction | **Decided 2026-12-07 (JB):** routing conditions may read the merchant accounts' attributes (company or group, processor, acquirer, bank) and the customer's history (accounts charged or declined on), e.g. "same company, different acquirer"; an outside routing service (Card Insight, LTVx) is asked with a timeout, falling back to the configured route; pairing groups and the reattempt restriction become such conditions, not separate mechanisms | whether those strategies carry over | FR-PAY-003 |
-| P12 | What a cap counts | approved first charges only, per merchant account, all routes or one | the same by default; each cap states what it counts | whether renewals can fill a cap | FR-PAY-004 |
+| P12 | What a cap counts | approved first charges only, per merchant account, all routes or one | **Decided 2026-12-07 (JB, principle 1):** by default a cap counts approved first charges (today); each cap states what it counts | whether renewals can fill a cap | FR-PAY-004 |
 | P13 | Buy now, pay later on renewing plans | refused for hard-coded methods when a step is not final | **Decided 2026-12-07 (JB accepted Claude's recommendation):** each payment method states whether it can be used for plans that renew; routing respects it | which plans can be sold with Afterpay, Klarna, Sezzle | FR-PAY-019 |
 
 ## 1. Choosing the merchant account
@@ -49,7 +49,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 **The system must:**
 1. Choose by the sales channel's setting: a route, or one fixed merchant account.
 2. Send a capture to the merchant account of its authorisation, in its currency.
-3. Let an API caller name a merchant account or route only with that permission on its key (proposed P1); a named merchant account passes every eligibility check, the active check included.
+3. Let an API caller name a merchant account or route only with that permission on its key (P1); a named merchant account passes every eligibility check, the active check included.
 4. Allow the checkout cascade (FR-PAY-009) whichever way the first merchant account was chosen, unless the channel turns it off.
 **Today:** five paths (prior authorisation, posted merchant, campaign fixed merchant, posted route, campaign route); posted and fixed merchants are not checked for active; only route decisions cascade or are logged.
 **Acceptance:**
@@ -72,7 +72,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 ### FR-PAY-004 Caps and priorities are counters that hold on every path
 **Business need:** a merchant account must not exceed what its acquirer allows.
 **The system must:**
-1. Count each cap and priority amount as stated on it (default: approved first charges in the timeframe, per merchant account, on all routes or one route; proposed P12).
+1. Count each cap and priority amount as stated on it (default: approved first charges in the timeframe, per merchant account, on all routes or one route; P12).
 2. Reserve the charge against the counter before the attempt and release it if the attempt does not happen.
 3. Apply caps and processing limits on every routing path, every host, including group fallbacks, with the charge's own amount counted.
 **Today:** COUNT queries per decision; limits checked without the charge's amount (DEF-049); caps not re-checked after group fallback on most hosts, and a stored count used on three (DEF-053).
@@ -84,7 +84,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 ### FR-PAY-005 Renewals keep their merchant account by stated rules
 **Business need:** renewals must stay where the customer's payment method and descriptor are, unless the merchant chooses otherwise.
 **The system must:**
-1. Default a renewal to the merchant account of the last approved charge (proposed P2).
+1. Default a renewal to the merchant account of the last approved charge (P2).
 2. Keep payment methods held at one merchant account or provider (non-card methods, gateway vaults, billing agreements) on it.
 3. Apply a dunning step's named merchant account, return to the cycle's first merchant account after a retry unless the step is "sticky", and keep FlexFactor's last-declined rule, each as stated policy rules.
 4. Re-run routing at charge time when the default cannot take the charge (with P3).
@@ -98,7 +98,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 **The system must:**
 1. Hold the charge with a reason (inactive, limit, rebill limit, BIN block, consent, account past due) shown on the subscription, and raise an event.
 2. Alert staff once per merchant account and reason, with the count of held charges.
-3. Apply the policy: hold (default, proposed P3), move by a named fallback rule, or re-route; state a hold limit and what follows it.
+3. Apply the policy: hold (default, P3), move by a named fallback rule, or re-route; state a hold limit and what follows it.
 4. Treat a merchant account switched off by a kill code the same way.
 **Today:** renewals on an inactive merchant account are never selected or counted (DEF-047); capped ones slip daily with only a batch count (DEF-048); a kill code switches the account off with no follow-up.
 **Acceptance:**
@@ -153,7 +153,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 ### FR-PAY-011 Collection policy for renewals
 **Business need:** merchants recover declined renewals by a schedule or an outside service, and need to know why a subscription ended.
 **The system must:**
-1. Attach a collection policy to the offer or channel (proposed P4): either a schedule of retry steps or an outside service.
+1. Attach a collection policy to the offer or channel (P4): either a schedule of retry steps or an outside service.
 2. For a schedule: each step's delay (days or a date rule), hour (order hour, last successful charge hour, 1 to 5 hours after the decline, a fixed hour, midnight), optional merchant account, sticky flag, discount and notice.
 3. For an outside service: ask it for the next attempt; its answer is a retry time or the end.
 4. End with cancellation when: no policy; no step left; a stop code of the policy; a hard decline of the provider (whether a service may override this is a setting). Record the real reason.
@@ -168,7 +168,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 **Business need:** every retry a customer receives must be one the merchant can see and change.
 **The system must:**
 1. Run only the retry steps of the collection policy.
-2. Migrate a "child merchant" pair only if it is in use, as a stated first step (proposed P5).
+2. Migrate a "child merchant" pair only if it is in use, as a stated first step (P5).
 **Today:** a hidden child merchant retry runs ahead of dunning, skips stop codes and hard declines, uses up step 1 and can loop hourly (DEF-050).
 **Acceptance:**
 - Given a migrated subscription whose old offer route had a child merchant in use, when its renewal declines, then the first retry shown in the policy is the child merchant step, under its stop rules.
@@ -206,7 +206,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 
 ### FR-PAY-016 One 3DS policy
 **Business need:** merchants decide when to authenticate, which exemptions to request and whether to proceed without 3DS.
-**The system must:** hold a 3DS policy per sales channel with a merchant default (proposed P7): attempt (always, by region, never), exemptions, and fallback without 3DS; pass it with each attempt; route by the 3DS result (FR-PAY-001); record what the provider could not honour.
+**The system must:** hold a 3DS policy per sales channel with a merchant default (P7): attempt (always, by region, never), exemptions, and fallback without 3DS; pass it with each attempt; route by the 3DS result (FR-PAY-001); record what the provider could not honour.
 **Today:** five per-gateway settings; routing reads the gateway's 3DS flag.
 **Acceptance:**
 - Given "attempt for EEA cards", when an EEA card checks out, then 3DS is requested; for a US card it is not.
@@ -214,7 +214,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 
 ### FR-PAY-017 Renewals are merchant-initiated
 **Business need:** card networks require renewals to be flagged as merchant-initiated and linked to the first charge.
-**The system must:** send every renewal and retry as merchant-initiated with the original network reference, labelled recurring or installment by the agreement (proposed P6), and carry network references at migration.
+**The system must:** send every renewal and retry as merchant-initiated with the original network reference, labelled recurring or installment by the agreement (P6), and carry network references at migration.
 **Today:** only 5 gateways send it, and only when ticked.
 **Acceptance:**
 - Given a renewal, when sent, then it carries the merchant-initiated indicator and the first charge's reference.
@@ -236,7 +236,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 
 ### FR-PAY-019 Checkout eligibility
 **Business need:** some orders must be refused before any attempt.
-**The system must:** refuse, with the reason recorded, before routing: prepaid cards where the channel refuses them; BINs on the channel's block list; no payment method unless the channel allows it, the total is 0 and nothing renews; a block from the risk verdict (ScriptGate); a payment method that cannot be used for renewing agreements on a plan that renews (proposed P13). State per rule whether it also applies to renewals.
+**The system must:** refuse, with the reason recorded, before routing: prepaid cards where the channel refuses them; BINs on the channel's block list; no payment method unless the channel allows it, the total is 0 and nothing renews; a block from the risk verdict (ScriptGate); a payment method that cannot be used for renewing agreements on a plan that renews (P13). State per rule whether it also applies to renewals.
 **Today:** the same checks; buy now pay later is refused by hard-coded IDs when a step is not final.
 **Acceptance:**
 - Given a channel refusing prepaid cards, when a prepaid card checks out, then it is refused with "prepaid card not allowed" and no attempt is made.
@@ -244,7 +244,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 
 ### FR-PAY-020 No rule depends on the host
 **Business need:** every tenant gets the same behaviour for the same settings.
-**The system must:** hold item sales regions as item data checked at checkout and renewal for every tenant; keep the renewal-timing rule relative to the last shipment only if its tenant confirms it, as a plan setting (proposed P9).
+**The system must:** hold item sales regions as item data checked at checkout and renewal for every tenant; offer "renew only after the previous shipment has shipped" to every tenant as an automation condition, off by default, switched on at migration for the tenant that has it today (P9).
 **Today:** state-by-item limits and the timing rule are code for named hosts (DEF-058).
 **Acceptance:**
 - Given an item not sold to Idaho, when any tenant's customer in Idaho checks out with it, then it is refused naming the item.
@@ -281,7 +281,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 
 ### FR-PAY-024 Tax never depends on the merchant account
 **Business need:** a customer's tax must not change because a different merchant account was chosen.
-**The system must:** work out tax from what is sold, to whom and where, and the seller's registrations, never from the merchant account (proposed P8).
+**The system must:** work out tax from what is sold, to whom and where, and the seller's registrations, never from the merchant account (P8).
 **Today:** the merchant account's own rate applies in its state (DEF-057).
 **Acceptance:**
 - Given an order taxed at 6% that cascades from merchant account A to B in another state, when approved on B, then the tax is still 6%.
@@ -322,7 +322,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 
 ### FR-PAY-028 Staff retry and staff moves pass the same checks
 **Business need:** support staff must not bypass the merchant's own rules by accident.
-**The system must:** run the same eligibility and routing checks for a staff retry or a staff move as for any attempt; a named merchant account is a preference that must pass them; overriding a check needs its own permission and is recorded (proposed P10); a successful retry of a cancelled subscription reactivates it.
+**The system must:** run the same eligibility and routing checks for a staff retry or a staff move as for any attempt; a named merchant account is a preference that must pass them; overriding a check needs its own permission and is recorded (P10); a successful retry of a cancelled subscription reactivates it.
 **Today:** a staff retry of a subscription charge skips every check and takes any merchant ID (DEF-059); bulk "Change merchant" moves waiting card charges to an active merchant account.
 **Acceptance:**
 - Given a merchant account switched off, when staff retry a charge naming it, then the retry is refused with the reason unless the staff user has the override permission and confirms.

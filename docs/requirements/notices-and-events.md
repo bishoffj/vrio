@@ -8,8 +8,8 @@
 
 | # | Question | Today | Proposed | What the choice changes | Entries |
 |---|---|---|---|---|---|
-| N1 | Who sends marketing messages (abandoned checkout) | Vrio sends them, without checking consent | Vrio publishes the event; the merchant's messaging tool sends, checking consent (rETL or the merchant's own) | consent risk and ownership | FR-NOT-004 |
-| N2 | Events that cannot be delivered | dropped after the third batch run | retried with backoff for a stated period, then held in a dead-letter list the merchant can replay | integrations that miss updates | FR-NOT-005 |
+| N1 | Who sends marketing messages (abandoned checkout) | Vrio sends them, without checking consent | **Decided 2026-12-07 (Claude, delegated by JB; principle 5):** Vrio publishes the event; the merchant's messaging tool sends, checking consent (rETL or the merchant's own) | consent risk and ownership | FR-NOT-004 |
+| N2 | Events that cannot be delivered | dropped after the third batch run | **Decided 2026-12-07 (Claude, delegated by JB; principle 3):** retried with exponential backoff for up to 3 days (Stripe's norm), then held in a dead-letter list the merchant can replay for 30 days | integrations that miss updates | FR-NOT-005 |
 
 ## FR-NOT-001 Notice templates and rules
 **Business need:** merchants tell customers about orders, charges, shipments and changes, in their own words.
@@ -37,7 +37,7 @@
 
 ## FR-NOT-004 Marketing messages respect consent
 **Business need:** merchants must not message people who have not agreed to it.
-**The system must:** publish an "abandoned checkout" event with the steps' timing; whoever sends marketing messages (proposed N1) checks recorded consent per channel (email, text) and records the check; texts never go without express consent.
+**The system must:** publish an "abandoned checkout" event with the steps' timing; whoever sends marketing messages (N1) checks recorded consent per channel (email, text) and records the check; texts never go without express consent.
 **Today:** sent to every unpaid order's customer (DEF-066).
 **Acceptance:**
 - Given a customer who did not opt in, when their checkout is abandoned, then no marketing email or text is sent and the log says why.
@@ -45,7 +45,7 @@
 
 ## FR-NOT-005 Outbound events and webhooks
 **Business need:** other systems must learn of every change once, reliably, and be able to trust the sender.
-**The system must:** publish one versioned event per change for every tenant and entry point (FR-OFF-046); sign every webhook; retry with backoff for a stated period, then keep undelivered events for replay (proposed N2); log each request and response; never drop an "updated" event without delivering the latest state.
+**The system must:** publish one versioned event per change for every tenant and entry point (FR-OFF-046); sign every webhook; retry with exponential backoff for up to 3 days, then keep undelivered events in a dead-letter list the merchant can replay for 30 days (N2); log each request and response; never drop an "updated" event without delivering the latest state.
 **Today:** 36 event types; three tries then dropped; updates within 60 seconds skipped; signing only on the v2 webhook connection; events differ by host (DEF-039).
 **Acceptance:**
 - Given a subscriber down for six hours, when it returns, then every event of those six hours is delivered in order or available to replay.

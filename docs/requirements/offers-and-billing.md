@@ -20,24 +20,24 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 
 | # | Question | Today | Proposed | What the choice changes | Entries |
 |---|---|---|---|---|---|
-| D1 | A $0 first charge on a new card | per gateway account setting "Bypass $0 transaction authorizations" (`merchant_bypass_zero_auth`, on 42 of 64 gateway libraries, default off): off, the gateway checks the card ($0 authorisation, or $1 authorisation voided at once, by gateway); on, success with no gateway call. No gateway assigned: the "Zero" gateway (corrected 2026-12-05) | $0 renewals never attempt a payment; a $0 first charge on a new payment method runs a card verification (merchant setting, default on) | whether free trials still validate the card | FR-OFF-006 |
+| D1 | A $0 first charge on a new card | per gateway account setting "Bypass $0 transaction authorizations" (`merchant_bypass_zero_auth`, on 42 of 64 gateway libraries, default off): off, the gateway checks the card ($0 authorisation, or $1 authorisation voided at once, by gateway); on, success with no gateway call. No gateway assigned: the "Zero" gateway (corrected 2026-12-05) | **Decided 2026-12-07 (Claude, delegated by JB; principle 2):** $0 renewals never attempt a payment; a $0 first charge on a new payment method runs a card verification (merchant setting, default on) | whether free trials still validate the card | FR-OFF-006 |
 | D2 | What "trial" means | a flag with no billing effect; changes return handling and unlocks "Auth First Renewal" on screen | **Decided 2026-12-07 (JB):** a setup preset creating an introductory phase labelled "trial" (notices, reporting); funds holds are a collection-policy option on any phase; returns refund what was paid for the returned items through the delivery-to-payment chain | whether "trial" is a phase type or a return rule | FR-OFF-008, 042, 061 |
-| D3 | A schedule waiting on an event that never comes | billing stops for good, no alert | timeout after a stated number of days, then charge from the expected date or alert staff (merchant setting, default alert) | whether lost parcels stop revenue silently | FR-OFF-013 |
-| D4 | A next date that is already past | charged at the next run; catch-up possible | never schedule in the past; missed periods: charge once and continue (default) or skip them | how late or changed subscriptions catch up | FR-OFF-016 |
-| D5 | How long a customer's frequency change lasts | for every later step, including steps with their own timing | until the end of the current phase unless the merchant sets "persist" | whether later phases keep their designed timing | FR-OFF-019 |
-| D6 | Scope of a customer-specific price | charge 1 only; switches off quantity and promotional discounts for good | caller states the scope (this charge, this phase, until changed); each discount rule states whether it applies under an override; migrated subscriptions: this charge only | whether special prices carry into renewals | FR-OFF-021 |
-| D7 | How long a recovery (dunning) discount lasts | "sticky" appears to carry on for every later charge (to confirm) | the dunning profile states 1, N or all later charges | revenue after a recovered decline | FR-OFF-027 |
-| D8 | Does a skipped charge use up a phase charge (doc 14 §6 Q6) | yes | merchant setting; default "uses one up" (today), not doc 14's "does not" | whether skips lengthen plans | FR-OFF-031 |
-| D9 | Swap to an offer without the same phase number (doc 14 §6 Q7) | refused | merchant setting: refuse (default, today), last phase, or first phase | whether customers can swap to shorter plans | FR-OFF-033 |
+| D3 | A schedule waiting on an event that never comes | billing stops for good, no alert | **Decided 2026-12-07 (Claude, delegated by JB; principles 2 and 3):** every event-started schedule times out (default 14 days after the expected event date, an estimate to check against delivery data); then staff are alerted (default) or the charge is scheduled from the expected date (merchant setting) | whether lost parcels stop revenue silently | FR-OFF-013 |
+| D4 | A next date that is already past | charged at the next run; catch-up possible | **Decided 2026-12-07 (Claude, delegated by JB; principle 2):** never schedule in the past; missed periods: charge once and continue (default) or skip them | how late or changed subscriptions catch up | FR-OFF-016 |
+| D5 | How long a customer's frequency change lasts | for every later step, including steps with their own timing | **Decided 2026-12-07 (Claude, delegated by JB; principles 2 and 8):** each phase states whether customers may change its frequency (default: the last phase only, as the help text says today); a change applies to the current phase and every later changeable phase; a phase with fixed timing keeps its own; no separate "persist" setting | whether later phases keep their designed timing | FR-OFF-019 |
+| D6 | Scope of a customer-specific price | charge 1 only; switches off quantity and promotional discounts for good | **Decided 2026-12-07 (Claude, delegated by JB; principle 4):** caller states the scope (this charge, this phase, until changed); each discount rule states whether it applies under an override; migrated subscriptions: this charge only | whether special prices carry into renewals | FR-OFF-021 |
+| D7 | How long a recovery (dunning) discount lasts | "sticky" appears to carry on for every later charge (to confirm) | **Decided 2026-12-07 (Claude, delegated by JB; principles 2 and 4):** the dunning profile states 1, N or all later charges; The duration is a required field; migration fills it from today's behaviour once the "sticky" run confirms it | revenue after a recovered decline | FR-OFF-027 |
+| D8 | Does a skipped charge use up a phase charge (doc 14 §6 Q6) | yes | **Decided 2026-12-07 (JB, with D15; principle 1):** each phase states whether its length counts cycles or paid cycles; default cycles, so a skip uses one up (today) | whether skips lengthen plans | FR-OFF-031 |
+| D9 | Swap to an offer without the same phase number (doc 14 §6 Q7) | refused | **Decided 2026-12-07 (JB, principle 1):** merchant setting: refuse (default, today), last phase, or first phase | whether customers can swap to shorter plans | FR-OFF-033 |
 | D10 | Cancel at the end of the paid period | not offered; cancel is immediate | **Decided 2026-12-07 (JB accepted Claude's recommendation):** end the plan now (optionally refunding unused time) or by an automation when the paid period runs out; both offered; the merchant chooses which customers get in self-service; staff can do either | customer self-service options | FR-OFF-037 |
 | D11 | A "days before charge" notice whose day was missed | never sent | **Decided 2026-12-07 (JB accepted Claude's recommendation):** a missed notice automation fires late, on the first chance after its time, until its charge runs | renewal-notice reliability | FR-OFF-044 |
-| D12 | One per card | compares vault tokens; wallets not checked | compare the payment provider's card fingerprint, wallets included (needs the Vrio Vault team) | whether the limit can be bypassed | FR-OFF-052 |
-| D13 | Grandfathering when an offer changes (doc 14 §6 Q2) | every edit reaches every subscriber at their next charge | existing subscriptions stay on their version (default); merchant may move them at next phase or now | whether price changes reach existing customers | FR-OFF-054 |
-| D14 | What retiring an offer blocks | blocks reactivation, swaps both ways, staff retries, codes; renewals continue | blocks new signups and swaps to it; never blocks servicing existing subscriptions | whether retiring strands existing customers | FR-OFF-055 |
+| D12 | One per card | compares vault tokens; wallets not checked | **Decided 2026-12-07 (Claude, delegated by JB; principle 6):** compare the payment provider's card fingerprint, wallets included (needs the Vrio Vault team); Until Vrio Vault supplies fingerprints, tokens are compared (today) | whether the limit can be bypassed | FR-OFF-052 |
+| D13 | Grandfathering when an offer changes (doc 14 §6 Q2) | every edit reaches every subscriber at their next charge | **Decided 2026-12-07 (JB, principle 1, today is wrong; principle 4 agrees):** existing subscriptions stay on their version (default); merchant may move them at next phase or now, with the notice the law requires | whether price changes reach existing customers | FR-OFF-054 |
+| D14 | What retiring an offer blocks | blocks reactivation, swaps both ways, staff retries, codes; renewals continue | **Decided 2026-12-07 (Claude, delegated by JB; principle 4):** blocks new signups and swaps to it; never blocks servicing existing subscriptions | whether retiring strands existing customers | FR-OFF-055 |
 | D15 | Names on screen (doc 14 §6 Q1) | "offer" and "cycle" | **Decided 2026-12-07 (JB):** keep "cycle" in its industry meaning: one billing cycle, numbered from signup, which every attempt, payment, shipment and notice belongs to ("transaction 3 means billing cycle 3"); the offer's stages are "phases"; each programme states whether what ships and what it costs follow the cycle (edition) or the customer's progress (sequence), default the cycle (today); reporting reads values stamped on each event and never redefines the engine's concepts | merchant familiarity | FR-OFF-002, 062; FR-REP-012 |
-| D16 | Discount order (doc 14 §6 Q3) | fixed: promotional, order, dunning, quantity, code | the old order as default; merchant may reorder | whether merchants can change stacking | FR-OFF-023 |
-| D17 | Phase shipping and a campaign shipping profile both charged (doc 14 §6 Q4) | both added on renewals when a campaign flag is on | one shipping-rate table; migration builds rules that reproduce today's totals | whether shipping totals change at migration | FR-OFF-030 |
-| D18 | Store-front content on the offer (doc 14 §6 Q5) | on the offer | on the offer, so any store can show it | where content is edited | FR-OFF-057 |
+| D16 | Discount order (doc 14 §6 Q3) | fixed: promotional, order, dunning, quantity, code | **Decided 2026-12-07 (JB, principle 1):** today's order is the default (promotional, order, dunning, quantity, code); merchant may reorder | whether merchants can change stacking | FR-OFF-023 |
+| D17 | Phase shipping and a campaign shipping profile both charged (doc 14 §6 Q4) | both added on renewals when a campaign flag is on | **Decided 2026-12-07 (JB, principle 1):** one shipping-rate table; migration builds rules that reproduce today's totals | whether shipping totals change at migration | FR-OFF-030 |
+| D18 | Store-front content on the offer (doc 14 §6 Q5) | on the offer | **Decided 2026-12-07 (Claude, delegated by JB; principle 5, one place per concept):** the offer holds its customer-facing name, terms and code; description, images, URL and categories live on the catalogue product it sells (as Stripe and Chargebee hold them), served by the same API; storefront layout and landing copy belong to Webdra | where content is edited | FR-OFF-057 |
 
 ## 1. Plans and phases
 
@@ -111,8 +111,8 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 ### FR-OFF-006 $0 charges
 **Business need:** free phases (trial months, free boxes) must not create payment attempts that can fail, while free trials still check the card.
 **The system must:**
-1. Record a $0 renewal as paid with no payment attempt, for every payment provider, and apply the phase rules (proposed D1).
-2. On a $0 first charge with a new payment method, run a card verification through the payment provider when the merchant setting is on (default on; proposed D1).
+1. Record a $0 renewal as paid with no payment attempt, for every payment provider, and apply the phase rules (D1).
+2. On a $0 first charge with a new payment method, run a card verification through the payment provider when the merchant setting is on (default on; D1).
 **Today:** $0 renewals skip the gateway only on the 43 of 64 gateway libraries that read the bypass flag (`process` 4418 to 4421); a $0 first charge is checked by the gateway unless the gateway account's "Bypass $0 transaction authorizations" is on (42 of 64 libraries offer it, default off; the check is a $0 authorisation or a $1 authorisation voided at once, by gateway; to confirm per gateway).
 **Acceptance:**
 - Given a $0 renewal phase, when the charge is due, then it is recorded as paid, no payment attempt is made, and the next charge is scheduled.
@@ -194,7 +194,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 **Business need:** delivery-started billing must not stop for good when a parcel is lost or a carrier sends no tracking.
 **The system must:**
 1. Give every event-started schedule a timeout in days.
-2. When it passes, charge from the expected date or alert staff (merchant setting; proposed D3, default alert).
+2. When it passes, alert staff (default) or charge from the expected date (merchant setting; D3). Default timeout: 14 days after the expected event date (an estimate, to check against delivery data).
 3. Let staff grant extra days, which are added to the phase length, up to the phase's maximum.
 **Today:** the next charge has no date until delivery and the billing job skips undated charges (`schedule_transaction` 5590; `Transaction_m::get_scheduled` 577); the staff extension replaces the length (`Ship.php` 1169; to confirm).
 **Acceptance:**
@@ -225,7 +225,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 **Business need:** customers must not be charged unexpectedly early or several times in a row.
 **The system must:**
 1. Never schedule a charge on or before the charge it follows, nor in the past.
-2. Handle missed periods by the merchant's catch-up rule: charge once and continue (default), or skip missed periods (proposed D4).
+2. Handle missed periods by the merchant's catch-up rule: charge once and continue (default), or skip missed periods (D4).
 3. Require a phase length of at least one day.
 **Today:** a past or same-day date is logged and kept, then charged at the next run (`schedule_transaction` 5600 to 5606; `Transaction_m::get_scheduled` 574 to 580); a 0-day step is accepted (`Fields.php` 18820; to confirm).
 **Acceptance:**
@@ -257,13 +257,13 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 ### FR-OFF-019 Customer frequency changes
 **Business need:** customers adjust delivery frequency instead of cancelling.
 **The system must:**
-1. Let the merchant choose the phases where frequency may change (default: the last phase) and the allowed frequencies.
-2. Apply a customer's frequency until the end of the current phase, unless the merchant sets it to persist (proposed D5).
+1. Let each phase state whether customers may change its frequency (default: the last phase only) and the allowed frequencies.
+2. Apply a customer's change to the current phase and every later changeable phase; a phase with fixed timing keeps its own (D5).
 3. Reschedule the waiting charge under FR-OFF-016.
 **Today:** allowed at any step because the last-step check is commented out (`MY_Form_validation` 3855 to 3862) although the help says last step only; once set it replaces every later step's timing (5581 to 5583); the moved date can be past (`change_order_offer_frequency` 9904 to 9935).
 **Acceptance:**
 - Given frequency changes allowed only in phase 3, when a customer in phase 1 tries, then it is refused (today: allowed).
-- Given a change to every 2 months in phase 3 of 4, when phase 4 starts, then phase 4's own schedule applies unless "persist" is set.
+- Given a change to every 2 months in phase 3 of 4, when phase 4 starts, then the 2-month frequency continues if phase 4 is changeable, and phase 4's own schedule applies if its timing is fixed.
 **Covers:** C20; PAR-OFF-025; DEF-017, DEF-018.
 
 ## 3. Prices and discounts
@@ -285,7 +285,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 ### FR-OFF-021 Customer-specific prices have a stated scope
 **Business need:** sales and service teams give individual prices; everyone must know how long they last and which discounts still apply.
 **The system must:**
-1. Record a customer price as an explicit override with who set it, when, and its scope: this charge, this phase, or until changed (proposed D6).
+1. Record a customer price as an explicit override with who set it, when, and its scope: this charge, this phase, or until changed (D6).
 2. Let each discount rule state whether it applies under an override.
 3. Treat a staff edit of one charge's price as an override on that charge, keeping every discount that still applies, within the price floor (FR-OFF-024).
 **Today:** a signup price that differs from step 1 sets charge 1 only; renewals return to the step price; a permanent flag switches off quantity and promotional discounts (`_order_offers` 2532; `calculate_discount` 7283, 7288). A staff edit recomputes discounts as a success, dropping a retry's dunning discount (`controllers/Transaction.php` 2038).
@@ -308,7 +308,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 ### FR-OFF-023 Discounts apply in an order the merchant can see
 **Business need:** stacked discounts must give a predictable total.
 **The system must:**
-1. Apply discounts in the merchant's order; default promotional, subscription, recovery, quantity, code (proposed D16).
+1. Apply discounts in the merchant's order; default promotional, subscription, recovery, quantity, code (D16).
 2. Take percentages from the running total, or from the original total when the phase says so.
 3. Round each discount to the currency's minor unit as it is taken, by a stated rule.
 4. Support a discount set on one subscription for every charge.
@@ -351,7 +351,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 ### FR-OFF-027 Recovery discounts last a stated number of charges
 **Business need:** a discount offered to rescue a declined renewal must not silently become permanent.
 **The system must:**
-1. Let the dunning profile set the recovery discount and how many charges it lasts: one, N, or all later charges (proposed D7).
+1. Let the dunning profile set the recovery discount and how many charges it lasts: one, N, or all later charges (D7).
 2. Show its source and remaining charges on each quote.
 **Today:** recovery discounts are percentages on renewal retries only; "sticky" carries the discount to the next charge, which then carries it again on success, apparently for good (`schedule_transaction` 5671; `calculate_discount` 7249, 7300; to confirm).
 **Acceptance:**
@@ -379,7 +379,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 ### FR-OFF-030 Shipping rates in one place
 **Business need:** merchants must read what shipping a charge will carry, without two settings adding up by surprise.
 **The system must:**
-1. Price shipping from one rate table: conditions on contents, destination, charge or phase, subtotal and sales channel, with a stated way to combine lines (proposed D17).
+1. Price shipping from one rate table: conditions on contents, destination, charge or phase, subtotal and sales channel, with a stated way to combine lines (D17).
 2. Work thresholds out on the charge's own quote.
 3. Apply quantity the same way on every charge.
 4. At migration, build rules that reproduce each merchant's current totals.
@@ -397,7 +397,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 **Business need:** customers skip a month instead of cancelling.
 **The system must:**
 1. Allow a skip only where the phase allows it, on a dated charge.
-2. Count a skip toward the phase's length or not, by merchant setting; default "uses one up" (proposed D8).
+2. Count a skip toward the phase's length or not, by merchant setting; default "uses one up" (D8).
 3. Count the next date from the skipped charge's date.
 4. End the plan when the skipped charge is the last of an ending phase and the skip uses it up (FR-OFF-004).
 **Today:** skips are allowed on skippable, dated steps (`MY_Form_validation::transaction_can_skip` 4445 to 4467) and count as completed charges, so they use up a step; skipping a final charge completes the plan (`skip` 4899 to 4949; `schedule_transaction` 5414).
@@ -425,7 +425,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 **Business need:** customers move to another plan without cancelling.
 **The system must:**
 1. Allow swaps only to offers on the offer's swap list.
-2. Place the customer on the same phase number in the new offer; where it has none, apply the merchant's fallback: refuse (default, today), last phase, or first phase (proposed D9).
+2. Place the customer on the same phase number in the new offer; where it has none, apply the merchant's fallback: refuse (default, today), last phase, or first phase (D9).
 3. Rebuild the waiting charge on the same date through the quote, keeping discounts that still apply.
 **Today:** the same step number is required, otherwise "Unable to swap offer" (`swap_order_offer` 9533, 9592); swap lists are enforced (`MY_Form_validation` 4406); a retry's recovery discount is dropped.
 **Acceptance:**
@@ -475,7 +475,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 1. Cancel immediately with a reason and who did it, cancelling waiting charges and shipments and any open outside dunning attempts.
 2. Record whether the cancellation followed a decline ("passive") or a request ("active").
 3. Emit a cancellation event and the cancel notice.
-4. List "cancel at the end of the paid period" as an addition, not a parity item (proposed D10).
+4. List "cancel at the end of the paid period" as an addition, not a parity item (D10).
 **Today:** immediate; reason, user and date recorded; notice, postback and event sent; outside dunning attempts cancelled (`cancel_order_offer` 8947 to 9024); one gateway gets an extra step (8999 to 9004; to confirm). Not in doc 14's catalogue.
 **Acceptance:**
 - Given an active subscription, when the customer cancels, then waiting charges and shipments are cancelled, the reason is stored and one cancellation event is emitted.
@@ -559,7 +559,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 ### FR-OFF-044 "Before charge" notices catch up
 **Business need:** customers expect, and some rules may require, a reminder before a renewal.
 **The system must:**
-1. Send a "N days before charge" notice on the first run on or after N days before the charge, until the charge runs (proposed D11).
+1. Send a "N days before charge" notice on the first run on or after N days before the charge, until the charge runs (D11).
 2. Send it once per charge, or once per phase when set.
 3. State whether paused subscriptions receive it.
 **Today:** sent only when the charge is exactly N days away on the day the job runs; first attempts on active subscriptions only (`Responder_m::get_scheduled` 453 onward).
@@ -653,7 +653,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 ### FR-OFF-052 One per card
 **Business need:** stop the same card claiming an introductory offer repeatedly.
 **The system must:**
-1. Compare the payment provider's card fingerprint, including wallet payments (proposed D12; needs the Vrio Vault team).
+1. Compare the payment provider's card fingerprint, including wallet payments (D12; needs the Vrio Vault team).
 **Today:** compares vault tokens, so a card saved again under a new token passes; wallets are not checked (`valid_one_per_card` 6153 to 6165).
 **Acceptance:**
 - Given a card used once, when it is entered again as a new token or through a wallet, then the order is refused.
@@ -674,7 +674,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 **Business need:** a merchant changes an offer without silently changing what existing customers pay.
 **The system must:**
 1. Create a new version whenever a live offer changes.
-2. Keep existing subscriptions on their version by default; let the merchant move them at their next phase or now (proposed D13).
+2. Keep existing subscriptions on their version by default; let the merchant move them at their next phase or now (D13).
 3. Keep full history of every version and who changed what.
 **Today:** every edit reaches every existing subscription at its next charge creation; revisions are history only (`Offer_m::revision` 233 to 238, `revision_cycle` 791 to 796; `offer_cycle_load_last` 697).
 **Acceptance:**
@@ -684,7 +684,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 ### FR-OFF-055 Retiring a version
 **Business need:** merchants stop selling an offer while still serving its customers.
 **The system must:**
-1. Block new signups and swaps to a retired version (proposed D14).
+1. Block new signups and swaps to a retired version (D14).
 2. Never block renewals, reactivation, swaps away, staff retries or discounts on existing subscriptions.
 **Today:** renewals continue, but reactivation, swaps both ways, staff retries of declined charges and discount codes are refused (`MY_Form_validation` 3687, 3720, 3757, 4406, 5302; `valid_discount_code` 5947); new signups through the API are accepted and charged (DEF-077, confirmed on a running copy 2026-12-07).
 **Acceptance:**
@@ -704,10 +704,12 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 ### FR-OFF-057 Store-front content on the offer
 **Business need:** any store or channel can present the offer the same way.
 **The system must:**
-1. Hold title, description, images, URL, terms, categories and code on the offer, served by the API (proposed D18).
+1. Hold the customer-facing name, terms and code on the offer, and the description, images, URL and categories on the catalogue product the offer sells; serve both through the API so any store can show them (D18).
+2. At migration, move each offer's description, images, URL and categories to its product; where offers of one product differ, list the differences for the merchant.
 **Today:** stored on the offer and served to screens and storefronts; no billing code reads them.
 **Acceptance:**
-- Given an offer's title and terms, when a store asks for the offer, then they are returned.
+- Given an offer's title and terms, when a store asks for the offer, then they are returned with its product's description and images.
+- Given two offers of one product, when a store asks for either, then the same description and images are returned.
 **Covers:** C38; PAR-OFF-086.
 
 ### FR-OFF-058 What a subscription shows

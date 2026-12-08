@@ -19,11 +19,11 @@ Work grows with segment size x runs (288 runs a day at "every 5 minutes"), not w
 
 | # | Question | Today | Proposed | What the choice changes | Entries |
 |---|---|---|---|---|---|
-| S1 | Which customer facts a segment can use | all 63 Customers-search filters, including single order, transaction and shipment IDs | a curated set of customer facts (profile, purchases, status, dates); single-record IDs dropped | what merchants can segment on; how much has to be tracked | FR-SEG-001 |
+| S1 | Which customer facts a segment can use | all 63 Customers-search filters, including single order, transaction and shipment IDs | **Decided 2026-12-07 (Claude, delegated by JB; principle 7):** a curated set of customer facts (profile, purchases, status, dates); single-record IDs dropped | what merchants can segment on; how much has to be tracked | FR-SEG-001 |
 
 ## FR-SEG-001 A segment is a rule over customer facts
 **Business need:** merchants group customers to market to them.
-**The system must:** let a merchant define a segment as conditions on customer facts (the curated set, proposed S1), preview its members and count, and use it in audience syncs and reports.
+**The system must:** let a merchant define a segment as conditions on customer facts (the curated set, S1), preview its members and count, and use it in audience syncs and reports.
 **Today:** a saved search URL; any Customers-search filter.
 
 ## FR-SEG-002 Membership changes only when something happens to the customer

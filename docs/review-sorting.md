@@ -30,13 +30,13 @@ Each has today's behaviour, a proposal and what the choice changes in its requir
 
 **tenant-settings** (`docs/requirements/tenant-settings.md`): T1 Refunding a charge that already has a chargeback or alert; T2 Tenants with "Always Store Discount" on.
 
-## 2. Defects (80), by impact
+## 2. Defects (81), by impact
 
 None relayed: all wait until verified (decision 2026-12-05); the Relay column in the defects file says when each goes. "To confirm" ones need a run on a copy of the old system.
 
 | Impact | Count | Read from code | To confirm | Defects |
 |---|---|---|---|---|
-| wrong money | 28 | 23 | 5 | DEF-010, DEF-011, DEF-018, DEF-019, DEF-021, DEF-022, DEF-023, DEF-024, DEF-025, DEF-026, DEF-027, DEF-028, DEF-030, DEF-040, DEF-041, DEF-042, DEF-049, DEF-052, DEF-056, DEF-057, DEF-059, DEF-063, DEF-064, DEF-065, DEF-067, DEF-072, DEF-078, DEF-080 |
+| wrong money | 28 | 24 | 4 | DEF-010, DEF-011, DEF-018, DEF-019, DEF-021, DEF-022, DEF-023, DEF-024, DEF-025, DEF-026, DEF-027, DEF-028, DEF-030, DEF-040, DEF-041, DEF-042, DEF-049, DEF-052, DEF-056, DEF-057, DEF-059, DEF-063, DEF-064, DEF-065, DEF-067, DEF-072, DEF-078, DEF-080 |
 | billing continues or stops wrongly | 3 | 1 | 2 | DEF-069, DEF-071, DEF-074 |
 | billing continues wrongly | 4 | 3 | 1 | DEF-001, DEF-002, DEF-005, DEF-050 |
 | billing stops wrongly | 9 | 9 | 0 | DEF-004, DEF-020, DEF-029, DEF-032, DEF-045, DEF-047, DEF-048, DEF-051, DEF-062 |
@@ -46,12 +46,12 @@ None relayed: all wait until verified (decision 2026-12-05); the Relay column in
 | wrong record (exposure of internal fields) | 1 | 1 | 0 | DEF-012 |
 | nothing saved; flow unusable | 1 | 1 | 0 | DEF-013 |
 | billing day moves | 2 | 2 | 0 | DEF-014, DEF-016 |
-| wrong date | 3 | 2 | 1 | DEF-015, DEF-017, DEF-035 |
+| wrong date | 4 | 3 | 1 | DEF-015, DEF-017, DEF-035, DEF-081 |
 | wrong record (exposure of gateway details) | 1 | 1 | 0 | DEF-061 |
 
 Relayed so far: DEF-001, DEF-004.
 
-## 3. Security findings (11)
+## 3. Security findings (12)
 
 - 1. Credentials and private keys remain in the repository's history (found 2026-12-03): **relayed**
 - 2. Money-moving actions skip the permission level check (found 2026-12-03): **relayed**
@@ -64,8 +64,9 @@ Relayed so far: DEF-001, DEF-004.
 - 9. Report index hints are written into SQL as posted (found 2026-12-05; provisional, to confirm): **held**
 - 10. Gateway request parameters written to the batch application log (found 2026-12-07; provisional, to confirm): **relayed**
 - 11. The internal request secret is held in a load balancer rule, readable with AWS read-only access (found 2026-12-07; provisional, values not compared): **relayed**
+- 12. Charge-response permission check runs on four hosts only (found 2026-12-07; provisional, to confirm): **status not stated**
 
-## 4. To confirm with the Vrio team (Drew): 46 scenarios
+## 4. To confirm with the Vrio team (Drew): 44 scenarios
 
 Rows whose old behaviour was traced in code but has a branch or runtime detail unproven. The first run on a local copy of the old system should take these.
 
@@ -89,7 +90,6 @@ Rows whose old behaviour was traced in code but has a branch or runtime detail u
 | PAR-NOT-006 | Outbound events and webhooks | signing on older webhooks |
 | PAR-OFF-013 | $0 charge: renewal versus signup | per gateway |
 | PAR-OFF-026 | Next date lands on or before today | read from code; job frequency to confirm |
-| PAR-OFF-062 | Fulfilment delay and the first-shipment cutoff | delay in hours |
 | PAR-OFF-081 | A $0 final renewal | per gateway |
 | PAR-OFF-087 | Mapping to an outside platform | to confirm |
 | PAR-ORD-006 | 3DS results and redirects passed with the order | `order_3ds_auth_cycle` unused |
@@ -102,7 +102,6 @@ Rows whose old behaviour was traced in code but has a branch or runtime detail u
 | PAR-PAY-002 | Routing set on the offer | to confirm |
 | PAR-PAY-007 | Renewal decline with an outside dunning service on the merchant | engaged recovery states |
 | PAR-PAY-008 | Renewal decline with a child merchant | to confirm |
-| PAR-PAY-010 | Amount of a retry | to confirm |
 | PAR-PAY-015 | Merchant groups ("gateway pairing") and their fallback | customers in two groups |
 | PAR-PAY-023 | Picking one merchant: round robin, volume, weight, timeframe goal | volume with no limit set |
 | PAR-PAY-025 | A gateway error or timeout | per library |
