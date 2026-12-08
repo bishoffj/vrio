@@ -37,7 +37,7 @@
 | PAR-OFF-005 | Final on a middle step | match (plus a warning) | read from code |
 | PAR-OFF-006 | Final and loop on the same offer | match | read from code |
 | PAR-OFF-007 | Loop from step k | match; intended change in availability | read from code |
-| PAR-OFF-008 | Loop start no longer a valid step | intended change | to confirm |
+| PAR-OFF-008 | Loop start no longer a valid step | intended change | confirmed on a running copy |
 | PAR-OFF-009 | Final step declines: dunning, recovery, exhaustion | match | read from code |
 | PAR-OFF-010 | Staff marks one charge final, and that charge declines | intended change | confirmed on a running copy |
 | PAR-OFF-011 | Reactivate after a staff final, and after a final step | match (new exceeds) | read from code |
@@ -103,6 +103,7 @@
 - **Old:** loop length becomes 0 and the scheduler takes a remainder by zero (5657). On PHP 8 that throws and the next charge is not created; on PHP 7 it warns and the step lookup gets an invalid number. *To confirm:* the PHP version in production, and whether removing a step re-runs the loop check (only the offer save is known to).
 - **New:** an offer version is validated as a whole and never edited after it is live (§2 Offer; versions).
 - **Verdict:** intended change (failure mode removed). **Add to requirements:** an offer version cannot be saved with a "go to phase" target that does not exist.
+- **Run 2026-12-07 on a running copy** (`par_off_008.py`, PHP 8.3): "Modulo by zero" at 5657 after the charge succeeded; no next charge; the whole renewal run stopped (HTTP 500), so a second customer on another offer due in the same run was not billed; the run's lock stayed set, which blocks later runs (DEF-004, DEF-074). Reachable from the screens: set Loop From Cycle, then delete steps.
 - **Covers:** C4, C40.
 
 ### PAR-OFF-009 Final step declines: dunning, recovery, exhaustion
@@ -172,7 +173,7 @@
 | PAR-OFF-019 | Monthly plan started on the 29th to 31st | intended change | confirmed (old date function called directly) |
 | PAR-OFF-020 | Quarter, year and some weekday rules count from today | intended change | confirmed (old date function called directly) |
 | PAR-OFF-021 | Hour of day for the charge | match | confirmed on a running copy; reading corrected |
-| PAR-OFF-022 | Recovered decline, dunning set to "original attempt date" | match | to confirm (which dunning step's setting is read) |
+| PAR-OFF-022 | Recovered decline, dunning set to "original attempt date" | match | resolved from code (setting is per profile) |
 | PAR-OFF-023 | Recovered decline on a monthly plan, without that setting | match (made explicit) | read from code |
 | PAR-OFF-024 | Staff "schedule from today", and staff editing a scheduled date | intended change | read from code |
 | PAR-OFF-025 | Customer changes frequency | **design gap** | read from code |
@@ -223,6 +224,7 @@
 - **Old:** `set_from_date` 5852 to 5859. The setting is read from the first dunning step found for the offer; the filter on the step that recovered is commented out (5853). *To confirm* whether merchants set it per step.
 - **New:** a dunning-profile setting, shown in the preview (§2.6).
 - **Verdict:** match.
+- **Checked 2026-12-07:** "Schedule Success Off Original Attempt" is a field of the dunning profile (`dunnings.dunning_original_attempt_date`, migration `20201018000000_vrio_1120`; `Fields.php` 24117), not of each step, so reading it through the first step returns the same value for every step. Nothing to confirm; match.
 - **Covers:** C34; §2.6 "next date after a recovered decline".
 
 ### PAR-OFF-023 Recovered decline on a monthly plan, without that setting
@@ -281,7 +283,7 @@
 | PAR-OFF-035 | Price floor with quantity, and a staff price edit | intended change | read from code |
 | PAR-OFF-036 | Discount code across charges: one charge, recurring, final | match | read from code |
 | PAR-OFF-037 | Cart-level flat discount code across offers | intended change | read from code |
-| PAR-OFF-038 | Quantity discount on a multi-step offer | intended change | read from code; schema to confirm |
+| PAR-OFF-038 | Quantity discount on a multi-step offer | intended change | confirmed on a running copy |
 | PAR-OFF-039 | Dunning discount, and "sticky" | **design gap** | confirmed on a running copy |
 | PAR-OFF-040 | Subscription-level (order) discount | match | read from code |
 | PAR-OFF-041 | Renewal shipping: step shipping, profile, quantity | intended change | confirmed on a running copy |
@@ -360,6 +362,7 @@
 - **Old:** the quantity discount is looked up for the charge's step **and** step number 1 (`check_offer_quantity_discount`, 5914), so it applies only to charges on step 1; a quantity discount on step 2 or later never applies. The quantity counted is the line's, or the cart's for that offer unless a company setting says otherwise (7281). Switched off by a signup price override (030).
 - **New:** discount rules scoped to a phase (§2.8).
 - **Verdict:** intended change (fixes DEF-024). *To confirm:* the live schema has no step number on the quantity discount table (the migration that creates it has none).
+- **Run 2026-12-07 on a running copy** (`par_off_038.py`): the seeded quantity discount attached to steps 1 and 2, quantity 3: signup (step 1) discounted, renewal (step 2) $45.00 with no discount. Quantity discount profiles have no recurring setting; the lookup requires step 1 (`check_offer_quantity_discount` 5912-5918). Also seen, to look into: the signup discount was $60.00 on $60.00 for a profile named "Buy 2 Get 1 Free" (flat 20.00), as if the flat amount is multiplied by quantity.
 - **Covers:** C30; `quantity_discount_id`.
 
 ### PAR-OFF-039 Dunning discount, and "sticky"
