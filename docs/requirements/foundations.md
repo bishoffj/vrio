@@ -168,9 +168,10 @@ Each requirement states the rule, what the old system does instead, and acceptan
 - Given an erased customer, when their old invoice is read, then amounts and dates are intact and personal fields are anonymised.
 
 ## FR-FND-013 Same customer, same card means a verified key (principle 6)
-**The system must:** decide "same customer" and "same card" only by a verified key (the payment provider's card fingerprint, the caller's checkout key, a signed-in identity), never by matching names or addresses; until fingerprints are available from Vrio Payments, use today's keys and say so in the limit's description.
+**The system must:** decide "same customer" and "same card" only by a verified key (the payment provider's fingerprint of each payment method, wallets included; the caller's checkout key; a signed-in identity), never by matching names or addresses; until fingerprints are available from Vrio Payments, use today's keys and say so in the limit's description.
 **Acceptance:**
 - Given two cards with different fingerprints and the same name, when a one-per-card limit is checked, then both are allowed.
+- Given one customer with two saved methods, when a limit or a fraud check runs on a charge, then it uses the fingerprint of the method being charged.
 
 ## FR-FND-014 No setting depends on another (principle 8)
 **The system must:** give every setting one meaning on its own; derive links between answers as facts; find money by its links, never by step number, charge number or flag; fail the build when a setting's validation or meaning branches on another setting's value, except an allow-list with a written reason per entry.

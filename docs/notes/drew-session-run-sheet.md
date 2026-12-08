@@ -9,11 +9,12 @@
 
 | # | Question | Why we need it | What it decides |
 |---|---|---|---|
-| 1.1 | Where do our requirements go in the Vrio Billing project, and in what format? | 13 requirement documents (212 requirements with acceptance tests), the decision log and the parity matrices are ready to move | Whether we convert now or wait; we have held off converting so we do it once |
+| 1.1 | Where do our requirements go in the Vrio Billing project, and in what format? | 13 requirement documents (214 requirements with acceptance tests), the decision log and the parity matrices are ready to move | Whether we convert now or wait; we have held off converting so we do it once |
 | 1.2 | Who builds the parity harness (the same scenarios run on the old system and the new, every difference explained)? | The framework tests new code against its own specification; nothing in it compares with a legacy system | Plan §11; the shadow run of one billing cycle per merchant before cutover |
 | 1.3 | Do our repository rules carry into the project's `CLAUDE.md`? | No card data; money in integer minor units; every correctness test has a mutant; tenant on every record; no account IDs in code; at-least-once and idempotent; no suppression directives | Whether the rules need restating in the framework |
 | 1.4 | A rough one-time build and migration estimate | The plan's first kill criterion is payback against the fixed-old-code baseline (about $16,000 to $16,500 a month); without the one-time cost it cannot be checked | Whether Phase 1 is committed |
 | 1.5 | Owners and dates for the plan's open items (§14) | Proposed owners are listed there; none is confirmed | Who does what before Phase 0 |
+| 1.6 | Can Vrio Workspace sign in merchants' subscribers: branded per merchant, passwordless, at subscriber volumes (millions of people with no Workspace account)? | Staff sign in through Workspace; portal customers are expected to, not decided (`docs/decisions.md` 2026-12-08). Billing trusts a signed identity from either source | Who signs in portal customers: Workspace or Webdra |
 
 ## 2. Read-only production data (20 minutes to agree; run by Vrio or with read access granted)
 
@@ -37,11 +38,14 @@ Frozen in Phase 0 (plan §3). Routing, caps, merchant-initiated renewals, dunnin
 | # | Item | Why |
 |---|---|---|
 | 3.1 | ARN, auth code and network transaction ID returned per charge (ARN later, after settlement) | Dispute partners match alerts on them; merchant-initiated renewals need the original network reference (P6); the old system stores neither ARN nor network transaction ID |
-| 3.2 | Card fingerprint per payment method | "One per card" and "one per customer" limits (D12, K2) |
+| 3.2 | Fingerprint per payment method, wallets included | "One per card" and "one per customer" limits (D12, K2); limits and fraud checks on each saved method (FR-FND-013) |
 | 3.3 | BIN and last 4 on the charge, not only the card | Partner lookups (FR-PAY-034) |
 | 3.4 | Decline categories with network advice codes, owned by the Payments team | Retry rules; the quarterly review in the plan's risks |
 | 3.5 | A feed of refunds made at the gateway that Billing did not start | External refunds from alert partners; reconciliation |
 | 3.6 | Other providers (Spreedly; a merchant's own vault) through the same interface | Billing is provider-agnostic |
+| 3.7 | Account updater on stored cards, with a "payment method updated" event | Billing fires pending retries at once (FR-PAY-011; doc 18 §3.4) |
+| 3.8 | Payment method type (card, ACH, wallet) on every method | Routing and release rules use it (FR-PAY-001, FR-FUL-002) |
+| 3.9 | A network reference per stored method, from a customer-initiated first use or verification when it is saved | Fallback attempts are merchant-initiated with the method's own reference (FR-PAY-035, FR-PAY-017) |
 
 ## 4. Messages and relays (10 minutes)
 

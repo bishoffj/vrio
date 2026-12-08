@@ -487,11 +487,16 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 2. Record whether the cancellation followed a decline ("passive") or a request ("active").
 3. Emit a cancellation event and the cancel notice.
 4. Offer cancel at the end of the paid period beside immediate cancel (D10, decided 2026-12-07); the merchant chooses which customers get it in self-service; staff can do either.
+5. Keep cancel as one direct action in the self-service API (FR-CUS-013) that no policy or client flow can switch off or make depend on another step; a cancel flow may offer alternatives first, and the customer can still cancel directly (compliance basis, `docs/decisions.md` 2026-12-08).
+6. Record the reason and the outcome of each cancel attempt: saved, with the action that saved it (pause, skip, swap, discount, frequency change), or cancelled; available to retention reporting.
+**To check before Webdra designs the cancel flow:** state auto-renewal limits on save attempts (California's current rule).
 **Today:** immediate; reason, user and date recorded; notice, postback and event sent; outside dunning attempts cancelled (`cancel_order_offer` 8947 to 9024); one gateway gets an extra step (8999 to 9004; to confirm). Not in doc 14's catalogue.
 **Built as (FR-FND-003):** cancel at the end of the paid period is an automation: trigger: the end of the paid period; condition: the cancellation is still requested; action: end. Immediate cancel is an action.
 **Acceptance:**
 - Given an active subscription, when the customer cancels, then waiting charges and shipments are cancelled, the reason is stored and one cancellation event is emitted.
-**Covers:** C41 (new); PAR-OFF-059.
+- Given a plan with a cancel flow in Webdra, when the customer calls cancel directly through the API, then the subscription is cancelled with no other step required.
+- Given a customer who starts a cancel and accepts a pause, when the pause is applied, then the attempt is recorded as saved by pause, with its reason.
+**Covers:** C41 (new); PAR-OFF-059; doc 18 §3.2 (new).
 
 ### FR-OFF-038 Add a free shipment
 **Business need:** service teams send a replacement or bonus box without a charge.

@@ -63,30 +63,44 @@ Charging on delivery; consent before a renewal; retries at a discount and on ano
 
 ## 3. Gaps, deferrals and drops, with a proposal for each
 
-Each proposal is for JB to accept, change or reject; none is recorded as decided.
+**Decided 2026-12-08 (JB)** for 3.1 to 3.7, recorded with the rejected options in `docs/decisions.md`. Each subsection keeps the proposal as made and adds the decision beneath it. 3.8 and 3.9 were not put to JB separately and stand as written. The scorecard in §1 (and its counts in doc 17 §6) is as scored before these decisions; its verdicts move when the requirements written from them are built.
 
 ### 3.1 Hosted customer portal (gap; Recharge/Skio, Ordergroove, Chargebee, Recurly, Stripe)
 Every subscription platform ships a no-code portal with passwordless sign-in. The design has the self-service API and policies (which actions each customer may take) but names no owner for the portal itself.
 **Proposal:** Billing owns the self-service API, the policies and signed one-click links; the portal UI is a Webdra surface (Webdra owns customer-facing pages), with a hosted default page for merchants without a Webdra storefront. *Alternative:* a Billing-owned hosted portal (duplicates storefront work).
 
+**Decided (JB):** Webdra builds the portal (it already has sign-in and user management, and needs the order and account capabilities); Billing supplies the self-service API, the policies and signed one-click links. A hosted default page for merchants without Webdra is not decided. Sign-in: staff through Vrio Workspace; portal customers expected through Workspace, not decided; Billing trusts a signed identity from the tenant's named source either way.
+
 ### 3.2 Multi-step cancel flows and lifecycle flows (gap; Recharge/Skio, Ordergroove, Stripe, Sticky.io)
 Cancel flows that offer a pause, skip, swap or discount before cancelling, by reason, are standard and measured as retention tools.
 **Proposal:** a "save" policy per plan as rules (reason → offers, in order), served by the self-service API and shown by the portal; outcomes recorded for retention reporting. Merchant-built journeys beyond cancel flows stay as automations through the API, the advanced view or the AI operator, not a separate flow builder.
 
+**Decided (JB), changing the proposal:** cancel flows are built on Webdra's funnel node builder, the nodes being downsell pages; Billing supplies the actions the nodes call (pause, skip, swap, discount, frequency change), records the cancel reason and the outcome for retention reporting, and keeps a direct cancel action no funnel can hide. No Billing save policy. To check first: state auto-renewal limits on save attempts (California).
+
 ### 3.3 Backup payment method (gap; Recurly)
 **Proposal:** the collection policy may try the customer's other saved payment method after a named retry step, with consent recorded at the time the method was saved. One vendor offers it, so it is optional, but it costs little given the policy model.
+
+**Decided (JB), widening the proposal: required, not optional.** Several methods per customer with a default per subscription; automatic fallback to the other saved methods after the default's retries run out (consent at save, switched on per plan, each attempt merchant-initiated with its own network reference); staff move subscriptions between methods with a permission; method type (card, ACH, wallet) from Vrio Vault, usable in routing and release rules; limits and fraud checks on each method's fingerprint.
 
 ### 3.4 Account updater (gap; Recurly, Stripe)
 **Proposal:** a Vrio Payments interface item (network account updater on stored cards), added to the Phase 0 interface list; Billing receives "payment method updated" events and fires pending retries at once (already decided for updated cards).
 
+**Decided (JB):** as proposed. Vrio Vault's side; added to the Vrio Vault interface list (run sheet 3.7; doc 17 §3).
+
 ### 3.5 Model-driven retry timing (gap; Chargebee, Recurly, Stripe, Skio, Sticky.io)
 **Proposal:** keep outside recovery services as one option (P4) and add retry timing as a rule input fed by Vrio's own recovery data (decline code, issuer, hour, day of month), backtested on history with the dry run before use. Quantify recovery against the market (doc 17 §6) before claiming it.
+
+**Decided (JB), narrowing the proposal:** explore, not committed. Retry timing is a decision a partner (FlexPay today) or a later in-house model can supply, with Billing's recovery data available to it; no native model promised.
 
 ### 3.6 Build-a-box (gap; Recharge/Skio, Ordergroove)
 **Proposal:** deferred to Phase 2 on the catalogue's bundle model (static, dynamic and sectioned boxes as bundle rules), as the 2026-12-03 ledger proposed; the money model needs no change because each chosen item is an invoice line linked to its shipment line.
 
+**Decided (JB):** needed, Phase 2. Selection UI is a Webdra page; Billing records each cycle's chosen items, prices the box with the bundle rules, and links each item to its invoice and shipment lines. Two or three Shopify box apps are researched before the requirement.
+
 ### 3.7 Backup products when out of stock (gap; Skio)
 **Proposal:** add "substitute a named backup product" to the out-of-stock policy options (K1), with the customer's consent where the plan requires it.
+
+**Decided (JB), widening the proposal:** out-of-stock option "substitute", from a merchant-named backup or a recommendation function (timeout and fallback), with consent where the plan requires it, recorded on the cycle.
 
 ### 3.8 Deferred: business terms (Phase 6) and usage billing (Phase 5)
 Chargebee, Recurly, Stripe and the usage specialists offer both. Deferred because Vrio's merchants are direct-to-consumer today; the money model (every amount owed is an invoice) carries both without a rebuild, which is the test of Phase 1.
@@ -99,7 +113,7 @@ Chargebee, Recurly, Stripe and the usage specialists offer them. Dropped because
 ## 4. What this changes
 
 - **Plan doc 17 §6 (done 2026-12-08):** summarises this scorecard and its verdict counts; the decision table and the "where Vrio is ahead" paragraph stay.
-- **Requirements, if the proposals are accepted:** a customer self-service and save-policy requirement (3.1, 3.2); collection-policy options for a backup payment method and a retry-timing rule input (3.3, 3.5); an out-of-stock "backup product" option (3.7); the account updater on the Vrio Payments interface list (3.4); build-a-box in the Phase 2 catalogue scope (3.6).
+- **Requirements (written 2026-12-08):** self-service API, policies and signed links, FR-CUS-013, with sign-in by a signed identity from the tenant's named source, FR-CUS-009 (3.1); cancel kept as one direct action, reason and outcome recorded, FR-OFF-037 (3.2); several methods, defaults, fallback consent, method type and fingerprints, FR-CUS-007, FR-PAY-035, 001, 011, 017, 028, FR-FUL-002, FR-FND-013 (3.3); retry timing supplied by a partner or later model, FR-PAY-011 (3.5); the "substitute" out-of-stock option, FR-CAT-015 (3.7). Build-a-box (3.6) waits for the box-app research. Vrio Vault interface list (run sheet §3, doc 17 §3): account updater (3.4); method type, a fingerprint per method with wallets, a network reference per stored method (3.3).
 - **Still open:** quantified decline recovery against the market (needs production data, run sheet 2.5).
 
 ---

@@ -65,12 +65,14 @@
 
 ## FR-CUS-007 Payment methods on file
 **Business need:** customers keep cards on file to pay renewals, without Billing holding card data.
-**The system must:** hold a payment method reference from Vrio Vault with brand, BIN country, prepaid, expiry, last four and fingerprint; never receive a card number or security code; apply a new method to chosen subscriptions or all active ones; refuse deleting a method in use.
-**Today:** card numbers pass through the CRM to be stored; the rest as stated.
+**The system must:** hold several payment methods per customer, each a reference from the payment provider with its type (card, ACH or wallet, as the provider reports it; Billing never derives it), brand, BIN country, prepaid, expiry, last four, its own fingerprint, and its own network reference from the customer-initiated first use or verification when it was saved; record, when a method is saved, whether the customer consented to its use as a fallback (FR-PAY-035), with the time and a hash of the disclosure shown; never receive a card number or security code; let the customer, or staff (FR-PAY-028), name the default method of each subscription, or apply a method to chosen subscriptions or all active ones; refuse deleting a method that is the default of a subscription not yet ended; deleting a method used only as a fallback removes it from fallback and changes no subscription.
+**Today:** card numbers pass through the CRM to be stored; no fallback to another saved method (doc 18 §3.3); method type, default per subscription and fallback consent as stated here are new.
 **Acceptance:**
 - Given a card used by a paused subscription, when the customer deletes it, then the request is refused with the reason.
+- Given a customer whose second card was saved without fallback consent, when the default card's retries end on a plan with fallback on, then the second card is not tried.
+- Given a wallet method saved through the provider, when Billing records it, then its type and fingerprint are the ones the provider reported.
 - Given Vrio Vault removes a stored method under its retention rule, when Billing is told, then the method is shown as removed on the customer and no subscription is left charging it; a job that removes nothing does not report removals (today: the inactive-card job reports "Deleted N customer cards" and deletes nothing, DEF-075).
-**Covers:** PAR-CUS-008; PAR-INT-009; DEF-075.
+**Covers:** PAR-CUS-008; PAR-INT-009; DEF-075; doc 18 §3.3 (new).
 
 ## FR-CUS-008 Test payment methods
 **Business need:** merchants test without risk to live traffic or rules.
@@ -81,11 +83,12 @@
 **Covers:** PAR-CUS-009; PAR-ORD-008.
 
 ## FR-CUS-009 Customer sign-in
-**Business need:** customers manage their subscriptions securely.
-**The system must:** sign customers in through the tenant's identity provider; hold no local passwords; send set-password links, never passwords; let customers change email (verified) and password.
+**Business need:** customers manage their subscriptions securely, signed in by whichever Vrio product the tenant uses for sign-in, without Billing becoming a fourth sign-in system.
+**The system must:** hold no customer passwords or sessions; accept a customer's signed identity only from the sign-in source named for the tenant (staff: Vrio Workspace; portal customers: expected to be Vrio Workspace, not decided, `docs/decisions.md` 2026-12-08), check its signature, issuer, audience and expiry, and tie it to one customer record of that tenant; take a changed sign-in email only as a verified change from that source, changing the customer email with it (FR-CUS-001); send no password and no set-password message of its own; give a signed-in customer the actions of FR-CUS-013.
 **Today:** temporary passwords emailed; Cognito or Stytch; legacy salted SHA-1 hashes kept for migration (security finding 8, provisional).
 **Acceptance:**
-- Given a new customer account, when it is created at checkout, then the customer gets a set-password link and no password appears in any message.
+- Given a new customer account, when it is created at checkout, then Billing sends no password and no set-password message, and no password appears in any message Billing sends.
+- Given an identity signed by a source not named for the tenant, or expired, when presented, then it is refused and no customer record is read.
 **Covers:** PAR-CUS-010.
 
 ## FR-CUS-010 Orders, rewards and balances from the customer page
@@ -99,6 +102,20 @@ As FR-ORD for placing orders and the balance and gift card ledger.
 **Acceptance:**
 - Given a merge of customer 10 into 20, when a webhook later refers to customer 10, then it resolves to customer 20.
 **Covers:** PAR-CUS-012.
+
+## FR-CUS-013 Self-service API, policies and one-click links
+**Business need:** customers manage their own subscriptions from the merchant's portal, emails and texts, and merchants decide what each customer may do, without Billing building the pages (doc 18 §3.1, §3.2: Webdra builds the portal and the cancel flows).
+**The system must:**
+1. Offer every customer action through the public API, to a signed-in customer (FR-CUS-009) or through a signed one-click link (FR-NOT-003): view orders, subscriptions, invoices and payment methods; pause, skip, swap, apply a discount the policy allows, change frequency (FR-OFF-019), change quantity, change address, change payment method and each subscription's default (FR-CUS-007), and cancel (FR-OFF-037).
+2. Hold a self-service policy per plan, versioned, stating which actions customers may take and their limits (for example skips in a row, the offers a swap may go to, the discounts a save may grant); refuse an action the policy does not allow, with the reason. No policy can remove cancel (FR-OFF-037).
+3. Hold no page or flow: Webdra's portal and its cancel-flow funnels (downsell pages as nodes) call these actions like any other client.
+4. Record on every action who took it (customer, staff, link), the client it came from, and the flow and step when the client sends them.
+**Today:** the old system has a customer API (doc 18 §1: partly offered); the rebuild design named no portal owner and no cancel flows (doc 18 §3.1, §3.2).
+**Acceptance:**
+- Given a plan whose policy allows two skips in a row, when a customer asks for a third, then it is refused with the reason and nothing changes.
+- Given an expired one-click link, when it is used, then nothing changes and the customer is told the link has expired.
+- Given an action taken from a Webdra cancel-flow step, when it is recorded, then the record names the client, the flow and the step.
+**Covers:** doc 18 §3.1, §3.2 (new).
 
 ## FR-CUS-011 Migration
 As FR-OFF-059 for these scenarios; customers carried per tenant with their source IDs; consent carried as one historical event dated at migration with its source marked "legacy flag"; addresses carried as first versions; payment methods carried as Vault references; local password hashes not carried.

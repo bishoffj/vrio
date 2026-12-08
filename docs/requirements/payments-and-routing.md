@@ -34,7 +34,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 ### FR-PAY-001 A route decides from a stated set of candidates, in a stated order
 **Business need:** merchants spread volume across merchant accounts to manage risk, caps and approval rates, and must be able to see why each charge went where it did.
 **The system must:**
-1. Start from the route's active merchant accounts that accept the payment method, card type and currency, and are under their processing limit.
+1. Start from the route's active merchant accounts that accept the payment method's type (card, ACH or wallet, as the provider reports it; FR-CUS-007), card type and currency, and are under their processing limit; routing rules may use the method type as a condition.
 2. Apply the route's rules in a fixed, documented order: maximum attempts, customer history (FR-PAY-003), BIN block, item routing, caps, 3DS, BIN priority, priority, outside routing service, then the pick rule.
 3. Pick by round robin, volume (remaining limit), weight or timeframe goal, each with stated behaviour when a weight, limit or goal is missing or zero; a route that a pick rule cannot handle cannot be saved.
 4. Record every decision: candidates, each rule's effect, the choice, the policy version.
@@ -43,6 +43,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 - Given a route with three merchant accounts by weight 50, 30, 20, when 10,000 charges are routed, then each share is within 2 points of its weight and every decision is recorded.
 - Given a volume route with a merchant account that has no limit, when saving the route, then it is refused with the reason.
 - Given a route currency of EUR and a merchant account without EUR, when routing, then that merchant account is not a candidate.
+- Given a route where only one merchant account accepts ACH, when an ACH method is charged, then it is the only candidate.
 **Covers:** PAR-PAY-013, 014, 017, 018, 020, 021, 023, 034, 058; DEF-054, DEF-055.
 
 ### FR-PAY-002 Checkout chooses by channel; capture follows its authorisation
@@ -157,16 +158,16 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 **The system must:**
 1. Attach a collection policy to the offer or channel (P4): either a schedule of retry steps or an outside service.
 2. For a schedule: each step's delay (days or a date rule), hour (order hour, last successful charge hour, 1 to 5 hours after the decline, a fixed hour, midnight), optional merchant account, sticky flag, discount and notice.
-3. For an outside service: ask it for the next attempt; its answer is a retry time or the end.
-4. End with cancellation when: no policy; no step left; a stop code of the policy; a hard decline of the provider (whether a service may override this is a setting). Record the real reason.
+3. For an outside service (a partner, FlexPay today, or a later in-house model): ask it for the next attempt, with Billing's recovery data for the charge available to it (decline code and category, issuer, attempt history, the hours and days of earlier attempts); its answer is a retry time or the end. No native model is promised (doc 18 §3.5).
+4. End the default method's retries when: no policy; no step left; a stop code of the policy; a hard decline of the provider (whether a service may override this is a setting). Then fall back to other methods where the plan has fallback on (FR-PAY-035); otherwise cancel. Record the real reason.
 5. Refuse to switch off a policy used by a live offer; changing it makes a new version.
 **Today:** the outside service is attached to the merchant account and replaces the offer's dunning; an inactive dunning profile cancels at the first decline with a misleading reason and no notice (DEF-051).
-**Built as (FR-FND-003):** each retry step is an automation: trigger: the decline plus the step's delay and hour, or an updated payment method (fires now); condition: the amount is still owed and the agreement is not cancelled or paused, re-checked in the charge's transaction; action: charge through the payment rules; after the last step: cancel.
+**Built as (FR-FND-003):** each retry step is an automation: trigger: the decline plus the step's delay and hour, or an updated payment method (fires now); condition: the amount is still owed and the agreement is not cancelled or paused, re-checked in the charge's transaction; action: charge through the payment rules; after the last step: fallback where on (FR-PAY-035), otherwise cancel.
 **Acceptance:**
 - Given no declined charge with a step due, when time passes, then no charge or subscription is read.
-- Given a two-step schedule and a soft decline on each, when the second retry declines, then the subscription is cancelled with reason "retries exhausted" and the decline notice is sent.
-- Given a stop code on the first decline, then it is cancelled with reason "stop code 05" (for example).
-**Covers:** PAR-PAY-007, 009, 057; DEF-051.
+- Given a two-step schedule, fallback off, and a soft decline on each, when the second retry declines, then the subscription is cancelled with reason "retries exhausted" and the decline notice is sent.
+- Given fallback off and a stop code on the first decline, then it is cancelled with reason "stop code 05" (for example).
+**Covers:** PAR-PAY-007, 009, 057; DEF-051; doc 18 §3.5.
 
 ### FR-PAY-012 No hidden retries
 **Business need:** every retry a customer receives must be one the merchant can see and change.
@@ -186,6 +187,24 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 **Acceptance:**
 - Given a declined renewal of 39.00 on a customer-specific price, when the retry runs, then it charges 39.00 (less any recovery discount).
 **Covers:** PAR-PAY-010; DEF-052.
+
+### FR-PAY-035 Fallback to the customer's other saved methods
+**Business need:** a renewal the default method cannot pay may still be collected from another method the customer saved and agreed may be used; JB: critical for company operations as well as customers (doc 18 §3.3).
+**The system must:**
+1. Charge each subscription's default method (FR-CUS-007); try another method only under this requirement.
+2. Let each plan switch fallback on or off in its collection policy (default off); a change makes a new version.
+3. When the default method's retries end without payment (FR-PAY-011 item 4) and fallback is on, try the customer's other saved methods that are not removed or expired and have fallback consent recorded, in a stated order (the customer's order where set, otherwise most recently used first), each once, for the invoice's open amount less any discount the policy grants.
+4. Send each fallback attempt as merchant-initiated with that method's own network reference (FR-PAY-017), through the same eligibility and routing checks as any attempt (FR-PAY-001, FR-PAY-021); a method no merchant account accepts is skipped with the reason.
+5. When a fallback method pays: leave the subscription's default unchanged unless the customer or staff change it; record which method paid; tell the customer which method was charged.
+6. When no eligible method is left, cancel with reason "retries and fallback exhausted", or "retries exhausted, no fallback method" when none was eligible.
+7. Record each fallback attempt on the invoice with the method, its place in the order and the result.
+**Today:** no fallback to another saved method (doc 18 §3.3).
+**Built as (FR-FND-003):** fallback is the collection policy's last step: trigger: the default method's retries end; condition: the amount is still owed, the agreement is not cancelled or paused, and fallback is on in the agreement's version, re-checked in the charge's transaction; action: charge the next eligible method through the payment rules; after the last method: cancel.
+**Acceptance:**
+- Given fallback on, a default card hard-declined, and a second card saved with fallback consent, when the default's retries end, then the second card is charged once, as merchant-initiated with its own network reference, the customer is told which card was charged, and the subscription's default is unchanged.
+- Given fallback on and the only other card saved without fallback consent, when the default's retries end, then no other card is tried and the subscription is cancelled with reason "retries exhausted, no fallback method".
+- Given fallback off on the plan, when the default's retries end, then no other method is tried.
+**Covers:** doc 18 §3.3 (new).
 
 ## 3. Executing and classifying
 
@@ -219,10 +238,11 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 
 ### FR-PAY-017 Renewals are merchant-initiated
 **Business need:** card networks require renewals to be flagged as merchant-initiated and linked to the first charge.
-**The system must:** send every renewal and retry as merchant-initiated with the original network reference, labelled recurring or installment by the agreement (P6), and carry network references at migration.
+**The system must:** send every renewal, retry and fallback attempt as merchant-initiated with the network reference of the method charged (its first customer-initiated use or verification; FR-CUS-007), labelled recurring or installment by the agreement (P6), and carry network references at migration.
 **Today:** only 5 gateways send it, and only when ticked.
 **Acceptance:**
 - Given a renewal, when sent, then it carries the merchant-initiated indicator and the first charge's reference.
+- Given a fallback attempt on a second card, when sent, then it carries the second card's own reference, not the default card's.
 **Covers:** PAR-PAY-028.
 
 ### FR-PAY-018 Descriptor, channel and card checks are Billing settings
@@ -328,10 +348,11 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 
 ### FR-PAY-028 Staff retry and staff moves pass the same checks
 **Business need:** support staff must not bypass the merchant's own rules by accident.
-**The system must:** run the same eligibility and routing checks for a staff retry or a staff move as for any attempt; a named merchant account is a preference that must pass them; overriding a check needs its own permission and is recorded (P10); a successful retry of a cancelled subscription reactivates it.
+**The system must:** run the same eligibility and routing checks for a staff retry or a staff move as for any attempt; a named merchant account is a preference that must pass them; overriding a check needs its own permission and is recorded (P10); a successful retry of a cancelled subscription reactivates it; moving subscriptions from one payment method to another (one, chosen, or all on a method) needs its own permission, names the subscriptions moved and is recorded (doc 18 §3.3).
 **Today:** a staff retry of a subscription charge skips every check and takes any merchant ID (DEF-059); bulk "Change merchant" moves waiting card charges to an active merchant account.
 **Acceptance:**
 - Given a merchant account switched off, when staff retry a charge naming it, then the retry is refused with the reason unless the staff user has the override permission and confirms.
+- Given a staff user without the permission to move payment methods, when they move a subscription to another method, then the move is refused.
 **Covers:** PAR-PAY-051, 052; DEF-059.
 
 ### FR-PAY-029 Cash and check payments

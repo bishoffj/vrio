@@ -49,7 +49,7 @@ Held (JB, 2026-12-05).
 **The system must:**
 1. Let each item name its stock source: an rETL adapter (Shopify, WooCommerce, a warehouse or 3PL, an ERP), a stock API the merchant calls, Billing's basic counter, or "not tracked".
 2. Read from the source the facts only: available quantity and whether the item may be back-ordered. The source never decides a charge.
-3. Before any payment on a renewal, apply the merchant's out-of-stock policy, set once per tenant with an override per item, as merchant choices: process anyway; ship what is in stock and charge for that; charge now and ship when back (back-order, new: the old system has no back-order state); or hold and retry daily until back, then skip or cancel after a stated number of days, with notices. Default: hold, retry daily, skip after 30 days, tell the customer.
+3. Before any payment on a renewal, apply the merchant's out-of-stock policy, set once per tenant with an override per item, as merchant choices: process anyway; ship what is in stock and charge for that; charge now and ship when back (back-order, new: the old system has no back-order state); or hold and retry daily until back, then skip or cancel after a stated number of days, with notices; or substitute (new, doc 18 §3.7): ship a backup product the merchant names for the item, or one from a recommendation function the merchant connects (with a stated timeout; on timeout or no in-stock answer, the named backup, otherwise the policy's next choice), at a price the merchant states (the original item's or the substitute's), with the customer's consent where the plan requires it (without it, the policy's next choice), recording on the cycle the original item, the substitute, where it came from and the consent. Default: hold, retry daily, skip after 30 days, tell the customer.
 4. Run the policy on the building blocks: a condition on the renewal automation, with the retry and the deadline as the automation's own; no separate mechanism.
 5. Keep inventory out of Payments: Payments receives an amount to collect, never stock facts.
 6. Publish upcoming renewal demand by item and date, as events and a report, so the merchant's inventory system can plan.
@@ -59,7 +59,9 @@ Held (JB, 2026-12-05).
 - Given no renewal due for an item, when a day passes, then its stock source is not read.
 - Given an item sourced from Shopify with 0 available and not back-orderable, under the default policy, when its renewal comes due, then no payment is attempted, the renewal is retried daily, and it is skipped with a notice to the customer on day 30 if stock has not returned.
 - Given the same item set to "charge now and ship when back", when its renewal comes due, then the charge is made and the shipment waits in a back-ordered state until stock is reported.
-**Covers:** PAR-CAT-002; PAR-FUL-016.
+- Given the item set to "substitute" with a named backup in stock, no consent required and the original item's price, when its renewal comes due, then the backup ships at the original price and the cycle records the original item, the backup and "named backup".
+- Given a recommendation function that times out, when a substitute is needed, then the named backup is used and the timeout is recorded.
+**Covers:** PAR-CAT-002; PAR-FUL-016; doc 18 §3.7 (new).
 
 ## 2. Discounts
 
