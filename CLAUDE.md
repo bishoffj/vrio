@@ -4,7 +4,8 @@ Guide for any AI agent working in this repository.
 
 ## Read first
 
-- [docs/plan/11-vrio-rebuild-proposal.md](docs/plan/11-vrio-rebuild-proposal.md): the target design.
+- [docs/plan/17-rebuild-plan-for-audit.md](docs/plan/17-rebuild-plan-for-audit.md): the target design (supersedes doc 11, kept as the 2026-12-02 record).
+- [docs/requirements/foundations.md](docs/requirements/foundations.md): the cross-cutting requirements every domain document relies on.
 - [docs/plan/12-phase-0-test-plan.md](docs/plan/12-phase-0-test-plan.md): what is being proved now.
 - [docs/decisions.md](docs/decisions.md): decisions made, with rejected options.
 - [docs/status.md](docs/status.md): where things stand and the next step.

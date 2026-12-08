@@ -1,5 +1,7 @@
 # Vrio Rebuild — Proposed Approach
 
+> **Superseded 2026-12-08.** The current target design is `docs/plan/17-rebuild-plan-for-audit.md` (version 2, reviewed outside), with its requirements in `docs/requirements/foundations.md` and the domain documents. This document is kept as the 2026-12-02 record; where it differs, doc 17 and `docs/decisions.md` win.
+
 **Status:** proposal for review · **Date:** 2026-12-02 · **Owner:** JB (product owner, not a developer by background)
 **Purpose of this document:** a self-contained description of how we propose to rebuild Vrio, so that other reviewers (people or AI models) can critique it without having seen the underlying analysis. Section 14 lists the questions we most want answered.
 

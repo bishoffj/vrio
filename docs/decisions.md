@@ -2,6 +2,12 @@
 
 Each entry: what was decided, what was rejected and why. Newest first.
 
+## 2026-12-08 — Doc 17 supersedes doc 11 as the target design (Claude, on JB's go for the doc 11 revision)
+
+- **Decided:** `docs/plan/17-rebuild-plan-for-audit.md` (version 2) is the target design; doc 11 keeps its text as the 2026-12-02 record under a superseded note; `CLAUDE.md` points to doc 17 and `docs/requirements/foundations.md`.
+- **Why:** doc 17 already holds the revised shape (principles 1 to 9, building blocks, the delivery-to-payment chain, partners through the API, cost, scale, AI, migration) and has been reviewed outside; a revised doc 11 would state the same design twice, and the two would drift (one place per concept).
+- **Rejected:** rewriting doc 11 to match (duplication); deleting doc 11 (loses the record of what was proposed and rejected on 2026-12-02).
+
 ## 2026-12-08 — Partners integrate through the public API; alert providers are API clients (JB; Claude)
 
 - **Fact (JB):** Chargeblast, a Vrio partner, integrates by calling Vrio's API with credentials the merchant creates and gives it; "many partners use our API to integrate to us". Its published API (alerts, RDR, deflections, disputes, enrollment) was shared as guidance for the fields and actions Billing must support. Midigator has closed down as a business.
