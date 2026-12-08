@@ -177,6 +177,16 @@ For contrast, `Bulk_update::doReprocess` and `doChangeMerchant` do call `permiss
 
 **To confirm before relaying as a finding:** whether any logged `password` value is not all X's (check the value's shape without reading it), and what the XML path logs. If any is unmasked: rotate those credentials, stop logging request parameters, add gateway credential fields to the masking policy.
 
+## 11. The internal request secret is held in a load balancer rule, readable with AWS read-only access (found 2026-12-07; provisional, values not compared)
+
+**Seen (read-only AWS, Sublytics account):** listener rules on `Prod-Demo-Web-ALB` match fixed header values for `X-Vrio-Internal` and `Internal-Api-Key`. Rule conditions, including header values, are returned in plain text by `DescribeRules`, which any role with read-only or security-audit access can call (the AI audit role included). Values were not repeated or kept.
+
+**Code:** `is_internal_request()` (`html_helper.php` 6249) trusts a request whose `X-Vrio-Internal` header equals the secret from `/vrio/internal/request_secret` (`internal_request_headers()` 6220-6243, whose comment says "no ALB rule outside production", i.e. the ALB rule is meant to carry this secret). A request with it skips the SNS signature check in `Trigger::sns` (723, `sns_guard_signature` 780) and can run any Trigger method, including `batch` (fan-out of any batch job to every merchant), and passes the internal check on `/batch/*`. `master.vrio.com` is behind the public ALB.
+
+**Not confirmed:** that the ALB rule value equals the SSM secret (the SSM value cannot be decrypted with this role, by design).
+
+**If confirmed:** rotate the secret; stop putting bearer secrets in load balancer conditions; restrict trigger and batch paths at the network layer (private load balancer or security group) and authenticate callers with signed requests (SNS signature only, or IAM-signed), not a shared header.
+
 ## Defects found alongside (not security findings)
 
 - **Exports include admin-only columns for every user** (`libraries/config/Export.php`, line 67: `if($f['admin_only'] || ...)`, no administrator check), while the Columns picker hides them from non-administrators. Measured contents: 448 live admin-only definitions with a column flag, almost all internal IDs and connection settings (for example "Custom domain"); no secrets found. Rebuild rule: exports, screens and the API share one permission model.
