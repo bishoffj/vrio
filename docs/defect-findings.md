@@ -150,6 +150,7 @@ All read from `sublytics` `0a3a5a6db` unless stated. Nothing here was exercised 
 
 ## DEF-011 Cart-level flat discount split two different ways by host, and the even split loses the rounding cent
 - **Old:** a cart-level flat discount is weighted by line value on four hosts (`hemper`, `local`, `crm`, `everything420`) and split evenly by offer count everywhere else (`format_discounts`, `Sublyticsbilling.php` 7569 to 7572). The even split has no remainder rule: 10.00 over three offers gives 3.33 each and 0.01 of the discount is never given.
+- **Run 2026-12-07** (`tools/oldsys/par_pricing_h3.py`): the local copy takes the weighted branch (10.00 over three 20.00 lines gave 3.33 + 3.33 + 3.34), so the even split and its lost cent cannot be confirmed locally; it needs a tenant on another host (Drew session).
 - **Rebuild rule:** one allocation rule for every amount spread across lines (largest remainder).
 
 ## DEF-012 Exports include admin-only columns for every user

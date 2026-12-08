@@ -191,6 +191,15 @@ For contrast, `Bulk_update::doReprocess` and `doChangeMerchant` do call `permiss
 
 **If confirmed:** rotate the secret; stop putting bearer secrets in load balancer conditions; restrict trigger and batch paths at the network layer (private load balancer or security group) and authenticate callers with signed requests (SNS signature only, or IAM-signed), not a shared header.
 
-## Defects found alongside (not security findings)
+## 12. Charge-response permission check runs on four hosts only (found 2026-12-07; provisional, to confirm)
+
+**Status (2026-12-07):** not yet relayed.
+
+**Code:** `controllers/Order.php` `redact_charge_response` (744 onward, added in a5d8406d2 on 2026-06-09, "check permissions on with remove objects from orders response") removes gateway and money fields from API charge responses for API users whose merchant or transaction permission level is below 2: `gateway_request_text`, `gateway_response_text`, `gateway_auth_code`, `gateway_response_cvv`, `gateway_response_avs`, `processor_response_text`, `merchant_descriptor`, `merchant_id`, `post_data`, `reattempt_data` and the transaction amounts. It returns at once unless the host is `local`, `crm`, `lxcrm` or `srcrm` (747). On every other tenant a restricted API user receives those fields.
+
+**Seen:** a local order/doAddProcess response (legacy API user with full access) carries `gateway_request_text` and `gateway_response_text`. Not checked: what `post_data` holds in a charge response, and whether production tenants have API users with merchant or transaction permission below 2.
+
+**If confirmed:** enforce the check for every tenant (or record why it is held back); confirm `post_data` never carries card data.
+
 
 - **Exports include admin-only columns for every user** (`libraries/config/Export.php`, line 67: `if($f['admin_only'] || ...)`, no administrator check), while the Columns picker hides them from non-administrators. Measured contents: 448 live admin-only definitions with a column flag, almost all internal IDs and connection settings (for example "Custom domain"); no secrets found. Rebuild rule: exports, screens and the API share one permission model.
