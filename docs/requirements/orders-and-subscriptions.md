@@ -183,11 +183,12 @@ Held (JB, 2026-12-05): none is answered until the whole review is done.
 ### FR-ORD-018 Bulk actions
 **Business need:** staff act on many orders, subscriptions or customers at once without new risks.
 **The system must:** run a bulk action as the same API action per item, with the same checks, permissions and events, recording each item's result; offer no bulk hard delete (orders and customers are closed or erased, FR-CUS-005); offer, for boxes (FR-OFF-063): send held boxes anyway with the last or the default selection, skip held boxes or move them to the next period, swap one item for another in the chosen subscriptions' upcoming and standing selections with notice to customers, and include signups made after the signup cutoff in the current period (FR-OFF-015); where a swap would break a box's rules, refuse it for that subscription with the reason and leave its selection unchanged; move an order to another customer by copying its address and payment method reference, never reassigning a record other orders use.
-**Today:** bulk delete removes order rows (DEF-071) and customers (DEF-069) with no checks; bulk reactivate calls the function directly (to confirm); moving an order reassigns shared address and card records.
+**Today:** bulk delete removes order rows (DEF-071) and customers (DEF-069) with no checks; bulk reactivate skips the past-expiry check that single reactivate applies, reports success, and the next expiry run expires the subscription again (DEF-088, run 2026-12-08); moving an order reassigns shared address and card records.
 **Acceptance:**
 - Given 50 subscriptions selected for bulk cancel, 3 of which cannot be cancelled, when it runs, then 47 are cancelled, 3 are refused with the single-action reason, and each has an event.
 - Given a bulk swap of item X for item Y on a box allowing one of each, when a subscriber already has Y, then that subscriber's swap is refused with the reason, their selection is unchanged and the box is not held.
-**Covers:** PAR-ORD-058; DEF-069, 071.
+**Reporting:** bulk actions per type and user, with items succeeded and refused by reason, and the state of each item a day later (so a "success" that was undone is visible).
+**Covers:** PAR-ORD-058; DEF-069, 071, 088.
 
 ## 5. Migration
 

@@ -159,7 +159,7 @@ For contrast, `Bulk_update::doReprocess` and `doChangeMerchant` do call `permiss
 
 **Relay:** held under the 2026-12-05 decision; a question for the Drew session.
 
-## 9. Report index hints are written into SQL as posted (found 2026-12-05; confirmed on a local copy 2026-12-08 for a stored value)
+## 9. Report index hints are written into SQL as posted (found 2026-12-05; confirmed on a local copy 2026-12-08)
 
 **Severity, provisional:** high if confirmed: a user with rights to edit their own reports could run SQL of their choosing in the tenant database, reaching data their role does not show (users, gateway settings with finding 6's passwords).
 
@@ -167,7 +167,9 @@ For contrast, `Bulk_update::doReprocess` and `doChangeMerchant` do call `permiss
 
 **Confirmed 2026-12-08** on a local copy, `tools/oldsys/par_rep_002.py`: with report 15's stored `report_force_index` set to `PRIMARY) JOIN (SELECT 1 parity_probe) pp ON (1`, the report ran `FROM routes_log rl1 FORCE INDEX(PRIMARY) JOIN (SELECT 1 parity_probe) pp ON (1)` and returned its rows as normal (MySQL general log). Nothing escapes the value. The column holds 50 characters (migration subcrm_111), which limits but does not stop a join to another table.
 
-**To confirm:** that the staff edit form saves a posted hint (the edit screen is not an API method; staff browser session); whether newer code pins these two fields as well.
+**Confirmed through the edit form 2026-12-08** (staff screen, local copy): `report/edit/15` carries the two hints as hidden fields; changing the hidden `report_force_index` to the marker and saving stored it as posted, while a changed hidden `report_model` was ignored (pinned by `pin_structural_fields`). Saved back to empty afterwards. So anyone allowed to edit a report can put SQL into its query through the normal form.
+
+**To confirm:** whether newer code pins these two fields as well.
 
 **Rebuild rule:** no SQL in data (PAR-REP-002; doc 06 §2 item 3).
 

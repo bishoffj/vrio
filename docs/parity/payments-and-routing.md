@@ -472,7 +472,7 @@ The library methods are in `Sublyticsbilling.php`; the screens and API methods i
 | PAR-PAY-048 | Refund, full or partial, with approval by permission level | match | read from code |
 | PAR-PAY-049 | Void | match | read from code |
 | PAR-PAY-050 | Capture of an authorisation: by staff, on a set date, on shipment | design gap | read from code |
-| PAR-PAY-051 | Staff retry of a declined charge | design gap | confirmed on a running copy through the API (2026-12-08); to confirm (screen choices) |
+| PAR-PAY-051 | Staff retry of a declined charge | design gap | confirmed on a running copy (2026-12-08), API and screen |
 | PAR-PAY-052 | Staff move waiting charges to another merchant account | match | read from code |
 | PAR-PAY-053 | Cash and check payments recorded by staff | match | read from code |
 | PAR-PAY-054 | A pending result settled later | design gap | confirmed on a running copy (2026-12-08) |
@@ -504,7 +504,7 @@ The library methods are in `Sublyticsbilling.php`; the screens and API methods i
 - **Old:** allowed for a failed sale on card, ACH-like methods 3 and 4, and not if a later charge exists (`sale_can_reprocess`, `MY_Form_validation` 5326 to 5375). A first charge is routed again through `_merchant` with the named or previous merchant (PAR-PAY-001 path 1 checks). A subscription charge is re-created by `schedule_transaction`, the named merchant written straight onto it, and charged at once with `process` (`reprocess` 4242 to 4360): the pre-charge checks of `transaction_can_process` are not run, so an inactive or capped merchant, a rebill BIN block and a missing consent do not stop it, and the named merchant is not checked (DEF-059). A success on a cancelled subscription reactivates it.
 - **New:** a staff retry is an attempt on the same obligation through the same `eligibility` and `route` functions.
 - **Verdict:** design gap. **Fix:** a staff retry runs the same checks as any attempt; a named merchant is a routing preference that must pass them; overriding a check is a separate, permissioned and recorded choice.
-- **Run 2026-12-08** (`par_pay_051.py`): `sale/doReprocess` naming a switched-off merchant charged and approved on it; a successful retry reactivated the cancelled subscription. DEF-059 confirmed through the API; the screen's merchant choices are still to confirm.
+- **Run 2026-12-08** (`par_pay_051.py`): `sale/doReprocess` naming a switched-off merchant charged and approved on it; a successful retry reactivated the cancelled subscription. DEF-059 confirmed through the API. Screen, same day (built-in browser, `sale/reprocess/2936`): the merchant list offered all 96 active merchant accounts and left out the one switched-off account (62, "QA Inactive Merchant"), as `Fields::sale_reprocess` builds it (`merchant_active` = 1); it included accounts on non-card gateways (check, PayPal, Sezzle) for a card sale and took no account of processing limits. So the screen hides switched-off accounts that the API accepts, and offers ones that cannot take the payment.
 - **Covers:** retry mechanism "Staff retry of a declined charge"; DEF-059.
 
 ### PAR-PAY-052 Staff move waiting charges to another merchant account

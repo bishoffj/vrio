@@ -36,7 +36,7 @@ None.
 
 **tenant-settings** (`docs/requirements/tenant-settings.md`): T1 Refunding a charge that already has a chargeback or alert; T2 Tenants with "Always Store Discount" on.
 
-## 2. Defects (87), by impact
+## 2. Defects (88), by impact
 
 Relays wait until a defect is verified (decision 2026-12-05); the Relay column in the defects file says when each goes. "To confirm" ones need a run on a copy of the old system.
 
@@ -46,7 +46,7 @@ Relays wait until a defect is verified (decision 2026-12-05); the Relay column i
 | billing continues or stops wrongly | 5 | 3 | 1 | 1 | DEF-054, DEF-069, DEF-071, DEF-074, DEF-085 |
 | billing continues wrongly | 4 | 3 | 1 | 0 | DEF-001, DEF-002, DEF-005, DEF-050 |
 | billing stops wrongly | 9 | 2 | 7 | 0 | DEF-004, DEF-020, DEF-029, DEF-032, DEF-045, DEF-047, DEF-048, DEF-051, DEF-062 |
-| wrong record or status | 19 | 6 | 12 | 1 | DEF-007, DEF-031, DEF-033, DEF-034, DEF-036, DEF-037, DEF-038, DEF-039, DEF-043, DEF-044, DEF-053, DEF-058, DEF-060, DEF-068, DEF-070, DEF-076, DEF-077, DEF-079, DEF-087 |
+| wrong record or status | 20 | 7 | 12 | 1 | DEF-007, DEF-031, DEF-033, DEF-034, DEF-036, DEF-037, DEF-038, DEF-039, DEF-043, DEF-044, DEF-053, DEF-058, DEF-060, DEF-068, DEF-070, DEF-076, DEF-077, DEF-079, DEF-087, DEF-088 |
 | nothing visible | 5 | 0 | 4 | 1 | DEF-006, DEF-008, DEF-066, DEF-073, DEF-075 |
 | impact to confirm | 4 | 0 | 0 | 4 | DEF-003, DEF-009, DEF-046, DEF-055 |
 | wrong record (exposure of internal fields) | 1 | 0 | 1 | 0 | DEF-012 |
@@ -68,14 +68,14 @@ Relayed so far: DEF-001, DEF-004, DEF-050, DEF-054, DEF-059, DEF-063, DEF-067, D
 - 6. Processor portal passwords stored in plain text and included in merchant exports (found 2026-12-05): **held**
 - 7. Links in notices carry unsigned, guessable IDs (found 2026-12-05; provisional, to confirm): **held**
 - 8. Legacy local passwords kept as salted SHA-1 (found 2026-12-05; provisional, to confirm): **held**
-- 9. Report index hints are written into SQL as posted (found 2026-12-05; confirmed on a local copy 2026-12-08 for a stored value): **held**
+- 9. Report index hints are written into SQL as posted (found 2026-12-05; confirmed on a local copy 2026-12-08): **held**
 - 10. Gateway request parameters written to the batch application log (found 2026-12-07; provisional, to confirm): **relayed**
 - 11. The internal request secret is held in a load balancer rule, readable with AWS read-only access (found 2026-12-07; provisional, values not compared): **relayed**
 - 12. Charge-response permission check runs on four hosts only (found 2026-12-07; provisional, to confirm): **relayed**
 - 13. Alert webhooks are not authenticated, so they can be forged to trigger refunds (found 2026-12-08; provisional, to confirm): **held**
 - 14. A webhook route's API key is written in the code (found 2026-12-08; provisional): **held**
 
-## 4. To confirm with the Vrio team (Drew): 28 scenarios
+## 4. To confirm with the Vrio team (Drew): 25 scenarios
 
 Rows whose old behaviour was traced in code but has a branch or runtime detail unproven. The first run on a local copy of the old system should take these.
 
@@ -97,15 +97,12 @@ Rows whose old behaviour was traced in code but has a branch or runtime detail u
 | PAR-OFF-087 | Mapping to an outside platform | to confirm |
 | PAR-ORD-006 | 3DS results and redirects passed with the order | `order_3ds_auth_cycle` unused |
 | PAR-ORD-052 | Renewal consent requested by the provider (Paysafe) | read from code; to confirm |
-| PAR-ORD-058 | Bulk updates | checks on bulk reactivate |
 | PAR-PAY-002 | Routing set on the offer | to confirm |
 | PAR-PAY-007 | Renewal decline with an outside dunning service on the merchant | engaged recovery states |
 | PAR-PAY-025 | A gateway error or timeout | per library |
 | PAR-PAY-028 | Stored credentials, merchant-initiated renewals and gateway vaults | per library |
 | PAR-PAY-031 | Emails a provider requires (Paysafe free trials) | sending path |
 | PAR-PAY-044 | Fraud pre-check before routing | each fraud service |
-| PAR-PAY-051 | Staff retry of a declined charge | screen choices |
-| PAR-REP-002 | Report settings that are used as code | saving it through the edit screen |
 | PAR-REP-008 | Cohorts and marketing lists | consent in the marketing tool |
 | PAR-REP-010 | Who may see which report data | the fix in newer code |
 | PAR-TEN-008 | Job locks kept on the tenant record | operations runbook for stale locks |

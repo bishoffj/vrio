@@ -14,7 +14,7 @@
 | ID | Scenario | Verdict | Confidence |
 |---|---|---|---|
 | PAR-REP-001 | Reports: definition, columns, filters, timeframes, and which engine answers | intended change | read from code (doc 06) |
-| PAR-REP-002 | Report settings that are used as code | design gap | confirmed on a running copy (2026-12-08) for a stored hint; to confirm (saving it through the edit screen) |
+| PAR-REP-002 | Report settings that are used as code | design gap | confirmed on a running copy (2026-12-08): the edit form saves a posted hint, which reaches the SQL |
 | PAR-REP-003 | Rulesets: saved rule groups | match | read from code |
 | PAR-REP-004 | Report threshold alerts | match | read from code |
 | PAR-REP-005 | Dashboards, widgets, counters and targets | intended change | read from code (doc 06) |
@@ -36,6 +36,7 @@
 - **New:** doc 06 §2 item 3: no SQL in data; metrics and dimensions are code, reviewed and versioned.
 - **Verdict:** design gap.
 - **Run 2026-12-08** (`par_rep_002.py`): report 15 (payment router requests). A stored hint `PRIMARY` appeared as `FROM routes_log rl1 FORCE INDEX(PRIMARY)`; the stored value `PRIMARY) JOIN (SELECT 1 parity_probe) pp ON (1` ran as `FORCE INDEX(PRIMARY) JOIN (SELECT 1 parity_probe) pp ON (1)` and the report returned its 2 rows as normal (read from MySQL's general log). The column holds 50 characters (migration subcrm_111). Security finding 9 confirmed for a stored value; saving it through the staff edit screen (not an API method) goes to the staff browser session.
+- **Edit form, 2026-12-08** (staff screen in the built-in browser, `report/edit/15`): the form carries `report_force_index` and `report_ignore_index` as hidden fields. Saving it unchanged kept the hint empty (control). Changing the hidden hint to `PRIMARY) JOIN (SELECT 1 parity_probe) pp ON (1` and the hidden model to `get_orders`, then saving, stored the hint as posted and kept the model `get_route_log` (pinned). The hint was saved back to empty through the same form afterwards.
 - **Covers:** report report_model, report_class, report_table, report_where, report_force_index, report_ignore_index, report_date_helper, report_date_replace, report_date_filter, reports_date_filters.
 
 ### PAR-REP-003 Rulesets: saved rule groups

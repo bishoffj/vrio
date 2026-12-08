@@ -1,136 +1,138 @@
 doc,doc_line,citation,result
-docs/defect-findings.md,108,Transaction::doMarkFinal,ok
-docs/defect-findings.md,108,Sublyticsbilling::_transaction_id,ok
-docs/defect-findings.md,116,Offer_m::offer_cycle_load_last,ok
-docs/defect-findings.md,126,MY_Form_validation::valid_offer_loop_cycles,ok
-docs/defect-findings.md,127,Offer::doDeleteCycle,ok
-docs/defect-findings.md,127,Batch::check_status,ok
-docs/defect-findings.md,149,Routing::offer_route_merchants,ok
-docs/defect-findings.md,149,Route_m::child_merchant_id,ok
-docs/defect-findings.md,190,Transaction_m::get_scheduled,ok
-docs/defect-findings.md,239,Sublyticsbilling::valid_discount_code,ok
-docs/defect-findings.md,244,Sublyticsbilling::skip,ok
-docs/defect-findings.md,244,Transaction_m::get_scheduled_pause,ok
-docs/defect-findings.md,262,Order_offer_m::get_scheduled_expired,ok
-docs/defect-findings.md,278,Ship::process_return,ok
-docs/defect-findings.md,282,Responder_m::get_scheduled,ok
-docs/defect-findings.md,291,Order_m::detect_order_offer_events,ok
-docs/defect-findings.md,315,Sublyticsbilling::valid_discount_code,ok
-docs/defect-findings.md,319,Routing::campaign_route_merchants,ok
-docs/defect-findings.md,319,Merchant_m::merchant_id,ok
-docs/defect-findings.md,323,Transaction_m::get_scheduled,ok
-docs/defect-findings.md,323,Bulk_update::change_merchant,ok
-docs/defect-findings.md,329,MY_Form_validation::transaction_can_process,ok
-docs/defect-findings.md,335,Routing::check_merchant_limit,ok
-docs/defect-findings.md,357,Routing::_check_cap,ok
-docs/defect-findings.md,361,Routing::volume,ok
-docs/defect-findings.md,361,Route_m::get_route_merchants,ok
-docs/defect-findings.md,366,Routing::zamcrm1,ok
-docs/defect-findings.md,382,Sublyticsbilling::check_invalid_state,ok
-docs/defect-findings.md,382,MY_Form_validation::transaction_can_process,ok
-docs/defect-findings.md,382,Batch::auto_capture,ok
-docs/defect-findings.md,387,Sublyticsbilling::reprocess,ok
-docs/defect-findings.md,387,Fields::sale_reprocess,ok
-docs/defect-findings.md,394,Sublyticsbilling::refund,ok
-docs/defect-findings.md,398,Order::redact_charge_response,ok
-docs/defect-findings.md,402,Order_offer::doArchive,ok
-docs/defect-findings.md,402,Transaction_m::get_scheduled,ok
-docs/defect-findings.md,406,Gift_card::doEdit,ok
-docs/defect-findings.md,406,Order::doEditReward,ok
-docs/defect-findings.md,413,Sublyticsbilling::_validate_order_offers,ok
-docs/defect-findings.md,417,Sublyticsbilling::calculate_shipping,ok
-docs/defect-findings.md,417,Shipping_profile_m::load_config_single_last,ok
-docs/defect-findings.md,424,Partial_responder_m::get_scheduled,ok
-docs/defect-findings.md,431,Shipment::doDeleteItem,ok
-docs/defect-findings.md,438,Ship::get_transit_days,ok
-docs/defect-findings.md,443,Customer::doDelete,ok
-docs/defect-findings.md,443,Customer_m::delete,ok
-docs/defect-findings.md,443,Transaction_m::get_scheduled,ok
-docs/defect-findings.md,446,Bulk_update::doDeleteCustomer,ok
-docs/defect-findings.md,450,Sublyticsbilling::_customer_id,ok
-docs/defect-findings.md,455,Bulk_update::doDelete,ok
-docs/defect-findings.md,455,Order_m::delete_ids,ok
-docs/defect-findings.md,455,Transaction_m::get_scheduled,ok
-docs/defect-findings.md,461,Discount_m::discount_offer_by_code,ok
-docs/defect-findings.md,461,Sublyticsbilling::valid_discount_code,ok
-docs/defect-findings.md,472,Batch::process,ok
-docs/defect-findings.md,472,Batch::check_status,ok
-docs/defect-findings.md,479,Batch::delete_inactive_customer_cards,ok
-docs/defect-findings.md,484,Item::doDelete,ok
-docs/defect-findings.md,484,Item_m::delete,ok
-docs/defect-findings.md,531,Sublyticsbilling::alert,ok
-docs/defect-findings.md,531,Transaction_m::get_refund_total,ok
-docs/defect-findings.md,542,Sublyticsbilling::_convert_currency,ok
-docs/defect-findings.md,542,Fixer::convertCurrency,ok
-docs/defect-findings.md,542,Fixer::request,ok
-docs/defect-findings.md,549,Transaction::doRefund,ok
-docs/defect-findings.md,556,Fields::shipment_item,ok
-docs/defect-findings.md,108,controllers/Transaction.php 2255,ok
-docs/defect-findings.md,127,Sublyticsbilling.php 5657,ok
-docs/defect-findings.md,132,controllers/Offer.php 513,ok
-docs/defect-findings.md,133,Offer.php 513,ok
-docs/defect-findings.md,133,Fields.php 19329,ok
-docs/defect-findings.md,133,Offer.php 633,ok
-docs/defect-findings.md,137,Ship.php 825,ok
-docs/defect-findings.md,137,config/Options.php 3780,ok
-docs/defect-findings.md,149,libraries/Routing.php 62,ok
-docs/defect-findings.md,149,Sublyticsbilling.php 4134,ok
-docs/defect-findings.md,149,Routing.php 448,ok
-docs/defect-findings.md,149,Fields.php 36971,ok
-docs/defect-findings.md,149,Routing.php 86,ok
-docs/defect-findings.md,159,Sublyticsbilling.php 7569,ok
-docs/defect-findings.md,172,helpers/timeframe_helper.php 127,ok
-docs/defect-findings.md,172,Sublyticsbilling.php 5862,ok
-docs/defect-findings.md,172,controllers/Transaction.php 2133,ok
-docs/defect-findings.md,172,timeframe_helper.php 169,ok
-docs/defect-findings.md,182,controllers/Transaction.php 2131,ok
-docs/defect-findings.md,186,MY_Form_validation.php 3855,ok
-docs/defect-findings.md,186,Fields.php 16505,ok
-docs/defect-findings.md,186,Sublyticsbilling.php 5581,ok
-docs/defect-findings.md,190,Sublyticsbilling.php 5600,ok
-docs/defect-findings.md,196,Fields.php 18820,ok
-docs/defect-findings.md,200,Sublyticsbilling.php 5590,ok
-docs/defect-findings.md,200,Transaction_m.php 577,ok
-docs/defect-findings.md,200,Ship.php 1166,ok
-docs/defect-findings.md,204,models/Offer_m.php 398,ok
-docs/defect-findings.md,204,Sublyticsbilling.php 5649,ok
-docs/defect-findings.md,217,controllers/Transaction.php 2032,ok
-docs/defect-findings.md,222,Sublyticsbilling.php 5914,ok
-docs/defect-findings.md,228,Sublyticsbilling.php 2544,ok
-docs/defect-findings.md,232,controllers/Transaction.php 2038,ok
-docs/defect-findings.md,232,Sublyticsbilling.php 7300,ok
-docs/defect-findings.md,236,controllers/Order.php 1329,ok
-docs/defect-findings.md,239,Fields.php 17607,ok
-docs/defect-findings.md,244,controllers/Batch.php 278,ok
-docs/defect-findings.md,254,Sublyticsbilling.php 9601,ok
-docs/defect-findings.md,258,Sublyticsbilling.php 9557,ok
-docs/defect-findings.md,270,Sublyticsbilling.php 8018,ok
-docs/defect-findings.md,274,Sublyticsbilling.php 8134,ok
-docs/defect-findings.md,287,Sublyticsbilling.php 13553,ok
-docs/defect-findings.md,291,config/constants.php 124,ok
-docs/defect-findings.md,295,Sublyticsbilling.php 5256,ok
-docs/defect-findings.md,299,Sublyticsbilling.php 5301,ok
-docs/defect-findings.md,303,Sublyticsbilling.php 3301,ok
-docs/defect-findings.md,307,CartUtil.php 361,ok
-docs/defect-findings.md,307,controllers/Util.php 469,ok
-docs/defect-findings.md,329,Batch.php 213,ok
-docs/defect-findings.md,376,Sublyticsbilling.php 12345,ok
-docs/defect-findings.md,384,Ship.php 239,ok
-docs/defect-findings.md,384,Ship.php 737,ok
-docs/defect-findings.md,384,Rep.php 1627,ok
-docs/defect-findings.md,413,CartUtil.php 2737,ok
-docs/defect-findings.md,413,Options.php 2669,ok
-docs/defect-findings.md,413,Builderio.php 1051,ok
-docs/defect-findings.md,424,Batch.php 960,ok
-docs/defect-findings.md,424,Sgrid.php 71,ok
-docs/defect-findings.md,472,Appprocess.php 518,ok
-docs/defect-findings.md,497,controllers/Transaction.php 2383,ok
-docs/defect-findings.md,497,Sublyticsbilling.php 9709,ok
-docs/defect-findings.md,517,Fields.php 19070,ok
-docs/defect-findings.md,524,libraries/connection/Midigator.php 1242,ok
-docs/defect-findings.md,536,Transaction.php 2897,ok
-docs/defect-findings.md,549,Transaction.php 2899,ok
-docs/defect-findings.md,556,Batch.php 3651,ok
+docs/defect-findings.md,109,Transaction::doMarkFinal,ok
+docs/defect-findings.md,109,Sublyticsbilling::_transaction_id,ok
+docs/defect-findings.md,117,Offer_m::offer_cycle_load_last,ok
+docs/defect-findings.md,127,MY_Form_validation::valid_offer_loop_cycles,ok
+docs/defect-findings.md,128,Offer::doDeleteCycle,ok
+docs/defect-findings.md,128,Batch::check_status,ok
+docs/defect-findings.md,150,Routing::offer_route_merchants,ok
+docs/defect-findings.md,150,Route_m::child_merchant_id,ok
+docs/defect-findings.md,191,Transaction_m::get_scheduled,ok
+docs/defect-findings.md,240,Sublyticsbilling::valid_discount_code,ok
+docs/defect-findings.md,245,Sublyticsbilling::skip,ok
+docs/defect-findings.md,245,Transaction_m::get_scheduled_pause,ok
+docs/defect-findings.md,263,Order_offer_m::get_scheduled_expired,ok
+docs/defect-findings.md,279,Ship::process_return,ok
+docs/defect-findings.md,283,Responder_m::get_scheduled,ok
+docs/defect-findings.md,292,Order_m::detect_order_offer_events,ok
+docs/defect-findings.md,316,Sublyticsbilling::valid_discount_code,ok
+docs/defect-findings.md,320,Routing::campaign_route_merchants,ok
+docs/defect-findings.md,320,Merchant_m::merchant_id,ok
+docs/defect-findings.md,324,Transaction_m::get_scheduled,ok
+docs/defect-findings.md,324,Bulk_update::change_merchant,ok
+docs/defect-findings.md,330,MY_Form_validation::transaction_can_process,ok
+docs/defect-findings.md,336,Routing::check_merchant_limit,ok
+docs/defect-findings.md,358,Routing::_check_cap,ok
+docs/defect-findings.md,362,Routing::volume,ok
+docs/defect-findings.md,362,Route_m::get_route_merchants,ok
+docs/defect-findings.md,367,Routing::zamcrm1,ok
+docs/defect-findings.md,383,Sublyticsbilling::check_invalid_state,ok
+docs/defect-findings.md,383,MY_Form_validation::transaction_can_process,ok
+docs/defect-findings.md,383,Batch::auto_capture,ok
+docs/defect-findings.md,388,Sublyticsbilling::reprocess,ok
+docs/defect-findings.md,388,Fields::sale_reprocess,ok
+docs/defect-findings.md,395,Sublyticsbilling::refund,ok
+docs/defect-findings.md,399,Order::redact_charge_response,ok
+docs/defect-findings.md,403,Order_offer::doArchive,ok
+docs/defect-findings.md,403,Transaction_m::get_scheduled,ok
+docs/defect-findings.md,407,Gift_card::doEdit,ok
+docs/defect-findings.md,407,Order::doEditReward,ok
+docs/defect-findings.md,414,Sublyticsbilling::_validate_order_offers,ok
+docs/defect-findings.md,418,Sublyticsbilling::calculate_shipping,ok
+docs/defect-findings.md,418,Shipping_profile_m::load_config_single_last,ok
+docs/defect-findings.md,425,Partial_responder_m::get_scheduled,ok
+docs/defect-findings.md,432,Shipment::doDeleteItem,ok
+docs/defect-findings.md,439,Ship::get_transit_days,ok
+docs/defect-findings.md,444,Customer::doDelete,ok
+docs/defect-findings.md,444,Customer_m::delete,ok
+docs/defect-findings.md,444,Transaction_m::get_scheduled,ok
+docs/defect-findings.md,447,Bulk_update::doDeleteCustomer,ok
+docs/defect-findings.md,451,Sublyticsbilling::_customer_id,ok
+docs/defect-findings.md,456,Bulk_update::doDelete,ok
+docs/defect-findings.md,456,Order_m::delete_ids,ok
+docs/defect-findings.md,456,Transaction_m::get_scheduled,ok
+docs/defect-findings.md,462,Discount_m::discount_offer_by_code,ok
+docs/defect-findings.md,462,Sublyticsbilling::valid_discount_code,ok
+docs/defect-findings.md,473,Batch::process,ok
+docs/defect-findings.md,473,Batch::check_status,ok
+docs/defect-findings.md,480,Batch::delete_inactive_customer_cards,ok
+docs/defect-findings.md,485,Item::doDelete,ok
+docs/defect-findings.md,485,Item_m::delete,ok
+docs/defect-findings.md,532,Sublyticsbilling::alert,ok
+docs/defect-findings.md,532,Transaction_m::get_refund_total,ok
+docs/defect-findings.md,543,Sublyticsbilling::_convert_currency,ok
+docs/defect-findings.md,543,Fixer::convertCurrency,ok
+docs/defect-findings.md,543,Fixer::request,ok
+docs/defect-findings.md,550,Transaction::doRefund,ok
+docs/defect-findings.md,557,Fields::shipment_item,ok
+docs/defect-findings.md,564,MY_Form_validation::order_offer_reactivate,ok
+docs/defect-findings.md,564,Bulk_update::reactivate,ok
+docs/defect-findings.md,109,controllers/Transaction.php 2255,ok
+docs/defect-findings.md,128,Sublyticsbilling.php 5657,ok
+docs/defect-findings.md,133,controllers/Offer.php 513,ok
+docs/defect-findings.md,134,Offer.php 513,ok
+docs/defect-findings.md,134,Fields.php 19329,ok
+docs/defect-findings.md,134,Offer.php 633,ok
+docs/defect-findings.md,138,Ship.php 825,ok
+docs/defect-findings.md,138,config/Options.php 3780,ok
+docs/defect-findings.md,150,libraries/Routing.php 62,ok
+docs/defect-findings.md,150,Sublyticsbilling.php 4134,ok
+docs/defect-findings.md,150,Routing.php 448,ok
+docs/defect-findings.md,150,Fields.php 36971,ok
+docs/defect-findings.md,150,Routing.php 86,ok
+docs/defect-findings.md,160,Sublyticsbilling.php 7569,ok
+docs/defect-findings.md,173,helpers/timeframe_helper.php 127,ok
+docs/defect-findings.md,173,Sublyticsbilling.php 5862,ok
+docs/defect-findings.md,173,controllers/Transaction.php 2133,ok
+docs/defect-findings.md,173,timeframe_helper.php 169,ok
+docs/defect-findings.md,183,controllers/Transaction.php 2131,ok
+docs/defect-findings.md,187,MY_Form_validation.php 3855,ok
+docs/defect-findings.md,187,Fields.php 16505,ok
+docs/defect-findings.md,187,Sublyticsbilling.php 5581,ok
+docs/defect-findings.md,191,Sublyticsbilling.php 5600,ok
+docs/defect-findings.md,197,Fields.php 18820,ok
+docs/defect-findings.md,201,Sublyticsbilling.php 5590,ok
+docs/defect-findings.md,201,Transaction_m.php 577,ok
+docs/defect-findings.md,201,Ship.php 1166,ok
+docs/defect-findings.md,205,models/Offer_m.php 398,ok
+docs/defect-findings.md,205,Sublyticsbilling.php 5649,ok
+docs/defect-findings.md,218,controllers/Transaction.php 2032,ok
+docs/defect-findings.md,223,Sublyticsbilling.php 5914,ok
+docs/defect-findings.md,229,Sublyticsbilling.php 2544,ok
+docs/defect-findings.md,233,controllers/Transaction.php 2038,ok
+docs/defect-findings.md,233,Sublyticsbilling.php 7300,ok
+docs/defect-findings.md,237,controllers/Order.php 1329,ok
+docs/defect-findings.md,240,Fields.php 17607,ok
+docs/defect-findings.md,245,controllers/Batch.php 278,ok
+docs/defect-findings.md,255,Sublyticsbilling.php 9601,ok
+docs/defect-findings.md,259,Sublyticsbilling.php 9557,ok
+docs/defect-findings.md,271,Sublyticsbilling.php 8018,ok
+docs/defect-findings.md,275,Sublyticsbilling.php 8134,ok
+docs/defect-findings.md,288,Sublyticsbilling.php 13553,ok
+docs/defect-findings.md,292,config/constants.php 124,ok
+docs/defect-findings.md,296,Sublyticsbilling.php 5256,ok
+docs/defect-findings.md,300,Sublyticsbilling.php 5301,ok
+docs/defect-findings.md,304,Sublyticsbilling.php 3301,ok
+docs/defect-findings.md,308,CartUtil.php 361,ok
+docs/defect-findings.md,308,controllers/Util.php 469,ok
+docs/defect-findings.md,330,Batch.php 213,ok
+docs/defect-findings.md,377,Sublyticsbilling.php 12345,ok
+docs/defect-findings.md,385,Ship.php 239,ok
+docs/defect-findings.md,385,Ship.php 737,ok
+docs/defect-findings.md,385,Rep.php 1627,ok
+docs/defect-findings.md,414,CartUtil.php 2737,ok
+docs/defect-findings.md,414,Options.php 2669,ok
+docs/defect-findings.md,414,Builderio.php 1051,ok
+docs/defect-findings.md,425,Batch.php 960,ok
+docs/defect-findings.md,425,Sgrid.php 71,ok
+docs/defect-findings.md,473,Appprocess.php 518,ok
+docs/defect-findings.md,498,controllers/Transaction.php 2383,ok
+docs/defect-findings.md,498,Sublyticsbilling.php 9709,ok
+docs/defect-findings.md,518,Fields.php 19070,ok
+docs/defect-findings.md,525,libraries/connection/Midigator.php 1242,ok
+docs/defect-findings.md,537,Transaction.php 2897,ok
+docs/defect-findings.md,550,Transaction.php 2899,ok
+docs/defect-findings.md,557,Batch.php 3651,ok
 docs/security-findings.md,49,Transaction::doRefund,ok
 docs/security-findings.md,50,Transaction::doVoid,ok
 docs/security-findings.md,51,Transaction::doChargeback,ok
@@ -151,7 +153,7 @@ docs/security-findings.md,154,Ion_auth_model::hash_password,ok
 docs/security-findings.md,166,Report::pin_structural_fields,ok
 docs/security-findings.md,166,Rep_m::check_index,ok
 docs/security-findings.md,166,Permission::check_stock,ok
-docs/security-findings.md,192,Trigger::sns,ok
+docs/security-findings.md,194,Trigger::sns,ok
 docs/security-findings.md,114,Payarc.php 122,ok
 docs/security-findings.md,114,Revolv3.php 136,ok
 docs/security-findings.md,114,Gr4vy.php 209,ok
@@ -159,11 +161,11 @@ docs/security-findings.md,115,controllers/Route.php 729,ok
 docs/security-findings.md,130,Fields.php 35459,ok
 docs/security-findings.md,142,Sublyticsbilling.php 11445,ok
 docs/security-findings.md,154,config/ion_auth.php 69,ok
-docs/security-findings.md,182,gateway/Nmi.php 291,ok
-docs/security-findings.md,182,Nmi.php 370,ok
-docs/security-findings.md,182,Authorizenet.php 187,ok
-docs/security-findings.md,192,html_helper.php 6249,ok
-docs/security-findings.md,212,controllers/Webhook.php 218,ok
+docs/security-findings.md,184,gateway/Nmi.php 291,ok
+docs/security-findings.md,184,Nmi.php 370,ok
+docs/security-findings.md,184,Authorizenet.php 187,ok
+docs/security-findings.md,194,html_helper.php 6249,ok
+docs/security-findings.md,214,controllers/Webhook.php 218,ok
 docs/parity/campaigns.md,62,CartUtil.php 2706,ok
 docs/parity/campaigns.md,74,Sublyticsbilling.php 1533,ok
 docs/parity/campaigns.md,98,CartUtil.php 907,ok
@@ -326,6 +328,7 @@ docs/parity/payments-and-routing.md,366,Route_m::get_route_merchants,ok
 docs/parity/payments-and-routing.md,395,Connect::set_bank_date,ok
 docs/parity/payments-and-routing.md,409,Batch::_get_data,ok
 docs/parity/payments-and-routing.md,497,Batch::capture,ok
+docs/parity/payments-and-routing.md,507,Fields::sale_reprocess,ok
 docs/parity/payments-and-routing.md,511,Bulk_update::change_merchant,ok
 docs/parity/payments-and-routing.md,569,Route::doTest,ok
 docs/parity/payments-and-routing.md,569,Routing::route_merchants,ok
@@ -358,14 +361,14 @@ docs/parity/reporting.md,29,Rep::set_report_class,ok
 docs/parity/reporting.md,35,Permission::check_stock,ok
 docs/parity/reporting.md,35,Report::pin_structural_fields,ok
 docs/parity/reporting.md,35,Rep_m::check_index,ok
-docs/parity/reporting.md,48,Batch::alert,ok
-docs/parity/reporting.md,48,Alert_m::get_alerts,ok
-docs/parity/reporting.md,54,Batch::counter,ok
-docs/parity/reporting.md,60,Batch::check_export,ok
-docs/parity/reporting.md,87,Ion_auth::get_group_id,ok
-docs/parity/reporting.md,87,Permission::campaign,ok
-docs/parity/reporting.md,91,Batch::schedule,ok
-docs/parity/reporting.md,72,Marketing.php 314,ok
+docs/parity/reporting.md,49,Batch::alert,ok
+docs/parity/reporting.md,49,Alert_m::get_alerts,ok
+docs/parity/reporting.md,55,Batch::counter,ok
+docs/parity/reporting.md,61,Batch::check_export,ok
+docs/parity/reporting.md,88,Ion_auth::get_group_id,ok
+docs/parity/reporting.md,88,Permission::campaign,ok
+docs/parity/reporting.md,92,Batch::schedule,ok
+docs/parity/reporting.md,73,Marketing.php 314,ok
 docs/parity/tenant-settings.md,32,Discount_m::discount_offer_by_code,ok
 docs/parity/tenant-settings.md,69,Batch::check_status,ok
 docs/parity/tenant-settings.md,32,Sublyticsbilling.php 2609,ok
