@@ -550,7 +550,7 @@
 |---|---|---|---|
 | PAR-OFF-060 | When shipments are created, and for which product types | intended change | read from code |
 | PAR-OFF-061 | Prepaid: several shipments per charge | intended change | partly run (two fulfilment connections not tested) |
-| PAR-OFF-062 | Fulfilment delay and the first-shipment cutoff | match | read from code; to confirm (delay in hours) |
+| PAR-OFF-062 | Fulfilment delay and the first-shipment cutoff | intended change | confirmed on a running copy |
 | PAR-OFF-063 | Fulfilment quantity, and "initial shipment only" | match (wording to state) | read from code |
 | PAR-OFF-064 | Which item ships: signup override, route item, retry | match | read from code |
 | PAR-OFF-065 | Customer skips a shipment | match | read from code |
@@ -577,7 +577,8 @@
 - **Given** a fulfilment delay date rule (for example "the 1st of next month"), optionally "not on the initial shipment", and a cutoff on a monthly box. **When** charge 1 and later charges succeed, and when a retry recovers.
 - **Old:** each shipment's date is moved by the delay rule (8155 to 8166); with "not on the initial shipment", the first shipment of charge 1 is not delayed. On charge 1, a signup after the cutoff moves the first shipment to the next shipping date (8094 to 8106). A recovered retry schedules its shipments from the original attempt's date when a delay rule exists (8109). A delay in hours is stored on each shipment (8144); *to confirm* where it is applied.
 - **New:** fulfilment plan delay; schedule cutoff (§2).
-- **Verdict:** match.
+- **Verdict:** intended change (fixes DEF-081). Changed from "match" 2026-12-07 after the run.
+- **Run 2026-12-07 on a running copy** (`par_off_062.py`, `par_off_062b.py`; app date 2026-12-07; charge rule "1st of next month"): first shipment with nothing set: today; delay 48 hours: today + 2 days (the hours are added when the shipment is stored, `_shipment_id` 7869, which settles the "to confirm"); delay rule "15th of next month": 2027-01-15; "not on the initial shipment" with rule "1st of next month": **2026-12-01**, before the order; with rule "15th of next month": **2026-12-15**, still delayed (DEF-081); cutoff passed with "next" on: 2027-01-01; with "next" off: today. Recovered retry: without a delay rule its shipment is dated from the retry (2026-12-08); with rule "15th of next month", from the original attempt's date (2027-01-15); the declined attempt keeps a shipment with status 7 "Declined". On hosts `local`, `shakerspoon`, `demo`, `staging` a "test rule" holds a renewal until the previous charge's last scheduled shipment (`MY_Form_validation::transaction_can_process` 4776-4789); production tenants other than `shakerspoon` do not have it.
 - **Covers:** C15, C17; `fulfillment_delay`, `fulfillment_delay_timeframe_id`, `fulfillment_delay_timeframe_disable`.
 
 ### PAR-OFF-063 Fulfilment quantity, and "initial shipment only"

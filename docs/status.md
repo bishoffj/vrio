@@ -27,7 +27,8 @@ Updated 2026-12-05. Read this first in a new session, after `CLAUDE.md`.
 - **H1 signup-side leftovers:** DEF-023 confirmed; DEF-021 widened (blank vs 0.00 variation price); DEF-080 widened (recurring offer-level shipping codes do nothing on renewals with the campaign flag off).
 - **H3:** two-step checkout as modelled; the local copy takes the weighted cart split (host `local`), so DEF-011's even split needs another host. Same offer posted three times kept one subscription silently. **Security finding 12 (provisional, not relayed):** the charge-response permission check runs on `local`, `crm`, `lxcrm`, `srcrm` only; restricted API users elsewhere receive gateway fields.
 - **Pricing review, local part done:** 62 of 78 pairs run; C1×P6 and P11 with variations read from code and left unrun with reasons (`pricing-pairs.md`). For Vrio: T2 (outside tax connection), G8 (host branches), DEF-011 on a non-`local` host, the per-unit-or-per-line question for flat quantity discounts, the local MySQL time zone.
-- **Next:** test 062 (fulfilment delay and the first-shipment cutoff); the remaining principles walkthrough; requirements and doc 11 revision; payments-and-routing "to confirm" rows on the local copy.
+- **062 run** (`par_off_062.py`, `par_off_062b.py`): all as read; new DEF-081 ("not on the initial shipment" uses this month's date of the delay rule: 2026-12-15 or 2026-12-01 for an order on 2026-12-07); recovered retries get their shipment (from the original attempt's date with a delay rule); on `local`/`demo`/`staging`/`shakerspoon` a test rule holds renewals behind the previous shipment. A suspected "no shipment after a recovered retry" was my setup (step 2 sells the seed's "QA Not Shippable" item), not a defect.
+- **Next:** the remaining principles walkthrough; requirements and doc 11 revision; payments-and-routing "to confirm" rows on the local copy.
 
 ## Old system running locally (2026-12-07, afternoon) — read this first
 
