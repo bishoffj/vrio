@@ -145,6 +145,7 @@ All read from `sublytics` `0a3a5a6db` unless stated. Nothing here was exercised 
 ## DEF-010 Shipping thresholds on renewals use charge-1 discounts
 - **Old:** `_campaign_shipping` (3393) works out the profile price on the discounted total, calling `calculate_discount(..., 1, ...)` (3415) for every charge, so renewals are judged with first-charge discounts, including the promotional discount that only charge 1 gets. Re-read 2026-12-05 (PAR-OFF-042): read from code.
 - **Confirmed 2026-12-07** on a running copy, `tools/oldsys/par_pricing_g6.py`, record `_diag/oldsys/par-pricing-g6.json` (not committed): shipping profile free from 45.00, otherwise 10.00; steps priced 50.00. With a 10.00 promotional discount (charge 1 only), the renewal at 50.00 was charged 10.00 shipping; after a 100% one-time code on charge 1, the same. The other way: a retry discounted to 40.00 by dunning shipped free. Control: no discounts, both free.
+- **Widened 2026-12-07** (`tools/oldsys/par_pricing_h2.py`, record `_diag/oldsys/par-pricing-h2.json` (not committed)): the threshold discount is worked out against step 1 (`calculate_discount` loads the step at or below charge 1, 7281), so a quantity discount on step 1 lowers every renewal's threshold subtotal. Quantity 3 with step 1's flat 20.00 per unit: renewals of 45.00 with no discount, above the free line of 40.00, were each charged 10.00 shipping (charges 2 and 3). The other way, a sticky dunning discount is left out: charge 3 discounted to 36.00 shipped free.
 - **Rebuild rule:** shipping rates are evaluated on the charge's own quote.
 
 ## DEF-011 Cart-level flat discount split two different ways by host, and the even split loses the rounding cent
@@ -226,7 +227,7 @@ All read from `sublytics` `0a3a5a6db` unless stated. Nothing here was exercised 
 
 ## DEF-027 "No discounts" on an offer blocks discount codes only
 - **Old:** `offer_discount_exclude` is checked only when a discount code is validated (`Sublyticsbilling::valid_discount_code` 5952 to 5956). Order, quantity, promotional and dunning discounts still apply; the field help says "no discount can be applied on this offer" (`Fields.php` 17607).
-- **Confirmed 2026-12-07** on a running copy, `tools/oldsys/par_pricing_g45a.py`: offer 20 with `offer_discount_exclude` on: a promotional profile (15.00) and a quantity discount (60.00) both applied at signup; posting a discount code refused the whole order (`offer_discount_not_allowed`).
+- **Confirmed 2026-12-07** on a running copy, `tools/oldsys/par_pricing_g45a.py`: offer 20 with `offer_discount_exclude` on: a promotional profile (15.00) and a quantity discount (60.00) both applied at signup; posting a discount code refused the whole order (`offer_discount_not_allowed`). Widened the same day (`tools/oldsys/par_pricing_h2.py`, record `_diag/oldsys/par-pricing-h2.json` (not committed)): on renewals and retries the order discount, the dunning discount and sticky dunning also still apply (12.60 off a 45.00 retry and off charge 3).
 - **Rebuild rule:** an exclusion names the discount sources it covers, and every one of them honours it.
 
 ## DEF-028 Pause skips declined retries and moves through steps; a plan can complete while paused
