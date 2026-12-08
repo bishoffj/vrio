@@ -1,6 +1,6 @@
 # Status and next step
 
-Updated 2026-12-05. Read this first in a new session, after `CLAUDE.md`.
+Updated 2026-12-08. Read this first in a new session, after `CLAUDE.md`.
 
 ## Where things stand
 
@@ -8,6 +8,20 @@ Updated 2026-12-05. Read this first in a new session, after `CLAUDE.md`.
 - Decisions: `docs/decisions.md` (standalone build, nothing copied from sublytics, TypeScript core, standalone catalog, vault-agnostic, Vrio Billing drives the attempt loop).
 - Step 1 (skeleton) and step 2 (local stack: Postgres 18.4 and DynamoDB Local in Docker, smoke test, integration job in CI) are done.
 - **Current work (from 2026-12-05): business and functional requirements, plus an on-paper parity matrix** (every scenario the old code supports, its old result traced from code, and whether the new design gives the same result). Architecture, test tooling, pipeline and deploy belong to Vrio's AI framework, not to us (Drew, 2026-12-05; `docs/decisions.md`).
+
+## Handoff 2026-12-08 morning — read this first
+
+JB answered the doc 18 gap proposals (07:39). **Not yet recorded** in `docs/decisions.md` or doc 18 §3; that is the first job. JB's answers, and the shape proposed back to him (he has not yet said "go" to writing):
+
+1. **Customer portal:** Webdra is planning it; it already has working sign-in and user management and needs the order and account capabilities. Billing supplies the self-service API, the policies (which actions each customer may take) and signed one-click links. Rejected: a Billing-owned portal (duplicates Webdra's sign-in and pages).
+2. **Cancel flows:** built on Webdra's funnel node builder, nodes being downsell pages. Billing supplies the actions the nodes call (pause, skip, swap, discount, frequency change), records the cancel reason and the outcome (saved by what, or cancelled) for retention reporting, and keeps a direct cancel action no funnel can hide. Rejected: a Billing "save policy" as rules (a second flow builder). To check: state auto-renewal limits on save attempts (California's current rule) before Webdra designs the flow.
+3. **Several payment methods on file:** required, not optional; JB says it is critical for company operations as well as customers. Shape: several methods per customer, which method each subscription uses, a fallback order the collection policy may try, consent recorded when a method is saved. **Open question to JB:** what operations need beyond customer choice (staff moving a subscription to another card; automatic fallback after declines; routing by method type; ACH or wallets; other). Answer decides the requirement.
+4. **Account updater:** Vault side. Billing listens for "payment method updated" and fires pending retries at once (already decided). Add to the Vault interface list (run sheet, doc 17 §3).
+5. **Model-driven retry timing:** interesting, explore, not committed. FlexPay (partner) does AI dunning today and stays an option. Design: retry timing is a decision a partner or a later in-house model can supply, with Billing's recovery data available to it. No native model promised.
+6. **Build-a-box:** needed, Phase 2 (Shopify apps do it). Selection UI is a Webdra page; Billing records each cycle's chosen items, prices the box with the catalogue's bundle rules, and links each item to its invoice line and shipment line. Before the requirement: research two or three Shopify box apps.
+7. **Backup product when out of stock:** pursue. New out-of-stock policy option "substitute", from a merchant-named backup or a recommendation function (timeout and fallback), with customer consent where the plan requires it, recorded on the cycle.
+
+**Next, in order:** (a) record 1–7 in `docs/decisions.md` with rejected options, and mark doc 18 §3 decided (update project copy `claude/18`); (b) get JB's answer on 3; (c) propose where the new requirements go (payment methods and the cancel guardrail in payments and offers; the substitute option on the out-of-stock policy; portal and cancel-flow actions in the self-service requirements), then write them on JB's go and run `python3 tools/requirements_coverage.py`; (d) build-a-box app research; (e) the 28 locally runnable "to confirm" scenarios (needs the old-system stack). Relays (JB's call): DEF-083 and DEF-084 ready; security findings 13 and 14 held. Drew session: `docs/notes/drew-session-run-sheet.md`.
 
 ## Competitor comparison (2026-12-08)
 
