@@ -2,6 +2,14 @@
 
 Each entry: what was decided, what was rejected and why. Newest first.
 
+## 2026-12-08 — A refunded or cancelled charge never ships; every design states the reporting it enables (JB)
+
+- **Question (JB):** a payment succeeds, the shipment waits on a delay, and the payment is refunded and the order cancelled: is the shipment stopped?
+- **Old system (confirmed on a running copy 2026-12-08, DEF-086):** cancelling a subscription cancels shipments of unpaid charges only (`cancel_order_offer`, around 8969); the refund's "cancel active shipment" option is off by default (`Transaction.php` 2899), and partners on the API must send it. So the delayed shipment is released unless staff tick the box. The same gap for alerts is confirmed (DEF-084).
+- **Decided (JB):** a shipment is released only if the invoice lines it fulfils are still paid when it is due (FR-FND-005 item 5; FR-FUL-002; FR-OFF-041); a refund or void stops the unreleased shipments it covers by default, a partial refund only its lines, with "ship anyway" a recorded staff choice (FR-PAY-026 item 7); cancel stops every unreleased shipment, paid or not (FR-OFF-037); a released shipment is cancelled through the 3PL, and a refused cancel is marked "expected return" (FR-FUL-006).
+- **Decided (JB): reporting is part of every design.** Each design states the reporting it makes possible. Here: committed units (paid, not yet released) apart from forecast units (scheduled, not yet charged), by item, date and stock location; stopped shipments by reason; "ship anyway" choices; expected returns (FR-FND-005 item 6, FR-CAT-015 item 6, FR-REP-014). Added to `CLAUDE.md`.
+- **Rejected:** keeping "cancel active shipment" as an option off by default (the shipment ships unless someone remembers); stopping shipments only on cancel (a refund without a cancel, as on one-time orders, would still ship); adding committed and forecast together (one is owed, the other may never be charged).
+
 ## 2026-12-08 — One retry policy for checkout and renewals; manual retries; pending approval for bank approvals (JB; code read by Claude)
 
 - **Finding (read from code, `sublytics` `0a3a5a6db`, 2026-12-08):** four retry mechanisms in four places, added over four years: the offer's dunning profile (2018-08-08), an outside dunning service on the merchant account (2019-01-25, FlexPay), the child merchant retry (2019-07-29) and the checkout reattempt on the route (2022-03-29, `72807d48e`). No code comment gives a reason for the separation. The checkout reattempt runs only when a route chose the account (`Sublyticsbilling.php` 1153) and stops only on a hard decline; the child merchant skips stop codes and hard declines (DEF-050); the bulk "retry declined sales" checks no decline code (`sale_can_reprocess`, `MY_Form_validation` 5326 to 5375). "Max attempts per order" and "reattempt restrictions" cover manual retries over the API, on routed orders only (`Routing.php` 276, 334, 1324 to 1339).

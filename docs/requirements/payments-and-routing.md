@@ -349,11 +349,13 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 4. Optionally cancel the subscriptions; record check and outside refunds without a provider call; send the refund notice.
 5. Void an unsettled charge in full.
 6. Send every money movement through Vrio Payments (decisions 2026-12-03).
-**Today:** as stated, with parts rounded separately (DEF-060).
+7. Stop, by default, every shipment not yet released whose invoice lines the refund or void covers (a partial refund stops only the lines it refunds); staff may choose "ship anyway" with a reason, which is recorded and reported; for shipments already released, cancel through FR-FUL-006.
+**Today:** as stated, with parts rounded separately (DEF-060). The "cancel active shipment" option on a refund is off by default (`Transaction.php` 2899), so a refunded charge's delayed shipment is still released unless staff tick it.
 **Acceptance:**
 - Given a 3.00 charge of 1.00 price, 1.00 shipping, 1.00 tax, when 1.00 is refunded, then the parts sum to 1.00.
 - Given a request by a user without approval, when created, then no money moves until an approver releases it.
-**Covers:** PAR-PAY-048, 049, 056; DEF-060.
+- Given a paid charge whose shipment waits on a 3-day delay, when it is refunded in full, then the shipment is cancelled with reason "refunded"; when staff choose "ship anyway", it is released on day 3 and the choice is reported.
+**Covers:** PAR-PAY-048, 049, 056; DEF-060, DEF-086.
 
 ### FR-PAY-027 Capture policy
 **Business need:** merchants who authorise first must capture reliably.

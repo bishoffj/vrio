@@ -42,8 +42,8 @@ Staff "Place order" and the API both run `Order::doAddProcess` (`controllers/Ord
 | PAR-ORD-007 | A tax amount supplied by the caller | design gap | confirmed on a running copy |
 | PAR-ORD-008 | Test orders | match | read from code |
 | PAR-ORD-009 | Carts, cart links and the order total shown while placing | intended change | read from the field definitions |
-| PAR-ORD-010 | Shipping profile chosen for the order | match | read from the field definitions; to confirm |
-| PAR-ORD-011 | Staff add offers to an existing order | match | read from the field definitions; to confirm |
+| PAR-ORD-010 | Shipping profile chosen for the order | match | confirmed on a running copy (2026-12-07, earlier runs) |
+| PAR-ORD-011 | Staff add offers to an existing order | match | confirmed on a running copy (2026-12-08): placed orders refused |
 | PAR-ORD-012 | Checkout behaviour that depends on the host | design gap | read from code |
 
 ### PAR-ORD-001 Who the customer is, and customers refused outright
@@ -108,12 +108,14 @@ Staff "Place order" and the API both run `Order::doAddProcess` (`controllers/Ord
 - **Given** staff choose a shipping profile when placing or authorising. **When** the order is priced. **Then** that profile's rates apply to the order (offers and billing: PAR-OFF-042, FR-OFF-030). *To confirm:* whether it also applies to renewals.
 - **New:** one shipping-rate table (FR-OFF-030).
 - **Verdict:** match.
+- **Answered 2026-12-08 from earlier runs:** renewals use the order's shipping profile only when the campaign's "recurring shipping profile" flag is on and the product type is 1, 2 or 5 (`_campaign_shipping` 3393 to 3437): with the flag on, renewals were priced from the order's profile (`par_pricing_g6.py`); with it off, they carried the step's shipping (`par_off_041.py`, DEF-025).
 - **Covers:** order_shipping shipping_profile_id.
 
 ### PAR-ORD-011 Staff add offers to an existing order
 - **Given** an existing order. **When** staff add offers with a note (`order_offers` form). **Then** the offers are added to that order and processed. *To confirm:* whether added offers are charged separately or with the order's next charge.
 - **New:** an agreement can gain lines (doc 04).
 - **Verdict:** match.
+- **Run 2026-12-08** (`par_ord_011.py`): `order_offer/doAdd` on a placed order was refused, "Order is already complete" (`order_already_completed`): the form's order field carries the rule `partial_order` (`Fields::order_offers`, from 50467), so offers can be added only to an order not yet placed, and are charged with it. `Order::doAddOffer` is commented out (2215); `add_order_offer_offers`, which adds to a running subscription, creates no charge despite answering "Offer successfully added to next charge" (read from code, no caller traced). Nothing in the old system adds a line to a running subscription's next charge.
 - **Covers:** order_offers order_id, offers, order_notes.
 
 ### PAR-ORD-012 Checkout behaviour that depends on the host
@@ -131,7 +133,7 @@ Screens and API methods in `controllers/Order.php`; library methods in `Sublytic
 | PAR-ORD-013 | What an order records, and the dates of its life | match | read from code |
 | PAR-ORD-014 | Contact details and marketing consent taken with the order | match | read from code |
 | PAR-ORD-015 | Staff edit a placed order: addresses, card, discount, shipping profile, capture date | match | read from code |
-| PAR-ORD-016 | Updating an order before it is placed | match | read from code; to confirm (`update_order`) |
+| PAR-ORD-016 | Updating an order before it is placed | match | confirmed on a running copy (2026-12-08) |
 | PAR-ORD-017 | Archive and unarchive | match | read from code |
 | PAR-ORD-018 | Notes and the order's revision history | match | read from the field definitions |
 | PAR-ORD-019 | Browser details kept for 3DS | match | read from the field definitions |
@@ -163,6 +165,7 @@ Screens and API methods in `controllers/Order.php`; library methods in `Sublytic
 - **Given** an unplaced order (a checkout in progress). **When** the caller updates its contact details, addresses, card, discount code or order discount (`doUpdate` 1512, `update_order`). **Then** the order is updated; if it is already placed, the discount and shipping changes go through PAR-ORD-015's recalculation. *To confirm:* what `update_order` refuses.
 - **New:** a quote or checkout can be changed until it is confirmed (doc 10 §1).
 - **Verdict:** match.
+- **Run 2026-12-08** (`par_ord_016.py`): on an unplaced order, changing the email to one another customer uses moved the order and its billing address to that customer. On a placed order, every update through the legacy API was refused, including the fields `partial_order_update` allows (test flag, order discount): the check counts every posted key, and the legacy API posts `user_id` and `user_password`, so the refusal reads "cannot be edited once the order is complete: user_id, user_password". The allowed list works only from the screen (not run).
 - **Covers:** order_update order_id, email, optout, phone, bill_fname, bill_lname, bill_organization, bill_country, bill_state, bill_address1, bill_address2, bill_city, bill_zipcode, shipping_same, ship_fname, ship_lname, ship_organization, ship_country, ship_state, ship_address1, ship_address2, ship_city, ship_zipcode, ip_address, session_id, is_test, discount_code, order_discount, date_auto_capture, customers_address_billing_id, customers_address_shipping_id, customer_card_id, create_cart, order_notes, computed.
 
 ### PAR-ORD-017 Archive and unarchive
@@ -428,7 +431,7 @@ A "transaction" in the old system is one charge attempt or money movement (sale,
 | ID | Scenario | Verdict | Confidence |
 |---|---|---|---|
 | PAR-ORD-053 | A gift card's balance and when it can be used | match | read from code |
-| PAR-ORD-054 | Editing or deleting a gift card after it has been used | intended change | read from code; to confirm (what deleting leaves behind) |
+| PAR-ORD-054 | Editing or deleting a gift card after it has been used | intended change | confirmed on a running copy (2026-12-08) |
 | PAR-ORD-055 | Claiming a gift card for a gift subscription | match | read from code (PAR-OFF-077) |
 | PAR-ORD-056 | The gift card ledger on orders | match | read from code |
 | PAR-ORD-057 | Customer balance: adding, approving, applying, expiring, editing and deleting credit | intended change | read from code |
@@ -444,6 +447,7 @@ A "transaction" in the old system is one charge attempt or money movement (sale,
 - **Given** a gift card that has been used. **When** staff change its total, expiry or active flag, or delete it (`doEdit` 371, `doDelete` 495). **Then** a new total changes the balance after the fact, since the balance is recomputed from the total; deletion is checked only for the card existing (`gift_card_delete` rules `gift_card_exists`) and removes the row (DEF-063). *To confirm:* what happens to its ledger rows and to orders that used it.
 - **New:** history is only added to; a correction is a new ledger entry.
 - **Verdict:** intended change: a gift card's issued amount cannot change after issue; corrections and write-offs are ledger entries with a reason; a card with uses cannot be deleted, only closed.
+- **Run 2026-12-08** (`par_ord_054.py`): total raised or lowered after use changes the balance with no record (50.00 to 30.00: balance 40.00 to 20.00); a total below the amount used is refused; deleting removes the card and its use rows, while the order's charge keeps 10.00 paid by gift card. DEF-063 confirmed.
 - **Covers:** gift_card_edit gift_card_id, gift_card_total, date_expire, gift_card_notes, gift_card_active; gift_card_delete gift_card_id; DEF-063.
 
 ### PAR-ORD-055 Claiming a gift card for a gift subscription

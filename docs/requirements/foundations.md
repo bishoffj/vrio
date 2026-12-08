@@ -81,11 +81,15 @@ Each requirement states the rule, what the old system does instead, and acceptan
 2. Refuse, in the database, a shipment line, invoice line or allocation that breaks the chain.
 3. Record replacements and goodwill shipments as 0.00 invoice lines with a reason code; record a back-order split as two shipment lines on one invoice line.
 4. Never release a shipment ahead of the payment it depends on.
-**Today:** a shipment points only to the charge that created it; returns of trials, prepaid bundles and recovered declines need special cases.
+5. Release a shipment only if, at that moment, the invoice lines it fulfils are still paid: lines refunded, voided, reversed or under an open dispute do not release. A shipment waiting on a delay, a date rule, stock or grouping re-checks this when it is due.
+6. Report what the chain knows about goods not yet shipped: committed units (paid, not yet released) by item, release date and stock location, apart from forecast units (renewals scheduled but not yet charged); and shipments stopped before release, by reason (refund, void, cancel, dispute, alert) and by what happened to their stock (FR-REP-014).
+**Today:** a shipment points only to the charge that created it; returns of trials, prepaid bundles and recovered declines need special cases. Cancelling a subscription cancels shipments of unpaid charges only (`cancel_order_offer`, around 8969), and the refund's "cancel active shipment" option is off by default (`Transaction.php` 2899), so a refunded and cancelled order's delayed shipment is still released (alerts: DEF-084).
 **Acceptance:**
 - Given a two-phase trial where phase 2's first charge was recovered on retry, when the first box is returned, then the refund is what was paid for that box.
 - Given a shipment line with no invoice line, when saved, then the database refuses it.
 - Given a lost parcel replaced, when the replacement ships, then it carries a 0.00 invoice line with reason "carrier loss".
+- Given a charge paid on day 0 with a 3-day release delay, refunded in full and its subscription cancelled on day 1, when day 3 comes, then nothing is released, the shipment shows cancelled with reason "refunded", and its units leave the committed count.
+- Given 40 paid, unreleased shipment lines for item A due next week and 100 renewals of A scheduled for next month, when the commitments report runs, then it shows 40 committed and 100 forecast, separately.
 
 ## FR-FND-006 Money values and order
 **Business need:** the same cart gives the same total everywhere, and nothing is lost to rounding or units.
@@ -112,10 +116,13 @@ Each requirement states the rule, what the old system does instead, and acceptan
 2. Check stock at quote and again at charge.
 3. Keep a quote binding when tax falls back, marked "tax estimated", with the difference recorded for reconciliation.
 4. Record a risk verdict that timed out as "unknown (fallback)".
-**Today:** outside calls are made inside long code paths with different behaviour per gateway or connection.
+5. Keep off the charge path every outside call the charge does not need: conversion into a reporting currency is a separate operation with a stated rate source and date (money contract addition 8), and never fails a charge.
+**Today:** outside calls are made inside long code paths with different behaviour per gateway or connection; a non-USD charge calls the exchange-rate service with a 1-second timeout it cannot catch, and fails with HTTP 500 (DEF-085).
 **Acceptance:**
 - Given the tax service not answering within its timeout, when a quote is made, then the quote is returned marked "tax estimated" and the fallback is recorded.
 - Given ScriptGate unavailable, when a checkout runs, then it completes and the attempt records the verdict "unknown (fallback)".
+- Given the exchange-rate source unavailable, when a EUR checkout runs, then it is charged in EUR and the reporting conversion is done later.
+**Covers:** DEF-085.
 
 ## FR-FND-008 Events and webhooks
 **Business need:** other systems learn of every change once, can trust the sender, and never block Billing.

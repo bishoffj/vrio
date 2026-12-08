@@ -69,7 +69,7 @@ def one(statement):
 
 
 def place_order(offer_id, item_id, card=APPROVE_CARD, campaign_id="1", connection_id="1",
-                shipping_profile_id="15", quantity="1", offer_extra=None, email=None):
+                shipping_profile_id="15", quantity="1", offer_extra=None, email=None, extra=None):
     """order/doAddProcess with the body Vrio's own suite uses (helpers/bodyData/order.js)."""
     import time
     body = {
@@ -81,6 +81,7 @@ def place_order(offer_id, item_id, card=APPROVE_CARD, campaign_id="1", connectio
         "shipping_same": True, "shipping_profile_id": shipping_profile_id,
         "payment_method_id": "1", "currency_id": "1", "card_type_id": "2", "card_number": card,
         "card_cvv": "999", "card_exp_month": "12", "card_exp_year": "2029",
+        **(extra or {}),
     }
     status, resp = api("order/doAddProcess", body)
     try:
@@ -146,3 +147,36 @@ SHIP_KEYS = ("shipment_id", "transaction_charge_id", "shipment_parent_id", "ship
 def shipments(order_offer_id):
     rows = sql(f"SELECT * FROM shipments WHERE order_id={order_id_of(order_offer_id)} ORDER BY shipment_id")
     return [{k: r.get(k) for k in SHIP_KEYS} for r in rows]
+
+
+def card_merchants():
+    """Active merchant accounts that take payment method 1 and card type 2 (what place_order sends)."""
+    return [r["merchant_id"] for r in sql(
+        "SELECT m.merchant_id FROM merchants m "
+        "JOIN merchants_payment_methods p ON p.merchant_id=m.merchant_id AND p.payment_method_id=1 "
+        "JOIN merchants_card_type c ON c.merchant_id=m.merchant_id AND c.card_type_id=2 "
+        "WHERE m.merchant_active=1 GROUP BY m.merchant_id ORDER BY m.merchant_id")]
+
+
+def charge_merchant(order_offer_id, cycle="1"):
+    row = one(f"SELECT merchant_id, currency_id, transaction_declined AS declined FROM transactions "
+              f"WHERE order_offer_id={int(order_offer_id)} AND transaction_cycle={int(cycle)} "
+              f"AND transaction_type_id=1 ORDER BY transaction_id LIMIT 1")
+    return row
+
+
+def make_route(route_type_id, merchant_ids, currency_id=None, name="parity route"):
+    """A throwaway route (type 1 round robin, 2 volume, 3 weight) with one active row per merchant."""
+    currency = int(currency_id) if currency_id else "NULL"
+    sql(f"INSERT INTO routes (route_name, route_type_id, route_active, date_created, created_by, modified_by, currency_id) "
+        f"VALUES ('{name}', {int(route_type_id)}, 1, NOW(), 1, 1, {currency})")
+    route_id = one("SELECT MAX(route_id) AS v FROM routes")["v"]
+    for merchant_id in merchant_ids:
+        sql(f"INSERT INTO routes_merchant (route_id, merchant_id, merchant_weight, route_merchant_active, date_created, "
+            f"created_by, modified_by) VALUES ({int(route_id)}, {int(merchant_id)}, 50, 1, NOW(), 1, 1)")
+    return route_id
+
+
+def drop_route(route_id):
+    sql(f"DELETE FROM routes_merchant WHERE route_id={int(route_id)}")
+    sql(f"DELETE FROM routes WHERE route_id={int(route_id)}")

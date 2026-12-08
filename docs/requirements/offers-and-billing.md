@@ -486,7 +486,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 ### FR-OFF-037 Cancel
 **Business need:** customers and staff end subscriptions, with the reason recorded.
 **The system must:**
-1. Cancel immediately with a reason and who did it, cancelling waiting charges and shipments and any open outside dunning attempts.
+1. Cancel immediately with a reason and who did it, cancelling waiting charges, every shipment not yet released (including those of charges already paid, which keep their money unless refunded), and any open outside dunning attempts.
 2. Record whether the cancellation followed a decline ("passive") or a request ("active").
 3. Emit a cancellation event and the cancel notice.
 4. Offer cancel at the end of the paid period beside immediate cancel (D10, decided 2026-12-07); the merchant chooses which customers get it in self-service; staff can do either.
@@ -544,7 +544,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 2. Schedule a recovered retry's shipments from the original attempt's date when a delay rule exists.
 3. Let a fulfilment quantity replace each item's quantity (still times the subscription's quantity), optionally on the first shipment of each charge only, stated as such.
 **Today (confirmed on a running copy 2026-12-07):** as above (`schedule` 8109, 8155 to 8166; `get_cycle_connection_items` 8008 to 8014); a delay in hours is added to each shipment's date when it is stored (`_shipment_id` 7869); "not on the first shipment" takes the delay rule's date in the current month instead of now, so the first shipment is delayed or dated before the order (DEF-081).
-**Built as (FR-FND-003):** a delayed shipment is a release automation: trigger: the delay rule's time; condition: the payment it depends on is secured; action: release.
+**Built as (FR-FND-003):** a delayed shipment is a release automation: trigger: the delay rule's time; condition: the invoice lines it fulfils are still paid (not refunded, voided, reversed or disputed; FR-FND-005 item 5); action: release.
 **Acceptance:**
 - Given a fulfilment quantity of 3 "first shipment of each charge", quantity 2, three shipments per charge, when charges 1 and 2 ship, then each charge's first shipment has 6 units and the others the normal quantity.
 - Given a delay rule "15th of next month" with "not on the first shipment", when a customer signs up on the 7th, then the first shipment is dated the 7th (today: the 15th; with "1st of next month", the 1st, before the order; DEF-081).

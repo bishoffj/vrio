@@ -38,3 +38,4 @@ Guide for any AI agent working in this repository.
 - Diagnostic output goes to `_diag/` in this repository (gitignored), never `/tmp`.
 - Plan before building; JB says when to write.
 - Measure rather than infer; estimate badly and say so.
+- Every design states the business reporting it makes possible (for example, units committed to shipments but not yet released, against stock). If the design can produce a number the business needs, write the reporting requirement with it.

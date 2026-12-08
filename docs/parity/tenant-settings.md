@@ -14,7 +14,7 @@
 | ID | Scenario | Verdict | Confidence |
 |---|---|---|---|
 | PAR-TEN-001 | The tenant record | match | read from code |
-| PAR-TEN-002 | "Always Store Discount" | design gap | read from code; to confirm (later checks on the code) |
+| PAR-TEN-002 | "Always Store Discount" | design gap | confirmed on a running copy (2026-12-08) |
 | PAR-TEN-003 | Shipping in the tax base | match | read from code |
 | PAR-TEN-004 | Refunds on charges that already have a dispute or alert | intended change | read from code |
 | PAR-TEN-005 | Revenue, shipping, tax and currency in reports | match | read from code |
@@ -32,6 +32,7 @@
 - **Given** the tenant setting "Always Store Discount" (`company_setting_1`). **When** it is on. **Then** four things change: a discount code is stored on the subscription even when it is not applied (`Sublyticsbilling.php` 2609); quantity discounts count the subscription's own quantity instead of the cart's (7281); a step for product type 4 or with an overridden price stores the discount without applying it (7719); and discount codes are looked up without the offer and item restrictions and without the active offer and item checks (`Discount_m::discount_offer_by_code` 592 to 623), so a code limited to one offer is found for any offer: DEF-072 (*to confirm* that no later check refuses it).
 - **New:** each of these is its own explicit rule on the discount (store versus apply; quantity basis; where a code is valid), never one tenant switch.
 - **Verdict:** design gap.
+- **Run 2026-12-08** (`par_ten_002.py`): a code limited to offer 1 was refused on offer 20 with the setting off and applied (2.00) with it on. DEF-072 confirmed.
 - **Covers:** company_edit company_setting_1.
 
 ### PAR-TEN-003 Shipping in the tax base

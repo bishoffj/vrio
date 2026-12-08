@@ -26,7 +26,7 @@
 **Business need:** goods go out only for what has been paid for, from the right warehouse.
 **The system must:** create shipments from a charge by the release rule (FR-OFF on release: product type, prepaid count and interval, delay, quantity, item; and the type of the method that paid, card, ACH or wallet, so a merchant may set a longer delay for ACH; doc 18 §3.3); choose the fulfilment connection by the tenant's routing table (country and region, then country, then the phase's default), ignoring inactive tables; record the route chosen and why.
 **Today:** as stated (PAR-OFF-060 to 064; campaign router).
-**Built as (FR-FND-003):** trigger: the charge succeeded (or was authorised, where the merchant ships before capture); action: release, writing shipment lines linked to the invoice lines they fulfil (FR-FND-005).
+**Built as (FR-FND-003):** trigger: the charge succeeded (or was authorised, where the merchant ships before capture), or the shipment's delay or date has come; condition: the invoice lines it fulfils are still paid (not refunded, voided, reversed or disputed; FR-FND-005 item 5), re-checked when it fires; action: release, writing shipment lines linked to the invoice lines they fulfil (FR-FND-005).
 **Acceptance:**
 - Given a router with a record for US and one for US-CA, when a California customer is charged, then the US-CA connection is chosen.
 - Given a release rule that delays ACH-paid shipments by 5 days, when one renewal is paid by ACH and another by card, then the ACH one is released 5 days after its charge and the card one at once.
@@ -62,7 +62,7 @@
 
 ## FR-FUL-006 Cancelling a shipment
 **Business need:** a shipment no longer wanted is stopped wherever it is.
-**The system must:** cancel an unreleased shipment at once; for a released one, ask the 3PL through rETL and cancel only on its confirmation, recording the answer; re-post the rest of a group without it; raise the cancelled event; leave refunds to the refund action.
+**The system must:** cancel an unreleased shipment at once, recording the reason and returning its units to the committed and stock counts; for a released one, ask the 3PL through rETL and cancel only on its confirmation, recording the answer, and when the 3PL refuses, mark the shipment "expected return" so the merchant can plan for it; re-post the rest of a group without it; raise the cancelled event; leave refunds to the refund action.
 **Today:** as stated; 37 connection libraries can cancel.
 **Acceptance:**
 - Given a released shipment whose 3PL refuses the cancel, when staff cancel it, then it stays released and the refusal is shown.

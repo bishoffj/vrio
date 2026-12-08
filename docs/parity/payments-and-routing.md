@@ -83,7 +83,7 @@ As `offers-and-billing.md`: **Old result** is what the code does, with *read fro
 | PAR-PAY-005 | Checkout decline: cascade to another merchant in the same request | match | read from code |
 | PAR-PAY-006 | Checkout decline: no deferred retry | match | read from code |
 | PAR-PAY-007 | Renewal decline with an outside dunning service on the merchant | design gap | read from code; to confirm (engaged recovery states) |
-| PAR-PAY-008 | Renewal decline with a child merchant | design gap | to confirm |
+| PAR-PAY-008 | Renewal decline with a child merchant | design gap | confirmed on a running copy (2026-12-08) |
 | PAR-PAY-009 | Renewal decline on the offer's dunning profile | match | read from code |
 | PAR-PAY-010 | Amount of a retry | intended change | confirmed on a running copy |
 | PAR-PAY-011 | A response code that switches the merchant off | intended change | read from code |
@@ -115,6 +115,7 @@ As `offers-and-billing.md`: **Old result** is what the code does, with *read fro
 - **Old:** a retry on the child merchant one hour later (`schedule_transaction` 5478 to 5490), ahead of the offer's dunning profile and without its stop code or hard decline checks. The retry counts as attempt 2 (`_transaction_id` 4031), so if the child declines and has no child of its own, dunning resumes at step 2: step 1 is skipped. If the child's route row names a child (for example the first merchant), the two retry each other hourly with no limit. *To confirm:* production use (PAR-PAY-002); the loop on a running copy.
 - **New:** not in doc 02 §4 except as `route` preferences.
 - **Verdict:** design gap: a hidden retry rule. **Fix:** if carried, it becomes a stated step in the collection policy ("first retry on merchant X after 1 hour"), subject to the same stop rules and counted like any step.
+- **Run 2026-12-08** (`par_pay_008.py`): retry attempt 2 on the child merchant at the next full hour, ahead of dunning: confirmed. After it was approved, the next cycle returned to the first merchant. Step-1 skip and loop not proven on the first run (the child's gateway library approved the decline test card). Re-run with both merchants on one gateway: the child's decline cancelled the subscription with dunning step 1 never run; with each merchant naming the other, attempts alternated 1, 2, 3, 4 hourly with dunning never reached. DEF-050 confirmed.
 - **Covers:** doc 02 §2.5 renewal step 2; route merchant `child_merchant_id` (commented out); DEF-009, DEF-050.
 
 ### PAR-PAY-009 Renewal decline on the offer's dunning profile
@@ -159,7 +160,7 @@ All in `libraries/Routing.php` unless stated; `route_merchants` starts at 266. T
 |---|---|---|---|
 | PAR-PAY-013 | Which merchants a route starts from | match | read from code |
 | PAR-PAY-014 | Maximum attempts per order on a route | match | read from code |
-| PAR-PAY-015 | Merchant groups ("gateway pairing") and their fallback | design gap | read from code; to confirm (customers in two groups) |
+| PAR-PAY-015 | Merchant groups ("gateway pairing") and their fallback | design gap | confirmed on a running copy (2026-12-08) |
 | PAR-PAY-016 | Reattempt restriction: steer a customer away from processors already used | match | read from code |
 | PAR-PAY-017 | BIN block and BIN priority per route merchant | match | read from code |
 | PAR-PAY-018 | Item routing | match | read from code |
@@ -167,7 +168,7 @@ All in `libraries/Routing.php` unless stated; `route_merchants` starts at 266. T
 | PAR-PAY-020 | 3DS routing | match | read from code |
 | PAR-PAY-021 | Priority merchants | match | read from code |
 | PAR-PAY-022 | Outside routing service (LTVx, Card Insight) | match | read from code |
-| PAR-PAY-023 | Picking one merchant: round robin, volume, weight, timeframe goal | intended change | read from code; to confirm (volume with no limit set) |
+| PAR-PAY-023 | Picking one merchant: round robin, volume, weight, timeframe goal | intended change | read from code; volume with no limit confirmed on a running copy (2026-12-08) |
 
 ### PAR-PAY-013 Which merchants a route starts from
 - **Given** a route. **When** a charge is routed. **Then** ?
@@ -188,6 +189,7 @@ All in `libraries/Routing.php` unless stated; `route_merchants` starts at 266. T
 - **Old:** the customer belongs to every enabled group holding a merchant they have a sale on (`Merchant_group_m::customer_merchant_group`). For each group, merchants on which the customer has no non-declined transaction are forced in; the others are excluded (280 to 330). If every group merchant already has one, or none of the forced merchants also satisfies item routing, the group's fallback applies: "decline" ends routing with "No merchant found for customer merchant group"; "router settings" re-reads the whole route without the group (454 to 472). Only the first group's fallback setting is read when the customer is in several (`$merchant_groups[0]`). *To confirm:* intended behaviour for a customer in two groups.
 - **New:** not in doc 02 §4. Doc 02 §2.2 lists it as step 2.
 - **Verdict:** design gap: the new routing policy has no notion of a customer's merchant history. **Fix:** routing rules may read the customer's previous merchants (approved and declined) as an input, so "send a returning customer to a merchant they have not been charged on" and its fallback are expressible; a customer in several groups gets a stated rule, not the first group's.
+- **Run 2026-12-08** (`par_pay_015.py`, one customer, groups A then B each holding merchants 1 and 2): order 1 on merchant 1; order 2 forced to merchant 2; order 3, both used, A "router settings" and B "decline": routed to merchant 1; order 4, A "decline" and B "router settings": refused "No merchant found for customer merchant group". Only the first group's fallback is read. Also read (not run): after a group fallback, the cap is re-checked only on hosts nefertiti, local, demo and crm (`Routing.php` around 466).
 - **Covers:** pipeline steps 2 and 7; merchant group `merchant_group_enabled`, `merchant_group_fallback_type_id`, `merchant_id`, `merchant_group_name`.
 
 ### PAR-PAY-016 Reattempt restriction: steer a customer away from processors already used
@@ -249,6 +251,7 @@ All in `libraries/Routing.php` unless stated; `route_merchants` starts at 266. T
   Random picks use `rand` (891).
 - **New:** the pick is part of `route`'s ordered plan, with counters (doc 02 §4.2, §4.6).
 - **Verdict:** intended change (counters instead of last-transaction lookups and COUNT queries). Requirement: the four pick rules, each with stated behaviour when a weight, limit or goal is missing or zero.
+- **Run 2026-12-08** (`par_pay_023.py`): merchant with no limit never picked in 10 orders; with no limits on the route, all 10 orders refused "No volume remaining". DEF-054 confirmed.
 - **Covers:** pipeline step 12; route `route_type_id`, `route_include_decline`, `route_exclude_reattempt`, `timeframe_id`; route merchant `merchant_weight`, `route_timeframe_cap`; merchant `merchant_processing_limit`; DEF-054, DEF-055.
 
 ## Batch 4: execute and classify
@@ -328,7 +331,7 @@ The "merchant" in the old system is a merchant account at a gateway (a MID), not
 |---|---|---|---|
 | PAR-PAY-032 | Merchant account identity and reference data | match | read from code |
 | PAR-PAY-033 | The connection to the gateway | intended change | read from code |
-| PAR-PAY-034 | Payment methods, card types and currencies a merchant account accepts | match | read from code; to confirm (routed currency check) |
+| PAR-PAY-034 | Payment methods, card types and currencies a merchant account accepts | match | confirmed on a running copy (2026-12-08); production: what a gateway does with a currency its account does not take |
 | PAR-PAY-035 | Processing limit, month-to-date figures and daily rebill limit | intended change | read from code |
 | PAR-PAY-036 | BIN profiles on the merchant account | match | read from code |
 | PAR-PAY-037 | Fallback merchant when a subscription is reactivated | match | read from code |
@@ -355,6 +358,7 @@ The "merchant" in the old system is a merchant account at a gateway (a MID), not
 - **Old:** payment method and card type are candidate filters on every route path (PAR-PAY-013) and checked on the fixed and passed-merchant paths (PAR-PAY-001). The charge's currency: the one passed with the order, else the route's, else the merchant's default (`_merchant` 4138 to 4150). A posted currency is checked against the merchant's allowed currencies only when a merchant is posted or the campaign has a fixed merchant (`valid_order_currency`, `MY_Form_validation` 2449 to 2474); on a route, nothing checks that the chosen merchant takes that currency. *To confirm:* what the gateway does with a currency its account does not take.
 - **New:** candidate filter (doc 02 §4.2); currency rules from the money contract (decisions 2026-12-04).
 - **Verdict:** match, with the requirement that currency is a candidate filter on every path.
+- **Run 2026-12-08** (`par_pay_034.py`): USD on the route approved (control); EUR with merchant 1 posted refused "Invalid currency for merchant 1" (as read); route currency USD with EUR posted: charged in USD, the posted currency silently replaced (new: the order's currency is not what the caller sent). EUR on the route failed with HTTP 500 from the exchange-rate timeout (DEF-085), so the unchecked-currency case waited for a re-run. Re-run with a stored EUR rate: EUR on the route was charged and approved on merchant 1, which does not take EUR: nothing checks the currency on a routed charge.
 - **Covers:** merchant `payment_method`, `merchant_card_type`, `currency_id`, `currency_value`, `merchants_currency`.
 
 ### PAR-PAY-035 Processing limit, month-to-date figures and daily rebill limit
@@ -468,10 +472,10 @@ The library methods are in `Sublyticsbilling.php`; the screens and API methods i
 | PAR-PAY-048 | Refund, full or partial, with approval by permission level | match | read from code |
 | PAR-PAY-049 | Void | match | read from code |
 | PAR-PAY-050 | Capture of an authorisation: by staff, on a set date, on shipment | design gap | read from code |
-| PAR-PAY-051 | Staff retry of a declined charge | design gap | read from code; to confirm (screen choices) |
+| PAR-PAY-051 | Staff retry of a declined charge | design gap | confirmed on a running copy through the API (2026-12-08); to confirm (screen choices) |
 | PAR-PAY-052 | Staff move waiting charges to another merchant account | match | read from code |
 | PAR-PAY-053 | Cash and check payments recorded by staff | match | read from code |
-| PAR-PAY-054 | A pending result settled later | design gap | to confirm |
+| PAR-PAY-054 | A pending result settled later | design gap | confirmed on a running copy (2026-12-08) |
 | PAR-PAY-055 | What happens after a charge's result is saved | intended change | read from code |
 | PAR-PAY-056 | Chargebacks, alerts and refunds done elsewhere | intended change | read from code (decisions 2026-12-03) |
 
@@ -500,6 +504,7 @@ The library methods are in `Sublyticsbilling.php`; the screens and API methods i
 - **Old:** allowed for a failed sale on card, ACH-like methods 3 and 4, and not if a later charge exists (`sale_can_reprocess`, `MY_Form_validation` 5326 to 5375). A first charge is routed again through `_merchant` with the named or previous merchant (PAR-PAY-001 path 1 checks). A subscription charge is re-created by `schedule_transaction`, the named merchant written straight onto it, and charged at once with `process` (`reprocess` 4242 to 4360): the pre-charge checks of `transaction_can_process` are not run, so an inactive or capped merchant, a rebill BIN block and a missing consent do not stop it, and the named merchant is not checked (DEF-059). A success on a cancelled subscription reactivates it.
 - **New:** a staff retry is an attempt on the same obligation through the same `eligibility` and `route` functions.
 - **Verdict:** design gap. **Fix:** a staff retry runs the same checks as any attempt; a named merchant is a routing preference that must pass them; overriding a check is a separate, permissioned and recorded choice.
+- **Run 2026-12-08** (`par_pay_051.py`): `sale/doReprocess` naming a switched-off merchant charged and approved on it; a successful retry reactivated the cancelled subscription. DEF-059 confirmed through the API; the screen's merchant choices are still to confirm.
 - **Covers:** retry mechanism "Staff retry of a declined charge"; DEF-059.
 
 ### PAR-PAY-052 Staff move waiting charges to another merchant account
@@ -518,6 +523,7 @@ The library methods are in `Sublyticsbilling.php`; the screens and API methods i
 - **Given** a gateway returns pending (101 or 102), or Stripe "requires action". **When** the outcome becomes known. **Then** ? *To confirm:* no general job or callback that settles pending charges was found in the batch jobs or the webhook controllers; each gateway library may handle its own (for example Stripe's API answer leaves the customer to complete 3DS). Until settled, the charge has no completion date: it is not counted as approved or declined and the subscription waits.
 - **New:** pending is a terminal state of the attempt loop (doc 02 §1); not stated how it ends.
 - **Verdict:** design gap. **Fix:** every pending attempt has a time limit after which its real state is fetched from the provider; the provider's callback settles it; the subscription shows it is waiting.
+- **Run 2026-12-08** (`par_pay_054.py`): a checkout with a redirect URL (3-D Secure started, never completed) left its charge with response code 101, no completion date and no decline; the order unplaced (no order date, status 0) and the subscription at status 4. The process, capture and auto-capture jobs changed nothing. Nothing settles or expires it.
 - **Covers:** doc 02 terminal state "pending".
 
 ### PAR-PAY-055 What happens after a charge's result is saved

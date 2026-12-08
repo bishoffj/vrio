@@ -108,6 +108,15 @@
 - Given a January and a February cohort, when compared over their first 3 cycles, then each shows billed cycles per customer out of eligible cycles, with skips counted as eligible and not billed.
 **Covers:** PAR-REP-001; D15.
 
+## FR-REP-014 Goods committed, forecast and stopped
+**Business need:** merchants plan stock and fulfilment from what is owed to customers but not yet shipped, and see what was stopped and why (JB 2026-12-08: every design is checked for the reporting it makes possible).
+**The system must:** report, by item, variation, stock location and date: committed units (paid shipment lines not yet released), forecast units (renewals and box selections scheduled but not yet charged), and released units awaiting a carrier; shipments stopped before release by reason (refund, void, cancel, dispute, alert) and the units returned to stock; shipments released anyway after a refund ("ship anyway"), by user and reason; cancellations refused by the 3PL ("expected return"); all from the delivery-to-payment chain (FR-FND-005) and the shipment events, never recomputed from settings.
+**Today:** no committed or forecast view; the old stock counter is not linked to any outside system (FR-CAT-015); shipments of refunded charges are not stopped by default.
+**Acceptance:**
+- Given 40 paid, unreleased lines of item A and 100 scheduled renewals of A, when the report runs, then committed is 40 and forecast 100.
+- Given a refunded charge whose shipment was stopped, when the report runs, then the stop appears with reason "refunded" and its units are back in available stock where Billing's counter is the source.
+**Covers:** JB 2026-12-08 (new).
+
 ## FR-REP-013 Box measures
 **Business need:** merchants selling build-a-box see what customers choose and how the box performs (doc 19 §12).
 **The system must:** report selections per item and shipment (upcoming demand); swaps in and out per item; the share of customers who chose, kept a standing selection, repeated or were held; held boxes and how they ended; average box value by size and tier; surcharge revenue; substitution rate; returns per item; all from values stamped on each event (FR-REP-012).

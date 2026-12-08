@@ -24,7 +24,7 @@
 | PAR-FUL-009 | Staff skip and unskip a shipment | match | read from code; to confirm (skippable setting) |
 | PAR-FUL-010 | Cancelling a shipment | match | read from code |
 | PAR-FUL-011 | Errors and reposting | match | read from code |
-| PAR-FUL-012 | Adding, changing, deleting and swapping items | intended change | read from code; to confirm (swap price) |
+| PAR-FUL-012 | Adding, changing, deleting and swapping items | intended change | confirmed on a running copy (2026-12-08) |
 | PAR-FUL-013 | Reships and free shipments | match | read from code |
 | PAR-FUL-014 | Authorised returns (RMA) and returned packages | intended change | read from code (PAR-OFF-066, 067) |
 | PAR-FUL-015 | Staff edit of status, tracking and dates | design gap | read from code |
@@ -100,6 +100,7 @@
 - **Given** a shipment that is still Pending Post, Error or Pending Transaction and not posted (`shipment_can_edit_items`). **When** staff add, change, delete or swap an item. **Then** the item changes on the shipment only; a swap takes any item and variation, with no price change and no check that the item belongs to the step (`swap_shipment_item` 9791; *to confirm* that this is meant). Deleting with "refund" refunds the whole charge and deletes the item even if the refund fails (`Shipment.php` 1737 to 1741): DEF-067.
 - **New:** item changes on a pending shipment are an allowed list per step; a refund for a removed item is the item's share, through the refund rules (PAR-PAY).
 - **Verdict:** intended change (fixes DEF-067).
+- **Run 2026-12-08** (`par_ful_012.py`, offer 20 step 1 made prepaid, 3 shipments): a swap put item 2, not part of the offer, on shipment 2 with the 20.00 charge unchanged; deleting shipment 3's item with refund refunded 20.00, the whole charge for three shipments; on a charge already fully refunded the item was still deleted. DEF-067 confirmed.
 - **Covers:** shipment_item_edit shipment_item_id, shipment_id, order_offer_id, item_id, quantity, items_option_variation_id, shipment_item_sku; shipment_item_delete id, message, refund; shipment_swap_item shipment_id, item_id, items_option_variation_id, shipment_notes.
 
 ### PAR-FUL-013 Reships and free shipments
