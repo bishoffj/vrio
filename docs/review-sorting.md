@@ -36,10 +36,10 @@ None relayed: all wait until verified (decision 2026-12-05); the Relay column in
 
 | Impact | Count | Read from code | To confirm | Defects |
 |---|---|---|---|---|
-| wrong money | 26 | 20 | 6 | DEF-010, DEF-011, DEF-018, DEF-019, DEF-021, DEF-022, DEF-023, DEF-024, DEF-025, DEF-026, DEF-027, DEF-028, DEF-030, DEF-040, DEF-041, DEF-042, DEF-049, DEF-052, DEF-056, DEF-057, DEF-059, DEF-063, DEF-064, DEF-065, DEF-067, DEF-072 |
+| wrong money | 26 | 21 | 5 | DEF-010, DEF-011, DEF-018, DEF-019, DEF-021, DEF-022, DEF-023, DEF-024, DEF-025, DEF-026, DEF-027, DEF-028, DEF-030, DEF-040, DEF-041, DEF-042, DEF-049, DEF-052, DEF-056, DEF-057, DEF-059, DEF-063, DEF-064, DEF-065, DEF-067, DEF-072 |
 | billing continues or stops wrongly | 3 | 1 | 2 | DEF-069, DEF-071, DEF-074 |
-| billing continues wrongly | 4 | 2 | 2 | DEF-001, DEF-002, DEF-005, DEF-050 |
-| billing stops wrongly | 9 | 8 | 1 | DEF-004, DEF-020, DEF-029, DEF-032, DEF-045, DEF-047, DEF-048, DEF-051, DEF-062 |
+| billing continues wrongly | 4 | 3 | 1 | DEF-001, DEF-002, DEF-005, DEF-050 |
+| billing stops wrongly | 9 | 9 | 0 | DEF-004, DEF-020, DEF-029, DEF-032, DEF-045, DEF-047, DEF-048, DEF-051, DEF-062 |
 | wrong record or status | 17 | 15 | 2 | DEF-007, DEF-031, DEF-033, DEF-034, DEF-036, DEF-037, DEF-038, DEF-039, DEF-043, DEF-044, DEF-053, DEF-058, DEF-060, DEF-068, DEF-070, DEF-076, DEF-077 |
 | nothing visible | 5 | 4 | 1 | DEF-006, DEF-008, DEF-066, DEF-073, DEF-075 |
 | impact to confirm | 5 | 0 | 5 | DEF-003, DEF-009, DEF-046, DEF-054, DEF-055 |
@@ -49,9 +49,9 @@ None relayed: all wait until verified (decision 2026-12-05); the Relay column in
 | wrong date | 3 | 2 | 1 | DEF-015, DEF-017, DEF-035 |
 | wrong record (exposure of gateway details) | 1 | 1 | 0 | DEF-061 |
 
-Relayed so far: none.
+Relayed so far: DEF-001, DEF-004.
 
-## 3. Security findings (10)
+## 3. Security findings (11)
 
 - 1. Credentials and private keys remain in the repository's history (found 2026-12-03): **relayed**
 - 2. Money-moving actions skip the permission level check (found 2026-12-03): **relayed**
@@ -62,9 +62,10 @@ Relayed so far: none.
 - 7. Links in notices carry unsigned, guessable IDs (found 2026-12-05; provisional, to confirm): **held**
 - 8. Legacy local passwords kept as salted SHA-1 (found 2026-12-05; provisional, to confirm): **held**
 - 9. Report index hints are written into SQL as posted (found 2026-12-05; provisional, to confirm): **held**
-- 10. Gateway request parameters written to the batch application log (found 2026-12-07; provisional, to confirm): **status not stated**
+- 10. Gateway request parameters written to the batch application log (found 2026-12-07; provisional, to confirm): **relayed**
+- 11. The internal request secret is held in a load balancer rule, readable with AWS read-only access (found 2026-12-07; provisional, values not compared): **relayed**
 
-## 4. To confirm with the Vrio team (Drew): 52 scenarios
+## 4. To confirm with the Vrio team (Drew): 48 scenarios
 
 Rows whose old behaviour was traced in code but has a branch or runtime detail unproven. The first run on a local copy of the old system should take these.
 
@@ -86,14 +87,10 @@ Rows whose old behaviour was traced in code but has a branch or runtime detail u
 | PAR-NOT-004 | Consent, cancel and opt-out links in notices | what serves the links |
 | PAR-NOT-005 | Abandoned checkout messages | provider-side suppression |
 | PAR-NOT-006 | Outbound events and webhooks | signing on older webhooks |
-| PAR-OFF-002 | "One time sale" offer whose single step is not final | to confirm |
-| PAR-OFF-008 | Loop start no longer a valid step | to confirm |
 | PAR-OFF-013 | $0 charge: renewal versus signup | per gateway |
-| PAR-OFF-022 | Recovered decline, dunning set to "original attempt date" | which dunning step's setting is read |
 | PAR-OFF-026 | Next date lands on or before today | read from code; job frequency to confirm |
 | PAR-OFF-028 | Signup cutoff for a box | to confirm |
 | PAR-OFF-031 | Item variation chosen, and a $0 step | read from code; to confirm with live offers |
-| PAR-OFF-038 | Quantity discount on a multi-step offer | read from code; schema to confirm |
 | PAR-OFF-062 | Fulfilment delay and the first-shipment cutoff | delay in hours |
 | PAR-OFF-081 | A $0 final renewal | per gateway |
 | PAR-OFF-087 | Mapping to an outside platform | to confirm |

@@ -171,6 +171,8 @@ For contrast, `Bulk_update::doReprocess` and `doChangeMerchant` do call `permiss
 
 ## 10. Gateway request parameters written to the batch application log (found 2026-12-07; provisional, to confirm)
 
+**Status (2026-12-07):** relayed to Vrio by JB the same day (Vrio aware); awaiting their check.
+
 **Seen:** CloudWatch log group `Prod-VRIO-Batch-ApplicationLogs` (us-east-2, Sublytics account) holds "NMI API - request params" lines whose JSON includes `username` and `password` fields for gateway accounts. No values were read (lines cut to 60–80 characters for classification). The account's log masking policy covers card data, bank account numbers, AWS secret keys and Vrio JWT keys, not gateway credentials.
 
 **Code:** the JSON path masks the password with X's before logging (`gateway/Nmi.php` 291 `mask_request_data`, 1281–1296) and leaves the username; the XML path logs the raw request (`Nmi.php` 370) with only `gateway_variable_5` in the mask list. Other gateway libraries log request parameters the same way (for example `Authorizenet.php` 187).
@@ -178,6 +180,8 @@ For contrast, `Bulk_update::doReprocess` and `doChangeMerchant` do call `permiss
 **To confirm before relaying as a finding:** whether any logged `password` value is not all X's (check the value's shape without reading it), and what the XML path logs. If any is unmasked: rotate those credentials, stop logging request parameters, add gateway credential fields to the masking policy.
 
 ## 11. The internal request secret is held in a load balancer rule, readable with AWS read-only access (found 2026-12-07; provisional, values not compared)
+
+**Status (2026-12-07):** relayed to Vrio by JB the same day (Vrio aware); awaiting their check.
 
 **Seen (read-only AWS, Sublytics account):** listener rules on `Prod-Demo-Web-ALB` match fixed header values for `X-Vrio-Internal` and `Internal-Api-Key`. Rule conditions, including header values, are returned in plain text by `DescribeRules`, which any role with read-only or security-audit access can call (the AI audit role included). Values were not repeated or kept.
 

@@ -16,7 +16,7 @@ Updated 2026-12-05. Read this first in a new session, after `CLAUDE.md`.
 - **Cost:** doc 09 and the cost doc rewritten against Vrio's improved baseline (today ~$20.6K; Vrio's plan ~$17.4-17.9K; plus old-code fixes ~$16.0-16.5K; rebuild ~$2.5-4.7K, estimate). Measured: I/O 86% writes (marketing sync, catalog sync); load mostly request paths (list totals 11.5%, lookups 8.8%, revision writes 6.8%, offer lists 6.3%); about 1.12M job calls a day; Performance Insights call counts unreliable (`_diag/process-cost.md`).
 - **Doc 16** (`docs/plan/16-work-follows-change.md`): all 63 timed processes plus request paths against principle 9; the second scheduler (jump-server crontab curling `/trigger/sns/v3` for 12 jobs whose rules are disabled; SNS with 0 retries).
 - **Segments:** `docs/requirements/segments.md` (FR-SEG-001 to 006, S1 held) replaces marketing automations.
-- **Security:** finding 10 (gateway request params in batch log; provisional), finding 11 (internal secret in ALB rule; provisional; in the Vrio message). Message to Vrio drafted with questions: the jump-server crontab, the DEF-001 revert, performance_schema, logging check (JB sending).
+- **Security:** finding 10 (gateway request params in batch log; provisional), finding 11 (internal secret in ALB rule; provisional; in the Vrio message). Message sent to Vrio 2026-12-07 (Vrio aware of all of it): finding 11, the jump-server crontab and SNS retries, the DEF-001 revert, performance_schema, the logging check (finding 10). Awaiting answers.
 - **Next:** test 031; the remaining principles walkthrough; requirements and doc 11 revision; payments-and-routing "to confirm" rows on the local copy.
 
 ## Old system running locally (2026-12-07, afternoon) — read this first

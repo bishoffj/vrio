@@ -16,7 +16,7 @@ All read from `sublytics` `0a3a5a6db` unless stated. Nothing here was exercised 
 
 | ID | Title | Type | Trigger | Impact | Confidence | Relay | Found in |
 |---|---|---|---|---|---|---|---|
-| DEF-001 | Staff "final" lost when that charge declines and recovers | action undone | staff action | billing continues wrongly | confirmed on a running copy (2026-12-07) | verified; ask Vrio why the 2024-10-11 fix was reverted before relaying | PAR-OFF-010 |
+| DEF-001 | Staff "final" lost when that charge declines and recovers | action undone | staff action | billing continues wrongly | confirmed on a running copy (2026-12-07) | relayed 2026-12-07 with the question why 431d59034 was reverted | PAR-OFF-010 |
 | DEF-002 | Inactive step still bills on renewal | setting does not do what it says | merchant setting | billing continues wrongly | confirmed on a running copy (2026-12-07) | verified; ready to relay | PAR-OFF-015 |
 | DEF-003 | $0 renewal skip honoured by 43 of 64 gateway libraries | inconsistent by provider or host | integration or gateway | to confirm | to confirm | after confirm | PAR-OFF-013 |
 | DEF-004 | Loop start that no longer matches a step crashes the renewal run: that subscription stops after being charged, later customers in the run are not billed, and the stuck lock blocks later runs | setting breaks the engine | merchant setting | billing stops wrongly | confirmed on a running copy (2026-12-07) | relayed 2026-12-07 (critical) | PAR-OFF-008 |
