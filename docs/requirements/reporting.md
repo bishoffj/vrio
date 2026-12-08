@@ -15,7 +15,7 @@
 ## FR-REP-001 Metrics and reports
 **Business need:** merchants see revenue, subscriptions, churn, declines, shipments and costs, grouped and filtered as they need, with numbers they can trust.
 **The system must:** define each metric once, as reviewed and versioned code, answered from one analytics store with its freshness shown; offer reports as saved views (metrics, dimensions, filters, timeframes, totals, links to the customer); let tenants make their own views without writing SQL; never take query text, table names or index hints from stored or posted data.
-**Today:** two engines chosen by heuristics and a tenant hard-code (DEF-058); report rows hold SQL fragments; index hints written into SQL as posted (security finding 9, provisional).
+**Today:** two engines chosen by heuristics and a tenant hard-code (DEF-058); report rows hold SQL fragments; index hints written into SQL as stored (security finding 9, confirmed for a stored value 2026-12-08).
 **Acceptance:**
 - Given a saved view with a posted field holding SQL text, when it is saved and run, then the text is refused or treated as a literal value and no query changes.
 - Given a user with access, when they open the add screen for an alert, counter, report, schedule or dashboard widget, then it loads (today: six screens fail with HTTP 500, DEF-013).
@@ -82,7 +82,7 @@
 ## FR-REP-009 Data scope
 **Business need:** staff, partners and affiliates see only the data they are allowed.
 **The system must:** take each user's data scope from their grants on the server, for views, alerts, dashboards and exports, never from the request.
-**Today:** taken from the request in the snapshot reviewed (security finding 3; reported fixed).
+**Today:** taken from the request in the snapshot reviewed (security finding 3; confirmed on that snapshot 2026-12-08; reported fixed in newer code).
 **Acceptance:**
 - Given a user restricted to campaign A, when they change the request to campaign B, then no campaign B data is returned.
 **Covers:** PAR-REP-010.

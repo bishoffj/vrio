@@ -70,6 +70,8 @@ For contrast, `Bulk_update::doReprocess` and `doChangeMerchant` do call `permiss
 
 **Status (2026-12-03):** relayed; the Vrio team reports it is already fixed in newer code than the snapshot reviewed (`0a3a5a6db`). Not verified here; closed on the team's word.
 
+**Confirmed on the snapshot (2026-12-08)** on a local copy of `0a3a5a6db`, `tools/oldsys/par_rep_010.py`: the legacy API user restricted to a campaign with no orders got 0 rows from report 29 (cancellations by campaign), and the unrestricted row (24 cancellations) when it posted `export=1&export_user_id=1` to `report/data`. Narrower than first written: restrictions come from a "view as" group in the signed-in session when one is set (`Ion_auth::get_group_id` 614, `Permission::campaign` 643 and siblings), so the swap gets round restrictions held on users (`users_campaigns` and the like), not those of a group the session is viewing as. Whether newer code fixes it is still the team's word.
+
 **Measured** in `sublytics` `0a3a5a6db`, `application/controllers/Report.php`:
 
 - The constructor (lines 24 to 34) and `run()` (lines 238 to 248) choose the user whose permissions scope the report: `export_user_id` from the request body when `export` is posted, or `user_id` from the request body when `graph_type_id` or `counter_id` is posted; only otherwise the signed-in user.
@@ -157,13 +159,15 @@ For contrast, `Bulk_update::doReprocess` and `doChangeMerchant` do call `permiss
 
 **Relay:** held under the 2026-12-05 decision; a question for the Drew session.
 
-## 9. Report index hints are written into SQL as posted (found 2026-12-05; provisional, to confirm)
+## 9. Report index hints are written into SQL as posted (found 2026-12-05; confirmed on a local copy 2026-12-08 for a stored value)
 
 **Severity, provisional:** high if confirmed: a user with rights to edit their own reports could run SQL of their choosing in the tenant database, reaching data their role does not show (users, gateway settings with finding 6's passwords).
 
 **What was read:** `Report::pin_structural_fields` (added 2026-10-20) pins a report's model, tables, where clause and date filters to the stored values on add and edit, with a comment that these are "used by the query builder as code". `report_force_index` and `report_ignore_index` are in the same form as hidden, editable, non-admin fields (`Fields.php`), are not pinned, pass through `get_post` (which strips markup, not SQL), and are concatenated into the query as `FORCE INDEX(...)` / `IGNORE INDEX(...)` (`Rep_m::check_index` 2470 to 2473). Who may edit: administrators, and creators of non-stock reports with edit rights (`Permission::check_stock` 483 to 502).
 
-**To confirm:** on a copy, that a posted index hint is saved and reaches the query; whether newer code pins these two fields as well.
+**Confirmed 2026-12-08** on a local copy, `tools/oldsys/par_rep_002.py`: with report 15's stored `report_force_index` set to `PRIMARY) JOIN (SELECT 1 parity_probe) pp ON (1`, the report ran `FROM routes_log rl1 FORCE INDEX(PRIMARY) JOIN (SELECT 1 parity_probe) pp ON (1)` and returned its rows as normal (MySQL general log). Nothing escapes the value. The column holds 50 characters (migration subcrm_111), which limits but does not stop a join to another table.
+
+**To confirm:** that the staff edit form saves a posted hint (the edit screen is not an API method; staff browser session); whether newer code pins these two fields as well.
 
 **Rebuild rule:** no SQL in data (PAR-REP-002; doc 06 §2 item 3).
 

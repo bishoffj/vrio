@@ -98,7 +98,7 @@ Each requirement states the rule, what the old system does instead, and acceptan
 2. Apply money in a fixed order: discounts, then tax, then gift balance and credit as payment.
 3. Split any amount across its parts by one rule whose parts sum exactly.
 4. Compute the refundable balance of a charge as captured less refunds, external refunds, network credits and lost chargebacks; refuse refunds beyond it.
-**Today:** parts rounded separately (DEF-060); an alert with no money moved counts as refunded (DEF-083).
+**Today:** parts rounded separately (DEF-060); alerts record refunds made outside Vrio through the same yes/no flag (DEF-083, withdrawn).
 **Acceptance:**
 - Given 10.00 split three ways, when split, then the parts are 3.34, 3.33, 3.33.
 - Given a partner sending 45.15 in major units, when recorded, then 4515 minor units are stored.

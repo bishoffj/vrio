@@ -31,10 +31,11 @@ Held (JB, 2026-12-05).
 3. Hold products as bundles of items with quantities, a tax code and an active flag; a bundle's stock and cost come from its items.
 4. Hold swap choices per item, and cost history with effective dates for reports.
 5. Keep store content (descriptions, media, categories, tags, slugs) for Webdra; keep perishable and turnaround time as fulfilment attributes; carry monthly linked items only as a fulfilment rule where confirmed (K5).
-**Today:** as stated; monthly links are read by nothing in billing.
+**Today:** as stated; billing ignores monthly links, but shipment item lists and exports show the month's item's name and image with the bought item's SKU (DEF-087, run 2026-12-08).
+**Reporting:** with the month's item on the shipment line itself, units committed per month's item are reported against that item's stock (FR-REP-014).
 **Acceptance:**
 - Given a variation with its own price on an offer, when it is chosen, then that price applies.
-**Covers:** PAR-CAT-001, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012.
+**Covers:** PAR-CAT-001, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012; DEF-087.
 
 ### FR-CAT-002 Stock
 **Business need:** merchants must not sell what they do not have, and must know what happens to renewals when stock runs out.
@@ -125,7 +126,8 @@ Held (JB, 2026-12-05).
 ### FR-CAT-008 Referral programmes
 **Business need:** merchants grow by rewarding customers who refer others.
 **The system must (K3):** leave the programme (links, tracking, tiers, claims) to the merchant's referral app or Webdra through rETL; issue its rewards through Billing's own parts: discount codes, credit as ledger entries and free-item orders, by API with a reason and the referral reference; publish first approved orders, refunds and chargebacks with that reference so rewards can be earned and reversed. The programme must still: give the referred customer the programme's discount; earn the referrer one action per referred customer's first approved order, never their own; reverse it on refund or chargeback within a stated window; reward tiers (free order, item, discount code, free shipment) by threshold, with claims and notices; restart after the last tier unless "one per customer"; record every reward as a ledger entry or order with a reason.
-**Today:** as stated, except reversal on refund (to confirm) and whether renewals add actions (to confirm).
+**Today:** as stated, except that a refunded or charged-back referred order keeps its action (never reversed); renewals and later orders with the same token add nothing (run 2026-12-08).
+**Reporting:** actions earned, reversed and claimed per programme, and reward cost against the referred customers' net revenue after refunds and chargebacks.
 **Acceptance:**
 - Given a referred customer's first approved order, when it is approved, then an event carrying the referral reference is published.
 - Given a referral credit issued by API and the referred order refunded within the window, when the programme reverses it, then a reversing ledger entry with the reason is recorded.
@@ -168,7 +170,8 @@ Held (JB, 2026-12-05).
 ### FR-CAT-014 Retiring items instead of deleting them
 **Business need:** an item that has been sold stays explainable on every charge and shipment that used it.
 **The system must:** retire an item in use (no new sales, existing subscriptions keep it or are moved by a stated rule); refuse to delete an item or category while anything uses it; record who retired or deleted what.
-**Today:** items and categories are deleted outright (DEF-076).
+**Today:** items and categories are deleted outright; a waiting renewal of the item is still charged and queues a shipment line with no name or SKU, and the database strips the item from every offer step, campaign, bundle and discount (DEF-076, run 2026-12-08).
+**Reporting:** live subscriptions and waiting charges per retired item, so merchants see what still depends on it.
 **Acceptance:**
 - Given an item on an active subscription's next phase, when staff delete it, then the request is refused and they are offered retirement.
 **Covers:** PAR-CAT-030; DEF-076.

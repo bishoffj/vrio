@@ -40,7 +40,7 @@
 | Shipment consolidation | ● | — | ○ | ○ | ○ | ○ | — | ◐ (look-ahead) | Hold-to-group (F1) | par (decided) |
 | Charge on delivery | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ● | Event-started schedules with a timeout (FR-OFF-012, 013) | ahead |
 | Consent before a renewal | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ◐ (Paysafe only) | Consent policy per plan (O5) | ahead |
-| Pre-dispute alerts (Ethoca, RDR, Order Insight) | — | — | — | — | ● (built in) | ○ | ● (Konnektive integrations) | ◐ (one refund flag; DEF-083) | Partner contract; optional RDR decisions (FR-PAY-034) | par (decided) |
+| Pre-dispute alerts (Ethoca, RDR, Order Insight) | — | — | — | — | ● (built in) | ○ | ● (Konnektive integrations) | ◐ (one refund flag that cannot say which outside route returned the money) | Partner contract; optional RDR decisions (FR-PAY-034) | par (decided) |
 | Multi-merchant-account routing, cascades, caps | ○ | ○ | ◐ | ◐ | ◐ (multiprocessor add-on) | ○ | ● | ● | Routing conditions, outside router (P11) | ahead |
 | Merchant-account health alerts (chargeback ratio, approval rate) | ○ | ○ | ○ | ○ | ◐ | ○ | ● (Sticky) | ◐ (report alerts) | Routing health from reporting (FR-PAY-034 item 11) | par |
 | Webhooks: complete, signed, replayable | ● | ● | ● | ● | ● | ● | ◐ | ◐ (dropped after 3 tries) | FR-FND-008 | par |

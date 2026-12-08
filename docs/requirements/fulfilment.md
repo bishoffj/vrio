@@ -55,9 +55,10 @@
 ## FR-FUL-005 Changes before release
 **Business need:** staff and customers can fix or adjust a shipment until it leaves.
 **The system must:** while a shipment is not released, allow: changing the address (and after release, a request to the 3PL through rETL with its answer recorded); moving the date, posting now, or charging now and posting; skip and unskip (skipping the charge when it has not happened, moving later prepaid shipments; staff override of the phase's skippable setting recorded, F4); adding, changing, removing or swapping items from the phase's allowed list. A refund for a removed item is that item's share through the refund rules, and the change and the refund succeed or fail together.
-**Today:** after release only an event is raised for an address change (PAR-FUL-007, to confirm); swaps take any item at no price change; removing an item with refund refunds the whole charge, and deletes the item even if the refund fails (DEF-067).
+**Today:** staff and customers alike may skip only the next pending shipment and only when the step is skippable; there is no staff override (PAR-FUL-009, run 2026-12-08). After release only an event is raised for an address change (PAR-FUL-007, to confirm); swaps take any item at no price change; removing an item with refund refunds the whole charge, and deletes the item even if the refund fails (DEF-067).
 **Acceptance:**
 - Given a charge of 60.00 for three items, when staff remove one item worth 20.00 with refund, then 20.00 is refunded and the item is removed only if the refund succeeds.
+**Reporting:** skips by who made them (customer, staff within the policy, staff override) and reason, per phase and offer, and units moved by skips against forecast.
 **Covers:** PAR-FUL-007, 008, 009, 012; PAR-OFF-065; DEF-067.
 
 ## FR-FUL-006 Cancelling a shipment

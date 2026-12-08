@@ -47,7 +47,8 @@
 ## FR-TEN-005 Scheduled jobs
 **Business need:** renewals, capture, shipping and notices run on time, and a failed run is noticed and recovered without someone editing data.
 **The system must:** run each job on a scheduler with a lease that expires, steps that are safe to repeat, and an alarm when a run is missed or fails; show each tenant's job state to operations, not as editable tenant settings.
-**Today:** "running" flags on the tenant record that stay set after a crash (DEF-074).
+**Today:** "running" flags on the tenant record that stay set after a crash; while set, every run answers 200, does nothing and leaves no job record (DEF-074, run 2026-12-08).
+**Reporting:** missed, late and failed runs per job and tenant, and due work older than its due time.
 **Built as (FR-FND-003):** due work is found by its due time, never by scanning tenants (FR-FND-003, FR-FND-015); the few maintenance tasks that remain run on a scheduler with an expiring lease, steps safe to repeat, and an alarm when a run is missed or fails.
 **Acceptance:**
 - Given a maintenance task with nothing to do, when it runs, then it reads only its own due-work index and writes nothing.

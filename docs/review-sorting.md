@@ -36,17 +36,17 @@ None.
 
 **tenant-settings** (`docs/requirements/tenant-settings.md`): T1 Refunding a charge that already has a chargeback or alert; T2 Tenants with "Always Store Discount" on.
 
-## 2. Defects (86), by impact
+## 2. Defects (87), by impact
 
 Relays wait until a defect is verified (decision 2026-12-05); the Relay column in the defects file says when each goes. "To confirm" ones need a run on a copy of the old system.
 
 | Impact | Count | Confirmed on a running copy | Read from code | To confirm | Defects |
 |---|---|---|---|---|---|
 | wrong money | 31 | 19 | 10 | 2 | DEF-010, DEF-011, DEF-018, DEF-019, DEF-021, DEF-022, DEF-023, DEF-024, DEF-025, DEF-026, DEF-027, DEF-028, DEF-030, DEF-040, DEF-041, DEF-042, DEF-049, DEF-052, DEF-056, DEF-057, DEF-059, DEF-063, DEF-064, DEF-065, DEF-067, DEF-072, DEF-078, DEF-080, DEF-082, DEF-084, DEF-086 |
-| billing continues or stops wrongly | 5 | 2 | 1 | 2 | DEF-054, DEF-069, DEF-071, DEF-074, DEF-085 |
+| billing continues or stops wrongly | 5 | 3 | 1 | 1 | DEF-054, DEF-069, DEF-071, DEF-074, DEF-085 |
 | billing continues wrongly | 4 | 3 | 1 | 0 | DEF-001, DEF-002, DEF-005, DEF-050 |
 | billing stops wrongly | 9 | 2 | 7 | 0 | DEF-004, DEF-020, DEF-029, DEF-032, DEF-045, DEF-047, DEF-048, DEF-051, DEF-062 |
-| wrong record or status | 19 | 5 | 12 | 2 | DEF-007, DEF-031, DEF-033, DEF-034, DEF-036, DEF-037, DEF-038, DEF-039, DEF-043, DEF-044, DEF-053, DEF-058, DEF-060, DEF-068, DEF-070, DEF-076, DEF-077, DEF-079, DEF-083 |
+| wrong record or status | 19 | 6 | 12 | 1 | DEF-007, DEF-031, DEF-033, DEF-034, DEF-036, DEF-037, DEF-038, DEF-039, DEF-043, DEF-044, DEF-053, DEF-058, DEF-060, DEF-068, DEF-070, DEF-076, DEF-077, DEF-079, DEF-087 |
 | nothing visible | 5 | 0 | 4 | 1 | DEF-006, DEF-008, DEF-066, DEF-073, DEF-075 |
 | impact to confirm | 4 | 0 | 0 | 4 | DEF-003, DEF-009, DEF-046, DEF-055 |
 | wrong record (exposure of internal fields) | 1 | 0 | 1 | 0 | DEF-012 |
@@ -54,8 +54,9 @@ Relays wait until a defect is verified (decision 2026-12-05); the Relay column i
 | billing day moves | 2 | 1 | 1 | 0 | DEF-014, DEF-016 |
 | wrong date | 4 | 2 | 1 | 1 | DEF-015, DEF-017, DEF-035, DEF-081 |
 | wrong record (exposure of gateway details) | 1 | 0 | 1 | 0 | DEF-061 |
+| none | 1 | 0 | 1 | 0 | DEF-083 |
 
-Relayed so far: DEF-001, DEF-004.
+Relayed so far: DEF-001, DEF-004, DEF-050, DEF-054, DEF-059, DEF-063, DEF-067, DEF-072, DEF-074, DEF-076, DEF-084, DEF-085, DEF-086, DEF-087.
 
 ## 3. Security findings (14)
 
@@ -67,34 +68,29 @@ Relayed so far: DEF-001, DEF-004.
 - 6. Processor portal passwords stored in plain text and included in merchant exports (found 2026-12-05): **held**
 - 7. Links in notices carry unsigned, guessable IDs (found 2026-12-05; provisional, to confirm): **held**
 - 8. Legacy local passwords kept as salted SHA-1 (found 2026-12-05; provisional, to confirm): **held**
-- 9. Report index hints are written into SQL as posted (found 2026-12-05; provisional, to confirm): **held**
+- 9. Report index hints are written into SQL as posted (found 2026-12-05; confirmed on a local copy 2026-12-08 for a stored value): **held**
 - 10. Gateway request parameters written to the batch application log (found 2026-12-07; provisional, to confirm): **relayed**
 - 11. The internal request secret is held in a load balancer rule, readable with AWS read-only access (found 2026-12-07; provisional, values not compared): **relayed**
 - 12. Charge-response permission check runs on four hosts only (found 2026-12-07; provisional, to confirm): **relayed**
 - 13. Alert webhooks are not authenticated, so they can be forged to trigger refunds (found 2026-12-08; provisional, to confirm): **held**
 - 14. A webhook route's API key is written in the code (found 2026-12-08; provisional): **held**
 
-## 4. To confirm with the Vrio team (Drew): 33 scenarios
+## 4. To confirm with the Vrio team (Drew): 28 scenarios
 
 Rows whose old behaviour was traced in code but has a branch or runtime detail unproven. The first run on a local copy of the old system should take these.
 
 | Row | Scenario | What to confirm |
 |---|---|---|
 | PAR-CMP-008 | Customer accounts created through the channel | portal restriction |
-| PAR-CAT-008 | Monthly linked items | any reader |
-| PAR-CAT-020 | Referral programmes: links, the referred customer's discount, tiers and rewards | whether renewals and refunded orders count |
-| PAR-CAT-030 | Deleting items and item categories | renewals of a deleted item |
+| PAR-CAT-008 | Monthly linked items | which outside connections read them |
 | PAR-CUS-002 | Marketing consent | marketing connections |
-| PAR-CUS-009 | Test cards | match on BIN and last four |
 | PAR-CUS-010 | Customer sign-in | local passwords left |
-| PAR-FUL-001 | The shipment record and its statuses | status 10 |
-| PAR-FUL-005 | Tracking and "shipped" | notice pool |
+| PAR-FUL-001 | The shipment record and its statuses | status 10 in production |
+| PAR-FUL-005 | Tracking and "shipped" | SendGrid suppression of shipped notices |
 | PAR-FUL-007 | Changing the address of a shipment | 3PL update |
-| PAR-FUL-009 | Staff skip and unskip a shipment | skippable setting |
 | PAR-FUL-016 | Shipment dates no code in this repository writes | what writes them |
 | PAR-NOT-004 | Consent, cancel and opt-out links in notices | what serves the links |
 | PAR-NOT-005 | Abandoned checkout messages | provider-side suppression |
-| PAR-NOT-006 | Outbound events and webhooks | signing on older webhooks |
 | PAR-OFF-013 | $0 charge: renewal versus signup | per gateway |
 | PAR-OFF-026 | Next date lands on or before today | read from code; job frequency to confirm |
 | PAR-OFF-081 | A $0 final renewal | per gateway |
@@ -109,7 +105,7 @@ Rows whose old behaviour was traced in code but has a branch or runtime detail u
 | PAR-PAY-031 | Emails a provider requires (Paysafe free trials) | sending path |
 | PAR-PAY-044 | Fraud pre-check before routing | each fraud service |
 | PAR-PAY-051 | Staff retry of a declined charge | screen choices |
-| PAR-REP-002 | Report settings that are used as code | security finding 9 |
+| PAR-REP-002 | Report settings that are used as code | saving it through the edit screen |
 | PAR-REP-008 | Cohorts and marketing lists | consent in the marketing tool |
-| PAR-REP-010 | Who may see which report data | finding 3 |
-| PAR-TEN-008 | Job locks kept on the tenant record | how stale locks are cleared |
+| PAR-REP-010 | Who may see which report data | the fix in newer code |
+| PAR-TEN-008 | Job locks kept on the tenant record | operations runbook for stale locks |

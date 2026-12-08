@@ -13,15 +13,15 @@
 
 | ID | Scenario | Verdict | Confidence |
 |---|---|---|---|
-| PAR-FUL-001 | The shipment record and its statuses | match | read from code; to confirm (status 10) |
+| PAR-FUL-001 | The shipment record and its statuses | match | read from code and the local seed (2026-12-08): no status 10 locally; to confirm (status 10 in production) |
 | PAR-FUL-002 | Shipments and their items, as created from a charge | match | read from code (PAR-OFF-060 to 064) |
 | PAR-FUL-003 | Which fulfilment connection: the router | match | read from code |
 | PAR-FUL-004 | Posting to the fulfilment connection, and grouping | intended change | read from code |
-| PAR-FUL-005 | Tracking and "shipped" | match | read from code; to confirm (notice pool) |
+| PAR-FUL-005 | Tracking and "shipped" | match | read from code (2026-12-08): no suppression in the application; to confirm (SendGrid suppression of shipped notices) |
 | PAR-FUL-006 | Delivery and transit days | intended change | read from code |
 | PAR-FUL-007 | Changing the address of a shipment | design gap | read from code; to confirm (3PL update) |
 | PAR-FUL-008 | Moving the scheduled date, posting or charging now | match | read from code |
-| PAR-FUL-009 | Staff skip and unskip a shipment | match | read from code; to confirm (skippable setting) |
+| PAR-FUL-009 | Staff skip and unskip a shipment | intended change | confirmed on a running copy (2026-12-08): staff are held to the skippable setting |
 | PAR-FUL-010 | Cancelling a shipment | match | read from code |
 | PAR-FUL-011 | Errors and reposting | match | read from code |
 | PAR-FUL-012 | Adding, changing, deleting and swapping items | intended change | confirmed on a running copy (2026-12-08) |
@@ -31,7 +31,7 @@
 | PAR-FUL-016 | Shipment dates no code in this repository writes | design gap | read from code; to confirm (what writes them) |
 
 ### PAR-FUL-001 The shipment record and its statuses
-- **Given** a shipment. **Then** it has a status: 1 Pending Post, 2 Pending Tracking, 3 Cancelled, 4 Shipped, 5 Error, 6 Delivered, 7 Declined, 8 Pending Transaction, 9 Skipped, 10 Bad Address. Each status is also kept as a date (scheduled, post, complete, deliver, cancel, skip, return, RMA), and the jobs select by the dates, not the status (`Ship.php` 194 to 207). Status 10 appears only in a commented-out migration (`migrations/20210930000001_vrio_2742.php` 11) and no code sets it; *to confirm* whether the live status table has it. Customer name, email and the item SKU are shown on the shipment from the order and its items; test orders are flagged.
+- **Given** a shipment. **Then** it has a status: 1 Pending Post, 2 Pending Tracking, 3 Cancelled, 4 Shipped, 5 Error, 6 Delivered, 7 Declined, 8 Pending Transaction, 9 Skipped, 10 Bad Address. Each status is also kept as a date (scheduled, post, complete, deliver, cancel, skip, return, RMA), and the jobs select by the dates, not the status (`Ship.php` 194 to 207). Status 10 appears only in a commented-out migration (`migrations/20210930000001_vrio_2742.php` 11) and no code sets it; *to confirm* whether the live status table has it. Locally (2026-12-08) the table comes from the seed (`docker/mysql/vrio_latest.sql` 6275 to 6281: statuses 1 to 6) plus the migrations, so a local read cannot answer this; it is one read of production's `shipment_status`. Customer name, email and the item SKU are shown on the shipment from the order and its items; test orders are flagged.
 - **New:** one shipment state machine with an event per transition; dates are kept as the history of transitions.
 - **Verdict:** match.
 - **Covers:** shipment shipment_id, customer_id, customer_name, email, fname, lname, order_id, is_test, item_sku, shipment_status_id, shipment_notes, created_by, modified_by, date_created, date_modified; the state machine.
@@ -55,7 +55,7 @@
 - **Covers:** shipment fulfillment_id, connection_shipment_id, date_post, connection_request_text, connection_response_text; shipment_post shipment_id, shipment_notes.
 
 ### PAR-FUL-005 Tracking and "shipped"
-- **Given** a posted shipment. **When** the track job fetches tracking (`Batch.php` 1140, `Ship::fetch`) or staff enter it. **Then** the tracking number is checked (no blanks, over 255 characters or markup); the shipment becomes Shipped with the ship date, the scheduled date is pulled back to the ship date if later; grouped shipments get the same tracking unless staff choose "ignore grouped shipments"; the shipped notice is the step's, else the offer's, else the campaign's (`process_tracking` 599 onward); the "shipment shipped" event is raised. On 4 hosts a pending capture is brought forward once every shipment of the charge has shipped (`Ship.php` 737; DEF-058). Fulfilment and shipped notices are sent through the "marketing" pool (`Ship.php` 583, 701); *to confirm* whether marketing unsubscribes then suppress them.
+- **Given** a posted shipment. **When** the track job fetches tracking (`Batch.php` 1140, `Ship::fetch`) or staff enter it. **Then** the tracking number is checked (no blanks, over 255 characters or markup); the shipment becomes Shipped with the ship date, the scheduled date is pulled back to the ship date if later; grouped shipments get the same tracking unless staff choose "ignore grouped shipments"; the shipped notice is the step's, else the offer's, else the campaign's (`process_tracking` 599 onward); the "shipment shipped" event is raised. On 4 hosts a pending capture is brought forward once every shipment of the charge has shipped (`Ship.php` 737; DEF-058). Fulfilment and shipped notices are sent through the "marketing" pool (`Ship.php` 583, 701). The application checks no opt-out before sending a notice (`Sublyticsbilling::responder` 10891 onward); the pool is only the SendGrid IP pool name (`Sgrid::send`, `setIpPoolName`). *To confirm* with Drew whether SendGrid suppressions (global or group unsubscribes) stop shipped notices.
 - **New:** tracking arrives as an rETL event; shipped notices are transactional.
 - **Verdict:** match.
 - **Covers:** shipment shipment_tracking_id, carrier_id, date_complete, shipping_profile_id; shipment_tracking shipment_id, shipment_tracking_id, carrier_id, date_complete, ignore_grouped_shipments, shipment_notes.
@@ -79,9 +79,10 @@
 - **Covers:** shipment_scheduled shipment_id, date_scheduled, shipment_notes; shipment_process shipment_id, shipment_notes.
 
 ### PAR-FUL-009 Staff skip and unskip a shipment
-- **Given** an unposted shipment. **When** staff skip it. **Then** for a first shipment whose charge has not happened, the charge is skipped too; for prepaid shipments the later ones are rescheduled; the shipment becomes Skipped with the reason (`shipment_skip` 8566). Unskip reverses it (8698). The staff path does not read the step's "skippable" setting that limits customers (PAR-OFF-065); *to confirm* that this is meant as a staff override.
-- **New:** skip is a policy with a staff override recorded as such.
-- **Verdict:** match.
+- **Given** an unposted shipment. **When** staff skip it. **Then** the skip is refused unless the shipment is the order's next pending shipment (scheduled after now, not posted, fetched, completed, skipped, cancelled or declined) and every item's step has "shipment skippable" on; the same rule applies to customers, because `shipment/doSkip` is one method for staff and customer tokens (`shipment_skip` form rule `shipment_can_skip`, `Fields.php` 61892, `MY_Form_validation` 6027 to 6079; PAR-OFF-065). When allowed: for a first shipment whose charge has not happened, the charge is skipped too; for prepaid shipments the later ones are rescheduled; the shipment becomes Skipped with the reason (`shipment_skip` 8566). Unskip reverses it (8698). There is no staff override. (Corrected 2026-12-08: this row first said the staff path ignores the setting.)
+- **New:** skip is a policy with a staff override recorded as such (F4).
+- **Verdict:** intended change: the old system has no staff override; the new one adds it, recorded as an override.
+- **Run 2026-12-08** (`par_ful_009.py`): offer 20 step 1 prepaid, three shipments 30 days apart. With the step skippable, staff skipped and unskipped shipment 2 (the next one); shipment 3 was refused (not the next one). With skippable off, staff skip of shipment 2 was refused: "shipment cannot be skipped" (`shipment_skip_not_supported`). Row corrected.
 - **Covers:** shipment date_skip, skip_type_id; shipment_skip shipment_id, skip_type_id, shipment_notes; shipment_unskip shipment_id, shipment_notes.
 
 ### PAR-FUL-010 Cancelling a shipment

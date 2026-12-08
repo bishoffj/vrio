@@ -20,7 +20,7 @@
 | PAR-TEN-005 | Revenue, shipping, tax and currency in reports | match | read from code |
 | PAR-TEN-006 | Multi-tenant permissions | intended change | read from code |
 | PAR-TEN-007 | Settings nothing reads | design gap | read from code |
-| PAR-TEN-008 | Job locks kept on the tenant record | design gap | read from code; to confirm (how stale locks are cleared) |
+| PAR-TEN-008 | Job locks kept on the tenant record | design gap | confirmed on a running copy (2026-12-08); to confirm (operations runbook for stale locks) |
 
 ### PAR-TEN-001 The tenant record
 - **Given** a tenant: name, contact, contact email, active, notes. **Then** it identifies the tenant on screens and in the job notices; each tenant has its own database, with this record as row 1 (`company_m->company_id(1)` throughout).
@@ -69,4 +69,5 @@
 - **Given** a "running" flag per batch job on the tenant record (18 on the screen, and more in the code: renewals, expire, consent, capture, notices, abandoned checkouts, ship, track, delivery, chargebacks, connections, pushes, forecast, ETL, merchant cache). **When** a job starts. **Then** it sets its flag and clears it at the end; while the flag is set the job does not run and Vrio's notifications address is emailed each time (`Batch::check_status`). Nothing clears a flag left by a job that stopped part way except staff editing the tenant record (only connection fetch flags are reset by `Appprocess.php` 518), so a crashed renewal run stops renewals until someone notices: DEF-074 (*to confirm* the operations runbook).
 - **New:** jobs run on a scheduler with leases that expire, idempotent steps and an alarm on a missed run.
 - **Verdict:** design gap.
+- **Run 2026-12-08** (`par_ten_008.py`): with `batch_process_running` set, two renewal runs answered HTTP 200, charged nothing, left the flag set and wrote no `cron_activity` row (the skipped runs leave no record in the job log); once the flag was cleared one run charged the same renewal and cleared the flag. DEF-074 confirmed locally; whether operations has a runbook is for Drew.
 - **Covers:** company_edit batch_process_running, ship_process_running, responder_process_running, responder_event_process_running, partial_responder_process_running, order_abandoned_process_running, track_process_running, cb_process_running, delivery_process_running, connection_process_running, consent_responder_process_running, capture_process_running, expire_process_running, cache_merchants_running, connection_push_process_running, data_push_process_running, forecast_process_running, init_etl_process_running.

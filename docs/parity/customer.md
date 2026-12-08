@@ -21,7 +21,7 @@
 | PAR-CUS-006 | Addresses on file | intended change | read from code |
 | PAR-CUS-007 | Address validation and correction | match | read from code |
 | PAR-CUS-008 | Payment methods on file | intended change | read from code |
-| PAR-CUS-009 | Test cards | match | read from code; to confirm (match on BIN and last four) |
+| PAR-CUS-009 | Test cards | match | confirmed on a running copy (2026-12-08): saved test cards only; the first matching row decides |
 | PAR-CUS-010 | Customer sign-in | intended change | read from code; to confirm (local passwords left) |
 | PAR-CUS-011 | Orders, rewards and balances from the customer page | match | read from code (PAR-ORD-001 to 004, 053 to 057) |
 | PAR-CUS-012 | Merging customers | match | read from code |
@@ -76,9 +76,10 @@
 - **Covers:** customer_card customer_card_id, customer_id, card_type_id, card_exp_month, card_exp_year, card_prepaid, cc_bin_issuer, cc_bin_country, cc_bin_card_type, cc_bin_category, cc_bin_is_prepaid, customers_address_billing_id, orders, make_default, as_default, order_id, created_by, modified_by, date_created, date_modified; customer_card_edit customer_card_id, customer_id, card_type_id, card_exp_month, card_exp_year; customer_card_delete id; card_type card_type_id, card_type_name; credit_card_fields merchant_id, merchant_name, customer_card, customer_card_id, card_type_id, card_exp_month, card_exp_year.
 
 ### PAR-CUS-009 Test cards
-- **Given** the tenant's test card list (number, bypass rules, active) and three fixed test numbers. **When** an order is paid with one. **Then** as PAR-ORD-008: the order is marked test and, when set, duplicate-order and one-per-card rules are bypassed (`test_card_bypass_rules` 12094). For a saved card the match is on BIN and last four only (12106 to 12107), so a real card sharing them with a test number would bypass the rules too (*to confirm*).
+- **Given** the tenant's test card list (number, bypass rules, active) and three fixed test numbers. **When** an order is paid with one. **Then** as PAR-ORD-008: the order is marked test and, when set, duplicate-order and one-per-card rules are bypassed (`test_card_bypass_rules` 12094). For a saved card the bypass is read only when the saved card is itself flagged test (`card_test`, set at save time only by an exact match, 1787), so a real card cannot bypass; the match is then on BIN and last four only (12106 to 12107) and the first matching row decides. (Corrected 2026-12-08: this row first said a real card sharing BIN and last four would bypass.)
 - **New:** test mode per tenant; test payment methods come from the provider's sandbox, never matched by digits.
 - **Verdict:** match.
+- **Run 2026-12-08** (`par_cus_009.py`, second run; the first stopped because the seed already holds the approve card as test card row 1, bypass off, and numbers are unique): offer 20 with one per card on. A saved approve card (flagged test) was refused with no matching active row ("Card already used"); accepted with only a row sharing first six and last four, middle digits zero, bypass on; refused again with both that row and row 1 active (row 1, the lower ID and bypass off, decided). Posting the card number with both rows active was refused (exact row). As read.
 - **Covers:** test_card test_card_id, test_card_number, test_card_bypass_rules, test_card_active, test_card_notes, created_by, modified_by, date_created, date_modified.
 
 ### PAR-CUS-010 Customer sign-in

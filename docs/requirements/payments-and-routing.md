@@ -429,7 +429,7 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 
 Amounts from partners are normalised to integer minor units (one provider documents disputes in cents and alerts in dollars).
 
-**Today:** one "alert" action with a refund yes/no flag, used by partners through the API; "no" counts as refunded whatever happened (DEF-083); the closed Midigator connection refunded the whole remainder (DEF-082); connection handlers never stop the pending shipment (DEF-084); every alert blacklists the customer; a merchant-named rule skips some refunds (DEF-058); no ARN or network transaction ID on charges.
+**Today:** one "alert" action with a refund yes/no flag, used by partners through the API; "no" records a refund made outside Vrio and counts it (intended); a refund skipped by Alert Management or a merchant rule records a 0.00 alert, and a failed refund is not counted (DEF-083, withdrawn after a run 2026-12-08); the closed Midigator connection refunded the whole remainder (DEF-082); connection handlers never stop the pending shipment (DEF-084); every alert blacklists the customer; a merchant-named rule skips some refunds (DEF-058); no ARN or network transaction ID on charges.
 **Acceptance:**
 - Given an RDR credit of 50.00 recorded by a partner on a 50.00 charge, when staff try to refund it, then the refund is refused naming the network credit, and no gateway call is made for the RDR.
 - Given an Ethoca alert recorded "not refunded", when recorded, then the refundable balance is unchanged, the outcome is "escalate to chargeback", and a later chargeback of 50.00 is the only loss recorded.

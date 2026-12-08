@@ -27,7 +27,7 @@ We can supply each query. Results go into the repository's `_diag/` and decide t
 | 2.3 | **Features in use** (last 90 days): the hidden "child merchant" retry (P5); merchant-specific rules (renew after last shipment, state-by-item sales limits; P9); stock reports opened (R1); "item of the month" rules (K5); partner enrolments (I2); tenants with "Always Store Discount" (T2) | What is carried (principle 7); per-merchant confirmations at migration |
 | 2.4 | **Monthly volumes split**: payment attempts at gateways; renewals and retries due; non-money events (shipment updates, webhooks, record writes); active subscriptions; active tenants | The meaning of "30 million transactions"; cost per thousand; Phase 0 load figures |
 | 2.5 | **Declines and recovery**: decline-code distribution; retry recovery rate by step; cascade lift | Whether decline recovery can be claimed as an advantage (plan §6); retry defaults |
-| 2.6 | **Alerts**: alert volumes by product (Ethoca, CDRN, RDR) and how they were recorded (the alert action's refund flag on or off) | The size of DEF-083 (alerts with no refund counted as refunded) in real refund totals |
+| 2.6 | **Alerts**: alert volumes by product (Ethoca, CDRN, RDR) and how they were recorded (the alert action's refund flag on or off) | How alert outcomes are recorded in practice, for the alert resolutions in the rebuild (DEF-083 withdrawn 2026-12-08) |
 | 2.7 | **Data for defaults**: delivery times after shipment; how often shipments to one address fall within 6 hours; renewal reminders missed | The 14-day event timeout and the 6-hour grouping window (estimates today) |
 | 2.8 | **Local passwords left** on legacy hashes (security finding 8) | Whether the migration must force resets |
 
@@ -51,7 +51,7 @@ Frozen in Phase 0 (plan §3). Routing, caps, merchant-initiated renewals, dunnin
 ## 4. Messages and relays (10 minutes)
 
 - **Answers still awaited** from the 2026-12-07 message: finding 11 (internal secret in a load-balancer rule), the jump-server crontab and SNS with no retries, why the 2024 DEF-001 fix was reverted, `performance_schema`, the logging check (finding 10).
-- **Ready to relay, JB decides:** DEF-083 (an alert recorded with no refund counts as refunded; confirmed: a 50.00 charge ended at 100.00 counted after a chargeback) and DEF-084 (alerts from alert connections refund and cancel but do not stop the disputed charge's pending shipment; confirmed).
+- **Relayed 2026-12-08:** DEF-084 (alerts from alert connections refund and cancel but do not stop the disputed charge's pending shipment). DEF-083 withdrawn the same day: "no refund" records a refund made outside Vrio (JB), skipped refunds record 0.00 and failed ones are not counted.
 - **Held, JB decides:** security finding 13 (Optimalalerts alert webhooks processed with no GUID, signature or credentials into real refunds; confirmed on the local copy; production enforcement unknown) and 14 (a webhook route's key written in the code).
 - **Fix request not yet sent:** set the local MySQL time zone to US/Eastern, as in production (about 40 date queries run 4 to 5 hours off locally).
 

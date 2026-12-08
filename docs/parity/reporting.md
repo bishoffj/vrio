@@ -14,7 +14,7 @@
 | ID | Scenario | Verdict | Confidence |
 |---|---|---|---|
 | PAR-REP-001 | Reports: definition, columns, filters, timeframes, and which engine answers | intended change | read from code (doc 06) |
-| PAR-REP-002 | Report settings that are used as code | design gap | read from code; to confirm (security finding 9) |
+| PAR-REP-002 | Report settings that are used as code | design gap | confirmed on a running copy (2026-12-08) for a stored hint; to confirm (saving it through the edit screen) |
 | PAR-REP-003 | Rulesets: saved rule groups | match | read from code |
 | PAR-REP-004 | Report threshold alerts | match | read from code |
 | PAR-REP-005 | Dashboards, widgets, counters and targets | intended change | read from code (doc 06) |
@@ -22,7 +22,7 @@
 | PAR-REP-007 | The saved analyses library | match | read from code |
 | PAR-REP-008 | Cohorts and marketing lists | design gap | read from code; to confirm (consent in the marketing tool) |
 | PAR-REP-009 | Merchant and campaign categories | match | read from code |
-| PAR-REP-010 | Who may see which report data | match (with finding 3 fixed) | read from code; to confirm (finding 3) |
+| PAR-REP-010 | Who may see which report data | match (with finding 3 fixed) | confirmed on a running copy of 0a3a5a6db (2026-12-08); to confirm (the fix in newer code) |
 | PAR-REP-011 | Scheduled report deliveries | match | read from code |
 
 ### PAR-REP-001 Reports: definition, columns, filters, timeframes, and which engine answers
@@ -35,6 +35,7 @@
 - **Given** a report's model, class, tables, where clause, date filter fields, index hints and date title replacement. **When** a user who may edit the report (an administrator, or the creator of a non-stock report with edit rights, `Permission::check_stock`) saves it. **Then** the model, tables, where clause and date filters are pinned to the stored values (`Report::pin_structural_fields`, added 2026-10-20); the index hints are not pinned and are written into the SQL as posted (`Rep_m::check_index` 2470 to 2473): security finding 9 (provisional). The class can only choose between existing report models.
 - **New:** doc 06 §2 item 3: no SQL in data; metrics and dimensions are code, reviewed and versioned.
 - **Verdict:** design gap.
+- **Run 2026-12-08** (`par_rep_002.py`): report 15 (payment router requests). A stored hint `PRIMARY` appeared as `FROM routes_log rl1 FORCE INDEX(PRIMARY)`; the stored value `PRIMARY) JOIN (SELECT 1 parity_probe) pp ON (1` ran as `FORCE INDEX(PRIMARY) JOIN (SELECT 1 parity_probe) pp ON (1)` and the report returned its 2 rows as normal (read from MySQL's general log). The column holds 50 characters (migration subcrm_111). Security finding 9 confirmed for a stored value; saving it through the staff edit screen (not an API method) goes to the staff browser session.
 - **Covers:** report report_model, report_class, report_table, report_where, report_force_index, report_ignore_index, report_date_helper, report_date_replace, report_date_filter, reports_date_filters.
 
 ### PAR-REP-003 Rulesets: saved rule groups
@@ -83,6 +84,7 @@
 - **Given** users restricted to some campaigns. **When** they run a report. **Then** the data scope is taken from the request, so they can read unrestricted data in the snapshot reviewed (security finding 3; relayed 2026-12-03, the Vrio team reports it fixed in newer code; *to confirm*).
 - **New:** data scope enforced by the analytics service from the user's grants, never from the request.
 - **Verdict:** match (with finding 3 fixed).
+- **Run 2026-12-08** (`par_rep_010.py`, snapshot 0a3a5a6db): report 29 (cancellations by campaign). User 2 unrestricted: 1 row (campaign 1, 24 cancellations); restricted to campaign 2 (no orders) through `users_campaigns`: 0 rows; restricted, posting `export=1&export_user_id=1` to `report/data`: the same row as unrestricted. Security finding 3 confirmed on this snapshot. Restrictions come from a "view as" group in the signed-in session when one is set (`Ion_auth::get_group_id` 614, `Permission::campaign` 643), so the swap gets round restrictions held on users, not those of a group the session is viewing as.
 - **Covers:** data scope per user (no form).
 
 ### PAR-REP-011 Scheduled report deliveries
