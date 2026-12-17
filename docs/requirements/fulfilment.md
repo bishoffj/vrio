@@ -89,3 +89,33 @@
 ## FR-FUL-009 Migration
 As FR-OFF-059 for these scenarios; open shipments carried in their state with their fulfilment ids; history carried as transitions; routing tables and return profiles carried per tenant.
 **Covers:** all rows of the fulfilment matrix.
+
+## FR-FUL-010 Exceptions queue
+**Business need:** operations staff work only the shipments that need a person, in order of urgency, and nothing waits unseen.
+**The system must:**
+1. Show every shipment that needs a person in one queue: held for address, held for stock, posting error from the fulfilment connection, cancel refused by the 3PL ("expected return"), likely duplicate (FR-FUL-003), undeliverable awaiting the customer (FR-FUL-005 resolution policy), and any shipment past its expected next step by the tenant's threshold.
+2. Give each entry its reason, its age, the deadline of the resolution policy that applies (FR-FND-016) and what happens at that deadline, the owner (unassigned, or a staff member) and the actions allowed from its state.
+3. Let staff assign, filter (reason, age, warehouse, offer, item, country) and act from the queue; every action is the shipment's own action (FR-FUL-005 to 008), recorded as usual.
+4. Remove an entry only when the shipment leaves the exception state, whether by a person, an automation or an outside update; never by hiding it.
+5. Offer the same queue through the public API, so a merchant's own tools or the AI operator can work it.
+**Today:** no queue; staff find problem shipments through shipment search filters; "Bad Address" is never set (PAR-FUL-001).
+**Acceptance:**
+- Given a shipment held for stock for 3 days under a 30-day skip policy, when staff open the queue, then it shows reason "held for stock", age 3 days and "skips in 27 days".
+- Given a held-for-address shipment whose customer corrects the address in the portal, when the correction is saved, then the shipment leaves the queue and the change is recorded with the customer as the actor.
+**Reporting:** exceptions opened and resolved per day by reason; time to resolve by reason, owner and warehouse; how each was resolved (person, automation, policy deadline); exceptions still open by age.
+**Covers:** PAR-FUL-001.
+
+## FR-FUL-011 Bulk shipment actions with a preview
+**Business need:** a stock problem, a warehouse change or a carrier outage affects many shipments at once, and staff must act on all of them safely.
+**The system must:**
+1. Select shipments by a saved condition (state, item, offer, warehouse, country and region, scheduled date range, exception reason), not only by ticking rows.
+2. Apply one action to the selection: hold until a date, release now, move the date, change the fulfilment connection, swap an item for an allowed one, skip, or cancel.
+3. Show a preview before applying: how many shipments and customers, which would be refused and why (for example already released, or the item not allowed in that phase), and any money effect (refunds, skipped charges).
+4. Apply as a recorded batch: each shipment changes through its own action with the batch id and reason, refusals are listed, and the batch can be reversed where each action allows it.
+5. Require a separate permission for bulk actions, and a second person's approval above a tenant-set size.
+**Today:** bulk actions exist for subscriptions (for example bulk reactivate, which skipped a check single reactivate applies: DEF-088); no condition-based bulk action on shipments.
+**Acceptance:**
+- Given 40 pending shipments of item X, when staff preview "hold until the 20th" for item X, then the preview lists 40 shipments, 38 customers and no money effect, and applying it holds all 40 with the batch id.
+- Given a selection that includes 2 released shipments, when staff apply "change fulfilment connection", then those 2 are refused with reason "already released" and the rest change.
+**Reporting:** batches by action, size, user and reason; refusals per batch; shipments changed by batch against those changed one at a time.
+**Covers:** DEF-088 (the same rule as single actions applies to bulk).

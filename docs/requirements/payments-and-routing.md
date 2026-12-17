@@ -180,12 +180,12 @@ Held (JB, 2026-12-05): none is answered until the whole review is done. Measured
 1. Apply the retry policy of the offer or channel (FR-PAY-009; P4) to every declined renewal; every step type is allowed, and it may be a schedule of steps or an outside service.
 2. For a delayed step: its delay (days or a date rule), hour (order hour, last successful charge hour, 1 to 5 hours after the decline, a fixed hour, midnight), optional merchant account, sticky flag, discount and notice.
 3. For an outside service (a partner, FlexPay today, or a later in-house model): ask it for the next attempt, with Billing's recovery data for the charge available to it (decline code and category, issuer, attempt history, the hours and days of earlier attempts); its answer is a retry time or the end. No native model is promised (doc 18 §3.5).
-4. End the default method's retries when: no policy; no step left; a stop rule of the policy; a decline the floor forbids retrying on that method (FR-PAY-009 item 5; an outside service cannot override it). Then fall back at once to other methods where the plan has fallback on (FR-PAY-035): a hard decline on the default ends its retries early and starts fallback, which the networks allow because it is another credential; otherwise cancel. Record the real reason.
+4. End the default method's retries when: no policy; no step left; a stop rule of the policy; a decline the floor forbids retrying on that method (FR-PAY-009 item 5; an outside service cannot override it). Then fall back at once to other methods where the plan has fallback on (FR-PAY-035): a hard decline on the default ends its retries early and starts fallback, which the networks allow because it is another credential; otherwise apply the end-of-collection option (FR-OFF-064 item 10; default cancel). Record the real reason.
 5. Stop billing the subscription, with no fallback to another method, when the decline says the customer stopped the payment with their bank (Mastercard advice code 21; Visa revocation codes R0, R1, R3): end the agreement's collection, tell staff and the customer, and record the reason.
 6. Payment method expiring before the next charge (a resolution policy, FR-FND-016): options: wait for the account updater (Vrio Vault), ask the customer to update by link a stated number of days before; default: charge on the date and let the decline policy apply.
 7. Refuse to switch off a policy used by a live offer; changing it makes a new version.
 **Today:** the outside service is attached to the merchant account and replaces the offer's dunning; an inactive dunning profile cancels at the first decline with a misleading reason and no notice (DEF-051).
-**Built as (FR-FND-003):** each retry step is an automation: trigger: the decline plus the step's delay and hour, or an updated payment method (fires now); condition: the amount is still owed and the agreement is not cancelled or paused, re-checked in the charge's transaction; action: charge through the payment rules; after the last step: fallback where on (FR-PAY-035), otherwise cancel.
+**Built as (FR-FND-003):** each retry step is an automation: trigger: the decline plus the step's delay and hour, or an updated payment method (fires now); condition: the amount is still owed and the agreement is not cancelled or paused, re-checked in the charge's transaction; action: charge through the payment rules; after the last step: fallback where on (FR-PAY-035), otherwise the end-of-collection option (FR-OFF-064 item 10).
 **Acceptance:**
 - Given no declined charge with a step due, when time passes, then no charge or subscription is read.
 - Given a two-step schedule, fallback off, and a soft decline on each, when the second retry declines, then the subscription is cancelled with reason "retries exhausted" and the decline notice is sent.
@@ -452,6 +452,21 @@ Amounts from partners are normalised to integer minor units (one provider docume
 **Covers:** PAR-ORD-049, PAR-TEN-004, PAR-INT-003; DEF-082, DEF-083, DEF-084.
 
 ## 7. Migration
+
+### FR-PAY-036 Agent-initiated transactions
+**Added:** 2026-12-11 (JB: decisions of 2026-12-11; gaps drafted for review).
+**Business need:** card networks now define transactions made by AI agents, with agent-bound credentials and intent data; Billing must mark them, route and defend them, and keep renewals working.
+**The system must:**
+1. Mark every attempt made for an agent: agent-initiated, the agent and platform, the credential type (an agent-bound network token or a stored method) and the mandate reference (FR-CUS-015); pass to Vault the fields each network asks for.
+2. Charge renewals of an agreement an agent started as merchant-initiated with the original network reference (FR-PAY-017); where the agent-bound credential may not be used again, ask the customer for a method under the expiring-method resolution policy (FR-PAY-011 item 6). Whether agent-bound tokens allow later merchant-initiated charges is a question for Vault (run sheet §3).
+3. Put the mandate, the terms shown and the delegation into the dispute evidence (FR-PAY-034).
+4. Allow routing and risk conditions on the agent fields; record ScriptGate's verdict for agent traffic as for any other.
+**Today:** none.
+**Reporting:** approval, decline, refund and chargeback rates for agent transactions by platform and credential type, against other transactions.
+**Acceptance:**
+- Given a subscription an agent started, when it renews, then the attempt is merchant-initiated with the original network reference and marked as an agent agreement.
+- Given a chargeback on an agent order, when the evidence is assembled, then it holds the mandate, the terms shown and the delegation.
+**Covers:** agentic commerce review (2026-12-10).
 
 ### FR-PAY-031 Proof of parity before any merchant moves
 As FR-OFF-059, for this document's scenarios; coverage from `docs/parity/payments-and-routing-coverage.csv`.

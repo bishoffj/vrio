@@ -81,7 +81,7 @@ Each requirement states the rule, what the old system does instead, and acceptan
 4. Take suggested alternatives (where a trigger offers them) from a suggestions source built as a small function with a timeout and a fallback (FR-FND-007): a connected provider first (Webdra or another), then built-in rules over catalogue data (same product in another variant, same tag, same category, a list the merchant names); check each alternative against stock before offering it; show it at its own price unless the merchant marks the option "at the original price".
 5. Record every firing: trigger, options tried or offered, the customer's answer or the missed deadline, the outcome and who or what decided it (FR-FND-003 item 5).
 6. Report, for every trigger: how often it fired by plan, item, payment method and merchant account; which option resolved it, automatically or by the customer's choice, and how long it took; revenue kept against revenue lost.
-**Triggers:** out of stock (FR-CAT-015); charge declined (FR-PAY-009, 011, 035); payment needs the bank's approval (FR-PAY-010, 016); price or offer change for existing subscribers (FR-OFF-054); payment method expiring before the next charge (FR-PAY-011); shipment cannot be delivered (FR-FUL-005); box selection missing at the cutoff (FR-OFF-063); cancel requested (FR-OFF-037: Billing supplies the actions, the save flow is Webdra's).
+**Triggers:** out of stock (FR-CAT-015); charge declined (FR-PAY-009, 011, 035; what happens when collection ends is FR-OFF-064 item 10); payment needs the bank's approval (FR-PAY-010, 016); price or offer change for existing subscribers (FR-OFF-054); payment method expiring before the next charge (FR-PAY-011); shipment cannot be delivered (FR-FUL-005); box selection missing at the cutoff (FR-OFF-063); cancel requested (FR-OFF-037: Billing supplies the actions, the save flow is Webdra's).
 **Today:** each of these is its own mechanism or missing: four retry mechanisms, stop codes and kill codes as raw gateway codes per tenant, no back-order or substitution, no customer choice by link.
 **Built as (FR-FND-003):** a resolution policy compiles to automations on its subject: the trigger fires the first option; an offered option waits for the customer's link or the deadline; each later option and the default are the missed-deadline actions, each re-checking the subject's state in its own transaction.
 **Acceptance:**
@@ -94,6 +94,7 @@ Each requirement states the rule, what the old system does instead, and acceptan
 ## 2. Money
 
 ## FR-FND-005 Every delivery traces to what paid for it
+**Terms (2026-12-11):** an invoice line is a line of a Sale (FR-FND-017); "invoice" names only the document a Sale renders as.
 **Business need:** returns, refunds, revenue and disputes rest on knowing which payment paid for which goods.
 **The system must:**
 1. Link every shipment line to what it fulfils, every invoice line to the deliveries it pays for, and every payment to the invoice lines it is allocated to; write the links when the charge is created and the shipment released.
@@ -148,7 +149,7 @@ Each requirement states the rule, what the old system does instead, and acceptan
 **The system must:**
 1. Write each event in the same transaction as the change (outbox).
 2. Deliver to each subscriber from its own queue, so a slow subscriber never blocks another or the outbox.
-3. Sign every webhook; carry a per-subject sequence number; retry with backoff for up to 3 days; keep undelivered events in a dead-letter list the merchant can replay for 30 days.
+3. Hand outbound webhooks to rETL, which delivers them for every application (decision 2026-12-11): Billing defines and versions the events and keeps each in its outbox until rETL confirms receipt; rETL signs every webhook, carries the per-subject sequence number, retries with backoff for up to 3 days and keeps undelivered events in a dead-letter list the merchant can replay for 30 days.
 **Today:** events dropped after three tries; signing on one connection only; events differ by host (DEF-039).
 **Acceptance:**
 - Given a subscriber down for six hours, when it returns, then every event of those six hours is delivered or available to replay, each with its sequence number.
@@ -211,6 +212,59 @@ Each requirement states the rule, what the old system does instead, and acceptan
 **Acceptance:**
 - Given no change to any customer fact, when an audience sync's schedule passes, then no read, write or outside call is made.
 - Given a change that doubles the events written per renewal, when CI runs, then the renewal cost budget test fails.
+
+## FR-FND-017 The Sale: what each billing occasion owes and delivers
+**Added:** 2026-12-11 (JB: decisions of 2026-12-11; gaps drafted for review).
+**Business need:** every amount owed is one record with its balance, so past due, collection, refunds, disputes, receivables and invoices read the same fact, and no charge goes missing from view (DEF-089).
+**The system must:**
+1. Create one Sale per billing occasion: a checkout, a renewal cycle, a charge made by staff or the customer, a usage period close (FR-OFF-065). Subscriptions of one order billed together share one Sale with a line each; billed apart, each has its own Sale. A scheduled cycle is a forecast, not a Sale.
+2. Give each Sale its lines: what is owed (item or fee, quantity, unit price, discounts, tax, shipping), the agreement and order line it comes from, the service period it covers (start and end) and its timing: in advance (subscription periods) or in arrears (usage); and a due date (at once for automatic charges; the payment terms when an invoice is sent).
+3. Keep on the Sale, from its lines, allocations and ledger entries, enforced by the database: total, paid, refunded, credited by the network, under dispute, voided, written off, and the balance owed; one state (open, paid, voided, written off; "part paid" is open with payments); and while open, a collection status: collecting (retries, fallback or the customer's link running) or not collecting.
+4. Change amounts only by entries: payments allocated (FR-FND-005), refunds, network credits, chargebacks and reversals, voids and write-offs, each with a reason and an actor. A billed line is never edited; a correction is a new entry or a new Sale.
+5. Record every attempt (a Transaction) against its Sale, so a Sale lists its attempts across merchant accounts and payment methods, and its refunds, alerts and chargebacks.
+6. End a checkout Sale whose payment never succeeds as voided with reason "did not start"; keep a renewal Sale open until it is paid or the end of collection settles its balance (FR-OFF-064 item 10).
+7. Render a Sale as an invoice document when its collection is "send invoice" (business terms, Phase 6) or a customer asks for one: the invoice is the Sale shown as a document, not a second record.
+**Today:** no Sale record. A Sale is rebuilt on every read from charge rows: its id is the first attempt, its status the latest attempt, with no balance, no due date and no refunded or charged-back status; a renewal billed apart from another on the same order has no Sale at all; the next unbilled cycle is listed as a Sale (PAR-ORD-059).
+**Reporting:** billed against collected by period; open balances by age (receivables), by plan, offer and merchant account; recovery by path (retry, fallback, updated method, customer link); unpaid amounts by how they ended (voided, written off, kept owed); net per Sale after refunds, network credits and chargebacks; amounts by service period, for deferred revenue.
+**Acceptance:**
+- Given two subscriptions on one order renewing apart, one approved and one declined, when Sales are listed, then both appear: one paid, one open and collecting.
+- Given a renewal declined and recovered on a retry two days later, when its Sale is read, then it is paid, with two attempts and one allocation.
+- Given a paid Sale refunded 1.00 and then charged back in full, when it is read, then it shows refunded 1.00 and the rest under dispute, and none of its lines was edited.
+- Given a scheduled cycle not yet billed, when Sales are listed, then it is not among them and it appears in the forecast.
+- Given a plan with a monthly base fee and metered usage, when March closes, then one Sale holds an in-arrears line for March usage and an in-advance line for April's fee.
+**Covers:** PAR-ORD-059; DEF-089; doc 17 §5.3.
+
+## FR-FND-018 Change sets: AI drafts, bulk actions and imports
+**Added:** 2026-12-11 (JB: decisions of 2026-12-11; gaps drafted for review).
+**Business need:** a change drafted by the AI operator, a bulk action and an imported change are previewed, approved, applied and undone the same way, and each is traceable.
+**The system must:**
+1. Hold a change set: who drafted it (a user, the AI operator for a named user, a partner key, an import), the intent in words, the changes as API actions with their inputs, the preview (who and what each change touches, money effects, what would be refused and why), the approvals, and the result of each change.
+2. Move a change set through: draft, previewed, approved, applied (fully or in part, each change's result recorded), rejected, undone. A change set whose preview is older than a settings version it touches is previewed again before it applies.
+3. Require a person's approval for money, consent, pricing, routing, subscriber terms and disclosures; allow automatic approval for other changes below an impact threshold the tenant sets (doc 17 §10.4).
+4. Apply each change through its own action with its own checks; undo by the inverse actions where each allows, listing those that cannot be undone.
+5. Run bulk actions (FR-ORD-018, FR-FUL-011) as change sets.
+**Today:** no change sets; bulk updates skip checks the single action applies (DEF-088); no AI operator.
+**Reporting:** change sets by source (person, AI operator, bulk, import), time to approval, changes applied, refused and undone; AI drafts accepted unchanged, edited or rejected.
+**Acceptance:**
+- Given the AI operator drafting "raise the coffee plan to $26 for new customers", when it is previewed, then it shows a new version, existing subscribers unaffected and the new price for new signups, and nothing changes until a person approves.
+- Given an applied change set of 40 shipment holds, when it is undone, then the 40 holds are released and any change that could not be undone is listed with its reason.
+**Covers:** DEF-088; doc 17 §10.
+
+## FR-FND-019 Actors and delegation: people, systems and agents
+**Added:** 2026-12-11 (JB: decisions of 2026-12-11; gaps drafted for review).
+**Business need:** every action names who took it, and a customer can let an AI agent act for them within limits they set, so merchants can sell to and serve customers through agents safely.
+**The system must:**
+1. Record on every action and event its actor: the customer; a staff user; the merchant's AI operator acting for a named user; a partner key; an automation; or an agent acting for a customer, with the agent's identity and platform, whether it was verified (by ScriptGate or the card network) and the delegation it used.
+2. Hold delegations: the customer, the agent, the scope (buy within limits; manage subscriptions: skip, pause, swap, cancel; read only), limits (amount per order and per period, merchants or plans), expiry, and how it was granted (a signed mandate, FR-CUS-015, or the signed-in customer). The customer can revoke one at any time, from the portal or by link.
+3. Check the scope on every checkout and self-service call an agent makes, and refuse outside it with a named reason the agent can read.
+4. Treat an agent's actions within its delegation as the customer's for consent and cancellation, while recording that an agent took them.
+**Today:** actors are staff user ids and API users; no agents or delegations.
+**Reporting:** actions, orders and cancels by actor type and agent platform; refusals for scope; delegations granted, used and revoked.
+**Acceptance:**
+- Given an agent with a "manage subscriptions" delegation, when it cancels a subscription, then it is cancelled and the event names the agent and the delegation.
+- Given an agent with a "read only" delegation, when it asks to skip a cycle, then it is refused with "outside delegation scope".
+- Given a delegation the customer revoked, when the agent calls again, then it is refused with "delegation revoked".
+**Covers:** doc 17 §10; agentic commerce review (2026-12-10).
 
 ---
 

@@ -596,7 +596,7 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 ### FR-OFF-045 Webhooks are versioned, signed and retried
 **Business need:** merchants' systems must receive every event reliably and safely.
 **The system must:**
-1. Publish events as versioned webhooks with a published schema, signed, retried with backoff, and logged without personal data.
+1. Publish events as versioned webhooks with a published schema, signed, retried with backoff, and logged without personal data; delivered by rETL (FR-FND-008 item 3).
 2. Carry data in the body, never personal data in the URL.
 3. Offer a compatibility adapter that reproduces the old postback URL formats during migration, for merchants who need it.
 **Today:** postback URLs on the step (charge succeeded) and the offer (cancel, reactivate, expire) carry name, addresses, phone, email and card last four in the query string; sent with a 1-second timeout, no retry, full URL logged (`postback_request` 13475 to 13494; `transaction_postback` 13553; `order_offer_postback` 13606); dates labelled "EST".
@@ -826,10 +826,107 @@ Each row is settled once; the entries that depend on it follow the answer. **Hel
 - Given a 3-shipment prepaid fixed-price box of 9000, when charged, then three lines of 3000 are written, and each is split into item lines summing to 3000 at its own lock.
 **Covers:** doc 18 §3.6 (new); doc 19 §5 to §8, §11, §13.
 
+## 11. Agreement states
+
+### FR-OFF-064 Agreement states, cycle states and the moves between them
+**Business need:** every screen, report, partner and automation reads one meaning for where a subscription or order stands, every change happens only by a named action, and new behaviour (resolution policies, cancel at period end, pending approval, back-order) adds conditions rather than new states (doc 17 §5.2, a pre-Phase 1 requirement).
+**The system must:**
+1. Hold one **agreement state** per agreement, from this set only:
+
+| State | Meaning | Market equivalent |
+|---|---|---|
+| **pending** | Signed up, not yet in force: the first payment is not settled (pending approval, FR-PAY-010; authentication outstanding), or the start date is in the future. Carries which | Stripe `incomplete`; Chargebee and Recurly `future` |
+| **active** | In force: cycles are scheduled and charged. A trial is a phase label inside active, not a state (decided) | Stripe `active` and `trialing`; Chargebee `active`, `in_trial`; Recurly `active` |
+| **paused** | In force, no new cycles (FR-OFF-032); a cycle already owed stays owed | Stripe and Chargebee `paused` |
+| **ending** | In force until a set end date, then ends: cancel at the end of the paid period (FR-OFF-037 item 4), or a final phase with no renewal | Chargebee `non_renewing`; Recurly `canceled` |
+| **ended** | No longer in force. Always carries a reason: **cancelled** (active or passive, by whom, why), **completed** (the last phase finished), **expired** (expiry date, FR-OFF-035), **did not start** (the first payment never succeeded) | Stripe `canceled`, `incomplete_expired`; Recurly `expired` |
+
+2. Hold one **cycle state** per billing cycle (FR-OFF-062): **scheduled**; **held** with its reason (out of stock under its resolution policy, FR-CAT-015; no merchant account can take it, FR-PAY-006; waiting for the customer's choice, FR-FND-016); **charging**; **in collection** (declined, with retries or fallback still to run, FR-PAY-011, 035); **paid**; **failed** (collection ended unpaid); these four read the cycle's Sale (FR-FND-017): charging while its first attempt runs, in collection while it is open and collecting, paid when it is paid, failed when collection ended and its balance was voided, written off or kept owed; **skipped** (FR-OFF-031); **cancelled** (the agreement ended before it was charged). Shipments keep their own states (FR-FUL-001), back-ordered included (FR-CAT-015).
+3. Derive, never store as states: **past due** (the agreement has an open Sale past its due date), with two values, **collecting** (retries, fallback or the customer's link running) and **not collecting** (collection ended, the balance kept owed), shown on the agreement and offered as a filter, across active, paused and ending alike; **collection stopped** (an open dispute, FR-PAY-034, or a held charge); **in trial** (the current phase is labelled trial).
+4. Allow only these agreement moves, each by the named action (FR-FND-001), each raising one event:
+
+| From | To | Action, and who may take it | Checks | What it starts or stops |
+|---|---|---|---|---|
+| (new) | pending | signup with a pending first payment or a future start: checkout, API, partner | the quote (FR-ORD-001) | the pending window or the start-date automation |
+| (new) | active | signup with the first payment approved, or no payment due in the first phase | the quote | the first cycles; the welcome notice |
+| pending | active | first payment approved; start date reached and charged: automation, customer link, staff | the first payment settled | the first cycles |
+| pending | ended (did not start) | the pending window's deadline; a decline that may not be retried (FR-PAY-010): automation | none | the declined notice with a link to pay another way |
+| active | paused | pause: customer (by self-service policy), staff, partner | the phase allows pausing | stops scheduling cycles; a cycle in collection keeps collecting |
+| paused | active | resume: customer, staff, partner, or the resume date (automation) | none (a paused agreement may always resume, FR-OFF-032 item 4) | schedules the next cycle (from the resume date or the original schedule, FR-OFF-032 item 5) |
+| active | ending | cancel at period end: customer (by self-service policy), staff, partner; or entering a final phase that does not renew | the agreement has a paid period running | the end-date automation; no further renewals; the confirmation notice |
+| ending | active | keep my subscription (undo the scheduled cancel): customer, staff, partner | before the end date | removes the end-date automation; renewals resume as scheduled |
+| ending | ended (cancelled or completed) | the end date (automation) | none | cancels unreleased shipments of unpaid cycles; the cancellation event |
+| active, paused, ending | ended (cancelled) | cancel now: customer, staff, partner (active); retries and fallback exhausted (passive, FR-PAY-011, 035); the customer stopped the payment with their bank (passive, FR-PAY-011 item 5); a dispute or alert (FR-PAY-034) | the direct cancel is never refused (FR-OFF-037 item 5) | cancels waiting cycles and every unreleased shipment (FR-OFF-037 item 1); the cancel notice |
+| active, ending | ended (completed) | the last cycle of a final phase is paid or skipped and nothing follows (FR-OFF-004): automation | none | the completion event |
+| active, paused | ended (expired) | the expiry date (FR-OFF-035): automation | only states the merchant's expiry policy names | cancels waiting cycles; the expiry notice |
+| ended (cancelled or expired) | active | reactivate: customer (by self-service policy), staff, partner, bulk | FR-OFF-036, the same checks on every path including bulk (DEF-088): a passed expiry is reset or the move is refused | reopens waiting cycles from where it stopped |
+| ended (completed) | active | reactivate from a phase the merchant picks: staff | FR-OFF-036 item 3 | as above |
+
+5. Refuse every move not in the table, naming the state and the action (for example: paused to ending is refused, because no paid period is running; cancel now is the move offered instead). "Did not start" is final: a new signup is needed.
+6. Allow only these cycle moves: scheduled to held, charging or skipped; held to scheduled (reason cleared), charging or skipped (the resolution policy's default); charging to paid or in collection; in collection to paid or failed; scheduled, held or in collection to cancelled when the agreement ends. A cycle is charged only while its agreement is active or ending, or, for a cycle already in collection, paused (FR-OFF-032 item 3); the state and version are re-checked in the charge's transaction (FR-FND-003 item 4).
+7. Record with every move who or what made it (customer, staff user, partner key, automation, AI operator for a user), when, the reason, and the agreement version.
+8. Map the old system's ten subscription statuses at migration: Active to active, or pending where the order was never placed; Cancelled to ended (cancelled); Complete to ended (completed); Expired to ended (expired); Paused to paused; Partial to pending; Declined to ended (did not start); Archive to ended (cancelled, reason "archived in the old system", because archived subscriptions do not renew today, DEF-062; the merchant confirms at migration); Rejected and Removed are checkout lines that never became agreements and are not migrated as agreements (kept as order history).
+9. While a cycle's Sale is open, hold the next cycle (held, reason "previous Sale owed") by default; the plan may choose "keep billing on schedule" instead, so each cycle bills while earlier ones are owed. On recovery, FR-OFF-017 decides the billing day.
+10. When collection ends unpaid (retries and fallback exhausted, a stop rule, or the customer stopped the payment with their bank), apply the decline resolution policy's end-of-collection option (FR-FND-016): **cancel** (default, as today); **skip and continue**, cancelling after a set number of failed cycles in a row; **pause until the payment method is updated**, then charge the owed Sale and resume; or **stay active and keep it owed**. Settle the unpaid balance: voided when the agreement is cancelled, kept owed when it is paused or stays active; the merchant may choose written off instead of voided. Record the option and the disposition on the Sale and the agreement. A stop by the customer's bank always ends billing (FR-PAY-011 item 5), whatever the option.
+11. When a payment method is updated (by the customer, staff or Vault's account updater), retry every open Sale of the agreements it pays at once (FR-PAY-011), and resume a paused-until-updated agreement when its owed Sale is paid.
+**Today:** ten statuses in one field mixing agreement states (Active, Paused, Cancelled, Expired, Complete), checkout line states (Partial, Declined, Rejected, Removed) and a filing flag (Archive), which stops renewals (DEF-062); no pending, no cancel at period end, no past due; the renewal run reads only Active (PAR-ORD-023 and the status rows of the orders matrix).
+**Built as (FR-FND-003):** each automated move (resume date, end date, expiry, the pending window, completion) is an automation on the agreement, cancelled when the agreement leaves the state it was set for.
+**Reporting:** agreements by state, and ended agreements by reason (active and passive cancels apart); time spent pending and how many start; scheduled cancels and how many are undone before the end date; past-due agreements, how long they stay past due and how many recover; held cycles by reason and how each was resolved; past due by collecting and not collecting, with age; end-of-collection outcomes by option (cancelled, skipped and continued, paused until updated, kept owed) and how many later recovered; unpaid balances voided, written off and kept owed; a daily movement table (started, paused, resumed, scheduled to end, ended by reason, reactivated) for churn and retention.
+**Acceptance:**
+- Given an active agreement, when the customer schedules cancel at period end, then it is ending with the end date shown, no renewal is created, and on the end date it is ended (cancelled) and its unreleased unpaid shipments are cancelled.
+- Given an ending agreement, when the customer chooses to keep it before the end date, then it is active, the end-date automation is gone and the next renewal is scheduled as before.
+- Given a paused agreement, when cancel at period end is requested, then it is refused naming "paused" and cancel now is offered.
+- Given an active agreement whose renewal is in collection, when its state is read, then it is active and past due; when a retry succeeds, past due clears and the cycle is paid.
+- Given a renewal retry due at 10:00 and a cancel now at 09:59, when the retry fires, then no charge is made and the cycle is cancelled.
+- Given a checkout in pending approval whose window ends without approval, then the agreement is ended (did not start) and the customer is emailed a link to pay another way.
+- Given an expired agreement whose expiry date has passed, when it is reactivated in bulk without resetting expiry, then the move is refused with the same reason as a single reactivation.
+- Given an out-of-stock hold on cycle 6, when the agreement's state is read, then it is active and cycle 6 is held with reason "out of stock".
+- Given a renewal Sale open and collecting and the default hold, when the next cycle's date comes, then that cycle is held with reason "previous Sale owed" and no new Sale is created.
+- Given the end-of-collection option "skip and continue, cancel after 3", when three cycles in a row end unpaid, then the agreement is cancelled with reason "3 failed cycles in a row" and each unpaid balance is voided.
+- Given the option "pause until the payment method is updated", when collection ends, then the agreement is paused and the Sale stays open, not collecting; when the customer updates the card, the Sale is charged at once and, when paid, the agreement resumes.
+- Given an option of "stay active and keep it owed" and a decline with Mastercard advice code 21, when it arrives, then billing ends anyway, as the bank stop requires.
+- Given an old subscription with status Archive, when migrated, then it becomes ended (cancelled, "archived in the old system") unless the merchant confirms otherwise.
+- Given any move not in the table, when requested through any client, then it is refused naming the current state and the action.
+**Covers:** PAR-ORD-023; DEF-062; DEF-088; doc 17 §5.2 (agreement states); decisions 2026-12-11 (past due, end of collection, choices 2 to 5 confirmed).
+
+## 12. Usage billing (built in Phase 5; its foundation from Phase 1)
+
+### FR-OFF-065 Usage on plans, and closing a period
+**Added:** 2026-12-11 (JB: decisions of 2026-12-11; gaps drafted for review).
+**Business need:** merchants sell metered services (API calls, messages, seats used) alone or on top of a fixed fee, and customers see what they will owe before the bill.
+**The system must:**
+1. Let a plan phase carry usage prices (FR-CAT-017) alongside its fixed price: fixed fees bill in advance, usage in arrears for the period just ended (FR-FND-017 item 2).
+2. Take usage events through the API and rETL adapters: the customer or agreement, the meter, the quantity, the time and an idempotency key. A repeated key is ignored. An event for a closed period is accepted until its grace window (tenant setting, default 24 hours); a later one goes to the current period, marked late.
+3. Close each period by automation at its end plus the grace window: total each meter, price it by the plan version's usage prices, write Sale lines in arrears with the totals and a link to the events behind them, then charge as any Sale.
+4. Notify the customer and the merchant at set shares of an allowance or a spend (for example 80% and 100%), and optionally bill early, mid-period, when unbilled usage passes a set amount.
+5. Show the current period's usage and estimated charge through the API, for the portal and for agents.
+6. Allow pay-per-use without an agreement (agents paying per call, for example through x402 or Stripe's machine payments) as one Sale with one usage line per paid call, through Vault or the provider: not built until a merchant needs it; the model allows it.
+**Today:** no usage billing (doc 05 §1.4).
+**Reporting:** usage by meter, plan and customer per period; usage revenue and its share of the bill; overage; late events; threshold notices and early bills; usage trend ahead of the bill.
+**Acceptance:**
+- Given the same usage event sent twice with one idempotency key, when March closes, then it is counted once.
+- Given an event for March arriving on April 2 at 02:00 with a 24-hour grace window, when it arrives, then it is in April's total, marked late.
+- Given a customer at 80% of an included allowance, when the event that crosses it is recorded, then the customer and the merchant are notified once.
+**Covers:** doc 05 §3.3 (consumables and metered service); doc 17 §12 Phase 5.
+
+### FR-OFF-066 Prepaid credits
+**Added:** 2026-12-11 (JB: decisions of 2026-12-11; gaps drafted for review).
+**Business need:** customers prepay for usage and draw it down, and merchants hold the money as owed service until it is used.
+**The system must:**
+1. Sell credits (an amount or units) as a Sale; hold them as a balance in the ledger (as customer balance, FR-ORD-016) with expiry rules.
+2. Draw usage down from credits at period close or as events arrive (a plan setting); bill what credits do not cover as overage, or refuse the usage, by the plan.
+3. Top up automatically when the balance falls below a set amount, by the saved method, with a cap per period.
+4. Report credits as owed service until used or expired, never as revenue when bought.
+**Today:** customer balance exists for rewards and credits (PAR-ORD-057); no prepaid usage.
+**Reporting:** credits sold, used, expired and outstanding; top-ups; overage billed after credits.
+**Acceptance:**
+- Given a top-up rule "add $50 below $10" and a balance falling to $5, when the event is recorded, then one $50 top-up is charged; at the period cap, none is charged and the customer is notified.
+**Covers:** doc 05 §3.3 (prepaid credits and top-ups).
+
 ## Not in this document
 
 - **Mapping to outside billing platforms** (C39, PAR-OFF-087): integrations domain (doc 08).
 - **Routing at checkout, on renewals and per offer** (doc 14 §2.6; DEF-009, corrected 2026-12-05: the offer's route choice is dead but its hidden route still drives a child merchant retry): `docs/requirements/payments-and-routing.md`.
 - **Dunning profile design** (beyond the links in FR-OFF-017 and FR-OFF-027): payments and routing domain.
 - **Exports and screens** (DEF-012 admin-only columns in exports; DEF-013 screens failing on load): permissions and Workspace screens, not this domain.
-- **Competitor additions** (proration, usage and tiered prices, test clocks, end-of-period cancel): listed separately after this domain is agreed. Build-a-box is FR-OFF-063 and FR-CAT-016 (doc 19).
+- **Competitor additions** (proration, test clocks, end-of-period cancel): listed separately after this domain is agreed; usage and tiered prices are section 12. Build-a-box is FR-OFF-063 and FR-CAT-016 (doc 19).

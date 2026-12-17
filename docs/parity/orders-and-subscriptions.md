@@ -1,6 +1,6 @@
 # Parity matrix: orders and the subscription lifecycle beyond offers (on paper)
 
-**Status:** batches 1 to 5 drafted 2026-12-05; coverage complete (computed). 58 scenarios: 39 match, 11 intended change, 8 design gaps; 7 marked "to confirm" (PAR-ORD-058 added from the cross-checks). Verdicts not yet walked; decisions they raise are held until the whole review is done.
+**Status:** batches 1 to 5 drafted 2026-12-05; coverage complete (computed). 59 scenarios: 39 match, 11 intended change, 9 design gaps; 7 marked "to confirm" (PAR-ORD-058 added from the cross-checks; PAR-ORD-059 added 2026-12-09 from the Sale runs). Verdicts not yet walked; decisions they raise are held until the whole review is done.
 **Old system read at:** `sublytics` `0a3a5a6db`. Every old result is re-read from code, not taken from earlier documents.
 **New design compared:** doc 04 (subscription lifecycle), doc 05 (catalogue and commercial model: invoices, ledger, credits), doc 11, and the offers and payments requirements (`docs/requirements/`).
 **Row shape:** as `offers-and-billing.md` (Given, When, Old, New, Verdict, Covers; verdict match, intended change or design gap; confidence read from code or to confirm). Rows are `PAR-ORD-NNN`.
@@ -436,6 +436,7 @@ A "transaction" in the old system is one charge attempt or money movement (sale,
 | PAR-ORD-056 | The gift card ledger on orders | match | read from code |
 | PAR-ORD-057 | Customer balance: adding, approving, applying, expiring, editing and deleting credit | intended change | read from code |
 | PAR-ORD-058 | Bulk updates | design gap | confirmed on a running copy (2026-12-08): bulk reactivate skips the past-expiry check |
+| PAR-ORD-059 | The Sale list: one billing occasion, its attempts and its status | design gap | confirmed on a running copy (2026-12-09): a declined renewal billed apart from another on the same order has no Sale (DEF-089) |
 
 ### PAR-ORD-053 A gift card's balance and when it can be used
 - **Given** a gift card with a total, an expiry date and an active flag. **When** it is applied to a charge. **Then** it is refused if the code does not exist, it is inactive, its expiry date has passed, or its balance is less than the amount asked (`valid_gift_card` 6017 to 6046; `check_gc_balance`, `MY_Form_validation` 6683). The balance is the total less its uses plus its returns, worked out from the ledger each time (`Gift_card_m` 225 to 250). Spreading across lines is PAR-OFF-046; gift card products are PAR-OFF-076.
@@ -474,3 +475,11 @@ A "transaction" in the old system is one charge attempt or money movement (sale,
 - **Verdict:** design gap.
 - **Run 2026-12-08** (`par_ord_058.py` setup and check, with the bulk step on the staff screen in the built-in browser): offer 20 given an expiry period, two subscriptions with expiry dates in the past, both cancelled. Single reactivate of A through the API: refused ("expiration date is in the past ... reset expiration flag"). Bulk reactivate of B from the subscriptions list ("Reactivate Now"): the preview counted it as available and the run reported "1 Success"; B became active, its waiting charge restored, with its expiry date moved to 2026-12-07, still past. The next expiry job set B to Expired and cancelled the waiting charge. DEF-088 new.
 - **Covers:** bulk updates (cross-checks ledger: `bulk_update`, `bulk_update_record`).
+
+### PAR-ORD-059 The Sale list: one billing occasion, its attempts and its status
+- **Given** an order with charges. **When** staff or the API list or open Sales (`Sale.php` index 53 and view 159; API `sale/index`, `sale/view`, Api.php 62). **Then** a Sale is not stored: `Sale_m::get_all_query_new` builds each one from `transactions`. Its row and id are the first charge row of the order and cycle (`transaction_charge` 1, `transaction_attempt` 1, type 1 or 6), picked by `initial` = MIN(transaction_id) over order and cycle only (Sale_m 160); its status comes from the latest charge row of the same order and cycle, matched on `order_offer_id` too (`tran_u`, Sale_m 166-172), through the CASE in Sale_m 283 (In Dunning, Failed, Skipped, Cancelled, Pending, Scheduled, Authorized, Paid). There is no balance, no due date, and no refunded or charged-back status.
+- **New:** the Sale is a stored record per billing occasion with lines, a balance, a due date and a state; transactions are events against it; past due reads from open Sales (FR-FND-017; decision 2026-12-11).
+- **Verdict:** design gap.
+- **Run 2026-12-09** (`tools/oldsys/par_sal_001.py` to `005.py`, `sal_common.py`): (1) a declined renewal shows one Sale "In Dunning" under the first attempt's id; after a new card and a retry it shows "Paid" with the same id; when dunning ran out the subscription was cancelled and the Sale shows "Failed", with no field recording what was owed. (2) Two subscriptions on one order renewed together are one charge row and one Sale; renewed apart (one approved, one declined), two charge rows exist but only one Sale is listed, the approved one: the declined renewal has no Sale (DEF-089). (3) The unbilled next cycle is listed as a Sale at once, status "Scheduled", with its total. (4) An upsell cannot be added to a completed order (`order/doProcess`: "Order is already complete"); placing a new order from the previous one gives it its own order and Sale. (5) A 1.00 refund and then a full chargeback leave the Sale "Paid" with no field changed.
+- **Covers:** `Sale.php` index, view and doReprocess; `sale_m`; DEF-089.
+

@@ -192,6 +192,20 @@ Held (JB, 2026-12-05): none is answered until the whole review is done.
 
 ## 5. Migration
 
+### FR-ORD-019 The quote record
+**Added:** 2026-12-11 (JB: decisions of 2026-12-11; gaps drafted for review).
+**Business need:** a quote is the price promise a checkout charges against, and later the business quote a buyer accepts, as one record.
+**The system must:**
+1. Hold each quote with its lines and totals (FR-OFF-020), currency, expiry, customer or account, channel and actor (an agent included, FR-FND-019), the terms shown (FR-CUS-015 item 3), and a state: open, accepted, expired, superseded (a newer quote for the same checkout key) or cancelled.
+2. Charge only an open, unexpired quote, once; it is then accepted.
+3. For business terms (Phase 6): send a quote as a document, record the buyer's acceptance and create the agreement from it, on the same record.
+**Today:** price worked out at charge time; no stored quote.
+**Reporting:** quotes made, accepted, expired and superseded by channel and actor; time from quote to charge; refusals at charge by reason.
+**Acceptance:**
+- Given an expired quote, when it is charged, then it is refused with "quote expired".
+- Given an accepted quote, when the same charge is sent again with the same idempotency key, then the original result is returned; with a new key, it is refused with "quote already used".
+**Covers:** doc 17 §5.7.
+
 ### FR-ORD-017 Proof of parity and settings carried
 As FR-OFF-059, for this document's scenarios. At migration: list archived subscriptions with waiting charges (O4), keys that supply tax (O2), unpaid orders under 12 hours old (O1), and gift cards or credits whose totals were edited after use (O6); carry gift card and credit balances as opening ledger entries with their history.
 **Covers:** all rows of the orders matrix.

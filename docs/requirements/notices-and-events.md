@@ -48,7 +48,7 @@
 
 ## FR-NOT-005 Outbound events and webhooks
 **Business need:** other systems must learn of every change once, reliably, and be able to trust the sender.
-**The system must:** publish one versioned event per change for every tenant and entry point (FR-OFF-046); sign every webhook; retry with exponential backoff for up to 3 days, then keep undelivered events in a dead-letter list the merchant can replay for 30 days (N2); log each request and response; never drop an "updated" event without delivering the latest state.
+**The system must:** publish one versioned event per change for every tenant and entry point (FR-OFF-046); deliver webhooks through rETL (FR-FND-008 item 3), which signs every webhook, retries with exponential backoff for up to 3 days, then keeps undelivered events in a dead-letter list the merchant can replay for 30 days (N2); log each request and response; never drop an "updated" event without delivering the latest state.
 **Today:** 36 event types; three tries then dropped; updates within 60 seconds skipped; signing only on the v2 webhook connection; events differ by host (DEF-039).
 **Acceptance:**
 - Given a subscriber down for six hours, when it returns, then every event of those six hours is delivered in order or available to replay.

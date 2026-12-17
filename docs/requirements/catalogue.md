@@ -178,6 +178,20 @@ Held (JB, 2026-12-05).
 
 ## 5. Migration
 
+### FR-CAT-017 Meters and usage prices
+**Added:** 2026-12-11 (JB: decisions of 2026-12-11; gaps drafted for review).
+**Business need:** merchants price usage the ways the market does, per unit, by tier or in blocks, with an allowance and a minimum.
+**The system must:**
+1. Define meters per tenant: name, unit, and how usage adds up over a period (sum, maximum, last value, unique count).
+2. Price a meter per unit (rates finer than a minor unit allowed, rounded only when the Sale line is computed; the money contract), by graduated tiers (each tier's units at its own rate), by volume tiers (all units at the rate of the tier reached), or per package (per block of N units), with an included allowance and a minimum commitment; per currency; versioned with the offer (FR-OFF-054).
+**Today:** none; flat and quantity-discounted prices only.
+**Reporting:** usage and revenue by meter, price type and tier.
+**Acceptance:**
+- Given graduated tiers of 0.002 for the first 10,000 calls and 0.001 after, when 18,000 calls are billed, then the line is 28.00 (20.00 + 8.00).
+- Given volume tiers where 10,001 to 50,000 calls are 0.0015 each, when 18,000 calls are billed, then the line is 27.00.
+- Given a $20 base fee including 10,000 calls and 0.002 per call over, when 18,000 calls are billed, then the Sale holds 20.00 and an overage line of 16.00.
+**Covers:** doc 05 §3.3; decision on the money contract (unit rates finer than a minor unit).
+
 ### FR-CAT-013 Proof of parity and carried settings
 As FR-OFF-059, for this document's scenarios. At migration: stock counts as opening stock entries; codes with their use counts; referral programmes, claims and actions per K3; shipping profiles listed where tiers leave gaps (K4); monthly links listed for confirmation (K5).
 **Covers:** all rows of the catalogue matrix.

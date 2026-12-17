@@ -36,7 +36,7 @@ None.
 
 **tenant-settings** (`docs/requirements/tenant-settings.md`): T1 Refunding a charge that already has a chargeback or alert; T2 Tenants with "Always Store Discount" on.
 
-## 2. Defects (88), by impact
+## 2. Defects (89), by impact
 
 Relays wait until a defect is verified (decision 2026-12-05); the Relay column in the defects file says when each goes. "To confirm" ones need a run on a copy of the old system.
 
@@ -46,7 +46,7 @@ Relays wait until a defect is verified (decision 2026-12-05); the Relay column i
 | billing continues or stops wrongly | 5 | 3 | 1 | 1 | DEF-054, DEF-069, DEF-071, DEF-074, DEF-085 |
 | billing continues wrongly | 4 | 3 | 1 | 0 | DEF-001, DEF-002, DEF-005, DEF-050 |
 | billing stops wrongly | 9 | 2 | 7 | 0 | DEF-004, DEF-020, DEF-029, DEF-032, DEF-045, DEF-047, DEF-048, DEF-051, DEF-062 |
-| wrong record or status | 20 | 7 | 12 | 1 | DEF-007, DEF-031, DEF-033, DEF-034, DEF-036, DEF-037, DEF-038, DEF-039, DEF-043, DEF-044, DEF-053, DEF-058, DEF-060, DEF-068, DEF-070, DEF-076, DEF-077, DEF-079, DEF-087, DEF-088 |
+| wrong record or status | 21 | 8 | 12 | 1 | DEF-007, DEF-031, DEF-033, DEF-034, DEF-036, DEF-037, DEF-038, DEF-039, DEF-043, DEF-044, DEF-053, DEF-058, DEF-060, DEF-068, DEF-070, DEF-076, DEF-077, DEF-079, DEF-087, DEF-088, DEF-089 |
 | nothing visible | 5 | 0 | 4 | 1 | DEF-006, DEF-008, DEF-066, DEF-073, DEF-075 |
 | impact to confirm | 4 | 0 | 0 | 4 | DEF-003, DEF-009, DEF-046, DEF-055 |
 | wrong record (exposure of internal fields) | 1 | 0 | 1 | 0 | DEF-012 |

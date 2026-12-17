@@ -119,6 +119,36 @@ As FR-ORD for placing orders and the balance and gift card ledger.
 - Given a forwarded gift selection link, when the recipient uses it to change payment details, then it is refused; when they save a valid selection, it is saved.
 **Covers:** doc 18 §3.1, §3.2 (new); doc 19 §10.
 
+## FR-CUS-014 Accounts, contacts and roles
+**Added:** 2026-12-11 (JB: decisions of 2026-12-11; gaps drafted for review).
+**Business need:** a household or a company buys as one account with several people: who pays, who receives, where it ships, who may manage it.
+**The system must:**
+1. Hold an account (a person or a company) with contacts, each with roles: payer, recipient, ship-to, manager (may change subscriptions) and billing contact (receives invoices and billing notices).
+2. Use payer and recipient for gift subscriptions (FR-OFF-049).
+3. Send each notice to the contacts whose role it concerns.
+4. In Phase 1, hold one person per account with every role; the structure takes several contacts with no change (business terms, Phase 6).
+**Today:** a customer is one person; gift recipients are held on the gift.
+**Reporting:** accounts by type and contacts per account; orders by payer and by recipient.
+**Acceptance:**
+- Given a gift subscription, when it renews, then the payer is charged and the recipient gets the shipment and shipping notices.
+- Given a company account with a billing contact and a manager, when an invoice is sent, then it goes to the billing contact, and the manager may pause a subscription.
+**Covers:** FR-OFF-049; doc 18 (business terms).
+
+## FR-CUS-015 Agent mandates and the merchant's agent policy
+**Added:** 2026-12-11 (JB: decisions of 2026-12-11; gaps drafted for review).
+**Business need:** when an agent buys or starts a subscription for a customer, the merchant can prove what the customer authorised and decides what agents may do.
+**The system must:**
+1. Store with the order the agent's mandate: what the customer asked for and its limits, the cart approved, and the payment authority, as signed data or its hash with the issuer and the verification result (AP2 mandates, network intent data such as Verifiable Intent, or the agent platform's equivalent), beside the consent record and disclosure hash (FR-CMP-004).
+2. Apply the merchant's agent policy (a rule per tenant, overridable per plan): whether agent orders are accepted; which verified agents or platforms; limits; and for recurring plans, whether the mandate must cover the recurring terms (price after any trial, frequency, how to cancel) or the customer must confirm by link. Default: a recurring plan started by an agent needs the customer's confirmation unless the mandate covers the recurring terms.
+3. Give the agent the recurring terms in machine-readable form with the quote, so the disclosure the law requires reaches the customer, and record what was shown.
+4. Keep agent policies as versioned rules with effective dates, as network rules and the law on agent transactions are still changing.
+**Today:** none.
+**Reporting:** agent orders and subscriptions by platform; share with full mandates; confirmations asked and given; refunds, first-cycle cancels and disputes on agent orders against other orders.
+**Acceptance:**
+- Given the default policy and an agent starting a recurring plan with a mandate for this purchase only, when it is charged, then the agreement is pending and the customer gets a confirmation link; confirmed, it is active; unconfirmed by the deadline, it ends as did not start.
+- Given a merchant that does not accept agent orders, when an agent asks for a quote, then it is refused with "agent orders not accepted".
+**Covers:** agentic commerce review (2026-12-10).
+
 ## FR-CUS-011 Migration
 As FR-OFF-059 for these scenarios; customers carried per tenant with their source IDs; consent carried as one historical event dated at migration with its source marked "legacy flag"; addresses carried as first versions; payment methods carried as Vault references; local password hashes not carried.
 **Covers:** all rows of the customer matrix.

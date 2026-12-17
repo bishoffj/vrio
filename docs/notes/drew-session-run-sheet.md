@@ -48,6 +48,11 @@ Frozen in Phase 0 (plan §3). Routing, caps, merchant-initiated renewals, dunnin
 | 3.9 | A network reference per stored method, from a customer-initiated first use or verification when it is saved | Fallback attempts are merchant-initiated with the method's own reference (FR-PAY-035, FR-PAY-017) |
 | 3.10 | How a retry of a declined checkout made after the customer has left is flagged to the network, and whether the token from checkout may be kept for it; the current Visa reattempt limit (sources say 15 or 20 in 30 days); decoupled 3-D Secure support | "Pending approval" cannot be switched on until this is answered (FR-PAY-010); the attempt limit is enforced on every retry (FR-PAY-009) |
 
+| 3.11 | Agent-initiated payments: which network agent programmes Vault supports (Visa Intelligent Commerce, Mastercard Agent Pay), whether an agent-bound token may be used for later merchant-initiated renewals, and the agent fields passed to the network | FR-PAY-036, FR-CUS-015 (added 2026-12-11) |
+| 3.12 | The payments API's request and response schemas (or the SDK's typed client) for `POST /payments`, capture, complete, refund, void and tokenize, and what "complete" is for | `docs/notes/vault-sdk-first-look.md`; the Billing side of the interface |
+
+| 3.13 | Vault's Payments API calls Billing's decision function on every checkout (which merchant account, what next); when Billing does not answer within the timeout, Vault routes to the merchant's default merchant account and marks the attempt "routed by fallback" | Decision 2026-12-17 (Finance tiers); Payments-tier merchants |
+
 ## 4. Messages and relays (10 minutes)
 
 - **Answers still awaited** from the 2026-12-07 message: finding 11 (internal secret in a load-balancer rule), the jump-server crontab and SNS with no retries, why the 2024 DEF-001 fix was reverted, `performance_schema`, the logging check (finding 10).
